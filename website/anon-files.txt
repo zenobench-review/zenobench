@@ -14,6 +14,7 @@ site/problem.bib
 site/theory.qmd
 site/review/
 site/algorithm/
+site/gen_alg_figures.py
 site/problem/
 site/js/
 site/styles/

@@ -202,12 +202,12 @@ Whatever its cost (22) and loads, it is not a candidate in Theorem 4.5.
 
 ::: {#fig-admissible}
 ::: {.alg-ink}
-[![](../algorithm/fig-admissible.svg){fig-alt="Two splits of four landings between two planes. Left, groups {2, 3} and {2, 3}: the parity matrix marks city 2 in both rows, every column is even, and the graph H is connected with two even planes. Right, groups {1, 3} and {2, 2}: column 2 is forced to hold a single one, and in H plane 2 and city 2 form a component with one even plane."}](../algorithm/fig-admissible.svg)
+{{< include ../algorithm/_fig-admissible.md >}}
 :::
 
 An admissible and a non-admissible split of the worked example, with the parity matrix of
 Definition 2.1 and the bipartite graph $H$ that joins plane $k$ to city $i$ when $X_k(i) \ge 1$.
-Cities keep their colours in every diagram of this page. Click to enlarge.
+Cities keep their colours in every diagram of this page.
 :::
 
 **In the code.** `zeno` never enumerates parity matrices: its dynamic programs build only
@@ -244,7 +244,7 @@ plan, plane 1 drops passenger 1 in city 2 and plane 2 collects the passenger the
 
 ::: {#fig-link-tree}
 ::: {.alg-ink}
-[![](../algorithm/fig-link-tree.svg){fig-alt="Left: a tree with plane 1 as root and plane 2 as its child, joined by an edge labelled city 2; each plane holds a landing in city 2 for the link and a free landing in city 3. Right: the plan on a time axis from 0 to 16. Plane 1 drops passenger 1 in city 2 from 0 to 6, then crosses through city 3 with passenger 2 until 16. Plane 2 crosses through city 3 with passenger 3 from 0 to 10, then picks up passenger 1 in city 2 from 10 to 16. Passenger 1 waits in city 2 from time 3 to time 13."}](../algorithm/fig-link-tree.svg)
+{{< include ../algorithm/_fig-link-tree.md >}}
 :::
 
 Left: the link forest of the point $(14, 16)$; its edge uses one landing in city 2 of each plane
@@ -330,7 +330,7 @@ right panel settles one level: cheap bounds first, the exact program only when t
 
 ::: {#fig-pipeline}
 ::: {.alg-ink}
-[![](../algorithm/fig-pipeline.svg){fig-alt="Flowchart. Instance; if not symmetric, the non-symmetric bracket. Otherwise: reduce (gcd, dominated cities), levels and one-plane table, settle every level, breakpoints, plans, certificate. Settling one level: compute L and U; if L equals U the level is settled; else if q_max is at most 2, zeno takes U as E; else compute U3; if L equals U3 or q_max is at most 3, zeno takes U3 as E; else run the link-forest DP."}](../algorithm/fig-pipeline.svg)
+{{< include ../algorithm/_fig-pipeline.md >}}
 :::
 
 The orchestration of `solveFront`
@@ -889,7 +889,7 @@ landings, with the parity matrix of Definition 2.1 deciding admissibility. It ch
 agree with one another and with `zeno`: the breakpoints of $E$ are the front `zeno` prints, the
 levels the bracket closes are those `--stats` counts, the gap kinds are those of `zeno`'s
 certificate, and every number this page quotes holds. It then writes the data of the figures and
-the tables into `site/algorithm/`. The three drawings are hand-made SVG files in the same directory.
+the tables into `site/algorithm/`. `site/gen_alg_figures.py` draws the three diagrams.
 :::
 
 ```{=html}

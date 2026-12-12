@@ -1,22 +1,39 @@
-/* The algorithm page (solver/algorithm.qmd): its figures and their controls. Every colour reads a
-   token of tokens.css, so the plots follow the light and dark themes. The ink diagrams are SVG
-   files on their own white field (the house style), shown as images. */
+/* The algorithm page: its figures and their controls. Colours read tokens.css. */
 
-/* ---- ink diagrams: on a phone they keep a legible size and scroll inside their box */
+/* ---- diagrams (gen_alg_figures.py): on a phone they keep a legible size and scroll */
 .alg-ink {
   overflow-x: auto;
 }
-.alg-ink img {
+svg.af {
   display: block;
   width: 100%;
-  min-width: 620px;
+  min-width: 600px;
   height: auto;
-  background: #ffffff;
-  border-radius: 4px;
+  font-family: inherit;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
 }
-body.quarto-dark .alg-ink img {
-  box-shadow: 0 0 0 1px var(--zs-rule);
-}
+.af text { fill: var(--zs-ink); }
+.af .af-muted { fill: var(--zs-ink-2); }
+.af .af-small { font-size: 12px; }
+.af .af-strong { font-weight: 600; }
+.af .af-label { fill: var(--zs-ink-3); font-size: 12px; }
+.af .af-ok { fill: var(--zs-series-3); }
+.af .af-bad { fill: var(--zs-series-2); }
+.af .af-box { fill: var(--zs-surface-2); stroke: var(--zs-rule); stroke-width: 1; }
+.af .af-panel { fill: none; stroke: var(--zs-rule); stroke-width: 1; }
+.af .af-decision { fill: var(--zs-surface); stroke: var(--zs-ink-3); }
+.af .af-hl { stroke: var(--zs-series-1); stroke-width: 1.5; }
+.af .af-done { fill: var(--zs-surface); stroke: var(--zs-series-3); }
+.af .af-rule, .af .af-axis { stroke: var(--zs-rule); stroke-width: 1; }
+.af .af-axis { stroke: var(--zs-ink-3); }
+.af .af-edge { stroke: var(--zs-ink-3); stroke-width: 1.25; fill: none; }
+.af .af-dash { stroke-dasharray: 4 3; }
+.af .af-head { fill: var(--zs-ink-3); }
+.af .af-chip, .af .af-bar { stroke-width: 1; }
+.af .af-c1 { fill: color-mix(in srgb, var(--zs-pax-3) 22%, var(--zs-surface)); stroke: var(--zs-pax-3); }
+.af .af-c2 { fill: color-mix(in srgb, var(--zs-series-1) 18%, var(--zs-surface)); stroke: var(--zs-series-1); }
+.af .af-c3 { fill: color-mix(in srgb, var(--zs-series-3) 20%, var(--zs-surface)); stroke: var(--zs-series-3); }
 
 /* ---- plots */
 .alg-plot {
