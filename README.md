@@ -41,6 +41,16 @@ Run `make build` first. Each other target is independent.
 
 `make all` runs build, lean, certificates, paper, planners and coverage.
 
+`make planners` rescores the converted plans stored in `planners/raw-pack/`. The planners' full logs and original
+output files are not included, so the conversion from those outputs cannot be repeated.
+
+A converted plan can be checked on its own with VAL 3c7a1f33:
+`Validate -t 0.001 solver/pddl/multi-zeno-travel.pddl benchmark/pddl/<instance>.pddl <plan>`.
+
+New planner runs need Linux x86-64. The wrappers that set objectives, seeds, limits and conversions are in
+`planners/provenance/pod/`. Building the MO-DaE YAHSP image needs `DESCARWIN_REPO` set to its third-party source
+repository.
+
 ## Licence
 
 Code under Apache-2.0 (`LICENSE`); data, documentation and website under CC-BY-4.0 (`LICENSES/`). See `NOTICE`.

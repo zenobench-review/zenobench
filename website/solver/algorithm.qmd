@@ -14,7 +14,7 @@ its Lean declarations. Lean checks every one of them.]{.content-visible when-pro
 
 The page follows the instance of the [problem page](../problem.qmd) throughout.
 `site/gen_algorithm.py` recomputes every number quoted for it and every value in the figures from
-the definitions, and checks them against `zeno` ([how](#reproduce)).
+the definitions, and checks them against `zeno`[ ([how](#reproduce))]{.content-visible unless-profile="anon"}.
 
 ## The setting {#setting}
 

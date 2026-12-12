@@ -302,7 +302,7 @@ window.Quarto = {
 <span class="menu-text">Theory</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reproduce.html"> 
+    <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
 <span class="menu-text">Reproduce</span></a>
   </li>  
 </ul>
@@ -390,13 +390,7 @@ window.Quarto = {
   </ul></li>
   <li><a href="#certificate-reference" id="toc-certificate-reference" class="nav-link" data-scroll-target="#certificate-reference">Certificate reference</a>
   <ul class="collapse">
-  <li><a href="#reading-the-additional-bound" id="toc-reading-the-additional-bound" class="nav-link" data-scroll-target="#reading-the-additional-bound">Reading the additional bound</a></li>
-  <li><a href="#retaining-central-flight-durations" id="toc-retaining-central-flight-durations" class="nav-link" data-scroll-target="#retaining-central-flight-durations">Retaining Central-Flight Durations</a></li>
-  <li><a href="#case-splits-on-landing-counts" id="toc-case-splits-on-landing-counts" class="nav-link" data-scroll-target="#case-splits-on-landing-counts">Case Splits on Landing Counts</a></li>
   <li><a href="#certificate-formats-and-bound-kinds" id="toc-certificate-formats-and-bound-kinds" class="nav-link" data-scroll-target="#certificate-formats-and-bound-kinds">Certificate Formats and Bound Kinds</a></li>
-  <li><a href="#search-bound" id="toc-search-bound" class="nav-link" data-scroll-target="#search-bound">Search Bound</a></li>
-  <li><a href="#work-bound-for-other-plane-endpoints" id="toc-work-bound-for-other-plane-endpoints" class="nav-link" data-scroll-target="#work-bound-for-other-plane-endpoints">Work Bound for Other Plane Endpoints</a></li>
-  <li><a href="#the-work-bound-for-general-potentials" id="toc-the-work-bound-for-general-potentials" class="nav-link" data-scroll-target="#the-work-bound-for-general-potentials">The Work Bound for General Potentials</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -688,41 +682,6 @@ The checker walks the tree with a <em>box</em>: a range <span class="math inline
 </section>
 <section id="certificate-reference" class="level2">
 <h2 class="anchored" data-anchor-id="certificate-reference">Certificate reference</h2>
-<p>The supplement explains how the bounds certify the released fronts. This reference describes the certificate formats and bound kinds, proves the state limit for the balanced dynamic program, and covers the optional split bound. Acceptance concerns the mathematical transport model, subject to the stated assumptions and correct matching of certificate data to the instance.</p>
-<section id="reading-the-additional-bound" class="level3">
-<h3 class="anchored" data-anchor-id="reading-the-additional-bound">Reading the additional bound</h3>
-<p>The notation and hypotheses are those of the supplement’s certificate appendix. Here <span class="math inline">\(q\ge1\)</span> is an integer scaling factor, <span class="math inline">\(\mu(a,b)\ge0\)</span> is a flight price, and <span class="math inline">\(\rho\)</span> is a lower bound on the total price of a passenger route. A walk bound <span class="math inline">\(V(M,x)\)</span> is a checked lower bound on the weight of every plane walk reaching <span class="math inline">\(x\)</span> by deadline <span class="math inline">\(M\)</span>. The bound <span class="math inline">\(v\le V(M,{C_G})\)</span> and <span class="math inline">\(\rho({C_G})\)</span> therefore apply to every complete plane and passenger route. The table <span class="math inline">\(D^L\)</span> agrees with listed central durations and uses validated lower durations for the other central flights. The assumptions (S), (H), (T) and (A1-NS) are those of the supplement.</p>
-</section>
-<section id="retaining-central-flight-durations" class="level3">
-<h3 class="anchored" data-anchor-id="retaining-central-flight-durations">Retaining Central-Flight Durations</h3>
-<p>The supplement’s “Bounds on Makespan and Cost” subsection shows that a plan can follow the same routes on shorter flights and wait for the time saved. A price bound checked on those flights therefore applies to the intended instance. The hub inequalities give the lower central table <span class="math display">\[D^{\min}_{ij}=\max\{|d_i-d_j|,|{\bar d}_i-{\bar d}_j|\}\le D_{ij}.\]</span> The ordinary price certificate uses this table.</p>
-<p>Longer central flights may support a stronger bound. A certificate can retain selected durations, listing pairs <span class="math inline">\(i&lt;j\)</span> with one value for both directions. It uses <span class="math display">\[D^L_{ij}=
-\begin{cases}
-0,&amp;i=j,\\
-\text{listed duration},&amp;\{i,j\}\text{ is listed},\\
-D^{\min}_{ij},&amp;\text{otherwise}.
-\end{cases}\]</span> When the intended instance agrees with the listed entries, <span class="math inline">\(D^L\le D\)</span>. The same waiting argument transfers the price bound from <span class="math inline">\(D^L\)</span> to that instance. This covers all its feasible plans, including flights absent from the witness plans. The supplement’s “Verification and Instance Matching” subsection describes the separate audit that checks this agreement with the intended instance.</p>
-</section>
-<section id="case-splits-on-landing-counts" class="level3">
-<h3 class="anchored" data-anchor-id="case-splits-on-landing-counts">Case Splits on Landing Counts</h3>
-<p>The checker also accepts a <code>split</code> gap certificate. It divides plans by their integer numbers of landings and proves a price bound in each case. The selected benchmark certificates do not need this extension.</p>
-<p>For a plan <span class="math inline">\(P\)</span>, let <span class="math inline">\(L_i(P)\)</span> count its landings at city <span class="math inline">\(i\)</span>, summed over all planes. Choose an integer charge <span class="math inline">\(\lambda_i\)</span> for each city and use flight weights <span class="math display">\[w_\lambda(a,b)=q\,c(b)-\mu(a,b)+\lambda_b,\]</span> with <span class="math inline">\(c(b)=\lambda_b=0\)</span> at hubs. A <em>box</em> <span class="math inline">\(B\)</span> specifies a lower count <span class="math inline">\(l_i\ge0\)</span> and, optionally, an upper count <span class="math inline">\(u_i\)</span> for each city. It contains the plans with <span class="math inline">\(l_i\le L_i(P)\)</span> and <span class="math inline">\(L_i(P)\le u_i\)</span> wherever the upper count is present.</p>
-<section id="proposition-1-price-bound-within-a-box" class="level4">
-<h4 class="anchored" data-anchor-id="proposition-1-price-bound-within-a-box">Proposition 1 (Price bound within a box)</h4>
-<p>Let <span class="math inline">\(q\ge1\)</span>, let <span class="math inline">\(V\)</span> be a walk bound for <span class="math inline">\(w_\lambda\)</span> up to <span class="math inline">\(M\)</span>, and let <span class="math inline">\(\rho\)</span> be a route bound for <span class="math inline">\(\mu\)</span>. For an integer <span class="math inline">\(v\le V(M,{C_G})\)</span>, every feasible plan of cost <span class="math inline">\(C\)</span> and makespan at most <span class="math inline">\(M\)</span> satisfies <span class="math display">\[p\,v+t\,\rho({C_G})\le qC+\sum_i\lambda_i L_i(P).\]</span> Suppose <span class="math inline">\(u_i\)</span> is present whenever <span class="math inline">\(\lambda_i&gt;0\)</span>. Put <span class="math inline">\(k_i=u_i\)</span> for <span class="math inline">\(\lambda_i&gt;0\)</span> and <span class="math inline">\(k_i=l_i\)</span> otherwise. Every such plan in <span class="math inline">\(B\)</span> then satisfies <span id="boxed-price-bound"></span> <span class="math display">\[C\ge\left\lceil\frac{p\,v+t\,\rho({C_G})-\sum_i\lambda_i k_i}{q}\right\rceil.
-\tag{1}\]</span> Both inequalities remain valid when the bounds use a central table no longer than the intended table, with the same hub durations.</p>
-</section>
-<section id="proof" class="level4">
-<h4 class="anchored" data-anchor-id="proof">Proof</h4>
-<p>The walk and passenger-route arguments used for the price bound give <span class="math inline">\(p\,v\le qC-\Pi+\sum_i\lambda_i L_i(P)\)</span> and <span class="math inline">\(\Pi\ge t\rho({C_G})\)</span>. These prove the first inequality. Within the box, <span class="math inline">\(\lambda_i L_i(P)\le\lambda_i k_i\)</span> for every city, using its upper count for positive charges and its lower count for negative charges. Substitution and division by <span class="math inline">\(q\)</span> prove (<a href="#boxed-price-bound">1</a>). Shortening central flights preserves the walk-bound argument by inserting waiting, as before.</p>
-<p>A split certificate is a binary tree. A branch names a city <span class="math inline">\(i\)</span> and a nonnegative integer <span class="math inline">\(k\)</span>. Its children cover <span class="math inline">\(L_i(P)\le k\)</span> and <span class="math inline">\(L_i(P)\ge k+1\)</span>, intersected with the current box. A leaf supplies its own denominator, charges and flight prices. The checker constructs and validates its walk and route bounds on <span class="math inline">\(D^L\)</span>, then uses (<a href="#boxed-price-bound">1</a>), clipped below at zero. An infinite terminal walk bound rules out plans in that leaf. A failed inequality check, zero denominator, or missing upper count for a positive charge gives the leaf the bound zero. The bound of a branch is the smaller of its children’s bounds. The root box has all lower counts zero and no upper counts.</p>
-</section>
-<section id="soundness-of-the-split-bound" class="level4">
-<h4 class="anchored" data-anchor-id="soundness-of-the-split-bound">Soundness of the split bound</h4>
-<p>At a leaf, the proposition bounds every plan in its box. At a branch, every integer landing count satisfies one of its two alternatives. The plan belongs to the corresponding child box, so its cost is at least that child’s bound and hence at least their minimum. Induction on the tree proves the root bound for every plan within the deadline. These are counts over all planes. Restricting each plane’s walk separately by the same box would not establish this argument.</p>
-<p>The <code>split</code> kind applies to gaps, not to the fastest-point field. It requires <code>T</code> or <code>T+AL</code> and the deadline one below the next listed makespan. Together with the other certificate obligations, the root bound proves completeness for every central table satisfying the assumptions and agreeing with the listed entries. The formal results are <code>Feasible.price_bound_landings_of_mem</code>, <code>treeBound_le</code>, and <code>CentralCert.checkSplit_sound_listed</code>.</p>
-</section>
-</section>
 <section id="certificate-formats-and-bound-kinds" class="level3">
 <h3 class="anchored" data-anchor-id="certificate-formats-and-bound-kinds">Certificate Formats and Bound Kinds</h3>
 <p>The released suite contains 90 certificates in format 1 and 132 in format 2. These counts are generated from the released certificate files. Table <a href="#certificate-kinds">1</a> summarizes the supported checks, including the <code>search</code> and <code>split</code> kinds that the released certificates do not use. The assumptions refer to the mathematical instance, not just the entries present in the certificate.</p>
@@ -793,63 +752,7 @@ D^{\min}_{ij},&amp;\text{otherwise}.
 </section>
 <section id="format-2" class="level4">
 <h4 class="anchored" data-anchor-id="format-2">Format 2</h4>
-<p>The two hub-duration vectors may differ. The header tests symmetry when <code>S</code> is listed and alignment when <code>T+AL</code> is listed. Structural bounds require <code>A1-NS</code> or <code>T+AL</code>. The work and price bounds use the hypotheses described above. Any division of integer weights by their gcd is also applied to the deadline by rounding down. A zero fastest makespan needs no lower-bound calculation. Otherwise the selected kind must rule out every plan below it, while each gap kind must establish the preceding point’s cost.</p>
-</section>
-<section id="state-limit-for-the-balanced-dynamic-program" class="level4">
-<h4 class="anchored" data-anchor-id="state-limit-for-the-balanced-dynamic-program">State limit for the balanced dynamic program</h4>
-<p>The <code>balanced</code> check processes one plane at a time. At each city it records the number of drop-offs minus pick-ups on the planes processed so far. Take a balanced configuration whose plane loads meet the deadline. On each plane, pair as many drop-offs and pick-ups at the same city as possible. Replace each pair by two crossings there. This preserves cost, load, landing count and the odd parity of the plane’s crossing count. Let <span class="math inline">\(N\)</span> be the number of remaining drop-offs. There are also <span class="math inline">\(N\)</span> pick-ups and at least one crossing per plane, so <span class="math inline">\(2N+p\le s=2t-p\)</span> and <span class="math inline">\(N\le t-p\)</span>.</p>
-<p>After any number of planes, let <span class="math inline">\(\Delta\)</span> be their imbalance vector and let <span class="math inline">\(a\)</span> count their drop-offs and pick-ups together. Each of those <span class="math inline">\(a\)</span> landings changes one coordinate by one, so <span class="math inline">\(\|\Delta\|_1\le a\)</span>. The remaining <span class="math inline">\(2N-a\)</span> drop-offs and pick-ups have imbalance <span class="math inline">\(-\Delta\)</span>, giving <span class="math inline">\(\|\Delta\|_1\le 2N-a\)</span> as well. Thus <span class="math inline">\(\|\Delta\|_1\le\min(a,2N-a)\le N\le t-p\)</span>. Every prefix of the configuration therefore survives this state limit. Starting at zero cost, the program can take each plane’s roles in turn and keep the least cost at each state. Its value at <span class="math inline">\(s\)</span> landings and zero imbalance is at most the configuration’s cost. Under the domination conditions in Table <a href="#certificate-kinds">1</a>, this also bounds the cost of every plan meeting the deadline.</p>
-</section>
-<section id="the-one-plane-check" class="level4">
-<h4 class="anchored" data-anchor-id="the-one-plane-check">The one-plane check</h4>
-<p>The suite includes 15 certificates with <code>fastest odd</code>. This branch requires <span class="math inline">\(p=1\)</span> and the token <code>H</code>. Put <span class="math inline">\(w_i=d_i+{\bar d}_i\)</span> and let <span class="math inline">\(g\)</span> be their gcd, again using one if all vanish. Below makespan <span class="math inline">\(M\)</span>, its bound is <span class="math display">\[G_{w/g}\!\left[s,\left\lfloor\frac{M-1}{g}\right\rfloor\right].\]</span> Under (H), every one-plane plan yields <span class="math inline">\(s=2t-1\)</span> of its landings whose total <span class="math inline">\(w\)</span>-weight is no greater than its makespan. Thus the table bounds its cost. An infinite value below the first point proves that point fastest, and the finite gap bounds establish completeness. The same reasoning applies under (A1-NS). The formal statement is <code>Cert2.checkOdd_sound</code>, with the separate (A1-NS) statement <code>Cert2.checkOdd_sound_A1NS</code>.</p>
-</section>
-<section id="input-matching-audit" class="level4">
-<h4 class="anchored" data-anchor-id="input-matching-audit">Input-matching audit</h4>
-<p>A separate audit matches the recorded sizes, durations, costs and front to the intended instance and tests each certificate’s recorded duration conditions on its full central table. The artifacts include the per-instance verdicts and tests that reject deliberately altered inputs.</p>
-<p>This audit remains outside the checker soundness proof.</p>
-</section>
-</section>
-<section id="search-bound" class="level3">
-<h3 class="anchored" data-anchor-id="search-bound">Search Bound</h3>
-<p>The released certificates do not use this bound. It relies on the scheduled-configuration characterization under the instance conditions in Table <a href="#certificate-kinds">1</a>. The <code>search</code> check enumerates the scheduled configurations of cost below a proposed bound, including all visit orders and matches at the same city. It retains configurations with each role load at most the deadline. Any configuration meeting the deadline satisfies that filter. If enumeration finishes without such a schedule, no omitted configuration could meet both limits. Exhaustion is required for this conclusion. A search stopped by a resource limit supplies no such lower bound.</p>
-</section>
-<section id="work-bound-for-other-plane-endpoints" class="level3">
-<h3 class="anchored" data-anchor-id="work-bound-for-other-plane-endpoints">Work Bound for Other Plane Endpoints</h3>
-<p>The following extension accompanies the work-bound proof. Under the hub triangles, the potential used in that proof satisfies <span class="math inline">\(0\le\psi(i)\le\Phi\)</span>. If planes may end anywhere, this gives <span class="math inline">\(R_k-B_k\le\Phi\)</span>, so the same work bound follows from <span class="math inline">\(R_k+B_k\le M\)</span>.</p>
-</section>
-<section id="the-work-bound-for-general-potentials" class="level3">
-<h3 class="anchored" data-anchor-id="the-work-bound-for-general-potentials">The Work Bound for General Potentials</h3>
-<p>Let <span class="math inline">\(\psi\)</span> assign a nonnegative integer to each location, with <span class="math inline">\(\psi({C_I})=0\)</span> and <span class="math inline">\(\psi({C_G})=\Phi\)</span>. Suppose that every flight <span class="math inline">\(a\to b\)</span> of duration <span class="math inline">\(\delta(a,b)\)</span> satisfies <span class="math display">\[|\psi(b)-\psi(a)|\le\delta(a,b).\]</span> For a flight, write its rise as <span class="math inline">\(\max(\psi(b)-\psi(a),0)\)</span> and its fall as <span class="math inline">\(\max(\psi(a)-\psi(b),0)\)</span>. Their sum is at most the flight duration.</p>
-<section id="proposition-2-work-bound" class="level4">
-<h4 class="anchored" data-anchor-id="proposition-2-work-bound">Proposition 2 (Work bound)</h4>
-<p>For every such potential and every feasible plan of makespan <span class="math inline">\(M\)</span>, <span class="math display">\[t\Phi\le p\left\lfloor\frac{M+\Phi}{2}\right\rfloor .\]</span> Consequently, for <span class="math inline">\(1\le p\le t\)</span>, <span class="math display">\[M\ge\left\lceil\frac{(2t-p)\Phi}{p}\right\rceil .\]</span> Under (H), or under its counterpart for the goal hub, one can take <span class="math inline">\(\Phi=\min_i(d_i+{\bar d}_i)\)</span>.</p>
-<p><img src="../images/general-work-potential.svg" class="img-fluid"></p>
-<p><span id="general-fig-supp-work-potential"></span></p>
-<p>Potential along a plane route. Rises sum to <span class="math inline">\(R_k\)</span>, falls to <span class="math inline">\(B_k\)</span>, and their difference is <span class="math inline">\(\Phi\)</span>. Horizontal spacing does not represent flight duration.</p>
-</section>
-<section id="proof-1" class="level4">
-<h4 class="anchored" data-anchor-id="proof-1">Proof</h4>
-<p>Every passenger must make net progress <span class="math inline">\(\Phi\)</span>. We compare the resulting total progress with what the planes can achieve by time <span class="math inline">\(M\)</span>.</p>
-</section>
-<section id="count-the-progress-carried-by-the-planes" class="level4">
-<h4 class="anchored" data-anchor-id="count-the-progress-carried-by-the-planes">1. Count the progress carried by the planes</h4>
-<p>A passenger’s flights form a route from <span class="math inline">\({C_I}\)</span> to <span class="math inline">\({C_G}\)</span>, even when the passenger changes planes. The sum of rises on that route is at least <span class="math inline">\(\Phi\)</span>. A flight carries at most one passenger, so summing over passengers gives <span class="math display">\[t\Phi\le\sum_{k=1}^p R_k,\]</span> where <span class="math inline">\(R_k\)</span> is the total rise of plane <span class="math inline">\(k\)</span>’s flights. Empty flights may add more rise, which preserves this inequality.</p>
-</section>
-<section id="bound-the-progress-of-one-plane" class="level4">
-<h4 class="anchored" data-anchor-id="bound-the-progress-of-one-plane">2. Bound the progress of one plane</h4>
-<p>Let <span class="math inline">\(B_k\)</span> be that plane’s total fall, as in Figure <a href="#general-fig-supp-work-potential">1</a>. It starts at potential 0 and ends at potential <span class="math inline">\(\Phi\)</span>. Also, its flights do not overlap and rise plus fall is at most flight duration. Hence <span class="math display">\[R_k-B_k=\Phi,
-\qquad
-R_k+B_k\le M.\]</span> Adding these relations gives <span class="math inline">\(2R_k\le M+\Phi\)</span>. Since <span class="math inline">\(R_k\)</span> is an integer, <span class="math display">\[R_k\le\left\lfloor\frac{M+\Phi}{2}\right\rfloor .\]</span></p>
-</section>
-<section id="sum-the-plane-bounds" class="level4">
-<h4 class="anchored" data-anchor-id="sum-the-plane-bounds">3. Sum the plane bounds</h4>
-<p>The first two steps yield <span class="math display">\[t\Phi\le\sum_k R_k
-\le p\left\lfloor\frac{M+\Phi}{2}\right\rfloor .\]</span> Dropping the floor and rearranging gives <span class="math inline">\((2t-p)\Phi\le pM\)</span>. Rounding the resulting lower bound on the integer makespan proves the second assertion.</p>
-</section>
-<section id="choose-a-potential-from-the-hub-durations" class="level4">
-<h4 class="anchored" data-anchor-id="choose-a-potential-from-the-hub-durations">4. Choose a potential from the hub durations</h4>
-<p>Under (H), take <span class="math inline">\(\Phi=\min_i(d_i+{\bar d}_i)\)</span> and <span class="math display">\[\psi(i)=\min(d_i,\Phi).\]</span> For an initial-hub flight, the potential change is at most <span class="math inline">\(d_i\)</span>. For a goal-hub flight, <span class="math inline">\(\Phi-\psi(i)\le{\bar d}_i\)</span> follows from <span class="math inline">\(\Phi\le d_i+{\bar d}_i\)</span>. For a central flight, truncating at <span class="math inline">\(\Phi\)</span> cannot increase a difference, so <span class="math display">\[|\psi(i)-\psi(j)|\le|d_i-d_j|\le D_{ij}.\]</span> Thus this potential meets every required inequality. Under the goal-hub counterpart of (H), the same argument uses <span class="math inline">\(\psi(i)=\Phi-\min({\bar d}_i,\Phi)\)</span>.</p>
+<p>The two hub-duration vectors may differ. The header tests symmetry when <code>S</code> is listed and alignment when <code>T+AL</code> is listed. Structural bounds require <code>A1-NS</code> or <code>T+AL</code>. The work and price bounds use the hypotheses of the supplement’s certificate appendix. Any division of integer weights by their gcd is also applied to the deadline by rounding down. A zero fastest makespan needs no lower-bound calculation. Otherwise the selected kind must rule out every plan below it, while each gap kind must establish the preceding point’s cost.</p>
 
 
 </section>

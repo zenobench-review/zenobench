@@ -12,7 +12,6 @@ site/index.qmd
 site/problem.qmd
 site/problem.bib
 site/theory.qmd
-site/reproduce.qmd
 site/review/
 site/algorithm/
 site/gen_alg_figures.py

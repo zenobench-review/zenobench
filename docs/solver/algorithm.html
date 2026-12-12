@@ -338,7 +338,7 @@ window.Quarto = {
 <span class="menu-text">Theory</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../reproduce.html"> 
+    <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
 <span class="menu-text">Reproduce</span></a>
   </li>  
 </ul>
@@ -453,7 +453,7 @@ window.Quarto = {
 
 
 <p>This page explains how <code>zeno</code> computes the Pareto front of a MultiZenoTravel instance and why that front is exact. Every symbol is defined here. Each claim cites the result that proves it; the <span>citation links to the result in the <a href="../review/proofs.html">proofs</a>, which give its proof and its Lean declarations. Lean checks every one of them.</span></p>
-<p>The page follows the instance of the <a href="../problem.html">problem page</a> throughout. <code>site/gen_algorithm.py</code> recomputes every number quoted for it and every value in the figures from the definitions, and checks them against <code>zeno</code> (<a href="#reproduce">how</a>).</p>
+<p>The page follows the instance of the <a href="../problem.html">problem page</a> throughout. <code>site/gen_algorithm.py</code> recomputes every number quoted for it and every value in the figures from the definitions, and checks them against <code>zeno</code>.</p>
 <section id="setting" class="level2">
 <h2 class="anchored" data-anchor-id="setting">The setting</h2>
 <p><strong>Instances and plans</strong> <a href="../review/proofs.html#res-1-1" title="Proofs, Definition 1.1">Definition&nbsp;1.1</a> <span class="badge ok">Lean</span>. An instance has two hubs, <span class="math inline">\(C_I\)</span>, where every plane and passenger starts, and <span class="math inline">\(C_G\)</span>, where they must all end, and <span class="math inline">\(n\)</span> central cities <span class="math inline">\(1, \dots, n\)</span>. Durations and costs are natural numbers. A flight between <span class="math inline">\(C_I\)</span> and city <span class="math inline">\(i\)</span> lasts <span class="math inline">\(d_i\)</span> in either direction, a flight between city <span class="math inline">\(i\)</span> and <span class="math inline">\(C_G\)</span> lasts <span class="math inline">\(\bar d_i\)</span>, and no flight joins the two hubs. A central flight joins every ordered pair of central cities <span class="math inline">\((i, j)\)</span>, with duration <span class="math inline">\(d_c(i, j)\)</span>. Landing in city <span class="math inline">\(i\)</span> costs <span class="math inline">\(c_i\)</span>; landing in a hub is free. There are <span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers, and a plane carries at most one passenger at a time. A plan gives every plane a timed route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span>, and the flights that carry a passenger form a timed route from <span class="math inline">\(C_I\)</span> to <span class="math inline">\(C_G\)</span>. Its <em>cost</em> is the sum of its landing costs; its <em>makespan</em> is the time at which the last plane reaches <span class="math inline">\(C_G\)</span> <a href="../review/proofs.html#res-1-2" title="Proofs, Definition 1.2">Definition&nbsp;1.2</a> <span class="badge ok">Lean</span>.</p>

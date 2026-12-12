@@ -42,10 +42,6 @@ The final suite was revised after the first planner runs, including a new betwee
 
 The [release's README](data/README.md) lists every file and how to check it.
 
-::: {.content-visible when-profile="anon"}
-{{< include _release-history.md >}}
-:::
-
 ## References {#references}
 
 ::: {#refs}

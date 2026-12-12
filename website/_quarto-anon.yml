@@ -16,7 +16,6 @@ project:
     - solver/lean.qmd
     - solver/algorithm.qmd
     - review/proofs.qmd
-    - reproduce.qmd
 
 zs-nodes: _nodes-anon.json
 zs-repo: "https://source.invalid/repo/blob/master/"
@@ -37,7 +36,7 @@ website:
       - text: "Theory"
         href: theory.qmd
       - text: "Reproduce"
-        href: reproduce.qmd
+        href: https://source.invalid/repo/blob/master/README.md#reproduce
     right:
       - icon: github
         href: https://anon.invalid/repo

@@ -88,9 +88,12 @@ def rewrite_html(text: str, page: Path, out: Path, srcs: list[str], repo: str, c
         src = next((r for r in srcs if href == r or href.startswith(r + "/")), None)
         if src:
             rest = href[len(src):]
-            fm = re.match(r"/(?:blob|tree|raw)/([^/]+)/([^#?]+)(#L\d+(?:-L\d+)?)?", rest)
+            fm = re.match(r"/(?:blob|tree|raw)/([^/]+)/([^#?]+)(#[^?]*)?", rest)
             path = unquote(fm.group(2)) if fm else ""
-            lines = fm.group(3) or "" if fm and fm.group(1) == REVIEW_REF else ""
+            frag = fm.group(3) or "" if fm else ""
+            is_lines = re.fullmatch(r"#L\d+(?:-L\d+)?", frag) is not None
+            lines = frag if is_lines and fm.group(1) == REVIEW_REF else ""
+            section = "" if is_lines else frag
             if path in SITE_PAGES and (out / SITE_PAGES[path]).exists():
                 counts["to site page"] += 1
                 return f'<a{pre}href="{os.path.relpath(out / SITE_PAGES[path], page.parent)}"{post}>{inner}</a>'
@@ -102,7 +105,7 @@ def rewrite_html(text: str, page: Path, out: Path, srcs: list[str], repo: str, c
                     ANCHORS.append((dst, int(lines[2:].split("-")[0]), strip_tags(inner).split(".")[-1], page.name))
                 if not lines:
                     inner = re.sub(r",\s*lines?\s+\d+(?:[–-]\d+)?", "", inner)
-                return f'<a{pre}href="{repo}/blob/main/{dst}{lines}"{post}>{inner}</a>'
+                return f'<a{pre}href="{repo}/blob/main/{dst}{lines or section}"{post}>{inner}</a>'
             counts["unlinked repo"] += 1
             LOG.append(f"{page.name}: repository link {rest} -> text {strip_tags(inner)!r}")
             return unlink(inner)

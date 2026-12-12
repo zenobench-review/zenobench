@@ -1482,7 +1482,7 @@ normal leg system has the legs of the plan; fix it.
 *Step 2: hub times.* Let legs follow one another through central cities, each leaving the city
 where the previous one lands, no earlier, the first leaving a hub $h$ at $\sigma$ and the last arriving
 in a hub $h'$ at $\varphi$. Then
-$$\begin{equation}
+[]{#eq:s5-hubtimes}$$\begin{equation}
 \tag{1}
 \sigma+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi\quad\text{for every city $x$ they land in.}
 \end{equation}$$
@@ -1491,7 +1491,7 @@ arrives no earlier than $\sigma+\mathrm{dur}(h,x)$; by the second and fourth, a 
 later than $\varphi-\mathrm{dur}(x,h')$. A *segment* is the track of $\mathrm{succ}$ from a leg $o$
 leaving a hub (its *start*) to the first leg $\omega=\mathrm{seg}(o)$ arriving in a hub (its
 *end*); $\mathrm{seg}$ is a bijection from the starts to the ends, and a leg lies in at most one
-segment. Write $\sigma(o)=\mathrm{dep}(o)$ and $\varphi(\omega)=\mathrm{arr}(\omega)$. By [\[eq:s5-hubtimes\]](#eq:s5-hubtimes){reference-type="eqref" reference="eq:s5-hubtimes"}:
+segment. Write $\sigma(o)=\mathrm{dep}(o)$ and $\varphi(\omega)=\mathrm{arr}(\omega)$. By [(1)](#eq:s5-hubtimes):
 
 1.  $\sigma(o)+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(\mathrm{seg}(o))$ for every city $x$
     the segment of $o$, from $h$ to $h'$, lands in;
