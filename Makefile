@@ -1,5 +1,8 @@
 PYTHON ?= python3
-FIGURE_PYTHON ?= $(PYTHON)
+ifeq ($(shell uname),Darwin)
+FIGURE_ENV ?= DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib
+endif
+FIGURE_PYTHON ?= $(FIGURE_ENV) $(PYTHON)
 JOBS ?= 8
 LEAN = lean
 OUT = out

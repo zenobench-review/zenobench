@@ -23,7 +23,8 @@ Records keep the paths of the trees they were made in; `PATHS.md` maps them to t
 - Lean through `elan`; the toolchain is in `lean/lean-toolchain`.
 - Python 3.12 or later with `pip install -r requirements.txt`. The price-bound experiment needs Python 3.12 or
   3.13 (OR-Tools).
-- For `make examples`: Pillow with Raqm, and Node.js with `sharp`. For `make website`: Quarto and Pandoc.
+- For `make paper` and `make examples`: the FriBiDi library, so that Pillow has Raqm (`brew install fribidi` or
+  `apt install libfribidi0`). `make examples` also needs Node.js with `sharp`. For `make website`: Quarto and Pandoc.
 
 ## Reproduce
 
