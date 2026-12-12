@@ -1,0 +1,61 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage[hidelinks]{hyperref}
+\setlist{nosep,leftmargin=*}
+
+% Anonymous build: no date, no machine information in the PDF.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\hypersetup{pdfauthor={},pdftitle={Proofs},pdfcreator={},pdfproducer={}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\CI}{C_I}
+\newcommand{\CG}{C_G}
+\newcommand{\dbar}{\bar d}
+% \lean{Decl.name, Other.name}: the Lean declarations whose kernel proof is the result.
+\newcommand{\lean}[1]{\par\noindent{\footnotesize\raggedright\textsf{Lean:} \texttt{#1}\par}}
+
+\title{Exact Pareto Fronts of MultiZenoTravel:\\ Proofs of the Results Used in the Paper}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent This document gives a human-readable proof of every result the paper and its supplement use.
+Each result names the Lean~4 declarations whose kernel proof establishes it; the Lean development in
+\texttt{lean/} checks every statement here with no axiom beyond \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. Durations, times and costs are natural numbers,
+as in Lean; Lemma~\ref{note:Lemma1.3} transfers the results to rational and real data. The numbers in
+the comments of the Lean files refer to this document.
+\end{abstract}
+
+\tableofcontents
+
+\input{sec-1-model}
+\input{sec-2-partitions}
+\input{sec-3-bounds}
+\input{sec-4-symmetric}
+\input{sec-5-nonsymmetric}
+\input{sec-6-small}
+\input{sec-7-threads}
+\input{sec-8-algorithm}
+\input{sec-9-certificates}
+
+\end{document}

@@ -1,0 +1,43 @@
+# Profiles: public (default, _quarto-public.yml) and anon (_quarto-anon.yml, build-anon.sh).
+profile:
+  default: public
+
+project:
+  type: website
+  resources:
+    - js/
+    - problem/*.json
+    - problem/*.dat
+    - algorithm/*.json
+    - algorithm/*.svg
+    - suite/v1/explorer.js
+    - suite/v1/data/
+    - images/
+
+
+website:
+  title: "ZenoBench"
+  description: "ZenoBench: a benchmark of MultiZenoTravel planning instances with exact Pareto fronts, certified by a checker proved sound in Lean 4."
+  reader-mode: false
+  search: true
+  page-navigation: true
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    css: [styles/tokens.css, styles/provenance.css, styles/site.css]
+    toc: true
+    toc-depth: 3
+    code-overflow: wrap
+    anchor-sections: true
+    smooth-scroll: true
+
+shortcodes:
+  - shortcodes/node.lua
+
+filters:
+  - filters/provenance.lua
+  - path: filters/review-numbers.lua
+    at: post-quarto

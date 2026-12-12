@@ -1,0 +1,314 @@
+\section{Algorithm and complexity}
+\label{sec:algorithm}
+
+The solvers and the checkers work at \emph{levels} $T \in \mathbb N$, bounds on the loads
+$\delta(X_k)$, with tables computed for the levels $0, \dots, T_{\max}$. Throughout, $s = 2t - p$,
+$\infty$ is the value of a minimum over the empty set, and $\infty + x = \infty$.
+
+\subsection{The one-plane table and the function \texorpdfstring{$E$}{E}}
+
+\begin{lemma}[one-plane table]\label{note:Lemma6.1}
+Let $G[0][T] = 0$ and $G[m+1][T] = \min_{i:\, d_i \le T}\bigl(c_i + G[m][T - d_i]\bigr)$. Then $G[m][T]$
+is the least cost of a multiset of $m$ cities with $\delta \le T$, and it is $\infty$ iff there is none.
+The memoised table, with rows $0, \dots, m_{\max}$ and columns $0, \dots, T_{\max}$, agrees with it.
+\end{lemma}
+\lean{ZenoFront.oneplane, ZenoFront.isLeast\_oneplane, ZenoFront.oneplane\_eq\_top\_iff,
+ZenoFront.oneplaneTable\_getD, ZenoFront.oneplane\_le\_cost}
+\begin{proof}
+By induction on $m$. A multiset $Y$ of $m+1$ cities with $\delta(Y) \le T$ contains some $i$, with
+$d_i \le T$, and $Y - \{i\}$ has $m$ cities within $T - d_i$, so $c(Y) \ge c_i + G[m][T - d_i]$. Adding
+$i$ to a cheapest $m$-multiset within $T - d_i$ attains the minimum. The memoised table computes the same
+recursion row by row.
+\end{proof}
+
+The lemma holds for any durations; with a weight $w$ in place of $d$ it gives the table $G_w$.
+
+\begin{lemma}[the function $E$]\label{note:Lemma6.2}
+Let $E(T)$ be the least cost of an admissible partition of $s$ landings into $p$ groups with every
+$\delta(X_k) \le T$ ($\infty$ if there is none). $E$ is non-increasing and attained when finite. If
+$1 \le p$, then $E(T) = \infty$ for $T < d_{\min}\lceil s/p\rceil$. A level $T$ at which $E$ drops
+($E(T) = C$ and $E(T') > C$ for every $T' < T$) has $T \le s\,d_{\max}$.
+\end{lemma}
+\lean{ZenoFront.minCost, ZenoFront.minCost\_le, ZenoFront.minCost\_attained,
+ZenoFront.minCost\_antitone, ZenoFront.minCost\_eq\_top\_of\_lt, ZenoFront.breakpoint\_le}
+\begin{proof}
+A larger level allows more partitions, and there are finitely many partitions of $s$ landings over the
+$n$ cities. Some group of every partition has at least $\lceil s/p\rceil$ landings, each of duration at
+least $d_{\min}$. A partition attaining $E(T)$ has every load at most $s\,d_{\max}$, so $E(s\,d_{\max})
+\le C$; if $T > s\,d_{\max}$, $E$ would not drop at $T$.
+\end{proof}
+
+\begin{proposition}[front $=$ breakpoints of $E$]\label{note:Proposition6.3}
+Assume (S), (H) and $p \le t$. Then $(C, M) \in \mathcal F$ iff $M = 2T$ for some $T$ with $E(T) = C$
+and $E(T') > C$ for every $T' < T$.
+\end{proposition}
+\lean{ZenoFront.minimal\_achievable\_iff\_minCost\_hub, ZenoFront.minimal\_admissiblePoints\_iff}
+\begin{proof}
+By Theorem~\ref{note:Theorem4.5}, $\mathcal F = \mathrm{Min}\,\mathcal P$. Let $(C, M) \in
+\mathrm{Min}\,\mathcal P$ be the point of an admissible $X$, and $T = \max_k \delta(X_k)$, so $M = 2T$ and
+$E(T) \le C$. A partition attaining $E(T)$ has a point $\le (C, M)$, so $E(T) = C$; and $E(T') \le C$
+for some $T' < T$ would give a point $\le (C, 2T')$, below $(C, M)$. Conversely, let $E(T) = C < E(T')$
+for all $T' < T$, and let $X$ attain $E(T)$. Then $T'' = \max_k \delta(X_k) \le T$ and $E(T'') \le C$,
+so $T'' = T$ and $(C, 2T) \in \mathcal P$. A point $(C', 2T_1) \in \mathcal P$ below it has $T_1 \le T$
+and $E(T_1) \le C' \le C$, so $T_1 = T$ and $C' = C$.
+\end{proof}
+
+\subsection{Bracket and dominance}
+
+\begin{proposition}[bracket]\label{note:Proposition6.4}
+Let $L(T) = L_d(T)$ be the relaxation of Lemma~\ref{note:Lemma3.5}, the least $\sum_k G[m_k][T]$ over
+$m_1, \dots, m_p \ge 1$ with $\sum_k m_k = s$, computed from the table of Lemma~\ref{note:Lemma6.1}.
+Let $U_2(T) \in \mathbb N \cup \{\infty\}$ be the value of the \emph{pairs program} at level $T$, a
+dynamic program over the partitions of $s$ landings with every load at most $T$ whose link forest has
+trees of one or two planes: a single plane with an odd number of landings, or two planes linked at a
+city $b$ in the image of $\mathrm{domRep}$ (Proposition~\ref{note:Proposition6.5}), each with one copy of
+$b$ and an odd number of free landings drawn from the table of Lemma~\ref{note:Lemma6.1}; every finite
+value of $U_2(T)$ is the cost of such a partition. Then at every level $T \le T_{\max}$,
+$L(T) \le E(T) \le U_2(T)$, and $E(T) = L(T)$ where $L(T) = U_2(T)$.
+\end{proposition}
+\lean{ZenoFront.relaxedBoundAt\_le\_minCost, ZenoFront.minCost\_le\_pairsBoundAt,
+ZenoFront.minCost\_eq\_of\_bracket, ZenoFront.pairsBoundAt, ZenoFront.relaxedBoundAt,
+ZenoFront.pairRows\_attained}
+\begin{proof}
+The groups of an admissible partition are non-empty (Lemma~\ref{note:Lemma2.4}), with sizes summing to
+$s$, and group $k$ costs at least $G[|X_k|][T]$: $L \le E$. By induction on the rows of the program, a
+finite value of $U_2(T)$ is a sum of costs $c_b$ and finite entries of $G$, each attained by a multiset
+(Lemma~\ref{note:Lemma6.1}); together they form a partition with loads at most $T$ and a link forest of
+such trees, which satisfy (F2), so it is admissible by Lemma~\ref{note:Lemma2.6}: $E \le U_2$. (That no such partition is cheaper than $U_2(T)$
+is neither used nor proved.)
+\end{proof}
+
+\begin{proposition}[dominance, symmetric]\label{note:Proposition6.5}
+For every map $\mathrm{rep}$ from cities to cities, replacing every landing of an admissible partition
+by its image gives an admissible partition with the same group sizes. The map $\mathrm{domRep}$, which
+scans the cities in index order from $i$ and moves to a city that dominates $i$ whenever its $(d, c)$ is
+lexicographically smaller than the current one's, has $d_{\mathrm{domRep}(i)} \le d_i$ and
+$c_{\mathrm{domRep}(i)} \le c_i$; replacing every landing by its image under $\mathrm{domRep}$ does not
+raise the cost or the loads.
+\end{proposition}
+\lean{ZenoFront.Admissible.map\_dominated, ZenoFront.domRep\_le, ZenoFront.Admissible.map,
+ZenoFront.domRep}
+\begin{proof}
+Let $\eta$ be a parity matrix of $X$ and $\eta'_k$ the set of cities $j$ such that an odd number of
+cities of $\eta_k$ are sent to $j$. Such a $j$ is the image of a city of $\eta_k \subseteq
+\mathrm{supp}\,X_k$, so $j \in \mathrm{supp}\,\mathrm{rep}(X_k)$: (h1). $|\eta'_k| \equiv |\eta_k|
+\equiv |X_k| + 1$: (h2). For every $j$, $\#\{k : j \in \eta'_k\} \equiv \sum_{i:\, \mathrm{rep}(i) = j}
+\#\{k : i \in \eta_k\}$, a sum of even numbers: (h3). The scan that defines $\mathrm{domRep}(i)$ starts at
+$i$ and moves only to cities that dominate $i$. Costs and loads are sums over the landings.
+\end{proof}
+
+\begin{proposition}[dominance, non-symmetric]\label{note:Proposition6.6}
+Let $\mathrm{rep}$ satisfy $d_{\mathrm{rep}(i)} \le d_i$, $\dbar_{\mathrm{rep}(i)} \le \dbar_i$ and
+$c_{\mathrm{rep}(i)} \le c_i$ for every $i$ ($\mathrm{domRep3}$, the first city in the order $(d, \dbar,
+c, \text{index})$ among those that dominate $i$, is one). Replacing every city by its image maps a role
+configuration to one with the same number of landings, no larger cost and no larger role loads, and a
+valid scheduled configuration to a valid one with the same number of landings, no larger cost and no
+larger $M_{\rm tmpl}$.
+\end{proposition}
+\lean{ZenoFront.RoleConfig.size\_map, ZenoFront.RoleConfig.totalCost\_map\_le,
+ZenoFront.RoleConfig.roleLoad\_map\_le, ZenoFront.Sched.Valid.map, ZenoFront.Sched.size\_map,
+ZenoFront.Sched.cost\_map\_le, ZenoFront.Sched.tmpl\_map\_le, ZenoFront.domRep3\_le}
+\begin{proof}
+The image of the balance is a balance, and the parity of $|\mathrm{Cr}_k|$ is kept. A matched drop-off and
+pick-up at one city are sent to one city, with the matching unchanged, so validity is kept. Costs, role
+loads, $\mathrm{Pre}$, $\mathrm{Suf}$ and the link terms of $M_{\rm tmpl}$
+(Definition~\ref{note:Definition5.2}) are sums of $d$, $\dbar$ and $c$ over the cities, termwise no
+larger.
+\end{proof}
+
+\subsection{Two exact dynamic programs}
+
+\begin{theorem}[link-forest DP]\label{note:Theorem6.7}
+Fix $1 \le p$ and a level $T \le T_{\max}$. The \emph{link labels} are the cities in the image of
+$\mathrm{domRep}$. For $\tau \in [0, T]$ and odd $r \ge 1$, define
+\begin{itemize}
+\item $\mathrm{Ch}_q[\tau][j]$, the least cost of a multiset of \emph{child items}, each a link label
+  $b$ with one copy of $b$ in the parent's group and a subtree hanging from it, the labels' durations
+  summing to $\tau$, the subtrees having $q$ planes, and $j$ counting one landing per item plus the
+  subtrees' landings: $\mathrm{Ch}_0[0][0] = 0$, the other entries of $\mathrm{Ch}_0$ are $\infty$, and
+  for $q \ge 1$
+  \[ \mathrm{Ch}_q[\tau][j] = \min_{b,\ 1 \le q' \le q,\ j'}\bigl(\mathrm{Ch}_{q-q'}[\tau - d_b][j - 1 - j']
+  + c_b + \mathrm{Sub}_b[q'][j']\bigr); \]
+\item $\mathrm{Sub}_b[q][j] = \min_{\tau,\ j' + 1 + r = j}\bigl(c_b + \mathrm{Ch}_{q-1}[\tau][j'] +
+  G[r][T - d_b - \tau]\bigr)$, a subtree with $q$ planes and $j$ landings whose root holds one copy of
+  $b$ for its parent link;
+\item $\mathrm{Root}[q][j] = \min_{\tau,\ j' + r = j}\bigl(\mathrm{Ch}_{q-1}[\tau][j'] + G[r][T -
+  \tau]\bigr)$, a tree with $q$ planes and $j$ landings;
+\item $\mathrm{For}[0][0] = 0$ and $\mathrm{For}[P][J] = \min_{1 \le q \le P,\ j}\bigl(\mathrm{For}[P -
+  q][J - j] + \mathrm{Root}[q][j]\bigr)$, a forest with $P$ planes and $J$ landings.
+\end{itemize}
+Then $\mathrm{For}[p][s] = E(T)$.
+\end{theorem}
+\lean{ZenoFront.treeBoundAt\_eq\_minCost, ZenoFront.treeBoundAt\_le\_totalCost,
+ZenoFront.TreeData.attained\_ch\_sub, ZenoFront.TreeData.attained\_root, ZenoFront.TreeData.attained\_for}
+\begin{proof}
+($\ge$) By induction on the number of planes, every finite entry is the cost of child items, a subtree, a
+tree or a forest with these parameters, whose groups have loads at most $T$ (the free landings of a plane
+are a cheapest multiset of Lemma~\ref{note:Lemma6.1} within $T$ minus the durations of its link labels)
+and whose planes have an odd number $r$ of free landings. The forest behind $\mathrm{For}[p][s]$ satisfies
+(F2) and has $p$ planes and $s$ landings, so its groups form an admissible partition
+(Lemma~\ref{note:Lemma2.6}), and $\mathrm{For}[p][s] \ge E(T)$.
+
+($\le$) Take $X$ attaining $E(T)$. By Proposition~\ref{note:Proposition6.5} its image under
+$\mathrm{domRep}$ is admissible, with the same sizes, no larger cost and no larger loads; take a link
+forest of the image (Lemma~\ref{note:Lemma2.6}). Its labels are landings of the image, hence link labels,
+and its loads are at most $T$. For a plane $u$ whose child labels have total duration $\tau_u$, the free
+landings, an odd number $r_u$ by (F2), have duration at most $T - \tau_u$, less $d_b$ if $u$ hangs from a
+link labelled $b$, so they cost at least the matching entry of $G$. With this, by induction on $q$: a
+subtree with $q$ planes and $j$ landings hanging from a link labelled $b$ costs at least
+$\mathrm{Sub}_b[q][j]$, and child items whose subtrees have $q$ planes, with $j$ landings and labels of
+total duration $\tau$, cost at least $\mathrm{Ch}_q[\tau][j]$ (remove one item, bound its subtree by
+$\mathrm{Sub}_b$ and the rest by $\mathrm{Ch}_{q - q'}$). So every tree costs at least the matching entry of
+$\mathrm{Root}$, and the forest at least $\mathrm{For}[p][s]$.
+\end{proof}
+
+\begin{theorem}[$\sigma$-DP]\label{note:Theorem6.8}
+Let $1 \le p \le t$, $\omega = \min(p - 1, t - p)$ and $T \le T_{\max}$. Process the planes in order, with
+states $(k, j, \sigma)$: $k$ planes processed, $j$ landings used, $\sigma$ a set of at most $\omega$ cities in
+the image of $\mathrm{domRep}$. A plane option $(m, H)$, with $H$ such a set, $|H| + 1 \le m$, $|H| \equiv
+m + 1 \pmod 2$ and $\delta(H) \le T$, costs $c(H) + G[m - |H|][T - \delta(H)]$; it adds $m$ to $j$ and
+replaces $\sigma$ by $\sigma \mathbin{\triangle} H$, which must have at most $\omega$ cities. The least cost of
+a path from $(0, 0, \emptyset)$ to $(p, s, \emptyset)$ is $E(T)$.
+\end{theorem}
+\lean{ZenoFront.sigmaBoundAt\_eq\_minCost, ZenoFront.sigmaBoundAt\_le\_totalCost,
+ZenoFront.sigmaDP\_attained, ZenoFront.groupOption\_attained, ZenoFront.isParityWitness\_of\_list}
+\begin{proof}
+($\ge$) Along a path of finite cost, let plane $k$ take its set $H_k$ and a cheapest multiset of $m_k -
+|H_k|$ cities within $T - \delta(H_k)$, and let $X_k$ be their sum. Then $H_k \subseteq \mathrm{supp}\,
+X_k$, $|H_k| \equiv |X_k| + 1$ and $\delta(X_k) \le T$; the path ends at $H_1 \mathbin{\triangle} \dots
+\mathbin{\triangle} H_p = \emptyset$, so every city lies in an even number of the $H_k$. So the $H_k$ form
+a parity matrix of a partition of $s$ landings, of the path's cost.
+
+($\le$) Take $X$ attaining $E(T)$ and its image under $\mathrm{domRep}$, admissible with $|X| = s$ and no
+larger cost or loads (Proposition~\ref{note:Proposition6.5}). By Lemma~\ref{note:Lemma2.7} it has a parity
+matrix $\eta$ touching at most $\omega$ cities, all in the image of $\mathrm{domRep}$ by (h1). Every prefix
+$\eta_1 \mathbin{\triangle} \dots \mathbin{\triangle} \eta_k$ and every $\eta_k$ lies in $Z(\eta)$, so all
+have at most $\omega$ cities. By Lemma~\ref{note:Lemma2.4}, $|\eta_k| + 1 \le |X_k|$; $\delta(\eta_k) \le
+\delta(X_k) \le T$; and $X_k - \eta_k$ costs at least $G[|X_k| - |\eta_k|][T - \delta(\eta_k)]$. So the
+options $(|X_k|, \eta_k)$ form a path of cost at most $c(X)$.
+\end{proof}
+
+\subsection{The verified solvers}
+
+\begin{theorem}[verified solver]\label{note:Theorem6.9}
+Assume (S), (H) and $1 \le p \le t$. The list \texttt{solveFront d c t p} is the Pareto front of the
+feasible plans. The function lists, by increasing makespan, the points $(E(T), 2T)$ at which $E$ drops,
+found by splitting intervals of the levels $d_{\min}\lceil s/p\rceil, \dots, s\,d_{\max}$; at each level
+it evaluates $E(T)$ as $L(T)$ where $L(T) = U_2(T)$, and otherwise by the link-forest DP or the
+$\sigma$-DP, whichever its cost estimate prefers.
+\end{theorem}
+\lean{ZenoFront.solveFront\_isParetoFront\_hub, ZenoFront.solveFront, ZenoFront.solveFront\_eq,
+ZenoFront.mem\_solveFront\_iff, ZenoFront.breakpoints\_eq\_scanFront, ZenoFront.splitFront\_eq}
+\begin{proof}
+At every level the value used is $E(T)$, by Proposition~\ref{note:Proposition6.4} and
+Theorems~\ref{note:Theorem6.7} and~\ref{note:Theorem6.8}. $E$ is non-increasing
+(Lemma~\ref{note:Lemma6.2}), so if it takes the same value at the ends of an interval it is constant on
+it, and splitting intervals finds the same points as scanning every level from $0$ to $s\,d_{\max}$; by
+Lemma~\ref{note:Lemma6.2} no point is lost below $d_{\min}\lceil s/p\rceil$ or above $s\,d_{\max}$. The scan
+keeps $(E(T), 2T)$ whenever $E(T)$ is below every earlier value, so its points are those of
+Proposition~\ref{note:Proposition6.3}, the points of $\mathrm{Min}\,\mathcal P = \mathcal F$
+(Theorem~\ref{note:Theorem4.5}); they increase in makespan and decrease in cost, so they are pairwise
+incomparable, and each is achieved (Theorem~\ref{note:Theorem4.1}). A feasible plan of cost $C$ and
+makespan $M$ gives, by Theorem~\ref{note:Theorem4.4}, an admissible partition with loads at most $T =
+\lfloor M/2\rfloor$, so $E(T) \le C$. Let $T_1 \le T$ be the least level with $E(T_1) \le E(T)$; then
+$E(T_1) = E(T)$ and $E$ drops at $T_1$, so $(E(T), 2T_1)$ is listed, and it weakly dominates $(C, M)$.
+\end{proof}
+
+\begin{proposition}[the function $E_{\rm odd}$]\label{note:Proposition6.10}
+Let $w_x = d_x + \dbar_x$, $E_{\rm odd}(T)$ the least cost of an odd partition
+(Definition~\ref{note:Definition5.14}) of $s$ landings into $p$ groups with every $w(X_k) \le T$
+($\infty$ if none), and $G_w$ the table of Lemma~\ref{note:Lemma6.1} for the weight $w$. Let
+$\mathrm{Odd}_0(u) = 0$ if $u = 0$ and $\infty$ otherwise, and $\mathrm{Odd}_{j+1}(u) = \min_r
+\bigl(G_w[r][T] + \mathrm{Odd}_j(u - r)\bigr)$ over the odd $r \le u$.
+\begin{enumerate}[label=(\alph*)]
+\item $\mathrm{Odd}_p(s) = E_{\rm odd}(T)$, and the memoised rows over the table of
+  Lemma~\ref{note:Lemma6.1} with columns $0, \dots, T_{\max}$ agree with it at every level $T \le
+  T_{\max}$.
+\item $E_{\rm odd}$ is non-increasing and attained when finite; a level at which it drops is at most $s
+  \max_x w_x$.
+\item $(C, M) \in \mathrm{Min}\,\mathcal O$ iff $E_{\rm odd}(M) = C$ and $E_{\rm odd}(T') > C$ for every
+  $T' < M$. Hence, under (H) or (A1-NS) with $p \le t$, $(C, M) \in \mathcal F_{\rm nh}$ iff the same
+  holds. The levels are makespans: there is no factor 2.
+\end{enumerate}
+\end{proposition}
+\lean{ZenoFront.oddCost\_eq\_minCostOdd, ZenoFront.oddBoundAt\_eq\_minCostOdd,
+ZenoFront.minCostOdd\_attained, ZenoFront.minCostOdd\_antitone, ZenoFront.breakpoint\_le\_odd,
+ZenoFront.minimal\_oddPoints\_iff, ZenoFront.minimal\_achievableNH\_iff\_minCostOdd\_hub,
+ZenoFront.minimal\_achievableNH\_iff\_minCostOdd\_A1NS}
+\begin{proof}
+(a) An odd partition has no linking constraint. A group of $r$ landings of weight at most $T$ costs at
+least $G_w[r][T]$, and the sizes are odd and sum to $s$, so the partition costs at least
+$\mathrm{Odd}_p(s)$. Conversely, a finite value of the program is a sum of entries $G_w[r_k][T]$ over odd
+$r_k$ summing to $s$, each attained by a multiset of weight at most $T$ (Lemma~\ref{note:Lemma6.1}): an odd
+partition. The rows compute the same recursion. (b) As Lemma~\ref{note:Lemma6.2}, with $w$ for $d$.
+(c) As Proposition~\ref{note:Proposition6.3}, with the level $M$ in place of $2T$; then
+Theorem~\ref{note:Theorem5.17}(b).
+\end{proof}
+
+\begin{theorem}[verified solver without hand-over]\label{note:Theorem6.11}
+For all durations, the list \texttt{solveFrontNH w c t p}, with $w = d + \dbar$, is the Pareto front of $\mathcal O$. If $p \le t$
+and (H) or (A1-NS) holds, it is the Pareto front of the feasible plans without hand-over and of the plans
+of the variant without hand-over; if (H) holds and $p = 1 \le t$, it is the Pareto front of all feasible
+plans. The function lists, by increasing makespan, the points $(E_{\rm odd}(T), T)$ at which $E_{\rm
+odd}$ drops, found by splitting intervals of the levels $0, \dots, s\max_x w_x$; at each level it
+evaluates $E_{\rm odd}$ by the program of Proposition~\ref{note:Proposition6.10} on the table $G_w$,
+computed once.
+\end{theorem}
+\lean{ZenoFront.solveFrontNH\_isParetoFront\_odd, ZenoFront.solveFrontNH\_isParetoFront\_hub,
+ZenoFront.solveFrontNH\_isParetoFront\_anywhere\_hub, ZenoFront.solveFrontNH\_isParetoFront\_A1NS,
+ZenoFront.solveFrontNH\_isParetoFront\_anywhere\_A1NS, ZenoFront.solveFrontNH\_isParetoFront\_one\_hub}
+\begin{proof}
+As Theorem~\ref{note:Theorem6.9}: splitting intervals finds the drops of $E_{\rm odd}$, by
+Proposition~\ref{note:Proposition6.10}(a,b), which are the points of $\mathrm{Min}\,\mathcal O$ by (c);
+they increase in makespan and decrease in cost. A point of $\mathcal O$ with weights at most $T$ is
+dominated by the drop at the least level $T_1 \le T$ with $E_{\rm odd}(T_1) \le E_{\rm odd}(T)$. A Pareto
+front of $\mathcal O$ is one of $\mathcal A_{\rm nh}$ and of $\mathcal A'_{\rm nh}$, since $\mathcal O$ is
+included in both and dominates both (Theorems~\ref{note:Theorem5.16} and~\ref{note:Theorem5.17}). With
+one plane, $\mathcal A = \mathcal A_{\rm nh}$.
+\end{proof}
+
+Under (S), (H) and $1 \le p \le t$, Theorems~\ref{note:Theorem6.9} and~\ref{note:Theorem6.11} list
+$\mathcal F$ and $\mathcal F_{\rm nh}$ exactly (Lemma~\ref{note:Lemma1.7}(b)), so comparing the two lists
+decides whether the front needs a hand-over.
+
+\subsection{Complexity}
+
+Deciding, for a multiset $X$, whether $M(X) \le 2T$ ($M(X)$ as in Theorem~\ref{note:Theorem4.5}) reduces
+from 3-Partition and, with $p = 2$, from Partition; these reductions are proved in Lean
+(\texttt{ZenoFront.threePartition\_iff}, \texttt{ZenoFront.partition\_iff}) and not needed here. Granted the
+strong NP-completeness of 3-Partition and the NP-completeness of Partition (not formalised), the problem is
+strongly NP-hard when $p$ is part of the input and NP-hard for $p = 2$. By contrast, $E(T)$ and the front
+are pseudo-polynomial:
+
+\begin{theorem}[step count]\label{note:Theorem7.3}
+In the cost model below:
+\begin{enumerate}[label=(\alph*)]
+\item at every level $T$, the link-forest DP of Theorem~\ref{note:Theorem6.7} with a step counter returns
+  the value of the DP, which is $E(T)$ when $1 \le p$, $T \le T_{\max}$ and the table is that of
+  Lemma~\ref{note:Lemma6.1}, in at most $\mathrm{St}(n, t, p, T) = 30\,(n+1)^2(p+1)^2(t+1)^2(T+1)$ steps, whatever
+  table it reads;
+\item with $1 \le p \le t$, building the one-plane table once for the levels $0, \dots, T_{\rm top} =
+  s\,d_{\max}$ and running the counted DP at each of them returns \texttt{solveFront d c t p}, the list of
+  Theorem~\ref{note:Theorem6.9}, in at most $(T_{\rm top} + 1)\,\mathrm{St}(n, t, p, T_{\rm top})$ steps, the table
+  included.
+\end{enumerate}
+A step is one iteration of a minimum loop, one cell of a table, one element scanned by a membership test,
+or one level of the scan; computing the $n$ link labels costs $n^2$ steps, and testing them $n^2$ more;
+constant-time work outside loops is free.
+\end{theorem}
+\lean{ZenoFront.treeBoundSteps\_value, ZenoFront.treeBoundSteps\_eq\_minCost,
+ZenoFront.treeBoundSteps\_le, ZenoFront.scanSteps\_fst, ZenoFront.scanSteps\_le,
+ZenoFront.scanSteps\_isParetoFront}
+\begin{proof}
+The counted functions are those of Lemma~\ref{note:Lemma6.1} and Theorem~\ref{note:Theorem6.7} line for
+line, with every loop counting its iterations; each returns its value and its number of steps, and the
+value equals the uncounted one, by induction on the tables. With $R \le n$ labels, $S$ landings, $P$
+planes and level $T$, one level, the link labels included, takes at most $7\,(P+1)^2(n+1)^2(T+1)(S+2)^2$
+steps, by counting the cells of $\mathrm{Ch}$, $\mathrm{Sub}$, $\mathrm{Root}$ and $\mathrm{For}$ and the
+iterations of their minima; with $P = p$ and $S = 2t - p \le 2t$, $(S+2)^2 \le 4(t+1)^2$, so this is at
+most $\mathrm{St}(n, t, p, T)$, which gives (a). For (b), the scan returns the drops of $E$ on the levels $0, \dots, T_{\rm top}$,
+which is \texttt{solveFront d c t p} (proof of Theorem~\ref{note:Theorem6.9}). The one-plane table takes
+at most $(s+1)(T_{\rm top}+1)(n+1)$ steps; each level takes at most the per-level bound at $T_{\rm top}$,
+which grows with $T$, plus one step; as $1 + (s+1)(n+1) \le 2(n+1)^2(p+1)^2(t+1)^2$ for $p \ge 1$, the
+sum is at most $(T_{\rm top}+1)\,\mathrm{St}(n, t, p, T_{\rm top})$.
+\end{proof}

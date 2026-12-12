@@ -1,0 +1,21 @@
+16 50
+20 46
+36 30
+
+# cost 16, makespan 50
+plane 1: CI->c2[0,22]p1 c2->CG[22,50]p1
+plane 2: CI->c2[0,22]p2 c2->CG[22,50]p2
+plane 3: CI->c2[0,22]p3 c2->CG[22,50]p3
+plane 4: CI->c2[0,22]p4 c2->CG[22,50]p4
+
+# cost 20, makespan 46
+plane 1: CI->c1[0,20]p1 c1->CG[20,46]p1
+plane 2: CI->c1[0,20]p2 c1->CG[20,46]p2
+plane 3: CI->c1[0,20]p3 c1->CG[20,46]p3
+plane 4: CI->c1[0,20]p4 c1->CG[20,46]p4
+
+# cost 36, makespan 30
+plane 1: CI->c3[0,10]p1 c3->CG[10,30]p1
+plane 2: CI->c3[0,10]p2 c3->CG[10,30]p2
+plane 3: CI->c3[0,10]p3 c3->CG[10,30]p3
+plane 4: CI->c3[0,10]p4 c3->CG[10,30]p4

@@ -1,0 +1,360 @@
+/* Hallmark · genre: editorial · macrostructure: Split Studio · theme: custom
+ * type: STIX Two Text (display) + Source Sans Pro (body) + Roboto Mono (labels)
+ * colour: site/styles/tokens.css only (--zs-*), switched by body.quarto-dark
+ * enrichment: the example's plans played on a map (plan-viewer.js), linked to a hand-built SVG of
+ * its front · nav/footer: Quarto's
+ * Hallmark · pre-emit critique: P4 H4 E4 S5 R5 V4 */
+
+@import url("https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=Source+Sans+Pro:wght@400;600&family=Roboto+Mono:wght@400;500&display=swap");
+
+/* ---- Homepage tokens: derived from the site tokens, nothing else. ---- */
+.zs-home {
+  --home-bg: var(--bs-body-bg, var(--zs-surface));   /* the page itself: dot rings match it */
+  --home-serif: "STIX Two Text", Georgia, "Times New Roman", serif;
+  --home-sans: "Source Sans Pro", "Source Sans 3", -apple-system, "Segoe UI", sans-serif;
+  --home-mono: "Roboto Mono", ui-monospace, Menlo, Consolas, monospace;
+  --home-wash-alpha: 0.13;
+  --home-link-rule: color-mix(in srgb, var(--zs-accent) 35%, transparent);
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+
+  --text-label: 0.72rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+  --text-lede: 1.15rem;
+  --text-card: 1.4rem;
+  --text-figure: 2.1rem;
+  --text-hero-figure: clamp(3.2rem, 2.4rem + 3vw, 4.8rem);
+  --text-display: clamp(1.9rem, 1.2rem + 2.4vw, 3.2rem);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+}
+body.quarto-dark .zs-home {
+  --home-wash-alpha: 0.2;
+  --home-link-rule: color-mix(in srgb, var(--zs-accent) 45%, transparent);
+}
+
+/* ---- Frame ---- */
+html, body { overflow-x: clip; }
+.zs-home {
+  max-width: 68rem;
+  margin: 0 auto;
+}
+/* Quarto pads every child of #quarto-content by 14px; the homepage sets its own frame. */
+#quarto-content > .zs-home, .zs-home {
+  padding: var(--space-12) var(--space-6) var(--space-16);
+}
+.zs-home {
+  font-family: var(--home-sans);
+  font-size: var(--text-body);
+  line-height: 1.55;
+  color: var(--zs-ink);
+}
+.zs-home *, .zs-home *::before, .zs-home *::after { box-sizing: border-box; }
+.zs-home p { margin: 0; }
+.zs-home a { color: var(--zs-accent); text-decoration: none; border-bottom: 1px solid var(--home-link-rule); }
+.zs-home a:hover { border-bottom-color: var(--zs-accent); }
+.zs-home a:focus-visible, .zs-home [tabindex]:focus-visible {
+  outline: 2px solid var(--zs-accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.zs-home code:not(.sourceCode), .zs-home .mono {
+  font-family: var(--home-mono);
+  font-size: 0.86em;
+  color: inherit;
+  background: none;
+  padding: 0;
+  white-space: nowrap;
+}
+.zs-home .visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Section labels: small tracked capitals. */
+.zs-home .home-section {
+  font-family: var(--home-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--zs-ink);
+  margin: 0 0 var(--space-4);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--zs-rule);
+}
+.zs-home > section + section { margin-top: var(--space-16); }
+
+/* ---- Hero ---- */
+.zs-home h1.home-title {
+  font-family: var(--home-serif);
+  font-weight: 700;
+  font-size: var(--text-display);
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  color: var(--zs-ink);
+  margin: 0 0 var(--space-6);
+  max-width: 21em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.home-copy {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+.home-lede {
+  font-size: var(--text-lede);
+  line-height: 1.6;
+  color: var(--zs-ink-2);
+  max-width: 34rem;
+}
+.home-lede strong { color: var(--zs-ink); font-weight: 600; }
+
+/* ---- The example: its plans played on the map (js/plan-viewer.js, styles/problem.css), and its
+   front; picking a point of the front plays its plan ---- */
+.home-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-10);
+  align-items: start;
+  margin-top: var(--space-8);
+}
+.zs-home .home-figlabel {
+  font-family: var(--home-mono);
+  font-size: var(--text-label);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--zs-ink-2);
+  margin: 0 0 var(--space-3);
+}
+.home-map { margin: 0; min-width: 0; }
+.zs-home .zs-plan-gantt { margin-top: var(--space-3); }
+.home-map figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--zs-ink-2);
+  max-width: 40rem;
+}
+
+/* ---- The front figure ---- */
+.home-front { margin: 0; position: relative; min-width: 0; max-width: 33rem; }
+.home-front svg { display: block; width: 100%; height: auto; overflow: visible; }
+.home-front .grid line { stroke: var(--zs-rule); stroke-width: 1; shape-rendering: crispEdges; }
+.home-front .axis-line { stroke: var(--zs-ink-3); stroke-width: 1; shape-rendering: crispEdges; }
+.home-front text {
+  font-family: var(--home-mono);
+  font-size: 10.5px;
+  fill: var(--zs-ink-2);
+}
+.home-front text.axis-title { font-family: var(--home-sans); font-size: 12px; font-weight: 600; }
+.home-front text.region { font-family: var(--home-serif); font-style: italic; font-size: 14px; fill: var(--zs-ink-2); }
+.home-front text.end-label { fill: var(--zs-ink); }
+.home-front .wash { fill: var(--zs-series-1); opacity: var(--home-wash-alpha); }
+.home-front .stairs {
+  fill: none;
+  stroke: var(--zs-series-1);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.home-front .pt { cursor: pointer; outline: none; }
+.home-front .pt .ring { fill: none; stroke: var(--zs-series-1); stroke-width: 1.5; opacity: 0.55; }
+.home-front .pt.is-sel .ring { stroke: var(--zs-series-2); stroke-width: 2.5; opacity: 1; }
+.home-front .pt:hover .dot { transform-box: fill-box; transform-origin: center; transform: scale(1.35); }
+/* Until the reader picks a point, the other points pulse: they are buttons. */
+@keyframes home-pt-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 0.3; } }
+.home-front:not(.was-picked) .pt:not(.is-sel) .halo { animation: home-pt-pulse 1.8s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .home-front .pt .halo { animation: none !important; } }
+.zs-home .front-cta {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--zs-series-1);
+}
+.home-front .pt .hit { fill: transparent; }
+.home-front .pt .dot { fill: var(--zs-series-1); stroke: var(--home-bg); stroke-width: 2; }
+.home-front .pt .halo { fill: var(--zs-series-1); opacity: 0; }
+.home-front .pt:hover .halo, .home-front .pt:focus-visible .halo, .home-front .pt.is-on .halo { opacity: 0.22; }
+.home-front .pt:focus-visible .dot { stroke: var(--zs-ink); }
+
+.front-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  background: var(--home-bg);
+  border: 1px solid var(--zs-rule);
+  border-radius: 4px;
+  padding: 0.35rem 0.6rem 0.4rem;
+  font-size: var(--text-small);
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--zs-ink) 10%, transparent);
+  z-index: 2;
+}
+.front-tip[hidden] { display: none; }
+.front-tip b { font-weight: 600; color: var(--zs-ink); font-variant-numeric: tabular-nums; }
+.front-tip span { color: var(--zs-ink-2); }
+
+.home-front figcaption {
+  margin-top: var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--zs-ink-2);
+  max-width: 36rem;
+}
+.front-points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 0.9rem;
+  list-style: none;
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  font-family: var(--home-mono);
+  font-size: 0.8rem;
+  color: var(--zs-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---- Routes: four ruled cards ---- */
+.home-routes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 var(--space-8);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.home-routes li { min-width: 0; }
+.zs-home a.route {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-5) 0 var(--space-6);
+  border: 0;
+  border-top: 1px solid var(--zs-ink);
+  color: inherit;
+  transition: border-color var(--dur-fast) var(--ease-out);
+}
+.route-name {
+  font-family: var(--home-serif);
+  font-weight: 600;
+  font-size: var(--text-card);
+  line-height: 1.15;
+  color: var(--zs-ink);
+  transition: color var(--dur-fast) var(--ease-out);
+}
+.route-name .arrow {
+  display: inline-block;
+  margin-left: 0.3em;
+  font-family: var(--home-sans);
+  font-weight: 400;
+  color: var(--zs-ink-2);
+  transition: transform var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.route-text { font-size: 0.95rem; line-height: 1.5; color: var(--zs-ink-2); }
+.route-fact {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-family: var(--home-mono);
+  font-size: 0.75rem;
+  color: var(--zs-ink-2);
+}
+.zs-home a.route:hover { border-top-color: var(--zs-accent); }
+.zs-home a.route:hover .route-name { color: var(--zs-accent); }
+.zs-home a.route:hover .arrow { color: var(--zs-accent); transform: translateX(3px); }
+.zs-home a.route:active .route-name { opacity: 0.8; }
+.zs-home a.route:focus-visible { outline-offset: 4px; }
+
+/* ---- Evidence: one square per suite instance ---- */
+.home-tally {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-6) 0 0;
+  border-top: 1px solid var(--zs-rule);
+}
+.home-tally li {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 7rem minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-2) var(--space-5);
+  align-items: start;
+}
+.zs-home .on { fill: var(--zs-series-1); }
+
+/* ---- Breakpoints ---- */
+@media (min-width: 640px) {
+  .home-copy { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8); }
+  .home-routes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 760px) {
+  .home-tally { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-6); }
+  .home-tally li { display: flex; flex-direction: column; gap: var(--space-2); }
+}
+@media (min-width: 920px) {
+  .home-routes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+/* The map keeps its horizontal layout only above 520px (plan-viewer.js), so the two figures sit
+   side by side only when the map's column is that wide. */
+@media (min-width: 1024px) {
+  .home-demo { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+@media (max-width: 599px) {
+  #quarto-content > .zs-home, .zs-home { padding: var(--space-8) var(--space-4) var(--space-12); }
+  .zs-home > section + section { margin-top: var(--space-12); }
+  .zs-home h1.home-title { margin-bottom: var(--space-6); }
+  .home-lede { font-size: 1.05rem; }
+  .home-front text { font-size: 13px; }
+  .home-front text.axis-title { font-size: 14px; }
+  .home-front text.region { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .zs-home a.route, .route-name, .route-name .arrow { transition: none; }
+  .zs-home a.route:hover .arrow { transform: none; }
+}
+.zs-home .nobr { white-space: nowrap; }
+
+/* ---- References ---- */
+.zs-home .home-cite { white-space: nowrap; }
+.zs-home .home-refs { padding-left: 1.4em; font-size: var(--text-small); line-height: 1.55; color: var(--zs-ink-2); max-width: 52rem; }
+.zs-home .home-refs li { margin-bottom: var(--space-2); }
+.zs-home .home-refs li:target { color: var(--zs-ink); }
+
+/* ---- Instance selector ---- */
+.zs-home .home-pickbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); }
+.zs-home .home-pick-label {
+  font-family: var(--home-mono); font-size: var(--text-label); letter-spacing: 0.06em; text-transform: uppercase; color: var(--zs-ink-2);
+}
+.zs-home .home-pick {
+  font: inherit; font-size: var(--text-small); padding: 6px 34px 6px 12px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--zs-rule); background-color: var(--home-bg); color: var(--zs-ink);
+}
+.zs-home .home-pick:focus-visible { outline: 2px solid var(--zs-series-1); outline-offset: 2px; }
+.zs-home .home-pick-text { margin: 0; font-size: var(--text-small); color: var(--zs-ink-2); max-width: 44rem; }
+.zs-home .home-pickbar + .home-demo { margin-top: var(--space-5); }
+.home-front .pt.off .dot { fill: var(--home-bg); stroke: var(--zs-series-2); stroke-width: 2; }
+.home-front .off-label, .home-front .missed-label { font-size: 11px; fill: var(--zs-ink-2); }
+.home-front .phantom path { stroke: var(--zs-series-2); stroke-width: 2; }
+.home-front .phantom text { font-size: 11px; fill: var(--zs-series-2); }
+
+.home-front .hull { fill: none; stroke: var(--zs-ink-3); stroke-width: 1.2; stroke-dasharray: 4 4; }
+.home-front .pt.unsup .dot { fill: var(--home-bg); stroke: var(--zs-series-1); stroke-width: 2; }

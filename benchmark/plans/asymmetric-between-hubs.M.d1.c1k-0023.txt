@@ -1,0 +1,90 @@
+2400 87
+2458 84
+2516 83
+2574 80
+2708 77
+2784 73
+2842 70
+2976 67
+3264 63
+3322 61
+
+# cost 2400, makespan 87
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c3[0,12]p3 c3->CG[12,37]p3
+plane 4: CI->c3[0,12]p4 c3->CI[12,24] CI->c3[24,36]p5 c3->CI[36,48] CI->c3[48,60]p6 c3->CG[60,85]p6
+plane 5: CI->c3[0,12]p7 c3->CG[12,37]p7 CG->c3[37,62] c3->CG[62,87]p4
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c3[37,62] c3->CG[62,87]p5
+
+# cost 2458, makespan 84
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c3[0,12]p3 c3->CI[12,24] CI->c3[24,36]p4 c3->CG[36,61]p4
+plane 4: CI->c1[0,23]p5 c1->CG[23,34]p5 CG->c3[34,59] c3->CG[59,84]p3
+plane 5: CI->c3[0,12]p6 c3->CI[12,24] CI->c3[24,36]p7 c3->CG[36,61]p7
+plane 6: CI->c1[0,23]p8 c1->CG[23,34]p8 CG->c3[34,59] c3->CG[59,84]p6
+
+# cost 2516, makespan 83
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c1[0,23]p3 c1->CI[23,46] CI->c3[46,58]p4 c3->CG[58,83]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c1[37,48] c1->CG[48,59]p3
+plane 5: CI->c1[0,23]p6 c1->CI[23,46] CI->c3[46,58]p7 c3->CG[58,83]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c1[37,48] c1->CG[48,59]p6
+
+# cost 2574, makespan 80
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c1[0,23]p3 c1->CI[23,46] CI->c1[46,69]p4 c1->CG[69,80]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c1[37,48] c1->CG[48,59]p3
+plane 5: CI->c1[0,23]p6 c1->CI[23,46] CI->c1[46,69]p7 c1->CG[69,80]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c1[37,48] c1->CG[48,59]p6
+
+# cost 2708, makespan 77
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c1[0,23]p3 c1->CI[23,46] CI->c2[46,64]p4 c2->CG[64,77]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c1[37,48] c1->CG[48,59]p3
+plane 5: CI->c1[0,23]p6 c1->CI[23,46] CI->c2[46,64]p7 c2->CG[64,77]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c1[37,48] c1->CG[48,59]p6
+
+# cost 2784, makespan 73
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c2[0,18]p3 c2->CI[18,36] CI->c3[36,48]p4 c3->CG[48,73]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c2[37,50] c2->CG[50,63]p3
+plane 5: CI->c2[0,18]p6 c2->CI[18,36] CI->c3[36,48]p7 c3->CG[48,73]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c2[37,50] c2->CG[50,63]p6
+
+# cost 2842, makespan 70
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c2[0,18]p3 c2->CI[18,36] CI->c1[36,59]p4 c1->CG[59,70]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c2[37,50] c2->CG[50,63]p3
+plane 5: CI->c2[0,18]p6 c2->CI[18,36] CI->c1[36,59]p7 c1->CG[59,70]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c2[37,50] c2->CG[50,63]p6
+
+# cost 2976, makespan 67
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1
+plane 2: CI->c3[0,12]p2 c3->CG[12,37]p2
+plane 3: CI->c2[0,18]p3 c2->CI[18,36] CI->c2[36,54]p4 c2->CG[54,67]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c2[37,50] c2->CG[50,63]p3
+plane 5: CI->c2[0,18]p6 c2->CI[18,36] CI->c2[36,54]p7 c2->CG[54,67]p7
+plane 6: CI->c3[0,12]p8 c3->CG[12,37]p8 CG->c2[37,50] c2->CG[50,63]p6
+
+# cost 3264, makespan 63
+plane 1: CI->c3[0,12]p1 c3->CG[12,37]p1 CG->c2[37,50] c2->CG[50,63]p2
+plane 2: CI->c2[0,18]p2 c2->c3[18,36] c3->CG[36,61]p3
+plane 3: CI->c3[0,12]p3 c3->CI[12,24] CI->c3[24,36]p4 c3->CG[36,61]p4
+plane 4: CI->c3[0,12]p5 c3->CG[12,37]p5 CG->c2[37,50] c2->CG[50,63]p6
+plane 5: CI->c2[0,18]p6 c2->c3[18,36] c3->CG[36,61]p7
+plane 6: CI->c3[0,12]p7 c3->CI[12,24] CI->c3[24,36]p8 c3->CG[36,61]p8
+
+# cost 3322, makespan 61
+plane 1: CI->c1[0,23]p1 c1->CG[23,34]p1 CG->c2[34,47] c2->CG[47,60]p2
+plane 2: CI->c2[0,18]p2 c2->c3[18,36] c3->CG[36,61]p3
+plane 3: CI->c3[0,12]p3 c3->CI[12,24] CI->c3[24,36]p4 c3->CG[36,61]p4
+plane 4: CI->c1[0,23]p5 c1->CG[23,34]p5 CG->c2[34,47] c2->CG[47,60]p6
+plane 5: CI->c2[0,18]p6 c2->c3[18,36] c3->CG[36,61]p7
+plane 6: CI->c3[0,12]p7 c3->CI[12,24] CI->c3[24,36]p8 c3->CG[36,61]p8

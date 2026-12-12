@@ -1,0 +1,30 @@
+/* Status badges (kernel-honest per-node status) and the source links under Lean listings. The same
+   badge classes are mapped to LaTeX macros for the PDF by filters/provenance.lua and
+   tex/provenance.tex. */
+
+.badge {
+  display: inline-block;
+  font-size: 0.78em;
+  font-weight: 600;
+  padding: 0.1em 0.55em;
+  border-radius: 10px;
+  vertical-align: middle;
+  letter-spacing: 0.02em;
+}
+.badge.ok        { background: #d6f0d9; color: #1e7a32; }   /* machine-checked */
+.badge.axiom     { background: #fdeccd; color: #92560a; }   /* axiomatised */
+.badge.open      { background: #f3d6d6; color: #962020; }   /* open (sorry, or an open problem) */
+.badge.informal  { background: #e6e6ea; color: #444; }      /* informal */
+.badge.refuted   { background: #ecdff4; color: #6b2a8c; }   /* refuted conjecture */
+
+body.quarto-dark .badge.ok       { background: #1f3d26; color: #8fd9a0; }
+body.quarto-dark .badge.axiom    { background: #4a3611; color: #f2c37a; }
+body.quarto-dark .badge.open     { background: #4a1f1f; color: #f0a0a0; }
+body.quarto-dark .badge.informal { background: #33332f; color: #d2d1c8; }
+body.quarto-dark .badge.refuted  { background: #3a2647; color: #d3b0ec; }
+
+/* GitHub source links under each Lean listing. */
+.lean-src {
+  font-size: 0.85em;
+  margin-top: -0.4em;
+}

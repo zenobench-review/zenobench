@@ -1,0 +1,36 @@
+# bench/tools/pool.py, symmetric-clusters-0003
+# C_I, C_G, then the central cities c1..cn: label,x,y. Integer coordinates, one unit of length
+# per unit of time: each flight but C_I-C_G lasts its rounded length, then its shortest path.
+# zeno generate -n 29 -t T -p P --metric plane --hubs apart --coords FILE -r 1 rebuilds d, dbar
+# and the central table of the data file.
+CI,-100,0
+CG,100,0
+c1,0,-320
+c2,0,-160
+c3,0,-22
+c4,0,23
+c5,0,206
+c6,0,287
+c7,0,-361
+c8,0,188
+c9,0,-368
+c10,0,374
+c11,0,-364
+c12,0,62
+c13,0,38
+c14,0,162
+c15,0,317
+c16,0,-58
+c17,0,313
+c18,0,59
+c19,0,15
+c20,0,147
+c21,0,-318
+c22,0,354
+c23,0,-41
+c24,0,-5
+c25,0,-38
+c26,0,-32
+c27,0,-2
+c28,0,367
+c29,0,63

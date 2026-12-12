@@ -1,0 +1,80 @@
+zeno-certificate 1
+instance 8 2 2
+d 29 16 27 24 25 20 11 28
+dbar 29 16 27 24 25 20 11 28
+c 59 934 379 678 513 851 991 225
+assume S
+front 8
+1982 22
+1868 32
+1702 40
+1356 48
+1026 50
+758 54
+450 56
+118 58
+plan 1 2
+plane 1 2
+0 7 0 11 1
+7 9 11 22 1
+plane 2 2
+0 7 0 11 2
+7 9 11 22 2
+plan 2 2
+plane 1 2
+0 2 0 16 1
+2 9 16 32 1
+plane 2 2
+0 2 0 16 2
+2 9 16 32 2
+plan 3 2
+plane 1 2
+0 6 0 20 1
+6 9 20 40 1
+plane 2 2
+0 6 0 20 2
+6 9 20 40 2
+plan 4 2
+plane 1 2
+0 4 0 24 1
+4 9 24 48 1
+plane 2 2
+0 4 0 24 2
+4 9 24 48 2
+plan 5 2
+plane 1 2
+0 5 0 25 1
+5 9 25 50 1
+plane 2 2
+0 5 0 25 2
+5 9 25 50 2
+plan 6 2
+plane 1 2
+0 3 0 27 1
+3 9 27 54 1
+plane 2 2
+0 3 0 27 2
+3 9 27 54 2
+plan 7 2
+plane 1 2
+0 8 0 28 1
+8 9 28 56 1
+plane 2 2
+0 8 0 28 2
+8 9 28 56 2
+plan 8 2
+plane 1 2
+0 1 0 29 1
+1 9 29 58 1
+plane 2 2
+0 1 0 29 2
+1 9 29 58 2
+lower-bounds 7
+1 relaxed
+2 relaxed
+3 relaxed
+4 relaxed
+5 relaxed
+6 relaxed
+7 relaxed
+end

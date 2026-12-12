@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 5, "t": 16, "p": 16, "s": 16, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 22, "highest": 108, "count": 87, "gcd": 1, "makespan_per_level": 1},
+  "cities": 4,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 17},
+  "work": {"states": 0, "relaxations": 7168},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 0.000161209, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 3, "lagrangian": 0, "balanced": 0, "search": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": true, "crossed_pairs": 0, "route": "T+AL"},
+  "front": [
+    {"cost": 1344, "makespan": 42},
+    {"cost": 976, "makespan": 48},
+    {"cost": 432, "makespan": 53},
+    {"cost": 16, "makespan": 54}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 42,
+    "lower_bound": 42,
+    "kind": "roles",
+    "certified": true,
+    "bracket_bound": 42,
+    "lemma_r": 22,
+    "work_bound": {"phi": 42, "hub_phi": 42, "bound": 42, "hub_bound": 42, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "seconds": 5e-07},
+  "gaps": [
+    {
+      "makespan_interval": [42, 48],
+      "cost_to_beat": 1344,
+      "level": 47,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 1344,
+      "bounds": {"relaxed": 16, "roles": 1344, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [48, 53],
+      "cost_to_beat": 976,
+      "level": 52,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 976,
+      "bounds": {"relaxed": 16, "roles": 976, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [53, 54],
+      "cost_to_beat": 432,
+      "level": 53,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 432,
+      "bounds": {"relaxed": 16, "roles": 432, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    }
+  ]
+}

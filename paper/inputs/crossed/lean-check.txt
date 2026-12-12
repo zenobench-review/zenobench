@@ -1,0 +1,1 @@
+accepted: the 2 points are the Pareto front of all feasible plans (version 2 with 1 central flight(s), fastest work: for every central flight table satisfying the hub triangles (T) that agrees with the listed central flights; ZenoFront.CentralCert.check_sound_listed)

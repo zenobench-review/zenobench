@@ -1,0 +1,220 @@
+{
+  "description": "Illustrative schematics of the five ZenoBench map families, following the website overview. These are not released instances or measured results.",
+  "design_reference": "benchmark/index.html, overview: Five families of maps",
+  "rendering": {
+    "width_pt": 504,
+    "height_pt": 88,
+    "font_minimum_pt": 8,
+    "normalization": "Hubs lie on one horizontal baseline. Each panel uses one isotropic scale; scales differ.",
+    "flight_edges": "All hub-city flights are shown; central-city flights are omitted. No hub-hub flight is drawn.",
+    "font": "TeX Gyre Heros, embedded",
+    "command": "python paper/scripts/gen_map_families.py"
+  },
+  "maps": [
+    {
+      "title": "Line",
+      "family": "symmetric-line",
+      "color": "#2F80C5",
+      "hubs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cities": [
+        [
+          0.5,
+          -0.32
+        ],
+        [
+          0.5,
+          -0.19
+        ],
+        [
+          0.5,
+          -0.06
+        ],
+        [
+          0.5,
+          0.07
+        ],
+        [
+          0.5,
+          0.2
+        ],
+        [
+          0.5,
+          0.33
+        ]
+      ]
+    },
+    {
+      "title": "Clusters",
+      "family": "symmetric-clusters",
+      "color": "#16896C",
+      "hubs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cities": [
+        [
+          0.5,
+          -0.32
+        ],
+        [
+          0.5,
+          -0.245
+        ],
+        [
+          0.5,
+          -0.17
+        ],
+        [
+          0.5,
+          0.17
+        ],
+        [
+          0.5,
+          0.245
+        ],
+        [
+          0.5,
+          0.32
+        ]
+      ]
+    },
+    {
+      "title": "Beyond goal",
+      "family": "asymmetric-beyond-goal",
+      "color": "#B98400",
+      "hubs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cities": [
+        [
+          1.33,
+          -0.32
+        ],
+        [
+          1.45,
+          0.22
+        ],
+        [
+          1.65,
+          0.1
+        ],
+        [
+          1.65,
+          -0.26
+        ],
+        [
+          2,
+          0.4
+        ],
+        [
+          2.02,
+          -0.15
+        ]
+      ]
+    },
+    {
+      "title": "Off-centre line",
+      "family": "asymmetric-off-centre-line",
+      "color": "#C04472",
+      "hubs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cities": [
+        [
+          0.32,
+          -0.32
+        ],
+        [
+          0.32,
+          -0.19
+        ],
+        [
+          0.32,
+          -0.06
+        ],
+        [
+          0.32,
+          0.07
+        ],
+        [
+          0.32,
+          0.2
+        ],
+        [
+          0.32,
+          0.33
+        ]
+      ]
+    },
+    {
+      "title": "Between hubs",
+      "family": "asymmetric-between-hubs",
+      "color": "#7C67B4",
+      "hubs": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "cities": [
+        [
+          0.18,
+          0.12
+        ],
+        [
+          0.3,
+          -0.26
+        ],
+        [
+          0.42,
+          0.3
+        ],
+        [
+          0.55,
+          -0.1
+        ],
+        [
+          0.7,
+          0.2
+        ],
+        [
+          0.83,
+          -0.22
+        ]
+      ]
+    }
+  ]
+}

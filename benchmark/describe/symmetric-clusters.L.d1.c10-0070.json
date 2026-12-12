@@ -1,0 +1,665 @@
+{
+  "id": "symmetric-clusters.L.d1.c10-0070",
+  "regime": "symmetric-clusters",
+  "index": 70,
+  "seed": 21074772074271811,
+  "path": "instances/symmetric-clusters.L.d1.c10/symmetric-clusters.L.d1.c10-0070.dat",
+  "sha256": "1eb533538baf6e813f6cafc5f30d84f1e7ad4e00d994c94cf750906d14814af0",
+  "zeno_args": [
+    "-n",
+    "30",
+    "-t",
+    "28",
+    "-p",
+    "8",
+    "-d",
+    "instances/symmetric-clusters.L.d1.c10/symmetric-clusters.L.d1.c10-0070.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-clusters.L.d1.c10/symmetric-clusters.L.d1.c10-0070.coords",
+    "sha256": "3d34cd51d70806be98ab2ef7238d687516d435b406d8af53529657019f311802",
+    "scale": 1,
+    "C_I": [
+      -10,
+      0
+    ],
+    "C_G": [
+      10,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        -31
+      ],
+      [
+        0,
+        -15
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        -6
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        7
+      ],
+      [
+        0,
+        -7
+      ],
+      [
+        0,
+        -16
+      ],
+      [
+        0,
+        16
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        -27
+      ],
+      [
+        0,
+        21
+      ],
+      [
+        0,
+        -14
+      ],
+      [
+        0,
+        -29
+      ],
+      [
+        0,
+        -9
+      ],
+      [
+        0,
+        14
+      ],
+      [
+        0,
+        -28
+      ],
+      [
+        0,
+        -35
+      ],
+      [
+        0,
+        -26
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        -11
+      ],
+      [
+        0,
+        -33
+      ],
+      [
+        0,
+        -32
+      ],
+      [
+        0,
+        -13
+      ],
+      [
+        0,
+        15
+      ],
+      [
+        0,
+        8
+      ],
+      [
+        0,
+        20
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.03290916599507909,
+  "cpu_seconds": 0.029071,
+  "peak_rss_mib": 2.328125,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 60,
+    "highest_level": 216,
+    "scale": 1,
+    "levels": 157,
+    "cities": 11,
+    "max_tree": 8,
+    "settled_bracket": 157,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 106,
+    "relaxations": 535955,
+    "seconds": {
+      "table": 2.7792e-05,
+      "bracket": 0.00423633,
+      "chains": 4.58e-07,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 60..216 (x1, 157 levels), cities 11, max tree 8",
+    "settled: bracket 157, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 106 states, 535955 relaxations",
+    "seconds: table 2.7792e-05, bracket 0.00423633, chains 4.58e-07, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.04042183299316093,
+    "path": "certificates/symmetric-clusters.L.d1.c10-0070.cert",
+    "sha256": "043f3bdb7631e9ea7a6348d1ce04bc74caf12efc55ba92eaa20c62a3fb1f2ebf",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 74 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 30,
+      "t": 28,
+      "p": 8,
+      "s": 48,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": -0.960309166242583,
+      "kendall": {
+        "pairs": 435,
+        "concordant": 0,
+        "discordant": 393,
+        "tied_cost": 40,
+        "tied_duration": 11,
+        "numerator": -393,
+        "denominator_squared": 167480
+      },
+      "spearman_rho": -0.992048217321394,
+      "crossed_pairs": 0,
+      "dominated_cities": 19,
+      "duplicate_cities": 7
+    },
+    "front": {
+      "cardinality": 74,
+      "ideal": {
+        "cost": 0,
+        "makespan": 120
+      },
+      "nadir": {
+        "cost": 480,
+        "makespan": 432
+      },
+      "range": {
+        "cost": 480,
+        "makespan": 312
+      },
+      "supported": {
+        "extreme": 4,
+        "non_extreme": 16,
+        "supported": 20,
+        "unsupported": 54,
+        "unsupported_share": "27/37",
+        "unsupported_share_float": 0.7297297297297297
+      },
+      "points": [
+        [
+          0,
+          432
+        ],
+        [
+          8,
+          428
+        ],
+        [
+          16,
+          424
+        ],
+        [
+          24,
+          420
+        ],
+        [
+          32,
+          402
+        ],
+        [
+          40,
+          398
+        ],
+        [
+          48,
+          394
+        ],
+        [
+          56,
+          388
+        ],
+        [
+          64,
+          372
+        ],
+        [
+          72,
+          368
+        ],
+        [
+          76,
+          366
+        ],
+        [
+          78,
+          362
+        ],
+        [
+          80,
+          360
+        ],
+        [
+          84,
+          356
+        ],
+        [
+          88,
+          354
+        ],
+        [
+          92,
+          352
+        ],
+        [
+          96,
+          342
+        ],
+        [
+          104,
+          338
+        ],
+        [
+          108,
+          336
+        ],
+        [
+          110,
+          332
+        ],
+        [
+          112,
+          330
+        ],
+        [
+          116,
+          326
+        ],
+        [
+          120,
+          324
+        ],
+        [
+          124,
+          322
+        ],
+        [
+          128,
+          312
+        ],
+        [
+          136,
+          308
+        ],
+        [
+          144,
+          300
+        ],
+        [
+          148,
+          296
+        ],
+        [
+          150,
+          294
+        ],
+        [
+          155,
+          292
+        ],
+        [
+          156,
+          290
+        ],
+        [
+          160,
+          282
+        ],
+        [
+          168,
+          278
+        ],
+        [
+          176,
+          274
+        ],
+        [
+          180,
+          272
+        ],
+        [
+          184,
+          268
+        ],
+        [
+          188,
+          266
+        ],
+        [
+          192,
+          252
+        ],
+        [
+          200,
+          248
+        ],
+        [
+          208,
+          244
+        ],
+        [
+          216,
+          238
+        ],
+        [
+          224,
+          234
+        ],
+        [
+          232,
+          230
+        ],
+        [
+          240,
+          224
+        ],
+        [
+          248,
+          220
+        ],
+        [
+          256,
+          216
+        ],
+        [
+          264,
+          210
+        ],
+        [
+          272,
+          206
+        ],
+        [
+          280,
+          202
+        ],
+        [
+          288,
+          196
+        ],
+        [
+          296,
+          192
+        ],
+        [
+          304,
+          188
+        ],
+        [
+          312,
+          182
+        ],
+        [
+          320,
+          178
+        ],
+        [
+          328,
+          176
+        ],
+        [
+          336,
+          168
+        ],
+        [
+          344,
+          166
+        ],
+        [
+          352,
+          164
+        ],
+        [
+          360,
+          160
+        ],
+        [
+          368,
+          158
+        ],
+        [
+          376,
+          156
+        ],
+        [
+          384,
+          152
+        ],
+        [
+          392,
+          150
+        ],
+        [
+          400,
+          148
+        ],
+        [
+          408,
+          144
+        ],
+        [
+          416,
+          142
+        ],
+        [
+          420,
+          140
+        ],
+        [
+          432,
+          136
+        ],
+        [
+          440,
+          134
+        ],
+        [
+          448,
+          132
+        ],
+        [
+          456,
+          128
+        ],
+        [
+          464,
+          126
+        ],
+        [
+          472,
+          124
+        ],
+        [
+          480,
+          120
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "non_extreme",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "extreme"
+      ],
+      "shape_class": "mixed",
+      "gapped": true
+    },
+    "shape": {
+      "hypervolume": "8867/14976",
+      "hypervolume_float": 0.5920806623931624,
+      "convexity_index": "7421/74880",
+      "convexity_index_float": 0.09910523504273504,
+      "hull_convexity_index": "11/104",
+      "hull_convexity_index_float": 0.10576923076923077,
+      "knee_strength": "23/130",
+      "knee_strength_float": 0.17692307692307693,
+      "knee_point": [
+        192,
+        252
+      ],
+      "largest_gap_squared": "1097/304200",
+      "largest_gap_float": 0.06005147912118138,
+      "largest_gap_at": [
+        [
+          24,
+          420
+        ],
+        [
+          32,
+          402
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 0.038745577051317676,
+      "large_gaps": 3
+    }
+  }
+}

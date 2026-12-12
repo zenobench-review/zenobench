@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 2, "t": 12, "p": 5, "s": 19, "symmetric": true, "central_table": true},
+  "levels": {"lowest": 68, "highest": 72, "count": 5, "gcd": 1, "makespan_per_level": 2},
+  "cities": 2,
+  "q_max": 5,
+  "settled": {"bracket": 5, "pairs": 0, "chains": 0, "monotone": 0, "exact": 0},
+  "work": {"states": 4, "relaxations": 952},
+  "seconds": {"table": 4.125e-06, "bracket": 5.2916e-05, "chains": 4.17e-07, "exact": 0, "plans": 0},
+  "gap_proofs": {"relaxed": 4, "forest": 0},
+  "flights": {"central_table": true, "a1": false, "triangle": true, "route": "AD"},
+  "front": [
+    {"cost": 17786, "makespan": 136},
+    {"cost": 16674, "makespan": 138},
+    {"cost": 15562, "makespan": 140},
+    {"cost": 14450, "makespan": 142},
+    {"cost": 13338, "makespan": 144}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {"makespan": 136, "lower_bound": 136, "kind": "closed", "certified": true},
+  "relaxation_below_front": {"gaps": 0, "levels": 0},
+  "gaps": [
+    {
+      "makespan_interval": [136, 138],
+      "cost_to_beat": 17786,
+      "level": 68,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 17786,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [138, 140],
+      "cost_to_beat": 16674,
+      "level": 69,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 16674,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [140, 142],
+      "cost_to_beat": 15562,
+      "level": 70,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 15562,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [142, 144],
+      "cost_to_beat": 14450,
+      "level": 71,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 14450,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    }
+  ]
+}

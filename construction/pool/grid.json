@@ -1,0 +1,131 @@
+{
+ "comment": "Grid for the map families (suite/design.md, sections 4 and 5), signed 1 Dec with shape option b. Cells: family x size band x front shape class, three per non-empty cell, spread by maximin. Size bands on s = 2t - p, decided 3 Dec from the calibration of step 7 (option A, the breaks of the re-timed hypervolume ratio): small <= 7, medium 8..18, large >= 19. Ceiling (rule 7): s <= 144, the largest calibrated s (second rental, 3 Dec).",
+ "families": [
+  "symmetric-line",
+  "symmetric-clusters",
+  "asymmetric-beyond-goal",
+  "asymmetric-off-centre-line"
+ ],
+ "open_family": "asymmetric-between-hubs",
+ "bands": [
+  [
+   "small",
+   7
+  ],
+  [
+   "medium",
+   18
+  ],
+  [
+   "large",
+   null
+  ]
+ ],
+ "shape_options": {
+  "a": {
+   "single": "single",
+   "pair": "pair",
+   "linear": "linear",
+   "convex": "convex",
+   "concave": "concave",
+   "mixed": "mixed"
+  },
+  "b": {
+   "single": "degenerate",
+   "pair": "degenerate",
+   "linear": "linear",
+   "convex": "convex",
+   "concave": "concave",
+   "mixed": "mixed"
+  }
+ },
+ "shape_options_note": {
+  "a": "the six shape classes",
+  "b": "single and pair merged into degenerate"
+ },
+ "per_cell": 3,
+ "spreading": "maximin",
+ "pairs": [
+  [
+   "handover",
+   "symmetric-line"
+  ],
+  [
+   "handover",
+   "symmetric-clusters"
+  ],
+  [
+   "handover",
+   "asymmetric-beyond-goal"
+  ],
+  [
+   "handover",
+   "asymmetric-off-centre-line"
+  ],
+  [
+   "relaxation",
+   "symmetric-line"
+  ],
+  [
+   "relaxation",
+   "symmetric-clusters"
+  ],
+  [
+   "greedy",
+   "symmetric-line"
+  ],
+  [
+   "greedy",
+   "symmetric-clusters"
+  ],
+  [
+   "waiting",
+   "asymmetric-beyond-goal"
+  ],
+  [
+   "waiting",
+   "asymmetric-off-centre-line"
+  ]
+ ],
+ "band_preference": [
+  "small",
+  "medium",
+  "large"
+ ],
+ "control_draws": {
+  "seed": "first 8 bytes, big endian, of sha256('control/' + trap instance id)",
+  "stratum": "the trap instance's stratum with n, t, p fixed to its values and its association only",
+  "prefixes": [
+   20,
+   100,
+   500,
+   2000
+  ],
+  "max_draws": 2000,
+  "max_trap_instances": 10
+ },
+ "open_per_band": 3,
+ "shape_option": "b",
+ "relaxed_match": {
+  "pairs": [
+   [
+    "handover",
+    "asymmetric-beyond-goal"
+   ],
+   [
+    "handover",
+    "asymmetric-off-centre-line"
+   ]
+  ],
+  "keys": [
+   "regime",
+   "t",
+   "p",
+   "association",
+   "scales"
+  ],
+  "front_size_tolerance": true,
+  "comment": "Decision 3, amended 3 Dec (decision: relax; reading recommended): after ten trap instances give no strict control, the control keeps every condition of the strict match but n (same t, p, association and scales, front size within max(1, ceil(k/10)), no trap). Read literally (same t and p only), the match paired a 10- or 24-point trap front with a 1-point control, or changed the cost association (selection trial, 3 Dec)."
+ },
+ "ceiling": 144
+}

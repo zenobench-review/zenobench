@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="504" height="176" preserveAspectRatio="xMinYMin meet" viewBox="0 0 504 176" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="504" height="176"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-176)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="0" y="166" style="font-family: Heros-Bold; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">a</text>
+			<text x="0" y="152" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,304) scale(1,-1)">row finds,</text>
+			<text x="0" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,284) scale(1,-1)">column misses</text>
+			<text x="67.328" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">LPG-td</text>
+			<text x="111.776" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">OPTIC</text>
+			<text x="156.664" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">Kairos</text>
+			<text x="196.444" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">MO-DaE</text>
+			<text x="243.548" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">Panino</text>
+			<text x="287.988" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">Total found</text>
+			<text x="28.656" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,244) scale(1,-1)">LPG-td</text>
+			<rect x="58" y="114" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="77.776" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,244) scale(1,-1)">–</text>
+			<rect x="102" y="114" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="117.328" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,244) scale(1,-1)">514</text>
+			<rect x="146" y="114" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(51%,65%,74%); fill-rule: evenodd;"/>
+			<text x="161.328" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,244) scale(1,-1)">293</text>
+			<rect x="190" y="114" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(34%,53%,65%); fill-rule: evenodd;"/>
+			<text x="205.328" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,244) scale(1,-1)">392</text>
+			<rect x="234" y="114" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(31%,50%,63%); fill-rule: evenodd;"/>
+			<text x="249.328" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,244) scale(1,-1)">414</text>
+			<text x="301.328" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,244) scale(1,-1)">700</text>
+			<text x="29.552" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">OPTIC</text>
+			<rect x="58" y="92" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="75.55199999999999" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">26</text>
+			<rect x="102" y="92" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="121.776" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,200) scale(1,-1)">–</text>
+			<rect x="146" y="92" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,96%,97%); fill-rule: evenodd;"/>
+			<text x="163.552" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">29</text>
+			<rect x="190" y="92" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(90%,92%,94%); fill-rule: evenodd;"/>
+			<text x="207.552" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">60</text>
+			<rect x="234" y="92" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(81%,86%,90%); fill-rule: evenodd;"/>
+			<text x="249.328" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">110</text>
+			<text x="301.328" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">212</text>
+			<text x="31.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">Kairos</text>
+			<rect x="58" y="70" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(81%,86%,90%); fill-rule: evenodd;"/>
+			<text x="73.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">111</text>
+			<rect x="102" y="70" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(44%,60%,70%); fill-rule: evenodd;"/>
+			<text x="117.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,156) scale(1,-1)">335</text>
+			<rect x="146" y="70" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="165.776" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,156) scale(1,-1)">–</text>
+			<rect x="190" y="70" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(53%,66%,75%); fill-rule: evenodd;"/>
+			<text x="205.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">282</text>
+			<rect x="234" y="70" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(55%,68%,76%); fill-rule: evenodd;"/>
+			<text x="249.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">265</text>
+			<text x="301.328" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">518</text>
+			<text x="22.887999999999998" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">MO-DaE</text>
+			<rect x="58" y="48" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(65%,75%,81%); fill-rule: evenodd;"/>
+			<text x="73.328" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">209</text>
+			<rect x="102" y="48" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(39%,56%,67%); fill-rule: evenodd;"/>
+			<text x="117.328" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,112) scale(1,-1)">365</text>
+			<rect x="146" y="48" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(53%,66%,75%); fill-rule: evenodd;"/>
+			<text x="161.328" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">281</text>
+			<rect x="190" y="48" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="209.776" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,112) scale(1,-1)">–</text>
+			<rect x="234" y="48" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(33%,52%,64%); fill-rule: evenodd;"/>
+			<text x="249.328" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,112) scale(1,-1)">402</text>
+			<text x="301.328" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">517</text>
+			<text x="29.096" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">Panino</text>
+			<rect x="58" y="26" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(78%,84%,88%); fill-rule: evenodd;"/>
+			<text x="73.328" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">127</text>
+			<rect x="102" y="26" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(48%,62%,72%); fill-rule: evenodd;"/>
+			<text x="117.328" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,68) scale(1,-1)">311</text>
+			<rect x="146" y="26" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(73%,80%,85%); fill-rule: evenodd;"/>
+			<text x="161.328" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">160</text>
+			<rect x="190" y="26" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(50%,64%,73%); fill-rule: evenodd;"/>
+			<text x="205.328" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,68) scale(1,-1)">298</text>
+			<rect x="234" y="26" width="44" height="22" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.8; fill: rgb(95%,95%,96%); fill-rule: evenodd;"/>
+			<text x="253.776" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(41%,44%,50%); stroke:none;" transform="translate(0,68) scale(1,-1)">–</text>
+			<text x="301.328" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">413</text>
+			<path d="M 283,26 L 283,136 Z" style="stroke: rgb(81%,83%,85%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="334" y="166" style="font-family: Heros-Bold; font-size: 9px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">b</text>
+			<rect x="350" y="165.16666666666666" width="8" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<text x="362" y="166" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">small</text>
+			<rect x="390.664" y="165.16666666666666" width="8.0" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<text x="402.664" y="166" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">medium</text>
+			<rect x="441.11199999999997" y="165.16666666666666" width="8.0" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="453.11199999999997" y="166" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,332) scale(1,-1)">large</text>
+			<text x="344" y="142" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,284) scale(1,-1)">Found by no other planner</text>
+			<rect x="344.0" y="118" width="9.861635220125777" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<rect x="353.8616352201258" y="118" width="17.257861635220138" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<rect x="371.1194968553459" y="118" width="38.460377358490575" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="413.57987421383643" y="122.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,244) scale(1,-1)">133 on 63 instances</text>
+			<rect x="344.0" y="96" width="1.4792452830188836" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<rect x="345.4792452830189" y="96" width="1.4792452830188836" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<rect x="346.9584905660377" y="96" width="0.9861635220125891" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="351.9446540880503" y="100.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,200) scale(1,-1)">8 on 3 instances</text>
+			<rect x="344.0" y="74" width="1.4792452830188836" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<rect x="345.4792452830189" y="74" width="4.437735849056594" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<rect x="349.9169811320755" y="74" width="12.820125786163544" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="366.73710691823896" y="78.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,156) scale(1,-1)">38 on 14 instances</text>
+			<rect x="344.0" y="52" width="4.437735849056594" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<rect x="348.4377358490566" y="52" width="34.022641509433925" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<rect x="382.4603773584906" y="52" width="39.9396226415094" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="426.4" y="56.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,112) scale(1,-1)">159 on 18 instances</text>
+			<rect x="344.0" y="30" width="11.34088050314466" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(70%,78%,84%); fill-rule: evenodd;"/>
+			<rect x="355.34088050314466" y="30" width="24.161006289308148" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(41%,58%,69%); fill-rule: evenodd;"/>
+			<rect x="379.5018867924528" y="30" width="4.930817610062888" height="14" style="stroke: rgb(100%,100%,100%); stroke-linecap: butt; stroke-width: 0.4; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="388.4327044025157" y="34.0" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,68) scale(1,-1)">82 on 37 instances</text>
+		</g>
+	</g>
+</svg>

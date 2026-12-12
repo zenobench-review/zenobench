@@ -1,0 +1,18 @@
+1953 36
+2433 32
+2817 30
+
+# cost 1953, makespan 36
+plane 1: CI->c2[0,24]p1 c2->CG[24,36]p1
+plane 2: CI->c2[0,24]p2 c2->CG[24,36]p2
+plane 3: CI->c2[0,24]p3 c2->CG[24,36]p3
+
+# cost 2433, makespan 32
+plane 1: CI->c1[0,22]p1 c1->CG[22,32]p1
+plane 2: CI->c1[0,22]p2 c1->CG[22,32]p2
+plane 3: CI->c1[0,22]p3 c1->CG[22,32]p3
+
+# cost 2817, makespan 30
+plane 1: CI->c3[0,13]p1 c3->CG[13,30]p1
+plane 2: CI->c3[0,13]p2 c3->CG[13,30]p2
+plane 3: CI->c3[0,13]p3 c3->CG[13,30]p3

@@ -1,0 +1,151 @@
+---
+title: "Instances"
+subtitle: "Three ways to give zeno an instance: generator options, a data file, or a map"
+---
+
+An instance has a start hub $C_I$, a goal hub $C_G$ and $n$ central cities. City $i$ has a flight
+time $d_i$ to $C_I$, a flight time $\bar d_i$ to $C_G$ and a landing cost $c_i$. There are $p$
+planes and $t \ge p$ passengers. All values are non-negative integers. The
+[problem page](../problem.qmd) describes plans and objectives.
+
+Every command of `zeno` except `check` takes the same instance options. `zeno generate` prints the
+instance they describe, which is the easiest way to see what an option does:
+
+```sh
+zeno generate -n 4 -C 2 -D 2 -r 10
+```
+```text
+20 17 14 10
+10 14 17 20
+```
+
+The first line is the flight times, the second the costs.
+
+## Generator options {#generator}
+
+Without `-d` or `--metric`, `zeno` builds the instance from formulas.
+
+| Option | Default | Meaning |
+|---|---|---|
+| `-n N` | 3 | central cities |
+| `-t N` | 3 | passengers |
+| `-p N` | 2 | planes, $1 \le p \le t$ |
+| `-C K` | 3 | how costs grow (codes below) |
+| `-D K` | 3 | how flight times grow |
+| `-E K`, `-W K` | none | flight times to $C_I$ and to $C_G$ separately. Both are needed, and `-D` is then ignored |
+| `-r R` | 1 | multiply every value by $R$, then truncate to an integer |
+| `-j`, `-k` | 1, 0 | scale and shift of the cost formula's argument |
+| `-l`, `-m` | 1, 0 | scale and shift of the flight-time formula's argument |
+| `-x`, `-y` | 1, 0 | scale and shift of every formula's result |
+
+| Code | $f(k)$ |
+|---|---|
+| 1 | $\ln k$ |
+| 2 | $\sqrt k$ |
+| 3 | $k$ |
+| 4 | $2^k$ |
+| 5 | $5\lfloor k/2 \rfloor + 0.1\,(k \bmod 2)$ (a staircase) |
+
+City $i$ gets the cost $c_i = x\,f_C(\lfloor j\,i + k \rfloor) + y$ and the flight time
+$d_i = x\,f_D(\lfloor l\,(n+1-i) + m \rfloor) + y$. Costs grow with $i$ and flight times shrink, so
+faster cities cost more. Then every value is multiplied by $r$ and truncated. Use `-r 100` with
+slow formulas such as $\ln$, or many cities get the same value.
+
+| Options | Instance |
+|---|---|
+| `-n 4` | $d = (4, 3, 2, 1)$, $c = (1, 2, 3, 4)$ |
+| `-n 4 -C 2 -D 2 -r 10` | $d = (20, 17, 14, 10)$, $c = (10, 14, 17, 20)$ |
+| `-n 10 -D 1 -r 100` | $d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)$, $c = (100, 200, \dots, 1000)$ |
+| `-n 4 -E 3 -W 2 -r 10` | $d = (40, 30, 20, 10)$, $\bar d = (20, 17, 14, 10)$, $c = (10, 20, 30, 40)$ |
+
+A generated instance has no table of flights between cities, so those flights take the default
+time given under [data files](#data-files) and never help a plan.
+
+## Data files {#data-files}
+
+`-d FILE` reads the instance from a file. `-n`, `-t` and `-p` are still given on the command line,
+and `-n` must match the file.
+
+**Two lines, symmetric.** Flight times, then costs.
+
+```text
+6 10
+40 20
+```
+
+```sh
+zeno -n 2 -t 5 -p 2 -d example.dat
+```
+
+**Three lines.** Flight times to $C_I$, flight times to $C_G$, then costs. With equal first two
+lines the instance is symmetric.
+
+```text
+3 19
+3 11
+5 1
+```
+
+**Flights between cities.** Planes may also fly directly from one city to another. To give those
+flight times, add a line `central` after either layout, then $n$ lines of $n$ flight times
+$d_{ij}$. The table must be symmetric with a zero diagonal. Without it, each such flight lasts
+$\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$, longer than going through a hub, so it never
+helps a plan.
+
+```text
+15 17 29
+1 2 3
+central
+0 3 17
+3 0 19
+17 19 0
+```
+
+Values are whole numbers separated by spaces, one city per column. Blank lines are skipped.
+Decimals are truncated (`3.7` reads as 3), and negative values are rejected. `-r` applies to files
+too. The order of the cities does not change the front. `zeno generate` writes this format, so its
+output reads back as the same instance.
+
+## Maps {#maps}
+
+`--metric plane` puts the hub and the cities at random points of a 100 × 100 square. Every flight
+time is the rounded distance, and every flight between cities is in the table. `--metric sphere`
+does the same on the Earth, in kilometres.
+
+```sh
+zeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20
+```
+```text
+66 192
+74 150
+78 130
+82 108
+86 88
+90 66
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--seed S` | 1 | seed of the points and the costs |
+| `--hubs same` or `apart` | `same` | one point for both hubs (symmetric), or two points |
+| `--coords FILE` | none | your own points, one `x,y` (or `lat,lon`) per line, hubs first |
+| `--random-costs LO,HI` | none | random integer costs. Without it, costs come from `-C` |
+
+The instances of [ZenoBench](../suite/v1/index.qmd) are maps drawn this way.
+
+## When the front is exact {#assumptions}
+
+`zeno` proves the front exact only when flights between cities cannot be used as shortcuts in
+certain ways. It checks the instance and says on standard error which condition holds.
+
+| Name | Condition | Holds for |
+|---|---|---|
+| (S) | $d_i = \bar d_i$ for every city | generator without `-E`/`-W`, two-line files, maps with `--hubs same` |
+| (A1) | symmetric, and $d_{ij} \ge d_i + d_j$ | the default flights between cities |
+| (A1-NS) | $d_{ij} \ge \min(d_i + d_j,\ \bar d_i + \bar d_j)$ | the default flights between cities |
+| (AΔ) | the triangle inequality on every flight | maps |
+| (H) | $d_{ij} \ge \lvert d_i - d_j \rvert$ | implied by (A1) and by (AΔ) |
+| (T) | (H), and $d_{ij} \ge \lvert \bar d_i - \bar d_j \rvert$ | implied by (AΔ) |
+
+Symmetric instances under (A1) or (AΔ) always get an exact front. The other cases, and the messages
+`zeno` prints, are on [Command line](../solver/cli.qmd#front).

@@ -1,0 +1,3685 @@
+{
+ "comment": "Candidate pool of the MultiZenoTravel suite (private), map families only. Each stratum is one family object of bench/tools/pool.py (solver@suite-build; the family names and asymmetric-off-centre-line from) plus its family ('regime') and its purpose: core (core cells), open (asymmetric-between-hubs, published as brackets) or trap (trap pairs only). build_pool.py draws each with pool.py and merges them. Names: FAMILY.SIZE.DURATIONS.COSTS. Sizes S, M, L span small to large instances; TP<v> strata fix t = p = v with anti-correlated costs (they carry most concave fronts); W targets the waiting trap (the two aligned families, p >= 4). Durations: d1 = [10, 40], d2 = [100, 400], d3 = [1000, 4000] for every hub duration (map coordinates scale with them); costs c10 = [0, 10], c1k = [0, 1000]. Base seeds 3000001-3000110 (stratum ordinal); the development pool uses 6000001-6000110. limits: per run of zeno or of a checker, wall timeout in seconds, memory ceiling (memwrap.py), zeno --refine-seconds and --threads.",
+ "strata": {
+  "symmetric-line.S.d1.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000001,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.S.d1.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000002,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.S.d2.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000003,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.S.d2.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000004,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.S.d3.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000005,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.S.d3.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000006,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d1.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000007,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d1.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000008,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d2.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000009,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d2.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000010,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d3.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000011,
+   "draws": 120,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.M.d3.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000012,
+   "draws": 120,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d1.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000013,
+   "draws": 80,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d1.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000014,
+   "draws": 80,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d2.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000015,
+   "draws": 50,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d2.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000016,
+   "draws": 50,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d3.c10": {
+   "regime": "symmetric-line",
+   "seed": 3000017,
+   "draws": 24,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-line.L.d3.c1k": {
+   "regime": "symmetric-line",
+   "seed": 3000018,
+   "draws": 24,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d1.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000019,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 2,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d1.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000020,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 2,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d2.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000021,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 20,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d2.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000022,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 20,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d3.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000023,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 200,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.S.d3.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000024,
+   "draws": 300,
+   "n": [
+    2,
+    8
+   ],
+   "t": [
+    2,
+    12
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    2,
+    3
+   ],
+   "cluster_width": 200,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d1.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000025,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d1.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000026,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d2.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000027,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 30,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d2.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000028,
+   "draws": 200,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 30,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d3.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000029,
+   "draws": 120,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 300,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.M.d3.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000030,
+   "draws": 120,
+   "n": [
+    4,
+    20
+   ],
+   "t": [
+    8,
+    24
+   ],
+   "p": [
+    1,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    3,
+    5
+   ],
+   "cluster_width": 300,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d1.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000031,
+   "draws": 80,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 5,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d1.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000032,
+   "draws": 80,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 5,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d2.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000033,
+   "draws": 50,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 50,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d2.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000034,
+   "draws": 50,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 50,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d3.c10": {
+   "regime": "symmetric-clusters",
+   "seed": 3000035,
+   "draws": 24,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 500,
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "symmetric-clusters.L.d3.c1k": {
+   "regime": "symmetric-clusters",
+   "seed": 3000036,
+   "draws": 24,
+   "n": [
+    10,
+    40
+   ],
+   "t": [
+    20,
+    80
+   ],
+   "p": [
+    2,
+    12
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "clusters": [
+    4,
+    6
+   ],
+   "cluster_width": 500,
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d1.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000037,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d1.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000038,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d2.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000039,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d2.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000040,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d3.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000041,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.S.d3.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000042,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d1.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000043,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d1.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000044,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d2.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000045,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d2.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000046,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d3.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000047,
+   "draws": 60,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.M.d3.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000048,
+   "draws": 60,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d1.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000049,
+   "draws": 30,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d1.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000050,
+   "draws": 30,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d2.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000051,
+   "draws": 20,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d2.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000052,
+   "draws": 20,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 200,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d3.c10": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000053,
+   "draws": 10,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-beyond-goal.L.d3.c1k": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000054,
+   "draws": 10,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 2000,
+   "slope": "1/2",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ]
+  },
+  "asymmetric-between-hubs.S.d1.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000055,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 30,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.S.d1.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000056,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 30,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.S.d2.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000057,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 300,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.S.d2.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000058,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 300,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.S.d3.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000059,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 3000,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.S.d3.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000060,
+   "draws": 50,
+   "n": [
+    2,
+    5
+   ],
+   "t": [
+    2,
+    8
+   ],
+   "p": [
+    1,
+    4
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 3000,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d1.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000061,
+   "draws": 30,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 30,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d1.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000062,
+   "draws": 30,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 30,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d2.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000063,
+   "draws": 20,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 300,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d2.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000064,
+   "draws": 20,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "hub_distance": 300,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d3.c10": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000065,
+   "draws": 20,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 3000,
+   "detour": "5/4",
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "asymmetric-between-hubs.M.d3.c1k": {
+   "regime": "asymmetric-between-hubs",
+   "seed": 3000066,
+   "draws": 20,
+   "n": [
+    3,
+    6
+   ],
+   "t": [
+    8,
+    14
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "hub_distance": 3000,
+   "detour": "5/4",
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "purpose": "open"
+  },
+  "symmetric-line.TP4.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000067,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    4,
+    4
+   ],
+   "p": [
+    4,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-line.TP8.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000068,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    8,
+    8
+   ],
+   "p": [
+    8,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-line.TP12.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000069,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    12,
+    12
+   ],
+   "p": [
+    12,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-line.TP16.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000070,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    16,
+    16
+   ],
+   "p": [
+    16,
+    16
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-line.TP22.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000071,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    22,
+    22
+   ],
+   "p": [
+    22,
+    22
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-line.TP32.d1.c100": {
+   "regime": "symmetric-line",
+   "seed": 3000072,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    32,
+    32
+   ],
+   "p": [
+    32,
+    32
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP4.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000073,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    4,
+    4
+   ],
+   "p": [
+    4,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP8.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000074,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    8,
+    8
+   ],
+   "p": [
+    8,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP12.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000075,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    12,
+    12
+   ],
+   "p": [
+    12,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP16.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000076,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    16,
+    16
+   ],
+   "p": [
+    16,
+    16
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP22.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000077,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    22,
+    22
+   ],
+   "p": [
+    22,
+    22
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "symmetric-clusters.TP32.d1.c100": {
+   "regime": "symmetric-clusters",
+   "seed": 3000078,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    32,
+    32
+   ],
+   "p": [
+    32,
+    32
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "clusters": [
+    2,
+    4
+   ],
+   "cluster_width": 3,
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP4.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000079,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    4,
+    4
+   ],
+   "p": [
+    4,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP8.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000080,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    8,
+    8
+   ],
+   "p": [
+    8,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP12.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000081,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    12,
+    12
+   ],
+   "p": [
+    12,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP16.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000082,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    16,
+    16
+   ],
+   "p": [
+    16,
+    16
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP22.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000083,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    22,
+    22
+   ],
+   "p": [
+    22,
+    22
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.TP32.d1.c100": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000084,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    32,
+    32
+   ],
+   "p": [
+    32,
+    32
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "hub_distance": 20,
+   "slope": "1/2",
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ]
+  },
+  "asymmetric-beyond-goal.W.d60.c20": {
+   "regime": "asymmetric-beyond-goal",
+   "seed": 3000085,
+   "draws": 6000,
+   "n": [
+    2,
+    4
+   ],
+   "t": [
+    9,
+    13
+   ],
+   "p": [
+    4,
+    6
+   ],
+   "durations": [
+    10,
+    60
+   ],
+   "hub_distance": 24,
+   "slope": "1/2",
+   "costs": [
+    0,
+    20
+   ],
+   "associations": [
+    "anti"
+   ],
+   "purpose": "trap"
+  },
+  "asymmetric-off-centre-line.S.d1.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000086,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.S.d1.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000087,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.S.d2.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000088,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.S.d2.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000089,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.S.d3.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000090,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.S.d3.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000091,
+   "draws": 300,
+   "n": [
+    2,
+    6
+   ],
+   "t": [
+    2,
+    10
+   ],
+   "p": [
+    1,
+    5
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.M.d1.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000092,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.M.d1.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000093,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.M.d2.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000094,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.M.d2.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000095,
+   "draws": 200,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.M.d3.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000096,
+   "draws": 60,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.M.d3.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000097,
+   "draws": 60,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    8,
+    16
+   ],
+   "p": [
+    1,
+    6
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.L.d1.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000098,
+   "draws": 30,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.L.d1.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000099,
+   "draws": 30,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.L.d2.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000100,
+   "draws": 20,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.L.d2.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000101,
+   "draws": 20,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    100,
+    400
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 300,
+   "line_x": 100
+  },
+  "asymmetric-off-centre-line.L.d3.c10": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000102,
+   "draws": 10,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    10
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.L.d3.c1k": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000103,
+   "draws": 10,
+   "n": [
+    3,
+    8
+   ],
+   "t": [
+    16,
+    30
+   ],
+   "p": [
+    2,
+    8
+   ],
+   "durations": [
+    1000,
+    4000
+   ],
+   "costs": [
+    0,
+    1000
+   ],
+   "associations": [
+    "anti",
+    "independent",
+    "anti",
+    "independent",
+    "correlated"
+   ],
+   "hub_distance": 3000,
+   "line_x": 1000
+  },
+  "asymmetric-off-centre-line.TP4.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000104,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    4,
+    4
+   ],
+   "p": [
+    4,
+    4
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.TP8.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000105,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    8,
+    8
+   ],
+   "p": [
+    8,
+    8
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.TP12.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000106,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    12,
+    12
+   ],
+   "p": [
+    12,
+    12
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.TP16.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000107,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    16,
+    16
+   ],
+   "p": [
+    16,
+    16
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.TP22.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000108,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    22,
+    22
+   ],
+   "p": [
+    22,
+    22
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.TP32.d1.c100": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000109,
+   "draws": 80,
+   "n": [
+    3,
+    12
+   ],
+   "t": [
+    32,
+    32
+   ],
+   "p": [
+    32,
+    32
+   ],
+   "durations": [
+    10,
+    40
+   ],
+   "costs": [
+    0,
+    100
+   ],
+   "associations": [
+    "anti"
+   ],
+   "hub_distance": 30,
+   "line_x": 10
+  },
+  "asymmetric-off-centre-line.W.d60.c20": {
+   "regime": "asymmetric-off-centre-line",
+   "seed": 3000110,
+   "draws": 6000,
+   "n": [
+    2,
+    4
+   ],
+   "t": [
+    9,
+    13
+   ],
+   "p": [
+    4,
+    6
+   ],
+   "durations": [
+    10,
+    60
+   ],
+   "costs": [
+    0,
+    20
+   ],
+   "associations": [
+    "anti"
+   ],
+   "purpose": "trap",
+   "hub_distance": 30,
+   "line_x": 10
+  }
+ },
+ "limits": {
+  "timeout_s": 300,
+  "memory_gib": 1.5,
+  "refine_seconds": 30,
+  "threads": 1
+ }
+}

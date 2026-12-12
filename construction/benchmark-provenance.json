@@ -1,0 +1,15 @@
+{
+ "comment": "What v1/ leaves out so that it can ship in an anonymous supplement.",
+ "repository": "solver",
+ "commit_in_stats_json": [
+  "solver@suite-build"
+ ],
+ "pool_py_tree": "solver@pool: the family names and asymmetric-off-centre-line; it redraws every stratum of spec.json byte for byte (build_pool.py verify, 26,336 instances, 0 differ)",
+ "paper_pin": "solver@ledger",
+ "binaries": {
+  "zeno": "solver/build/release/zeno",
+  "zeno-check": "solver/lean/.lake/build/bin/zeno-check",
+  "zeno-front": "solver/lean/.lake/build/bin/zeno-front",
+  "greedy": "suite/calibration/runs/bin/greedy"
+ }
+}

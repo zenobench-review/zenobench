@@ -1,0 +1,76 @@
+64 70
+256 68
+624 60
+1088 20
+
+# cost 64, makespan 70
+plane 1: CI->c6[0,35]p1 c6->CG[35,70]p1
+plane 2: CI->c6[0,35]p2 c6->CG[35,70]p2
+plane 3: CI->c6[0,35]p3 c6->CG[35,70]p3
+plane 4: CI->c6[0,35]p4 c6->CG[35,70]p4
+plane 5: CI->c6[0,35]p5 c6->CG[35,70]p5
+plane 6: CI->c6[0,35]p6 c6->CG[35,70]p6
+plane 7: CI->c6[0,35]p7 c6->CG[35,70]p7
+plane 8: CI->c6[0,35]p8 c6->CG[35,70]p8
+plane 9: CI->c6[0,35]p9 c6->CG[35,70]p9
+plane 10: CI->c6[0,35]p10 c6->CG[35,70]p10
+plane 11: CI->c6[0,35]p11 c6->CG[35,70]p11
+plane 12: CI->c6[0,35]p12 c6->CG[35,70]p12
+plane 13: CI->c6[0,35]p13 c6->CG[35,70]p13
+plane 14: CI->c6[0,35]p14 c6->CG[35,70]p14
+plane 15: CI->c6[0,35]p15 c6->CG[35,70]p15
+plane 16: CI->c6[0,35]p16 c6->CG[35,70]p16
+
+# cost 256, makespan 68
+plane 1: CI->c3[0,34]p1 c3->CG[34,68]p1
+plane 2: CI->c3[0,34]p2 c3->CG[34,68]p2
+plane 3: CI->c3[0,34]p3 c3->CG[34,68]p3
+plane 4: CI->c3[0,34]p4 c3->CG[34,68]p4
+plane 5: CI->c3[0,34]p5 c3->CG[34,68]p5
+plane 6: CI->c3[0,34]p6 c3->CG[34,68]p6
+plane 7: CI->c3[0,34]p7 c3->CG[34,68]p7
+plane 8: CI->c3[0,34]p8 c3->CG[34,68]p8
+plane 9: CI->c3[0,34]p9 c3->CG[34,68]p9
+plane 10: CI->c3[0,34]p10 c3->CG[34,68]p10
+plane 11: CI->c3[0,34]p11 c3->CG[34,68]p11
+plane 12: CI->c3[0,34]p12 c3->CG[34,68]p12
+plane 13: CI->c3[0,34]p13 c3->CG[34,68]p13
+plane 14: CI->c3[0,34]p14 c3->CG[34,68]p14
+plane 15: CI->c3[0,34]p15 c3->CG[34,68]p15
+plane 16: CI->c3[0,34]p16 c3->CG[34,68]p16
+
+# cost 624, makespan 60
+plane 1: CI->c7[0,30]p1 c7->CG[30,60]p1
+plane 2: CI->c7[0,30]p2 c7->CG[30,60]p2
+plane 3: CI->c7[0,30]p3 c7->CG[30,60]p3
+plane 4: CI->c7[0,30]p4 c7->CG[30,60]p4
+plane 5: CI->c7[0,30]p5 c7->CG[30,60]p5
+plane 6: CI->c7[0,30]p6 c7->CG[30,60]p6
+plane 7: CI->c7[0,30]p7 c7->CG[30,60]p7
+plane 8: CI->c7[0,30]p8 c7->CG[30,60]p8
+plane 9: CI->c7[0,30]p9 c7->CG[30,60]p9
+plane 10: CI->c7[0,30]p10 c7->CG[30,60]p10
+plane 11: CI->c7[0,30]p11 c7->CG[30,60]p11
+plane 12: CI->c7[0,30]p12 c7->CG[30,60]p12
+plane 13: CI->c7[0,30]p13 c7->CG[30,60]p13
+plane 14: CI->c7[0,30]p14 c7->CG[30,60]p14
+plane 15: CI->c7[0,30]p15 c7->CG[30,60]p15
+plane 16: CI->c7[0,30]p16 c7->CG[30,60]p16
+
+# cost 1088, makespan 20
+plane 1: CI->c8[0,10]p1 c8->CG[10,20]p1
+plane 2: CI->c8[0,10]p2 c8->CG[10,20]p2
+plane 3: CI->c8[0,10]p3 c8->CG[10,20]p3
+plane 4: CI->c8[0,10]p4 c8->CG[10,20]p4
+plane 5: CI->c8[0,10]p5 c8->CG[10,20]p5
+plane 6: CI->c8[0,10]p6 c8->CG[10,20]p6
+plane 7: CI->c8[0,10]p7 c8->CG[10,20]p7
+plane 8: CI->c8[0,10]p8 c8->CG[10,20]p8
+plane 9: CI->c8[0,10]p9 c8->CG[10,20]p9
+plane 10: CI->c8[0,10]p10 c8->CG[10,20]p10
+plane 11: CI->c8[0,10]p11 c8->CG[10,20]p11
+plane 12: CI->c8[0,10]p12 c8->CG[10,20]p12
+plane 13: CI->c8[0,10]p13 c8->CG[10,20]p13
+plane 14: CI->c8[0,10]p14 c8->CG[10,20]p14
+plane 15: CI->c8[0,10]p15 c8->CG[10,20]p15
+plane 16: CI->c8[0,10]p16 c8->CG[10,20]p16

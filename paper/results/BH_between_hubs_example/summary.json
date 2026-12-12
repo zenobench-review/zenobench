@@ -1,0 +1,36 @@
+{
+  "experiment": "BH_between_hubs_example",
+  "description": "The illustrated crossed instance, scored using archived validated plans.",
+  "command": "python paper/scripts/gen_between_hubs.py && python paper/scripts/gen_numbers.py",
+  "metrics": {
+    "instance": "asymmetric-between-hubs.S.d3.c1k-0023",
+    "n": 5,
+    "passengers": 4,
+    "planes": 2,
+    "points": 8,
+    "seed": 1,
+    "transfer_points": 1,
+    "planners": {
+      "lpg": {
+        "reached": 6,
+        "hv": 0.9434
+      },
+      "optic": {
+        "reached": 0,
+        "hv": 0.0
+      },
+      "kairos": {
+        "reached": 4,
+        "hv": 0.9685
+      },
+      "panino": {
+        "reached": 3,
+        "hv": 0.7718
+      },
+      "dae": {
+        "reached": 4,
+        "hv": 0.8935
+      }
+    }
+  }
+}

@@ -1,0 +1,56 @@
+0 57
+4 54
+100 52
+104 51
+224 48
+296 46
+328 44
+384 40
+
+# cost 0, makespan 57
+plane 1: CI->c3[0,38]p1 c3->CG[38,57]p1
+plane 2: CI->c3[0,38]p2 c3->CG[38,57]p2
+plane 3: CI->c3[0,38]p3 c3->CG[38,57]p3
+plane 4: CI->c3[0,38]p4 c3->CG[38,57]p4
+
+# cost 4, makespan 54
+plane 1: CI->c8[0,37]p1 c8->CG[37,54]p1
+plane 2: CI->c8[0,37]p2 c8->CG[37,54]p2
+plane 3: CI->c8[0,37]p3 c8->CG[37,54]p3
+plane 4: CI->c8[0,37]p4 c8->CG[37,54]p4
+
+# cost 100, makespan 52
+plane 1: CI->c2[0,36]p1 c2->CG[36,52]p1
+plane 2: CI->c2[0,36]p2 c2->CG[36,52]p2
+plane 3: CI->c2[0,36]p3 c2->CG[36,52]p3
+plane 4: CI->c2[0,36]p4 c2->CG[36,52]p4
+
+# cost 104, makespan 51
+plane 1: CI->c9[0,35]p1 c9->CG[35,51]p1
+plane 2: CI->c9[0,35]p2 c9->CG[35,51]p2
+plane 3: CI->c9[0,35]p3 c9->CG[35,51]p3
+plane 4: CI->c9[0,35]p4 c9->CG[35,51]p4
+
+# cost 224, makespan 48
+plane 1: CI->c4[0,34]p1 c4->CG[34,48]p1
+plane 2: CI->c4[0,34]p2 c4->CG[34,48]p2
+plane 3: CI->c4[0,34]p3 c4->CG[34,48]p3
+plane 4: CI->c4[0,34]p4 c4->CG[34,48]p4
+
+# cost 296, makespan 46
+plane 1: CI->c7[0,33]p1 c7->CG[33,46]p1
+plane 2: CI->c7[0,33]p2 c7->CG[33,46]p2
+plane 3: CI->c7[0,33]p3 c7->CG[33,46]p3
+plane 4: CI->c7[0,33]p4 c7->CG[33,46]p4
+
+# cost 328, makespan 44
+plane 1: CI->c5[0,32]p1 c5->CG[32,44]p1
+plane 2: CI->c5[0,32]p2 c5->CG[32,44]p2
+plane 3: CI->c5[0,32]p3 c5->CG[32,44]p3
+plane 4: CI->c5[0,32]p4 c5->CG[32,44]p4
+
+# cost 384, makespan 40
+plane 1: CI->c6[0,30]p1 c6->CG[30,40]p1
+plane 2: CI->c6[0,30]p2 c6->CG[30,40]p2
+plane 3: CI->c6[0,30]p3 c6->CG[30,40]p3
+plane 4: CI->c6[0,30]p4 c6->CG[30,40]p4

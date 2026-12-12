@@ -1,0 +1,97 @@
+\section{Admissible partitions}
+\label{sec:partitions}
+
+\begin{definition}[admissible partition]
+\label{note:Definition2.1}
+Let $X_1, \dots, X_p$ be a partition of $X$. A \emph{parity matrix} for it gives every plane $k$ a set
+$\eta_k$ of central cities such that
+\begin{itemize}
+\item (h1) $\eta_k \subseteq \mathrm{supp}\,X_k$;
+\item (h2) $|\eta_k| \equiv |X_k| + 1 \pmod 2$;
+\item (h3) every city lies in an even number of the sets $\eta_k$.
+\end{itemize}
+The partition is \emph{admissible} if it has a parity matrix. The matrix \emph{touches} the cities of
+$Z(\eta) = \bigcup_k \eta_k$, and its \emph{entries} are the pairs $(k, i)$ with $i \in \eta_k$.
+\end{definition}
+\lean{ZenoFront.IsParityWitness, ZenoFront.Admissible}
+
+\begin{lemma}[integer form]
+\label{note:Lemma2.2}
+A partition is admissible iff some $\tilde h \in \mathbb N^{p \times n}$ has $\tilde h_{k,i} \le X_k(i)$ for
+all $k, i$, $\sum_i \tilde h_{k,i} \equiv |X_k| + 1 \pmod 2$ for every plane $k$, and $\sum_k \tilde h_{k,i}$
+even for every city $i$.
+\end{lemma}
+\lean{ZenoFront.admissible\_iff\_exists\_natWitness, ZenoFront.card\_filter\_odd\_mod\_two}
+\begin{proof}
+The indicator matrix of a parity matrix is such an $\tilde h$, by (h1). Conversely, let $\eta_k = \{i :
+\tilde h_{k,i} \text{ odd}\}$. An odd $\tilde h_{k,i}$ is at least 1, so $X_k(i) \ge 1$: (h1). $|\eta_k|
+\equiv \sum_i \tilde h_{k,i}$ gives (h2), and $\#\{k : i \in \eta_k\} \equiv \sum_k \tilde h_{k,i}$ gives
+(h3).
+\end{proof}
+
+\begin{lemma}[row bound]
+\label{note:Lemma2.4}
+For every parity matrix and plane $k$, $|\eta_k| + 1 \le |X_k|$. Hence the groups of an admissible
+partition are non-empty, and $|X| \equiv p \pmod 2$.
+\end{lemma}
+\lean{ZenoFront.IsParityWitness.card\_add\_one\_le, ZenoFront.Admissible.card\_pos, ZenoFront.IsParityWitness.size\_mod\_two}
+\begin{proof}
+$|\eta_k| \le |\mathrm{supp}\,X_k| \le |X_k|$ by (h1), and $|\eta_k| \ne |X_k|$ by (h2). By (h2), $|X| =
+\sum_k |X_k| \equiv \sum_k |\eta_k| + p$, and $\sum_k |\eta_k| = \sum_i \#\{k : i \in \eta_k\}$ is even by
+(h3).
+\end{proof}
+
+\begin{definition}[link forest]
+\label{note:Definition2.5}
+A \emph{rooted link tree} is a plane with a multiset of \emph{free landings} and a list of
+\emph{children}, each a rooted link tree hung from the plane by a \emph{link} labelled with a central city.
+The group of a plane consists of its free landings, one copy of the label of each of its child links, and
+one copy of the label of its parent link (none for a root). (F2): every plane has an odd number of free
+landings. A \emph{link forest} of a partition is a list of rooted link trees satisfying (F2) whose groups
+are the groups of the partition, up to relabelling the planes.
+\end{definition}
+\lean{ZenoFront.LTree, ZenoFront.LKids, ZenoFront.LTree.groups, ZenoFront.LTree.WF, ZenoFront.forestGroups}
+
+\begin{lemma}[link forests]
+\label{note:Lemma2.6}
+A partition is admissible iff it has a link forest.
+\end{lemma}
+\lean{ZenoFront.admissible\_iff\_exists\_linkForest, ZenoFront.Admissible.exists\_linkForest, ZenoFront.admissible\_forestPartition, ZenoFront.IsParityWitness.exists\_card\_eq\_one\_of\_minimal, ZenoFront.Admissible.exists\_minimal}
+\begin{proof}
+(If.) Let $\eta_u$ be the set of cities that label an odd number of links at plane $u$ (child and parent
+links together). Such a city labels a link at $u$, whose copy lies in $X_u$: (h1). The links at $u$ number
+$|X_u|$ minus the free landings of $u$, which is $\equiv |X_u| + 1$ by (F2), and $|\eta_u|$ has the parity
+of that number: (h2). Every link counts at both its planes, so for every city the numbers of links at the
+planes sum to an even number: (h3).
+
+(Only if.) By induction on the number $p$ of planes; with none, the empty list works. Let $p \ge 1$ and $\eta$ be a parity
+matrix with the fewest entries, $\#\eta$ its number of entries and $z = |Z(\eta)|$.
+
+\emph{No cycle.} View each entry $(k, i)$ as the vector $u_k + u_i$ over $\mathbb Z/2$ ($u$ the unit vectors), indexed by the
+planes and the touched cities. A linear dependence would be a non-empty set of entries meeting every plane and
+every city an even number of times; deleting it keeps (h1)--(h3) with fewer entries. So the vectors are
+independent; they lie in the hyperplane of vectors with coordinate sum 0, hence $\#\eta \le p + z - 1$. By (h3)
+every touched city carries at least two entries, so $2z \le \#\eta$. Together, $\#\eta \le 2p - 2$ and $z \le p - 1$.
+
+\emph{Removing a leaf.} If some $\eta_u = \emptyset$, then $|X_u|$ is odd by (h2); the other planes with the
+same sets are admissible, by induction they have a link forest, and $u$ is added as a tree of its own with
+free landings $X_u$. Otherwise, since $\#\eta \le 2p - 2$, some $\eta_u = \{i\}$. By (h3) another plane $v$ has
+$i \in \eta_v$. Remove plane $u$, and remove one copy of $i$ from $X_v$ and $i$ from $\eta_v$: (h1) holds
+for the other cities of $\eta_v$, the size and the row of $v$ both drop by one, and the column of $i$ drops
+by two, so this is a parity matrix of the smaller partition. By induction it has a link forest. Hang $u$,
+with free landings $X_u - \{i\}$ ($i \in X_u$ by (h1)), from the plane whose group is $X_v - \{i\}$, by a
+link labelled $i$. That plane's group becomes $X_v$, the group of $u$ is $X_u$, and $|X_u| - 1$ is odd
+because $|\eta_u| = 1$ and (h2) make $|X_u|$ even.
+\end{proof}
+
+\begin{lemma}[few touched cities]
+\label{note:Lemma2.7}
+Let $1 \le p \le t$. An admissible partition with $|X| = s$ has a parity matrix that touches at most
+$\min(p - 1,\ t - p)$ cities.
+\end{lemma}
+\lean{ZenoFront.Admissible.exists\_card\_touched\_le, ZenoFront.IsParityWitness.card\_touched\_le\_of\_minimal, ZenoFront.IsParityWitness.card\_touched\_le}
+\begin{proof}
+Take a parity matrix with the fewest entries. By the proof of Lemma~\ref{note:Lemma2.6}, $z \le p - 1$.
+By Lemma~\ref{note:Lemma2.4}, $\#\eta = \sum_k |\eta_k| \le \sum_k (|X_k| - 1) = s - p = 2(t - p)$, and $2z \le
+\#\eta$ gives $z \le t - p$.
+\end{proof}

@@ -1,0 +1,28 @@
+3 108
+4 107
+5 102
+6 101
+7 96
+8 95
+9 90
+
+# cost 3, makespan 108
+plane 1: CI->c5[0,25]p1 c5->CG[25,36]p1 CG->c5[36,47] c5->CI[47,72] CI->c5[72,97]p2 c5->CG[97,108]p2
+
+# cost 4, makespan 107
+plane 1: CI->c2[0,10]p1 c2->CG[10,35]p1 CG->c5[35,46] c5->CI[46,71] CI->c5[71,96]p2 c5->CG[96,107]p2
+
+# cost 5, makespan 102
+plane 1: CI->c3[0,13]p1 c3->CG[13,30]p1 CG->c5[30,41] c5->CI[41,66] CI->c5[66,91]p2 c5->CG[91,102]p2
+
+# cost 6, makespan 101
+plane 1: CI->c2[0,10]p1 c2->CG[10,35]p1 CG->c3[35,52] c3->CI[52,65] CI->c5[65,90]p2 c5->CG[90,101]p2
+
+# cost 7, makespan 96
+plane 1: CI->c3[0,13]p1 c3->CG[13,30]p1 CG->c3[30,47] c3->CI[47,60] CI->c5[60,85]p2 c5->CG[85,96]p2
+
+# cost 8, makespan 95
+plane 1: CI->c2[0,10]p1 c2->CG[10,35]p1 CG->c3[35,52] c3->CI[52,65] CI->c3[65,78]p2 c3->CG[78,95]p2
+
+# cost 9, makespan 90
+plane 1: CI->c3[0,13]p1 c3->CG[13,30]p1 CG->c3[30,47] c3->CI[47,60] CI->c3[60,73]p2 c3->CG[73,90]p2

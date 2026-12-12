@@ -1,0 +1,1546 @@
+{
+  "instance_id": "asymmetric-between-hubs.S.d3.c1k-0023",
+  "created_at": "2026-12-09T15:40:40.852012+00:00",
+  "status": "read-only extraction from existing committed inputs and archived VAL verdicts; no planner or validator reruns",
+  "coordinate_order": "CI, CG, C1..C5; input lengths may reflect rounded shortest-path metric closure; take edge durations from .dat",
+  "properties": {
+    "n": 5,
+    "passengers_t": 4,
+    "planes_p": 2,
+    "s": 6,
+    "size_band": "small",
+    "family": "between hubs",
+    "symmetric": false,
+    "aligned": false,
+    "crossed_pairs": 9,
+    "shape": "mixed",
+    "front_size": 8,
+    "transfer_required_points": 1,
+    "unsupported_points": 1,
+    "all_stored_exact_witnesses_use_hub_city_legs_only": true
+  },
+  "coordinates": {
+    "CI": [
+      0,
+      0
+    ],
+    "CG": [
+      3000,
+      0
+    ],
+    "cities": [
+      [
+        1227,
+        659
+      ],
+      [
+        537,
+        903
+      ],
+      [
+        1169,
+        486
+      ],
+      [
+        1946,
+        -1007
+      ],
+      [
+        851,
+        968
+      ]
+    ]
+  },
+  "landing_costs": {
+    "CI": 0,
+    "CG": 0,
+    "cities": [
+      266,
+      282,
+      895,
+      212,
+      534
+    ]
+  },
+  "hub_durations": {
+    "from_CI": [
+      1393,
+      1051,
+      1266,
+      2191,
+      1289
+    ],
+    "from_CG": [
+      1892,
+      2623,
+      1894,
+      1458,
+      2357
+    ]
+  },
+  "central_durations": [
+    [
+      0,
+      732,
+      182,
+      1815,
+      487
+    ],
+    [
+      732,
+      0,
+      757,
+      2373,
+      321
+    ],
+    [
+      182,
+      757,
+      0,
+      1683,
+      577
+    ],
+    [
+      1815,
+      2373,
+      1683,
+      0,
+      2258
+    ],
+    [
+      487,
+      321,
+      577,
+      2258,
+      0
+    ]
+  ],
+  "front_order": "increasing cost; pairs are [cost,makespan]",
+  "point_labels": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "F",
+    "G",
+    "H"
+  ],
+  "exact_front": [
+    [
+      1272,
+      10947
+    ],
+    [
+      1380,
+      10583
+    ],
+    [
+      1434,
+      10453
+    ],
+    [
+      1488,
+      10219
+    ],
+    [
+      1596,
+      9855
+    ],
+    [
+      2854,
+      9730
+    ],
+    [
+      4112,
+      9605
+    ],
+    [
+      5370,
+      9480
+    ]
+  ],
+  "point_classes": [
+    "extreme",
+    "non_extreme",
+    "unsupported",
+    "non_extreme",
+    "extreme",
+    "non_extreme",
+    "non_extreme",
+    "extreme"
+  ],
+  "no_transfer_front": [
+    [
+      1272,
+      10947
+    ],
+    [
+      1380,
+      10583
+    ],
+    [
+      1488,
+      10219
+    ],
+    [
+      1596,
+      9855
+    ],
+    [
+      2854,
+      9730
+    ],
+    [
+      4112,
+      9605
+    ],
+    [
+      5370,
+      9480
+    ]
+  ],
+  "transfer_required_points": [
+    [
+      1434,
+      10453
+    ]
+  ],
+  "source_files": {
+    "description": {
+      "path": "benchmark/describe/asymmetric-between-hubs.S.d3.c1k-0023.json",
+      "sha256": "7a50bc317824f0381997c4efb61017de404e487356f6055abee567f49f3391c3"
+    },
+    "coordinates": {
+      "path": "benchmark/instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0023.coords",
+      "sha256": "9af306a805f6625efce4341bde282da17831c83cd1a344f50444bfdb7d731ce2"
+    },
+    "instance_data": {
+      "path": "benchmark/instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0023.dat",
+      "sha256": "97c203adbf1e71799cc3a0d12d34d60bc504750963eaee3a9fe8ad63209d49bc"
+    },
+    "no_transfer_front": {
+      "path": "benchmark/nh/asymmetric-between-hubs.S.d3.c1k-0023.front",
+      "sha256": "63467872d6dd1fb41913c6c2b6ff1dc97cba36796e889dbf1076e98bbc1f5f28"
+    },
+    "exact_witnesses": {
+      "path": "benchmark/plans/asymmetric-between-hubs.S.d3.c1k-0023.txt",
+      "sha256": "45e47599f2e070122666c96810e68c654fdd05e6cff2ff3d5c4dd4d7d72bd23d"
+    },
+    "index": {
+      "path": "benchmark/index.tsv",
+      "sha256": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd"
+    },
+    "descriptors": {
+      "path": "benchmark/descriptors.tsv",
+      "sha256": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a"
+    },
+    "labels": {
+      "path": "benchmark/extra.tsv",
+      "sha256": "0d8fa0358617735db5f948694df7669531609fef83dafe8025063b3fcc88c161"
+    },
+    "no_transfer_summary": {
+      "path": "benchmark/nh.tsv",
+      "sha256": "50f22fc10cf1204c37b4b417691cf7ff26e703d49b1677570d8d8da14e387387"
+    },
+    "seed1_scores": {
+      "path": "planners/results/seeds/s1/instances.tsv",
+      "sha256": "8e08111ad5eb1ad548f13e42e04414d7f800db8d92c34cd5f9f55ede3651f43e"
+    },
+    "pooled_scores": {
+      "path": "planners/results/retimed/instances.tsv",
+      "sha256": "2707e3daad2023fd5d1689c9560630d4a23a5827ee3cd5073e579a76905a1503"
+    },
+    "pooled_transfer_recovery": {
+      "path": "planners/results/handover/handover_points.tsv",
+      "sha256": "8252698537502d0c90334fd473ef2eb8c04d65d7004a6571528cba66b1bca7dc"
+    },
+    "plan_point_parser": {
+      "path": "planners/mzt.py",
+      "sha256": "b3e9b16997c194e690a621086d39521cc687f85279ba8e27ea48bba2c08253af"
+    },
+    "collector": {
+      "path": "planners/collect.py",
+      "sha256": "acc1da8a677179fb398d3ed6793775083648d88fec45986ab886573749f8abbe"
+    }
+  },
+  "source_rows": {
+    "index.tsv": 223,
+    "descriptors.tsv": 223,
+    "extra.tsv": 220,
+    "nh.tsv": 39,
+    "handover_points.tsv": 21,
+    "seed1_lpg": 444,
+    "seed1_dae": 445,
+    "retimed_lpg": 1107,
+    "retimed_optic": 1108,
+    "retimed_panino": 1109,
+    "retimed_kairos": 1110,
+    "retimed_dae": 1111
+  },
+  "methods": {
+    "validity": "Use archived val=valid only; no new validation. Retimed paths and val-retimed for LPG/OPTIC; raw paths and val for Kairos/Panino/MO-DaE. MO-DaE comes from eval-dae2/merged/out, shadowing older archives.",
+    "seed": "File-name suffix -s1.K.plan for the main illustration.",
+    "point": "pod/mzt.py: cost=sum destination citythreat over fly actions; makespan=floor(max(action_start+duration)+1e-9).",
+    "recovery": "Exact set intersection between validated plan [cost,makespan] pairs and certified front.",
+    "hv": "Values copied from committed seed-1 scores (or deterministic planner rows in retimed scores). HV is calculated from ALL valid returned objective points, including points not on the exact front. Do not recompute HV from the displayed exact-point mask alone.",
+    "reference": "Range-normalized exact-front objectives and r=1+1/(k-1)=8/7 in each dimension, k=8.",
+    "no_transfer": "Front comparison, cross-checked by Lean according to committed nh.tsv. C alone is outside the no-transfer front.",
+    "valid_plan_manifest": "sha256 of UTF-8 JSON of the sorted [plan filename, sha256] pairs, separators=(comma,colon); individual plan hashes omitted from this compact record."
+  },
+  "planners": {
+    "lpg": {
+      "seed": 1,
+      "valid_plan_count": 153,
+      "unique_valid_objective_points": 89,
+      "reached_exact_count": 6,
+      "reached_mask": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        true,
+        true,
+        true
+      ],
+      "reached_labels": [
+        "A",
+        "B",
+        "D",
+        "F",
+        "G",
+        "H"
+      ],
+      "reached_exact_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "missing_exact_points": [
+        [
+          1434,
+          10453
+        ],
+        [
+          1596,
+          9855
+        ]
+      ],
+      "hv_ratio": 0.9434,
+      "hv_precision": "four decimals as committed table",
+      "all_valid_objective_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1272,
+          18245
+        ],
+        [
+          1326,
+          10947
+        ],
+        [
+          1342,
+          10972
+        ],
+        [
+          1342,
+          18270
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1396,
+          10947
+        ],
+        [
+          1434,
+          10583
+        ],
+        [
+          1450,
+          10608
+        ],
+        [
+          1466,
+          17931
+        ],
+        [
+          1466,
+          18295
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1488,
+          10583
+        ],
+        [
+          1520,
+          10608
+        ],
+        [
+          1594,
+          10947
+        ],
+        [
+          1608,
+          11964
+        ],
+        [
+          1648,
+          10944
+        ],
+        [
+          1662,
+          11600
+        ],
+        [
+          1702,
+          10583
+        ],
+        [
+          1788,
+          10969
+        ],
+        [
+          1802,
+          21715
+        ],
+        [
+          1810,
+          10219
+        ],
+        [
+          1864,
+          10216
+        ],
+        [
+          1970,
+          10941
+        ],
+        [
+          1970,
+          10944
+        ],
+        [
+          2009,
+          10583
+        ],
+        [
+          2024,
+          10583
+        ],
+        [
+          2025,
+          10947
+        ],
+        [
+          2054,
+          12685
+        ],
+        [
+          2056,
+          10969
+        ],
+        [
+          2063,
+          10458
+        ],
+        [
+          2094,
+          10605
+        ],
+        [
+          2110,
+          17900
+        ],
+        [
+          2117,
+          10219
+        ],
+        [
+          2133,
+          10458
+        ],
+        [
+          2165,
+          17806
+        ],
+        [
+          2171,
+          10094
+        ],
+        [
+          2187,
+          10244
+        ],
+        [
+          2203,
+          10483
+        ],
+        [
+          2277,
+          10944
+        ],
+        [
+          2347,
+          10944
+        ],
+        [
+          2378,
+          10969
+        ],
+        [
+          2401,
+          10580
+        ],
+        [
+          2439,
+          10216
+        ],
+        [
+          2455,
+          10455
+        ],
+        [
+          2493,
+          10091
+        ],
+        [
+          2604,
+          18289
+        ],
+        [
+          2611,
+          24351
+        ],
+        [
+          2653,
+          10580
+        ],
+        [
+          2665,
+          23987
+        ],
+        [
+          2707,
+          10455
+        ],
+        [
+          2739,
+          17775
+        ],
+        [
+          2746,
+          10094
+        ],
+        [
+          2762,
+          10608
+        ],
+        [
+          2778,
+          10483
+        ],
+        [
+          2800,
+          9969
+        ],
+        [
+          2816,
+          10119
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          2909,
+          29147
+        ],
+        [
+          2991,
+          17747
+        ],
+        [
+          3029,
+          10452
+        ],
+        [
+          3030,
+          10480
+        ],
+        [
+          3030,
+          10483
+        ],
+        [
+          3068,
+          10094
+        ],
+        [
+          3068,
+          10216
+        ],
+        [
+          3122,
+          10091
+        ],
+        [
+          3226,
+          13007
+        ],
+        [
+          3282,
+          10455
+        ],
+        [
+          3350,
+          10511
+        ],
+        [
+          3375,
+          10094
+        ],
+        [
+          3429,
+          9969
+        ],
+        [
+          3483,
+          9730
+        ],
+        [
+          3515,
+          10119
+        ],
+        [
+          3643,
+          10455
+        ],
+        [
+          3697,
+          10091
+        ],
+        [
+          3965,
+          10452
+        ],
+        [
+          3965,
+          10455
+        ],
+        [
+          4035,
+          10452
+        ],
+        [
+          4058,
+          9969
+        ],
+        [
+          4074,
+          9994
+        ],
+        [
+          4096,
+          25263
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          4315,
+          14091
+        ],
+        [
+          4378,
+          9785
+        ],
+        [
+          4380,
+          9966
+        ],
+        [
+          4648,
+          9966
+        ],
+        [
+          4687,
+          9969
+        ],
+        [
+          4741,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "nondominated_returned_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1864,
+          10216
+        ],
+        [
+          2171,
+          10094
+        ],
+        [
+          2493,
+          10091
+        ],
+        [
+          2800,
+          9969
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "valid_plan_manifest_sha256": "713c7c0c98b79378336f3cfb83abea4a0373c0db2c157b8ac22993fd7020c895",
+      "recovered": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "hv": 0.9434,
+      "valid": 153
+    },
+    "optic": {
+      "seed": 1,
+      "valid_plan_count": 43,
+      "unique_valid_objective_points": 33,
+      "reached_exact_count": 0,
+      "reached_mask": [
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reached_labels": [],
+      "reached_exact_points": [],
+      "missing_exact_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1434,
+          10453
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "hv_ratio": 0.0,
+      "hv_precision": "four decimals as committed table",
+      "all_valid_objective_points": [
+        [
+          2796,
+          21301
+        ],
+        [
+          2834,
+          20937
+        ],
+        [
+          2888,
+          20573
+        ],
+        [
+          3409,
+          21301
+        ],
+        [
+          3425,
+          21301
+        ],
+        [
+          3463,
+          20937
+        ],
+        [
+          3517,
+          20573
+        ],
+        [
+          4124,
+          22274
+        ],
+        [
+          4146,
+          20448
+        ],
+        [
+          4156,
+          22638
+        ],
+        [
+          4194,
+          22274
+        ],
+        [
+          4264,
+          22299
+        ],
+        [
+          4628,
+          21742
+        ],
+        [
+          4753,
+          22149
+        ],
+        [
+          4769,
+          22513
+        ],
+        [
+          4823,
+          22149
+        ],
+        [
+          4839,
+          22538
+        ],
+        [
+          4893,
+          22174
+        ],
+        [
+          5257,
+          21617
+        ],
+        [
+          5382,
+          22024
+        ],
+        [
+          5382,
+          22149
+        ],
+        [
+          5452,
+          22149
+        ],
+        [
+          5522,
+          22174
+        ],
+        [
+          5594,
+          23502
+        ],
+        [
+          5648,
+          24370
+        ],
+        [
+          5702,
+          24370
+        ],
+        [
+          6065,
+          22024
+        ],
+        [
+          6119,
+          21785
+        ],
+        [
+          6748,
+          21660
+        ],
+        [
+          7638,
+          18946
+        ],
+        [
+          8267,
+          18821
+        ],
+        [
+          8950,
+          15800
+        ],
+        [
+          8950,
+          16289
+        ]
+      ],
+      "nondominated_returned_points": [
+        [
+          2796,
+          21301
+        ],
+        [
+          2834,
+          20937
+        ],
+        [
+          2888,
+          20573
+        ],
+        [
+          4146,
+          20448
+        ],
+        [
+          7638,
+          18946
+        ],
+        [
+          8267,
+          18821
+        ],
+        [
+          8950,
+          15800
+        ]
+      ],
+      "valid_plan_manifest_sha256": "e1a57b90a4456a5575f63e120100c3d1e37b62fe686bd6ba74f2dc8ac3ed61ea",
+      "recovered": [],
+      "hv": 0.0,
+      "valid": 43
+    },
+    "kairos": {
+      "seed": 1,
+      "valid_plan_count": 37,
+      "unique_valid_objective_points": 33,
+      "reached_exact_count": 4,
+      "reached_mask": [
+        false,
+        true,
+        false,
+        false,
+        true,
+        true,
+        false,
+        true
+      ],
+      "reached_labels": [
+        "B",
+        "E",
+        "F",
+        "H"
+      ],
+      "reached_exact_points": [
+        [
+          1380,
+          10583
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "missing_exact_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1434,
+          10453
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          4112,
+          9605
+        ]
+      ],
+      "hv_ratio": 0.9685,
+      "hv_precision": "four decimals as committed table",
+      "all_valid_objective_points": [
+        [
+          1272,
+          15329
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1380,
+          13000
+        ],
+        [
+          1380,
+          13868
+        ],
+        [
+          1412,
+          13049
+        ],
+        [
+          1482,
+          18320
+        ],
+        [
+          1542,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          1596,
+          10354
+        ],
+        [
+          1596,
+          11747
+        ],
+        [
+          1624,
+          19503
+        ],
+        [
+          1864,
+          13002
+        ],
+        [
+          2025,
+          17781
+        ],
+        [
+          2088,
+          19684
+        ],
+        [
+          2118,
+          21944
+        ],
+        [
+          2132,
+          12898
+        ],
+        [
+          2133,
+          17417
+        ],
+        [
+          2370,
+          20917
+        ],
+        [
+          2746,
+          10094
+        ],
+        [
+          2841,
+          19220
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          2960,
+          10458
+        ],
+        [
+          3053,
+          20428
+        ],
+        [
+          3391,
+          10483
+        ],
+        [
+          3524,
+          18731
+        ],
+        [
+          3909,
+          10477
+        ],
+        [
+          4058,
+          9969
+        ],
+        [
+          4058,
+          18786
+        ],
+        [
+          4128,
+          9994
+        ],
+        [
+          4270,
+          20145
+        ],
+        [
+          5370,
+          9480
+        ],
+        [
+          5370,
+          11374
+        ],
+        [
+          5370,
+          15800
+        ]
+      ],
+      "nondominated_returned_points": [
+        [
+          1272,
+          15329
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1542,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "valid_plan_manifest_sha256": "0a224edb71d1ed9519b60d353d13792367d1e775318a11f48a626de9844a1d1f",
+      "recovered": [
+        [
+          1380,
+          10583
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "hv": 0.9685,
+      "valid": 37
+    },
+    "panino": {
+      "seed": 1,
+      "valid_plan_count": 4,
+      "unique_valid_objective_points": 4,
+      "reached_exact_count": 3,
+      "reached_mask": [
+        true,
+        true,
+        false,
+        true,
+        false,
+        false,
+        false,
+        false
+      ],
+      "reached_labels": [
+        "A",
+        "B",
+        "D"
+      ],
+      "reached_exact_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ]
+      ],
+      "missing_exact_points": [
+        [
+          1434,
+          10453
+        ],
+        [
+          1596,
+          9855
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "hv_ratio": 0.7718,
+      "hv_precision": "four decimals as committed table",
+      "all_valid_objective_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          2800,
+          9969
+        ]
+      ],
+      "nondominated_returned_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          2800,
+          9969
+        ]
+      ],
+      "valid_plan_manifest_sha256": "3c650251fe258f0617ee948716912195a55224bb037b34824a526cc78c9eb7c9",
+      "recovered": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ]
+      ],
+      "hv": 0.7718,
+      "valid": 4
+    },
+    "dae": {
+      "seed": 1,
+      "valid_plan_count": 4,
+      "unique_valid_objective_points": 4,
+      "reached_exact_count": 4,
+      "reached_mask": [
+        true,
+        true,
+        false,
+        true,
+        true,
+        false,
+        false,
+        false
+      ],
+      "reached_labels": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "reached_exact_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ]
+      ],
+      "missing_exact_points": [
+        [
+          1434,
+          10453
+        ],
+        [
+          2854,
+          9730
+        ],
+        [
+          4112,
+          9605
+        ],
+        [
+          5370,
+          9480
+        ]
+      ],
+      "hv_ratio": 0.8935,
+      "hv_precision": "four decimals as committed table",
+      "all_valid_objective_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ]
+      ],
+      "nondominated_returned_points": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ]
+      ],
+      "valid_plan_manifest_sha256": "4b06140a26b10d5396ffb02a30cc1ca4acb1c5682045e1254d177c0458103229",
+      "recovered": [
+        [
+          1272,
+          10947
+        ],
+        [
+          1380,
+          10583
+        ],
+        [
+          1488,
+          10219
+        ],
+        [
+          1596,
+          9855
+        ]
+      ],
+      "hv": 0.8935,
+      "valid": 4
+    }
+  },
+  "seed1_all_planners_union": {
+    "reached_exact_points": [
+      [
+        1272,
+        10947
+      ],
+      [
+        1380,
+        10583
+      ],
+      [
+        1488,
+        10219
+      ],
+      [
+        1596,
+        9855
+      ],
+      [
+        2854,
+        9730
+      ],
+      [
+        4112,
+        9605
+      ],
+      [
+        5370,
+        9480
+      ]
+    ],
+    "missing_exact_points": [
+      [
+        1434,
+        10453
+      ]
+    ],
+    "count": 7
+  },
+  "pooled_context": {
+    "all_planners_all_seeds": {
+      "transfer_reached": 0,
+      "transfer_total": 1,
+      "other_reached": 7,
+      "other_total": 7
+    },
+    "lpg_and_dae": "Their exact-point masks and displayed four-decimal HV are unchanged when seeds 1-3 are pooled; see committed retimed scores.",
+    "not_used_for_seed1_panels": true
+  },
+  "interpretation_limits": [
+    "C is both transfer-required and unsupported; observed failure does not identify its cause.",
+    "LPG also misses E, which needs no transfer and is recovered by Kairos and MO-DaE.",
+    "Recorded witnesses demonstrate feasibility, not a need for central-to-central flights; all exact witnesses for this candidate use hub-city flights.",
+    "OPTIC has valid plans but no exact points and HV zero under the bounded reference box."
+  ],
+  "costs": [
+    266,
+    282,
+    895,
+    212,
+    534
+  ],
+  "provenance": {
+    "status": "read-only extraction from existing committed inputs and archived VAL verdicts; no planner or validator reruns",
+    "source_files_key": "source_files",
+    "methods_key": "methods",
+    "source_rows_key": "source_rows",
+    "archive_paths": "Archived paths omitted. Plan-manifest hashes and validation methods retained."
+  },
+  "archived_pddl_sha256": "5f5ff11b08401331dea971813c03787aaf5061e3d7239198bb5dd1e8d9cdefcb"
+}

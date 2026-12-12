@@ -1,0 +1,224 @@
+{
+ "suite": "ZenoBench v1.0",
+ "frozen_sha256": "7db15eab68117accc982f4254cace0b057cc6bd652ca65362b8a946f81c3d3df",
+ "spec_sha256": "a61c14207892f82bcaba3fe1fd75c5f33826a729cf4fd90cca65c5550e981c61",
+ "binaries_sha256": {
+  "zeno": "5f824395938cc9dce830f7b6ef8386e6c009ea4e520be68a7ad0ad53fb622725",
+  "zeno-check": "2beecbc27f301fd49281c32a17785370ce3698c520595b7979a423960b9b8997",
+  "zeno-front": "262c1875d282b93fef5c128c9af421756b0197c0174b25c8f38da8c9570bda15",
+  "greedy": "e716b8458d384dde02a4cbeff45abef15d514e0ba0f2dfd1898962f8404af9e3"
+ },
+ "greedy_source_sha256": "b8a13bc57b69ffdc12e747c9137ad053f8b636f54b5b59d0ebff255cb2ebb2f0",
+ "tools_sha256": {
+  "build.py": "d0153a9882325755fe17b58d2f83d4bef1b0833118f8800a051a03df341bd8d5",
+  "check.py": "29244adb7cc69bbcaf580eb2a3b2284d9efb55f37a6ed3dbbec01ed4009c26fb",
+  "pool/build_pool.py": "dd0b50e8c98331d8bab753c8de5ec0f797118fca1f8f775f1b120fe5e2a7d735",
+  "pool/extra.py": "08dceb8a53fec7738bb8c1c9a15679d9d23c2d49e96833c4174ab33d9132fbb3",
+  "pool/handover.py": "79e3dd6a841968b11794c8418100740317ca1968d7cc46aee7a66050e6ca25e3",
+  "pool/memwrap.py": "036248b4e65d5ba5de223485969d3387939e3248ac39cb880fc591b7db13f5a0",
+  "bench/tools/pool.py of zeno's tree": "16829ce205237b06d2c084cc2e6094657f9bb69a12ceb9fcf013299187d14e15",
+  "bench/tools/describe_front.py of zeno's tree": "1bc7e275b224655d04861fbfc1f49b1f833ca882efe5df011c3cea0758bcdf42",
+  "remove_pairs.py": "617e9868274e94a22c939c0abae4d4ed2dea1cc46e69b9be9e97821e8225c6e5"
+ },
+ "limits": {
+  "timeout_s": 300,
+  "memory_gib": 1.5,
+  "refine_seconds": 30,
+  "threads": 1
+ },
+ "workers": 8,
+ "machine": {
+  "system": "Darwin",
+  "release": "24.6.0",
+  "machine": "arm64",
+  "cpu": "Apple M4 Max",
+  "cores": "16",
+  "memory_bytes": "51539607552",
+  "python": "3.15.2"
+ },
+ "date": "2026-12-03T19:17:38Z",
+ "second_pass": {
+  "comment": "the open part described again by a later solver (relabel.py), before any release; every other file is the first build's",
+  "instances": [
+   "asymmetric-between-hubs.M.d2.c10-0004",
+   "asymmetric-between-hubs.M.d2.c1k-0003",
+   "asymmetric-between-hubs.M.d2.c1k-0000",
+   "asymmetric-between-hubs.M.d2.c1k-0014",
+   "asymmetric-between-hubs.S.d3.c10-0004",
+   "asymmetric-between-hubs.M.d1.c1k-0023",
+   "asymmetric-between-hubs.S.d3.c1k-0039",
+   "asymmetric-between-hubs.S.d1.c10-0021",
+   "asymmetric-between-hubs.S.d3.c1k-0009"
+  ],
+  "binaries_sha256": {
+   "zeno": "a4a75300cd0047e97bfa6a62ddf33b1525d84d01225f38ec5c6f53053aad9177",
+   "zeno-check": "cb18dcf757d3099852e6f396f5e94b48ca58a03b5c236834451179cbc095043f",
+   "zeno-front": "97ef1d04e2b76836735fe5088fca1eb71efa892d99eb0e371940ab7deb2eb640",
+   "greedy": "e716b8458d384dde02a4cbeff45abef15d514e0ba0f2dfd1898962f8404af9e3"
+  },
+  "splits_sha256": {
+   "asymmetric-between-hubs.M.d2.c1k-0000": "8f40de988e180700532d0e5688acd594bf7d9d91efdaac3771a2676935ea290f"
+  },
+  "tools_sha256": {
+   "relabel.py": "0d612293c4e20224231435bd8f191287e90e5ed3a231c4c6471d3903c68f4a41",
+   "build.py": "11b840a90443302a9cf927236774ef90602a8a8f1a95c4e652d1e5cae27b4482",
+   "check.py": "4c1cc7c5c1f37873925a3028d2f33ebcba07770482e3fab74dcf0e82a266d299",
+   "pool/build_pool.py": "dd0b50e8c98331d8bab753c8de5ec0f797118fca1f8f775f1b120fe5e2a7d735",
+   "pool/extra.py": "08dceb8a53fec7738bb8c1c9a15679d9d23c2d49e96833c4174ab33d9132fbb3",
+   "pool/handover.py": "79e3dd6a841968b11794c8418100740317ca1968d7cc46aee7a66050e6ca25e3",
+   "bench/tools/pool.py of zeno's tree": "0f86ae652db7db8ad4c7272bdcdee32f9563550b47ad275250d53423469117bc",
+   "bench/tools/describe_front.py of zeno's tree": "1bc7e275b224655d04861fbfc1f49b1f833ca882efe5df011c3cea0758bcdf42"
+  },
+  "limits": {
+   "timeout_s": 300,
+   "memory_gib": 1.5,
+   "refine_seconds": 30,
+   "threads": 1
+  },
+  "workers": 4,
+  "machine": {
+   "system": "Darwin",
+   "release": "24.6.0",
+   "machine": "arm64",
+   "cpu": "Apple M4 Max",
+   "cores": "16",
+   "memory_bytes": "51539607552",
+   "python": "3.15.2"
+  },
+  "date": "2026-12-05T15:07:10Z"
+ },
+ "removed": {
+  "comment": "the trap pairs removed (decision, 6 Dec 2026: for simplicity), after the evaluation of 4-5 Dec and not based on its results; the core pick that was also a trap instance stays as a core instance; selection/frozen.tsv keeps the 204 selected",
+  "date": "2026-12-06T11:57:57Z",
+  "count": 15,
+  "instances": [
+   "asymmetric-beyond-goal.S.d3.c10-0015",
+   "asymmetric-beyond-goal.S.d3.c10-0015.control",
+   "asymmetric-off-centre-line.S.d1.c10-0031",
+   "asymmetric-off-centre-line.S.d1.c10-0031.control",
+   "symmetric-clusters.S.d2.c10-0202",
+   "symmetric-clusters.S.d2.c10-0202.control",
+   "symmetric-clusters.S.d2.c1k-0198.control",
+   "symmetric-clusters.S.d3.c10-0272",
+   "symmetric-clusters.S.d3.c10-0272.control",
+   "symmetric-line.S.d1.c10-0113",
+   "symmetric-line.S.d1.c10-0113.control",
+   "symmetric-line.S.d2.c10-0170",
+   "symmetric-line.S.d2.c10-0170.control",
+   "symmetric-line.S.d3.c1k-0215",
+   "symmetric-line.S.d3.c1k-0215.control"
+  ]
+ },
+ "between_hubs_cells": {
+  "comment": "asymmetric-between-hubs selected by the grid's cells like the core (decision, 6 Dec 2026), in place of the between-hubs (or open) part; built by build.py with the second pass's solver (pool/second-pass.json) from its records (pool/between-hubs-2nd); kept: the certified instances of that part the cells chose, with their files; removed: the others (an open one the cells chose is in both removed and added: BUILT's files replace its bracket)",
+  "frozen_sha256": "21c19ffaee71c91466adbaab1938d9df56e8440e323a70ccda4d5114d9ce0858",
+  "binaries_sha256": {
+   "zeno": "a4a75300cd0047e97bfa6a62ddf33b1525d84d01225f38ec5c6f53053aad9177",
+   "zeno-check": "cb18dcf757d3099852e6f396f5e94b48ca58a03b5c236834451179cbc095043f",
+   "zeno-front": "97ef1d04e2b76836735fe5088fca1eb71efa892d99eb0e371940ab7deb2eb640",
+   "greedy": "e716b8458d384dde02a4cbeff45abef15d514e0ba0f2dfd1898962f8404af9e3"
+  },
+  "tools_sha256": {
+   "build.py": "5d2bfa955d9290905859bc37f2d739ea3d4c910eab270cf814f256a93f069ec5",
+   "check.py": "4c1cc7c5c1f37873925a3028d2f33ebcba07770482e3fab74dcf0e82a266d299",
+   "sets/build_sets.py": "75c0d544ded4c62bc0d3642dce0c1b6b1a06acd4edb056fa30e9452e3a4b8d34",
+   "pool/build_pool.py": "dd0b50e8c98331d8bab753c8de5ec0f797118fca1f8f775f1b120fe5e2a7d735",
+   "pool/extra.py": "08dceb8a53fec7738bb8c1c9a15679d9d23c2d49e96833c4174ab33d9132fbb3",
+   "pool/handover.py": "79e3dd6a841968b11794c8418100740317ca1968d7cc46aee7a66050e6ca25e3",
+   "pool/memwrap.py": "036248b4e65d5ba5de223485969d3387939e3248ac39cb880fc591b7db13f5a0",
+   "bench/tools/pool.py of zeno's tree": "0f86ae652db7db8ad4c7272bdcdee32f9563550b47ad275250d53423469117bc",
+   "bench/tools/describe_front.py of zeno's tree": "1bc7e275b224655d04861fbfc1f49b1f833ca882efe5df011c3cea0758bcdf42",
+   "add_cells.py": "7d2298653332d0f2a8852850c09b28dd55e3993a05ff91c9db0fede670ed3077",
+   "select_cells.py": "4c69a93825236dc3797f72ac43af2102db31fe4fd6934ab3cc4700c4e30b4c69"
+  },
+  "machine": {
+   "system": "Darwin",
+   "release": "24.6.0",
+   "machine": "arm64",
+   "cpu": "Apple M4 Max",
+   "cores": "16",
+   "memory_bytes": "51539607552",
+   "python": "3.15.2"
+  },
+  "built": "2026-12-06T12:41:58Z",
+  "date": "2026-12-06T12:42:03Z",
+  "added": [
+   "asymmetric-between-hubs.M.d1.c10-0006",
+   "asymmetric-between-hubs.M.d1.c10-0009",
+   "asymmetric-between-hubs.M.d1.c10-0017",
+   "asymmetric-between-hubs.M.d1.c10-0022",
+   "asymmetric-between-hubs.M.d1.c1k-0007",
+   "asymmetric-between-hubs.M.d1.c1k-0011",
+   "asymmetric-between-hubs.M.d1.c1k-0025",
+   "asymmetric-between-hubs.M.d2.c10-0019",
+   "asymmetric-between-hubs.M.d3.c10-0001",
+   "asymmetric-between-hubs.M.d3.c10-0014",
+   "asymmetric-between-hubs.M.d3.c10-0019",
+   "asymmetric-between-hubs.M.d3.c1k-0002",
+   "asymmetric-between-hubs.M.d3.c1k-0004",
+   "asymmetric-between-hubs.M.d3.c1k-0014",
+   "asymmetric-between-hubs.S.d1.c10-0007",
+   "asymmetric-between-hubs.S.d1.c10-0010",
+   "asymmetric-between-hubs.S.d1.c10-0032",
+   "asymmetric-between-hubs.S.d1.c1k-0003",
+   "asymmetric-between-hubs.S.d1.c1k-0009",
+   "asymmetric-between-hubs.S.d1.c1k-0027",
+   "asymmetric-between-hubs.S.d1.c1k-0038",
+   "asymmetric-between-hubs.S.d1.c1k-0041",
+   "asymmetric-between-hubs.S.d2.c10-0005",
+   "asymmetric-between-hubs.S.d2.c10-0018",
+   "asymmetric-between-hubs.S.d2.c10-0041",
+   "asymmetric-between-hubs.S.d2.c1k-0001",
+   "asymmetric-between-hubs.S.d3.c10-0005",
+   "asymmetric-between-hubs.S.d3.c10-0027",
+   "asymmetric-between-hubs.S.d3.c10-0029",
+   "asymmetric-between-hubs.S.d3.c10-0032",
+   "asymmetric-between-hubs.S.d3.c10-0040",
+   "asymmetric-between-hubs.S.d3.c1k-0023",
+   "asymmetric-between-hubs.S.d3.c1k-0035",
+   "asymmetric-between-hubs.S.d3.c1k-0037",
+   "asymmetric-between-hubs.S.d3.c1k-0048"
+  ],
+  "kept": [
+   "asymmetric-between-hubs.M.d1.c1k-0023",
+   "asymmetric-between-hubs.M.d2.c10-0004",
+   "asymmetric-between-hubs.M.d2.c1k-0003",
+   "asymmetric-between-hubs.M.d2.c1k-0014",
+   "asymmetric-between-hubs.S.d1.c10-0021",
+   "asymmetric-between-hubs.S.d3.c10-0004",
+   "asymmetric-between-hubs.S.d3.c1k-0039"
+  ],
+  "removed": [
+   "asymmetric-between-hubs.M.d2.c1k-0000",
+   "asymmetric-between-hubs.S.d3.c1k-0009"
+  ]
+ },
+ "handover_asymmetric-between-hubs": {
+  "comment": "the front without hand-over of asymmetric-between-hubs's certified instances, added after the release (decision, 8 Dec 2026): Theorem 5.17(b) needs p <= t and (H), checked on each instance, and no alignment; nh.tsv, nh/, nh-check.json (its `parts`) and extra.tsv's hand-over columns; no instance, front or other descriptor changed",
+  "binaries_sha256": {
+   "zeno": "a4a75300cd0047e97bfa6a62ddf33b1525d84d01225f38ec5c6f53053aad9177",
+   "zeno-front": "97ef1d04e2b76836735fe5088fca1eb71efa892d99eb0e371940ab7deb2eb640"
+  },
+  "tools_sha256": {
+   "annotate_handover.py": "652ec877c579b6da6df096a269253b211c43867189c91ad8e6ce22b2e570af50",
+   "pool/handover.py": "966e062786a21952da8c595a110505ee08bac2fc68386222b60130c307f022ab",
+   "pool/extra.py": "24099d5b9fcecc241b3404eed6f7ad32c941d643bfeedfe0e7c409768855d5fd",
+   "pool/memwrap.py": "036248b4e65d5ba5de223485969d3387939e3248ac39cb880fc591b7db13f5a0"
+  },
+  "limits": {
+   "timeout_s": 300,
+   "memory_gib": 1.5,
+   "refine_seconds": 30,
+   "threads": 1
+  },
+  "instances": 42,
+  "lean": {
+   "match": 42
+  },
+  "needs_handover": {
+   "no": 20,
+   "yes": 22
+  },
+  "date": "2026-12-08T17:34:12Z"
+ }
+}

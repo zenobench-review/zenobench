@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 2, "t": 4, "p": 1, "s": 7, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 70, "highest": 120, "count": 51, "gcd": 2, "makespan_per_level": 2},
+  "cities": 2,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 5},
+  "work": {"states": 0, "relaxations": 0},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 2.6083e-05, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 0, "lagrangian": 0, "balanced": 0, "search": 0, "odd": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": false, "crossed_pairs": 1, "route": "none"},
+  "front": [
+    {"cost": 1295, "makespan": 210}
+  ],
+  "certified": true,
+  "closed_by_bounds": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 210,
+    "lower_bound": 210,
+    "kind": "odd",
+    "certified": true,
+    "bracket_bound": 210,
+    "lemma_r": 140,
+    "work_bound": {"phi": 30, "hub_phi": 30, "bound": 210, "hub_bound": 210, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": false, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "program_searches": 0, "program_certified": 0, "program_without_prices": 0, "program_unfinished": 0, "pivots": 0, "seconds": 0},
+  "price_central": {
+    "searched": false,
+    "gaps_tried": 0,
+    "gaps_certified": 0,
+    "fastest_tried": false,
+    "fastest_certified": false,
+    "pivots": 0,
+    "evaluations": 0,
+    "list_evaluations": 0,
+    "pairs": 0,
+    "listed_for_bounds": 0,
+    "flights": [],
+    "seconds": 0
+  },
+  "run_configurations": {
+    "applied": false,
+    "timetables": 0,
+    "complete": true,
+    "route_cities": 0,
+    "rejected": 0,
+    "points": [],
+    "central_points": []
+  },
+  "thread_configurations": {
+    "applied": false,
+    "searched": false,
+    "fastest_searched": false,
+    "gaps_searched": 0,
+    "route_sets": 0,
+    "timetables": 0,
+    "work": 0,
+    "complete": true,
+    "route_cities": 0,
+    "sets_cut": 0,
+    "work_cut": false,
+    "rejected": 0,
+    "points": [],
+    "seconds": 0
+  },
+  "gaps": []
+}

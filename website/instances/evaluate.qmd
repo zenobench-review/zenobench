@@ -1,0 +1,234 @@
+---
+title: "Evaluate a planner"
+subtitle: "Get the benchmark, run a planner, check and score its plans, and submit the results."
+bibliography: evaluate.bib
+link-citations: true
+---
+
+<!-- The sample scores below are score_front.py on symmetric-clusters.S.d1.c10-0200 of ZenoBench v1
+     with three hand-written runs: a = "70 216, 90 180, 120 144"; b = "75 216, 90 180, 110 170,
+     130 144"; c = "60 216". Rerun it when the script's output changes. The archive's sha256 is
+     printed by bench/tools/release_suite.py and pinned in .github/workflows/results.yml. -->
+
+A planner gets one instance as a PDDL problem and returns plans. Each valid plan is a point
+(cost, makespan). The points of a run are compared with the instance's exact Pareto front $F$: a
+perfect run finds every point of $F$. `ID` below stands for an instance id, as in the
+[explorer](../suite/v1/index.qmd).
+
+## 1. Get the benchmark {#get}
+
+::: {.content-visible unless-profile="anon"}
+Download [zenobench-v1.0.zip]({{< meta zs-home >}}/releases/download/zenobench-v1.0/zenobench-v1.0.zip)
+(2.4 MB) and check it:
+
+```bash
+echo "9c8fbdacb50127047040d9b02638fd683887a1327cff952132539a5f8310d046  zenobench-v1.0.zip" | shasum -a 256 -c
+unzip zenobench-v1.0.zip && cd zenobench-v1.0
+(cd v1 && shasum -a 256 -c MANIFEST.sha256 --quiet)
+```
+
+| What | Where, in `zenobench-v1.0/` |
+|---|---|
+| the domain (PDDL 2.1, durative actions, numeric fluents) | `multi-zeno-travel.pddl` |
+| the problem of each instance | `v1/pddl/ID.pddl` |
+| its exact front, one `cost makespan` line per point | `fronts/ID.front` |
+| one plan per front point | `v1/plans/ID.txt` |
+| the scorer (Python 3, standard library only) | `score_front.py` |
+
+The commands below run in `zenobench-v1.0/`.
+:::
+
+::: {.content-visible when-profile="anon"}
+The benchmark is in this repository. Paths are from its top.
+
+| What | Where |
+|---|---|
+| the domain (PDDL 2.1, durative actions, numeric fluents) | `solver/pddl/multi-zeno-travel.pddl` |
+| the problem of each instance | `suite/v1/pddl/ID.pddl` |
+| its exact front, then one plan per front point | `suite/v1/plans/ID.txt` |
+| the scorer (Python 3, standard library only) | `solver/bench/tools/score_front.py` |
+
+Check the files, and cut each front out of its plans file (the first block, one `cost makespan`
+line per point):
+
+```bash
+(cd suite/v1 && shasum -a 256 -c MANIFEST.sha256 --quiet)
+mkdir -p fronts
+for f in suite/v1/plans/*.txt; do sed '/^$/q' "$f" > fronts/$(basename "$f" .txt).front; done
+```
+:::
+
+## 2. Run the planner {#run}
+
+The domain is PDDL 2.1 with durative actions and numeric fluents. A plane flies, a passenger boards
+and debarks, and every landing in a central city adds its cost to `total-cost`.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## The domain file
+
+{{< include _pddl-domain.md >}}
+:::
+
+Three things to know about the problems:
+
+- `route` says which flights exist. There is none between the two hubs, nor from a city to itself.
+  `route` stays a fact because a flight may last 0 and several planners do not support numeric
+  conditions.
+- The goal puts every plane in the goal hub as well as every passenger.
+- The makespan ignores the ε separation PDDL 2.1 puts between dependent actions. A plan with $k$
+  actions on its critical path ends at $M + O(k\varepsilon)$, where $M$ is the sum of its flight
+  times, and $M$ is what the front counts. The scorer [rounds it back](#score).
+
+The problem asks for both objectives:
+`(:metric (and (minimize (total-time)) (minimize (total-cost))))`. A single-objective planner needs
+one call per point it looks for, in one of two ways.
+
+- **A bound.** Add `(<= (total-cost) B)` to the goal and minimise `(total-time)`, one call per
+  bound $B$. This can reach every front point if the planner supports numeric goals.
+- **A weighted sum.** Use `(:metric minimize (+ (* w (total-time)) (total-cost)))`, one call per
+  weight $w$. This reaches only the front points on the convex hull.
+
+Write one plan per file, in the IPC format, and put all the plans of one instance in one folder,
+`runs/ID/`. State the budget per instance when you report results. The
+[planner results](../suite/v1/results.qmd) used up to 20 searches of 60 s.
+
+```text
+0.000: (board person1 plane1 city0)
+0.001: (fly plane1 city0 city1) [27.000]
+27.002: (debark person1 plane1 city1)
+```
+
+`city0` is the start hub, `city1` to `cityN` the central cities, `city(N+1)` the goal hub.
+
+## 3. Validate the plans {#check}
+
+The scorer reads each plan's cost and makespan but does not check the plan. Validate every plan
+first with [VAL](https://github.com/KCL-Planning/VAL), with `-t` set to the separation the planner
+leaves between dependent actions, and keep only the plans it accepts:
+
+::: {.content-visible unless-profile="anon"}
+```bash
+Validate -t 0.001 multi-zeno-travel.pddl v1/pddl/ID.pddl runs/ID/*.plan
+```
+:::
+
+::: {.content-visible when-profile="anon"}
+```bash
+Validate -t 0.001 solver/pddl/multi-zeno-travel.pddl suite/v1/pddl/ID.pddl runs/ID/*.plan
+```
+:::
+
+Ignore the "Final value" VAL prints: with two objectives it is neither the cost nor the makespan.
+
+## 4. Score {#score}
+
+::: {.content-visible unless-profile="anon"}
+```bash
+python3 score_front.py fronts/ID.front runs/ID --problem v1/pddl/ID.pddl --floor-makespan
+```
+:::
+
+::: {.content-visible when-profile="anon"}
+```bash
+python3 solver/bench/tools/score_front.py fronts/ID.front runs/ID --problem suite/v1/pddl/ID.pddl --floor-makespan
+```
+:::
+
+`--problem` gives the landing costs and durations the plans are read with. `--floor-makespan` rounds
+each makespan down: PDDL planners separate dependent actions by a small $\varepsilon$ and report
+$M + k\varepsilon$ for a plan of makespan $M$, which the rounding undoes while $k\varepsilon < 1$.
+
+A run can also be a file of `cost makespan` lines. Three such runs on an instance whose front is
+(70, 216), (80, 198), (90, 180), (100, 162), (120, 144):
+
+```text
+run         points  found     hv     eps    igd+  impossible
+runs/a.txt       3    3/5  0.8519  0.2500  0.0900           0
+runs/b.txt       4    1/5  0.7833  0.2000  0.1458           0
+runs/c.txt       1    0/5  0.0000     inf     inf           1
+```
+
+- `a` has three front points.
+- `b` has one front point and three dominated ones. It is closer than `a` at its worst point
+  (`eps`), but covers less (`hv`, `igd+`).
+- `c` claims (60, 216), cheaper than any plan can be: an invalid plan or a mismeasured makespan.
+  It is counted as `impossible`, left out of the indicators, and the exit status is 1.
+
+Over the whole suite, `--json` prints one line per instance:
+
+::: {.content-visible unless-profile="anon"}
+```bash
+for f in fronts/*.front; do
+  id=$(basename "$f" .front)
+  python3 score_front.py "$f" runs/"$id" --problem v1/pddl/"$id".pddl --floor-makespan --json
+done > scores.jsonl
+```
+:::
+
+::: {.content-visible when-profile="anon"}
+```bash
+for f in fronts/*.front; do
+  id=$(basename "$f" .front)
+  python3 solver/bench/tools/score_front.py "$f" runs/"$id" \
+    --problem suite/v1/pddl/"$id".pddl --floor-makespan --json
+done > scores.jsonl
+```
+:::
+
+To compare with the [planner results](../suite/v1/results.qmd), report per size band the
+instances whose whole front was found, the mean share of front points found (`found`), the mean
+`hv`, and the instances without a valid plan.
+
+::: {.content-visible unless-profile="anon"}
+## 5. Submit the results {#submit}
+
+Results are added to the [planner results](../suite/v1/results.qmd) by a pull request to the
+[repository]({{< meta zs-home >}}), in a folder `results/PLANNER-VERSION/`:
+
+- `planner.toml`: the planner, its version, the command, the budget, the machine, the seeds, and
+  the address and sha256 of an archive of all its plans. Copy
+  [`results/TEMPLATE/planner.toml`]({{< meta zs-repo >}}results/TEMPLATE/planner.toml).
+- `points/ID.points`: for each instance tried, the `cost makespan` of every plan VAL accepted,
+  makespans rounded down.
+
+Check the folder with the release, then open the pull request with the `results` template, titled
+`feat(results): add PLANNER VERSION`. The same check runs on it.
+
+```bash
+python3 bench/tools/check_results.py zenobench-v1.0 results/PLANNER-VERSION
+```
+
+It scores every points file and fails if a point beats the exact front.
+:::
+
+## The indicators {#indicators}
+
+$F$ is the exact front and $A$ the points of a run.
+
+found
+: $|A \cap F|$, out of $|F|$.
+
+impossible
+: points of $A$ that no point of $F$ weakly dominates. No valid plan reaches them.
+
+The scorer also prints three indicators. Each maps cost and makespan to $[0, 1]$ by the smallest
+and largest values on $F$ (for a front of one point, relative to that point), and each is perfect
+exactly when $A$ contains $F$. The planner results use only `hv`.
+
+hv
+: the hypervolume of $A$ over that of $F$, with the reference point $(\rho, \rho)$,
+  $\rho = 1 + 1/(|F| - 1)$ [@ishibuchi2018reference]. 1 is best. `--ref` changes $\rho$, and
+  hypervolumes compare only at the same $\rho$.
+
+eps
+: the additive $\varepsilon$ indicator: how far the points of $A$ must move for every point of $F$
+  to be weakly dominated. 0 is best.
+
+igd+
+: IGD^+^ [@ishibuchi2015igd]: the mean, over the points of $F$, of the distance to the nearest
+  point of $A$, counting only where $A$ is worse. 0 is best.
+
+## References {#references .unnumbered}
+
+::: {#refs}
+:::

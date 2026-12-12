@@ -1,0 +1,241 @@
+\section{Counting and bounds}
+\label{sec:bounds}
+
+\paragraph{Segments and visits.} The \emph{segments} of a route are its parts between consecutive arrivals
+in a hub, the first starting at the route's start, so a route that ends in a hub has one segment per hub
+arrival. By its end hubs a segment has type $A$ ($\CI$ to $\CG$), $\bar A$ ($\CG$ to $\CI$), $B$ ($\CI$ to
+$\CI$) or $\bar B$ ($\CG$ to $\CG$). On a route without central flights every segment is a \emph{visit}: a
+leg into a central city $x$ followed by the next leg, out of $x$ into a hub. A visit at $x$ is a
+\emph{crossing} ($A$ or $\bar A$), a \emph{drop-off} ($B$) or a \emph{pick-up} ($\bar B$), and its
+\emph{role weight} is $d_x + \dbar_x$, $2d_x$ or $2\dbar_x$ respectively.
+\lean{ZenoFront.hubArrivals, ZenoFront.Visit, ZenoFront.KLeg, ZenoFront.Visit.isA, ZenoFront.Visit.isAbar, ZenoFront.Visit.w, ZenoFront.Visit.isB}
+
+\begin{lemma}[crossings outnumber returns]
+\label{note:Lemma3.1}
+On a route from $\CI$ to $\CG$ without central flights, the visits of type $A$ number one more than those of
+type $\bar A$. On a closed walk of visits, from a hub back to it, they are equally many.
+\end{lemma}
+\lean{ZenoFront.TChain.countP\_isA, ZenoFront.TRoute.countP\_isA, ZenoFront.TChain.countP\_isA\_of\_closed, ZenoFront.TLoop.countP\_isA}
+\begin{proof}
+Along a sequence of visits from a hub, $\#A + [\text{it ends in } \CI] = \#\bar A + [\text{it starts in }
+\CI]$, by induction on the visits: a visit $A$ moves the walk from $\CI$ to $\CG$, a visit $\bar A$ back,
+and the others keep its hub.
+\end{proof}
+
+\begin{lemma}[chains]
+\label{note:Lemma3.2}
+(a) In a feasible plan, and in a plan whose planes end anywhere, every passenger rides a \emph{chain}: legs
+of the plan that carry it, the first leaving $\CI$, each later one leaving where the previous one arrived
+and no earlier, all landing in central cities except the last, which arrives in $\CG$. (b) If the plan has
+no central flight, every passenger rides a leg $\CI \to x$ and then a leg $x \to \CG$ that leaves no earlier
+than the first one arrives.
+\end{lemma}
+\lean{ZenoFront.ToGoal, ZenoFront.Feasible.exists\_chains, ZenoFront.FeasibleAnywhere.exists\_chains, ZenoFront.FeasibleAnywhere.exists\_transfer, ZenoFront.Feasible.exists\_transfer, ZenoFront.exists\_chain, ZenoFront.ToGoal.dst\_ne\_ci, ZenoFront.exists\_transfer\_pw}
+\begin{proof}
+(a) By item~3 of Definition~\ref{note:Definition1.2}, kept by the variant, the legs carrying the passenger
+form a route from $\CI$ that ends in $\CG$. Take its last departure from $\CI$ and the legs after it up to
+the first arrival in $\CG$. None of them arrives in $\CI$, since the route would leave $\CI$ again, so all
+but the last land in central cities. (b) Without central flights, the leg after the first leg $\CI \to x$
+of the chain leaves $x$ for a hub, which by (a) is $\CG$.
+\end{proof}
+
+\begin{lemma}[counting]
+\label{note:Lemma3.3}
+In a feasible plan, $2t \le \sum_k h_k + p$, where $h_k$ is the number of hub arrivals (segments) of plane
+$k$.
+\end{lemma}
+\lean{ZenoFront.Feasible.le\_sum\_hubArrivals, ZenoFront.PlaneFeasible.ciDepartures\_add\_cgArrivals, ZenoFront.Feasible.le\_ciDepartures, ZenoFront.Feasible.le\_cgArrivals}
+\begin{proof}
+Along a route from $x$,
+\[
+\#\{\text{departures from } \CI\} + \#\{\text{arrivals in } \CG\} + [\text{it ends in } \CI] =
+\#\{\text{hub arrivals}\} + [x = \CI],
+\]
+by induction on the legs: a leg from $a$ to $b$ adds $[a
+= \CI] + [b = \CG]$ to the left side and changes the indicator by $[b = \CI] - [a = \CI]$, a total of $[b
+\text{ is a hub}]$. For a feasible plane this reads $\#\mathrm{dep}_{\CI} + \#\mathrm{arr}_{\CG} = h_k + 1$.
+The route of each passenger starts with a departure from $\CI$ and ends with an arrival in $\CG$, and a leg
+carries one passenger, so the plan has at least $t$ of each. Summing over the planes, $2t \le \sum_k (h_k +
+1)$.
+\end{proof}
+
+\begin{lemma}[segment durations]
+\label{note:Lemma3.4}
+(a) A feasible plane has a multiset $Z$ of central cities with $|Z|$ equal to its number of hub arrivals,
+$2e(Z)$ at most its end time, and $c(Z)$ at most its landing cost.
+
+(b) Assume (S) and (H). The route of a feasible plane is the concatenation of its segments, one per hub
+arrival; each lands in at least one central city and flies at least $2d_y$ for every central city $y$ it
+lands in. A chain (Lemma~\ref{note:Lemma3.2}(a)) ends at least $d_y$ after any of its legs arrives in a
+central city $y$.
+
+(c) On a route without central flights, every visit lasts its role weight, and the visits of a route from a
+hub whose legs all arrive by $M$ last at most $M$ in total.
+\end{lemma}
+\lean{ZenoFront.PlaneFeasible.exists\_segments\_emin, ZenoFront.PlaneFeasible.exists\_segments\_tri, ZenoFront.ToGoal.arr\_add\_d\_le, ZenoFront.Node.w\_eq, ZenoFront.TChain.sum\_w\_le, ZenoFront.ToGoal.add\_d\_le\_endTime}
+\begin{proof}
+(a) No flight joins the hubs, so a segment starts with a leg from a hub into a central city $a$ and ends
+with a leg from a central city $b$ into a hub; these last at least $e_a$ and $e_b$, so the segment flies at
+least $2\min(e_a, e_b)$. Put into $Z$ the one of $a, b$ with the smaller $e$, one per segment; these are
+distinct landings of the plane (different segments have different legs), so $c(Z)$ is at most its landing
+cost. The legs follow one another from time 0, so their durations sum to at most the end time.
+
+(b) Cut the route after every hub arrival. Along a segment, let $w$ be the current central city and $D$
+the duration flown so far. Invariant: $D \ge d_w$, and $D + d_w \ge 2d_x$ for every central city $x$ visited
+so far. It holds after the first leg, which lasts $d_w$ under (S). A central leg from $i$ to $j$ keeps it:
+$D + d_c(i, j) \ge d_i + d_c(i, j) \ge d_j$, and $D + d_c(i, j) + d_j \ge D + d_i$, by (H). The last leg,
+from $w$ to a hub, lasts $d_w$ under (S). For the chain, by induction from its end: its last leg, from $y$ to
+$\CG$, lasts $\dbar_y = d_y$; a central leg from $y$ to $y'$ followed by a part lasting at least $d_{y'}$
+lasts at least $d_c(y, y') + d_{y'} \ge d_y$, by (H); and every leg of the chain departs no earlier than the
+previous one arrives.
+
+(c) A visit at $x$ flies a hub leg into $x$, of duration $d_x$ from $\CI$ and $\dbar_x$ from $\CG$, and one
+out of $x$, of duration $d_x$ to $\CI$ and $\dbar_x$ to $\CG$. The legs of a route follow one another, so
+their durations sum to at most the last arrival.
+\end{proof}
+
+\begin{lemma}[relaxation]
+\label{note:Lemma3.5}
+Let $p \le t$. Every feasible plan with cost $C$ and makespan $M$ has non-empty multisets $Y_1, \dots, Y_p$
+with $\sum_k |Y_k| = s$, $c(Y_1 + \dots + Y_p) \le C$ and $2e(Y_k) \le M$ for every $k$; under (S), $e = d$.
+Hence $C \ge L_e(\lfloor M/2\rfloor)$, where $L_e(T)$ is the least $\sum_k G_e[m_k][T]$ over $m_1, \dots, m_p
+\ge 1$ with $\sum_k m_k = s$ ($\infty$ if none). Nothing is assumed on central flights.
+\end{lemma}
+\lean{ZenoFront.Feasible.exists\_relaxation\_emin, ZenoFront.Feasible.relaxCost\_le\_planCost, ZenoFront.Network.emin\_eq\_of\_sym, ZenoFront.Feasible.exists\_relaxation, ZenoFront.relaxCost}
+\begin{proof}
+Lemma~\ref{note:Lemma3.4}(a) gives each plane $k$ a multiset $Z_k$ with $|Z_k| = h_k \ge 1$ (a feasible plane
+ends in $\CG$), $2e(Z_k) \le M$ and $c(Z_k)$ at most its landing cost. By Lemma~\ref{note:Lemma3.3},
+$\sum_k |Z_k| \ge s \ge p$. Remove landings from groups with at least two until $s$ remain; the groups $Y_k
+\le Z_k$ stay non-empty, $2e(Y_k) \le M$ and $\sum_k c(Y_k) \le C$. The integer $e(Y_k)$ is at most $\lfloor
+M/2\rfloor$, so $c(Y_k) \ge G_e[|Y_k|][\lfloor M/2\rfloor]$, and the sizes $|Y_k|$ are among those $L_e$
+minimises over.
+\end{proof}
+
+\begin{proposition}[lower bounds]
+\label{note:Proposition3.6}
+Let $p \le t$. Every feasible plan costs at least $s\,c_{\min}$. Under (S) and $1 \le p$, every feasible
+plan has makespan at least $2d_{\min}\lceil s/p\rceil$.
+\end{proposition}
+\lean{ZenoFront.Feasible.minOf\_le\_cost\_emin, ZenoFront.Feasible.minOf\_le\_makespan, ZenoFront.minOf, ZenoFront.Feasible.minOf\_le\_cost}
+\begin{proof}
+The groups of Lemma~\ref{note:Lemma3.5} have $s$ landings in all, each costing at least $c_{\min}$. Under
+(S), some $Y_k$ has at least $\lceil s/p\rceil$ landings, each of duration at least $d_{\min}$, and
+$2\delta(Y_k) \le M$.
+\end{proof}
+
+\begin{proposition}[work bound]
+\label{note:Proposition3.7}
+A \emph{potential} is a family of natural numbers $\varphi_1, \dots, \varphi_n$ and $\Phi$ such that, for all
+central cities $i, j$,
+\[
+\varphi_i \le d_i,\qquad \Phi \le \varphi_i + \dbar_i,\qquad \varphi_i \le \Phi + \dbar_i,\qquad
+\varphi_i \le \varphi_j + d_c(i, j),\qquad \varphi_j \le \varphi_i + d_c(i, j).
+\]
+With the value $\psi = 0$ in $\CI$, $\varphi_i$ in $i$ and $\Phi$ in $\CG$, $\psi$ changes by at most the
+duration along every flight, in both directions. Nothing else is assumed on central flights.
+
+(a) For every potential, every feasible plan with makespan $M$ satisfies $t\,\Phi \le p\,\lfloor (M +
+\Phi)/2\rfloor$. Hence $2t\,\Phi \le p\,(M + \Phi)$ and, if $1 \le p \le t$, $M \ge \lceil s\,\Phi/p\rceil$.
+The same holds for every plan whose planes end anywhere if moreover $\varphi_i \le \Phi$ for all $i$. For
+every potential, $\Phi$ is at most the total duration of every list of flights that forms a route from $\CI$
+ending in $\CG$.
+
+(b) Let $\Phi \le d_i + \dbar_i$ for all $i$. Under (H), $\varphi_i = \min(d_i, \Phi)$ and $\Phi$ form a
+potential. Under (H) for the durations to $\CG$, that is $\dbar_j \le \dbar_i + d_c(i, j)$ and $\dbar_i \le
+d_c(i, j) + \dbar_j$ for all central $i, j$, so do $\varphi_i = \Phi - \min(\dbar_i, \Phi)$ and $\Phi$. Both
+have $\varphi_i \le \Phi$. So under either assumption, in particular under (T), every feasible plan and
+every plan whose planes end anywhere satisfies $2t\,\Phi \le p\,(M + \Phi)$, and, if $1 \le p \le t$, has
+makespan at least
+\[
+W = \Big\lceil \frac{s\,\min_i (d_i + \dbar_i)}{p} \Big\rceil .
+\]
+
+\end{proposition}
+\lean{ZenoFront.Feasible.work\_bound\_div, ZenoFront.Feasible.work\_bound, ZenoFront.Feasible.work\_bound\_ceil, ZenoFront.FeasibleAnywhere.work\_bound\_div, ZenoFront.FeasibleAnywhere.work\_bound, ZenoFront.FeasibleAnywhere.work\_bound\_ceil, ZenoFront.Network.IsPotential.le\_durSum, ZenoFront.Network.ATriHub.isPotential, ZenoFront.Network.ATriHubGoal.isPotential, ZenoFront.Feasible.work\_bound\_hub, ZenoFront.Feasible.work\_bound\_goal, ZenoFront.Feasible.work\_bound\_hub2, ZenoFront.FeasibleAnywhere.work\_bound\_hub, ZenoFront.FeasibleAnywhere.work\_bound\_goal, ZenoFront.Feasible.workBound\_le\_makespan, ZenoFront.FeasibleAnywhere.workBound\_le\_makespan, ZenoFront.Network.IsPotential, ZenoFront.legRise, ZenoFront.legFall, ZenoFront.locPot\_add\_riseSum, ZenoFront.workBound}
+\begin{proof}
+(a) Along a leg from $a$ to $b$, $\psi$ \emph{rises} by $\max(\psi(b) - \psi(a), 0)$ and \emph{falls} by
+$\max(\psi(a) - \psi(b), 0)$. One of the two is 0, and their sum is at most the duration of the leg: the leg
+is a flight, no flight joins the hubs, and the five inequalities bound the change of $\psi$ along the flights
+between $\CI$ and $i$, between $i$ and $\CG$, and from $i$ to $j$. Along a route from $x$ to $y$, $\psi(x)$
+plus the rises is $\psi(y)$ plus the falls, by induction on the legs. The legs carrying a passenger form, in
+some order, a route from $\CI$ to $\CG$, so they rise by at least $\Phi$ in all; a leg carries at most one
+passenger, so the legs of the plan rise by at least $t\,\Phi$ in all. The legs of plane $k$ form a route from
+$\CI$ to $\CG$, or, in the variant, to a location of potential at most $\Phi$: their rises $R_k$ and falls
+$B_k$ satisfy $R_k \le \Phi + B_k$. They are flown one after the other from time 0, so $R_k + B_k \le F_k \le
+M$. Hence $2R_k \le M + \Phi$, $R_k \le \lfloor (M + \Phi)/2\rfloor$, and $t\,\Phi \le \sum_k R_k \le
+p\,\lfloor (M + \Phi)/2\rfloor$. Doubling gives $2t\,\Phi \le p\,(M + \Phi)$, that is $s\,\Phi \le p\,M$ when $p \le t$, so $M \ge \lceil
+s\,\Phi/p\rceil$ when moreover $p \ge 1$.
+Last, a route of flights from $\CI$ to $\CG$ rises by at least $\Phi$, and its rises are at most its
+durations.
+
+(b) Let $\varphi_i = \min(d_i, \Phi)$. Then $\varphi_i \le d_i$, $\varphi_i \le \Phi \le \Phi + \dbar_i$, and
+$\Phi \le \varphi_i + \dbar_i$ since $\Phi \le d_i + \dbar_i$. For $\varphi_i \le \varphi_j + d_c(i, j)$: if
+$\Phi \le d_j$ the right side is at least $\Phi$; otherwise it is $d_j + d_c(i, j) \ge d_i$, by (H). The last
+inequality is symmetric, with the other half of (H). Let now $\varphi_i = \Phi - \min(\dbar_i, \Phi) =
+\max(\Phi - \dbar_i, 0)$. Then $\varphi_i \le \Phi$, $\Phi \le \varphi_i + \dbar_i$, and $\varphi_i \le d_i$
+since $\Phi \le d_i + \dbar_i$; and $\varphi_i$, $\varphi_j$ differ by at most $|\dbar_i - \dbar_j| \le d_c(i,
+j)$, by (H) for the durations to $\CG$. (T) is the conjunction of the two assumptions
+(Definition~\ref{note:Definition1.8}). Then (a) applies with $\Phi = \min_i (d_i + \dbar_i)$.
+
+\end{proof}
+
+\begin{proposition}[price bound]
+\label{note:Proposition3.8}
+Fix a level $M$, \emph{prices} $\mu(a, b) \in \mathbb N$ on the flights and a denominator $q \in \mathbb N$.
+The \emph{weight} of a flight $a \to b$ is $w(a, b) = q\,c(b) - \mu(a, b) \in \mathbb Z$, where $c(b)$ is the
+landing cost at $b$, 0 at a hub. A \emph{walk bound} up to $M$ for the weights $w$ is a family $V(\tau, x)
+\in \mathbb Z \cup \{+\infty\}$, over the times $\tau$ and the locations $x$, such that
+\[
+V(0, \CI) \le 0,\qquad V(\tau + 1, x) \le V(\tau, x)\ \text{ if } \tau < M,\qquad V(\tau + \theta, b) \le
+V(\tau, a) + w(a, b)
+\]
+for every flight $a \to b$, of duration $\theta$, and every $\tau$ with $\tau + \theta \le M$. A \emph{route
+bound} for the prices is a family $\rho(x) \in \mathbb Z$ with $\rho(\CI) \le 0$ and $\rho(b) \le \rho(a) +
+\mu(a, b)$ for every flight $a \to b$. Nothing is assumed on central flights, and flights may last 0.
+
+(a) Let $V$ be a walk bound up to $M$ for the weights $w$, $\rho$ a route bound for $\mu$, and $v \le V(M,
+\CG)$ an integer. Every feasible plan with cost $C$ and makespan at most $M$ satisfies $p\,v + t\,\rho(\CG)
+\le q\,C$, and so, if $q \ge 1$, $C \ge \lceil (p\,v + t\,\rho(\CG))/q\rceil$.
+
+(b) If every flight of a network $N$ is a flight of a network $N'$ that lasts at most as long, every walk
+bound of $N'$ is a walk bound of $N$; in particular if $N'$ has the hub durations of $N$ and a central table
+$d'_c \le d_c$. Every network on the same cities has the same flights, hence the same route bounds. (T)
+holds iff $d_c(i, j) \ge \max(|d_i - d_j|, |\dbar_i - \dbar_j|)$ for all central $i, j$, and this least table
+satisfies (T). So a walk bound and a route bound of the network with the least table give the bound of (a)
+for every central table under (T).
+
+(c) Let $V$ be a walk bound up to $M$ for the weights $-\mu$ and $\rho$ a route bound for $\mu$. If $p\,v +
+t\,\rho(\CG) > 0$ for an integer $v \le V(M, \CG)$, every feasible plan has makespan above $M$. If $p \ge 1$
+and a walk bound up to $M$, for any weights, has $V(M, \CG) = +\infty$, every feasible plan has makespan
+above $M$.
+
+\end{proposition}
+\lean{ZenoFront.Feasible.price\_bound, ZenoFront.Feasible.price\_bound\_ceil, ZenoFront.int\_ceil\_div\_le\_of\_le\_mul, ZenoFront.Network.IsWalkBound.mono, ZenoFront.Network.IsWalkBound.of\_dc\_le, ZenoFront.Network.IsRouteBound.of\_network, ZenoFront.Network.aTriHub2\_iff\_triLower\_le, ZenoFront.Network.triLower\_aTriHub2, ZenoFront.Feasible.price\_bound\_hub2, ZenoFront.Feasible.lt\_makespan\_of\_price, ZenoFront.Feasible.walkBound\_ne\_top, ZenoFront.Feasible.lt\_makespan\_of\_top, ZenoFront.Network.IsWalkBound, ZenoFront.Network.IsRouteBound, ZenoFront.Network.triLower}
+\begin{proof}
+(a) By induction, $V(\sigma, x) \le V(\tau, x)$ whenever $\tau \le \sigma \le M$. Along a route of flights from
+$x$ at time $\tau$ whose legs arrive by $M$, $V$ at its end time and location is at most $V(\tau, x)$ plus the
+weights of its legs, by induction on the legs: a leg from $a$ to $b$ that leaves at $\tau'$, no earlier than
+the time $\tau''$ at which the route reached $a$, arrives at $\tau' + \theta \le M$, and $V(\tau' + \theta, b)
+\le V(\tau', a) + w(a, b) \le V(\tau'', a) + w(a, b)$. The legs
+of plane $k$ form a route from $\CI$ at time 0 that ends in $\CG$ at its end time $E_k \le M$, so $v \le V(M,
+\CG) \le V(E_k, \CG) \le V(0, \CI) + \sum w \le \sum w$, the sum over its legs, which is $q$ times its landing
+cost minus the prices of its legs. Summing over the planes, $p\,v \le q\,C - \Pi$, where $\Pi$ is the sum of
+the prices of all legs of the plan. Likewise, along a route, $\rho$ at its end is at most $\rho$ at its start
+plus the prices of its legs. The legs carrying a passenger form, in some order, a route from $\CI$ to $\CG$,
+so their prices sum to at least $\rho(\CG) - \rho(\CI) \ge \rho(\CG)$; a leg carries at most one passenger and
+prices are natural numbers, so $\Pi \ge t\,\rho(\CG)$. Hence $p\,v + t\,\rho(\CG) \le q\,C$, and for $q \ge
+1$ the integer $C$ is at least the ceiling.
+
+(b) The first two conditions on a walk bound do not involve the flights. For a flight $a \to b$ of $N$ of
+duration $\theta$, let $\theta' \le \theta$ be its duration in $N'$; if $\tau + \theta \le M$, then $V(\tau +
+\theta, b) \le V(\tau + \theta', b) \le V(\tau, a) + w(a, b)$, by waiting and the condition in $N'$. A route
+bound involves only which ordered pairs of locations are flights: all but the pairs of hubs, in every
+network. (T) is the four inequalities $d_c(i, j) \ge d_j - d_i,\ d_i - d_j,\ \dbar_j - \dbar_i,\ \dbar_i -
+\dbar_j$ (Definition~\ref{note:Definition1.8}). The network with the least table has the hub durations of the
+instance, so it satisfies (T), and its central table is at most every table under (T).
+
+(c) The weights $-\mu$ are those of (a) with $q = 0$, so (a) gives $p\,v + t\,\rho(\CG) \le 0$ for every
+feasible plan of makespan at most $M$. For the last claim, the legs of the first plane give $V(M, \CG) \le
+\sum w < +\infty$, as in (a).
+
+\end{proof}

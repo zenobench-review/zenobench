@@ -1,0 +1,193 @@
+{
+  "id": "asymmetric-beyond-goal.S.d1.c10-0173",
+  "regime": "asymmetric-beyond-goal",
+  "index": 173,
+  "seed": 13737486264583787357,
+  "path": "instances/asymmetric-beyond-goal.S.d1.c10/asymmetric-beyond-goal.S.d1.c10-0173.dat",
+  "sha256": "2e4397b015401334564e41c9fb9d1a5b98802f1ce92b64af5e516a178b92f2c5",
+  "zeno_args": [
+    "-n",
+    "5",
+    "-t",
+    "6",
+    "-p",
+    "1",
+    "-d",
+    "instances/asymmetric-beyond-goal.S.d1.c10/asymmetric-beyond-goal.S.d1.c10-0173.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/asymmetric-beyond-goal.S.d1.c10/asymmetric-beyond-goal.S.d1.c10-0173.coords",
+    "sha256": "a656c8967addee15e82bdebebca13568ffbc11edbe383aea27a86626ffbbd38b",
+    "scale": 1,
+    "C_I": [
+      0,
+      0
+    ],
+    "C_G": [
+      20,
+      0
+    ],
+    "cities": [
+      [
+        34,
+        -6
+      ],
+      [
+        34,
+        6
+      ],
+      [
+        38,
+        -4
+      ],
+      [
+        35,
+        3
+      ],
+      [
+        35,
+        1
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.030199000000720844,
+  "cpu_seconds": 0.02546,
+  "peak_rss_mib": 1.765625,
+  "verdict": "exact",
+  "assumptions": "",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+  "stats": {
+    "lowest_level": 66,
+    "highest_level": 120,
+    "scale": 5,
+    "levels": 55,
+    "cities": 1,
+    "max_tree": 1,
+    "settled_bracket": 0,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 8,
+    "states": 0,
+    "relaxations": 570,
+    "seconds": {
+      "table": 0.0,
+      "bracket": 0.0,
+      "chains": 0.0,
+      "exact": 7.4083e-05,
+      "plans": 0.0
+    },
+    "gap_proofs": {},
+    "flights": {
+      "a1ns": false,
+      "hub_triangles": true,
+      "aligned": true,
+      "crossed_pairs": 0,
+      "route": "T+AL"
+    },
+    "bracket": {
+      "achieved": 1,
+      "fastest": "certified",
+      "gaps_certified": 0,
+      "gaps": 0
+    }
+  },
+  "report": [
+    "hub durations are aligned: C_I and C_G rank no two cities in opposite orders",
+    "central flights violate (A1-NS) but satisfy the hub triangles (T), and the durations are aligned: the bounds below hold by Theorem 5.12",
+    "non-symmetric instance: 1 achieved points; fastest makespan certified; 0 of 0 gaps certified; the front is exact",
+    "  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 550, where Phi = 50 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 550, so W certifies it too",
+    "levels 66..120 (x5, 55 levels), cities 1, max tree 1",
+    "settled: bracket 0, pairs 0, chains 0, monotone 0, exact 8",
+    "work: 0 states, 570 relaxations",
+    "seconds: table 0, bracket 0, chains 0, exact 7.4083e-05, plans 0",
+    "gap proofs:",
+    "flights: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+    "work bound: Phi 50, W 550, one-city Phi 50, one-city W 550, lemma R 330, bracket 550, lower 550, fastest achieved 550, certifies yes, needed no",
+    "price bound: searched yes, gaps tried 0, certified 0, beyond the size caps 0, fastest tried no, certified no, beyond the size caps no, out of time 0, iterations 0, evaluations 0, seconds 7.91e-07"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.026374082997790538,
+    "path": "certificates/asymmetric-beyond-goal.S.d1.c10-0173.cert",
+    "sha256": "e6c963410e48432cb133af1a991ea350dd9052ef944be78d1e8a774aca0195a0",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming T+AL"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 1 points are the Pareto front of all feasible plans (version 2, fastest roles, 0 roles, 0 lagrangian, 0 balanced and 0 search gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T) (T+AL: the durations are aligned); ZenoFront.Cert2.check_sound_aligned)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 5,
+      "t": 6,
+      "p": 1,
+      "s": 11,
+      "symmetric": false,
+      "central_table": true,
+      "kendall_tau_b": -0.3779644730092272,
+      "kendall": {
+        "pairs": 10,
+        "concordant": 0,
+        "discordant": 2,
+        "tied_cost": 3,
+        "tied_duration": 6,
+        "numerator": -2,
+        "denominator_squared": 28
+      },
+      "spearman_rho": -0.3952847075210474,
+      "crossed_pairs": 0,
+      "dominated_cities": 4,
+      "duplicate_cities": 1
+    },
+    "front": {
+      "cardinality": 1,
+      "ideal": {
+        "cost": 55,
+        "makespan": 550
+      },
+      "nadir": {
+        "cost": 55,
+        "makespan": 550
+      },
+      "range": {
+        "cost": 0,
+        "makespan": 0
+      },
+      "supported": {
+        "extreme": 1,
+        "non_extreme": 0,
+        "supported": 1,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          55,
+          550
+        ]
+      ],
+      "classes": [
+        "extreme"
+      ],
+      "shape_class": "single",
+      "gapped": false
+    },
+    "shape": null
+  }
+}

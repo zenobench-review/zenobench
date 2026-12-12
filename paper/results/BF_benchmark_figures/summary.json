@@ -1,0 +1,340 @@
+{
+  "command": "python paper/scripts/gen_benchmark_figures.py",
+  "description": "Five benchmark figures regenerated from the frozen audited evaluation records.",
+  "experiment": "BF_benchmark_figures",
+  "metrics": {
+    "bins": 5,
+    "classes": {
+      "large": {
+        "supported_percent": 35,
+        "supported_reached": 307,
+        "supported_share": 0.3473,
+        "supported_total": 884,
+        "transfer_percent": 1,
+        "transfer_reached": 2,
+        "transfer_share": 0.0088,
+        "transfer_total": 227,
+        "unsupported_percent": 4,
+        "unsupported_reached": 15,
+        "unsupported_share": 0.0383,
+        "unsupported_total": 392
+      },
+      "medium": {
+        "supported_percent": 61,
+        "supported_reached": 283,
+        "supported_share": 0.6139,
+        "supported_total": 461,
+        "transfer_percent": 8,
+        "transfer_reached": 19,
+        "transfer_share": 0.0757,
+        "transfer_total": 251,
+        "unsupported_percent": 31,
+        "unsupported_reached": 91,
+        "unsupported_share": 0.3106,
+        "unsupported_total": 293
+      },
+      "small": {
+        "supported_percent": 96,
+        "supported_reached": 269,
+        "supported_share": 0.9642,
+        "supported_total": 279,
+        "transfer_percent": 60,
+        "transfer_reached": 48,
+        "transfer_share": 0.6,
+        "transfer_total": 80,
+        "unsupported_percent": 72,
+        "unsupported_reached": 107,
+        "unsupported_share": 0.7181,
+        "unsupported_total": 149
+      }
+    },
+    "complement": {
+      "dae": {
+        "unique_instances": 18,
+        "unique_points": 159
+      },
+      "kairos": {
+        "unique_instances": 14,
+        "unique_points": 38
+      },
+      "lpg": {
+        "unique_instances": 63,
+        "unique_points": 133
+      },
+      "optic": {
+        "unique_instances": 3,
+        "unique_points": 8
+      },
+      "panino": {
+        "unique_instances": 37,
+        "unique_points": 82
+      }
+    },
+    "coordination": {
+      "cheapest_point_needs_transfer": 51,
+      "instances": 72,
+      "large": {
+        "instances": 19,
+        "median_reduction_percent": 10,
+        "median_reduction_share": 0.1
+      },
+      "max_reduction_share": 0.3806,
+      "medium": {
+        "instances": 33,
+        "median_reduction_percent": 14,
+        "median_reduction_share": 0.1429
+      },
+      "min_cost_without_transfers": 72,
+      "small": {
+        "instances": 20,
+        "median_reduction_percent": 27,
+        "median_reduction_share": 0.2716
+      }
+    },
+    "instances": 222,
+    "positions": {
+      "fronts": 106,
+      "large": {
+        "cheap_share": 0.3612,
+        "fast_share": 0.4267,
+        "fronts": 39,
+        "mean_shares": [
+          0.3612,
+          0.2001,
+          0.1723,
+          0.1791,
+          0.4267
+        ],
+        "middle_share": 0.1723
+      },
+      "medium": {
+        "cheap_share": 0.523,
+        "fast_share": 0.5313,
+        "fronts": 37,
+        "mean_shares": [
+          0.523,
+          0.468,
+          0.5172,
+          0.5041,
+          0.5313
+        ],
+        "middle_share": 0.5172
+      },
+      "planners": {
+        "dae": {
+          "large": [
+            0.1122,
+            0.1442,
+            0.1361,
+            0.1506,
+            0.1378
+          ],
+          "medium": [
+            0.2301,
+            0.2671,
+            0.265,
+            0.2878,
+            0.2754
+          ],
+          "small": [
+            0.4368,
+            0.3795,
+            0.4,
+            0.3564,
+            0.4376
+          ]
+        },
+        "kairos": {
+          "large": [
+            0.087,
+            0.041,
+            0.0513,
+            0.0579,
+            0.2197
+          ],
+          "medium": [
+            0.2079,
+            0.1369,
+            0.2014,
+            0.1775,
+            0.2642
+          ],
+          "small": [
+            0.7848,
+            0.6577,
+            0.6556,
+            0.6466,
+            0.6521
+          ]
+        },
+        "lpg": {
+          "large": [
+            0.2315,
+            0.1148,
+            0.0853,
+            0.0577,
+            0.3412
+          ],
+          "medium": [
+            0.2947,
+            0.2189,
+            0.1964,
+            0.2743,
+            0.4139
+          ],
+          "small": [
+            0.8509,
+            0.7077,
+            0.7056,
+            0.7709,
+            0.7827
+          ]
+        },
+        "optic": {
+          "large": [
+            0.0721,
+            0.0513,
+            0.0064,
+            0.0,
+            0.0534
+          ],
+          "medium": [
+            0.1036,
+            0.0757,
+            0.027,
+            0.027,
+            0.0817
+          ],
+          "small": [
+            0.4154,
+            0.4103,
+            0.3611,
+            0.3103,
+            0.2859
+          ]
+        },
+        "panino": {
+          "large": [
+            0.0645,
+            0.0064,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "medium": [
+            0.3505,
+            0.2896,
+            0.2342,
+            0.1216,
+            0.1081
+          ],
+          "small": [
+            0.9237,
+            0.5718,
+            0.4778,
+            0.4744,
+            0.3692
+          ]
+        }
+      },
+      "small": {
+        "cheap_share": 0.9808,
+        "fast_share": 0.8763,
+        "fronts": 30,
+        "mean_shares": [
+          0.9808,
+          0.8731,
+          0.8639,
+          0.9282,
+          0.8763
+        ],
+        "middle_share": 0.8639
+      }
+    },
+    "seed": 1,
+    "union": {
+      "all": {
+        "complete": 115,
+        "exact": 2458,
+        "instances": 222,
+        "nonoptimal": 734,
+        "nonoptimal_share": 0.3859,
+        "pooled": 1902,
+        "reached": 1168,
+        "reached_share": 0.4752
+      },
+      "large": {
+        "complete": 14,
+        "exact": 1276,
+        "instances": 72,
+        "nonoptimal": 479,
+        "nonoptimal_share": 0.5583,
+        "pooled": 858,
+        "reached": 379,
+        "reached_share": 0.297
+      },
+      "medium": {
+        "complete": 35,
+        "exact": 754,
+        "instances": 75,
+        "nonoptimal": 243,
+        "nonoptimal_share": 0.3773,
+        "pooled": 644,
+        "reached": 401,
+        "reached_share": 0.5318
+      },
+      "small": {
+        "complete": 66,
+        "exact": 428,
+        "instances": 75,
+        "nonoptimal": 12,
+        "nonoptimal_share": 0.03,
+        "pooled": 400,
+        "reached": 388,
+        "reached_share": 0.9065
+      }
+    },
+    "union_seed1": {
+      "all": {
+        "complete": 110,
+        "exact": 2458,
+        "instances": 222,
+        "nonoptimal": 650,
+        "nonoptimal_share": 0.3775,
+        "pooled": 1722,
+        "reached": 1072,
+        "reached_share": 0.4361
+      },
+      "large": {
+        "complete": 14,
+        "exact": 1276,
+        "instances": 72,
+        "nonoptimal": 400,
+        "nonoptimal_share": 0.554,
+        "pooled": 722,
+        "reached": 322,
+        "reached_share": 0.2524
+      },
+      "medium": {
+        "complete": 32,
+        "exact": 754,
+        "instances": 75,
+        "nonoptimal": 228,
+        "nonoptimal_share": 0.3787,
+        "pooled": 602,
+        "reached": 374,
+        "reached_share": 0.496
+      },
+      "small": {
+        "complete": 64,
+        "exact": 428,
+        "instances": 75,
+        "nonoptimal": 22,
+        "nonoptimal_share": 0.0553,
+        "pooled": 398,
+        "reached": 376,
+        "reached_share": 0.8785
+      }
+    }
+  }
+}

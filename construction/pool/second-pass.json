@@ -1,0 +1,21 @@
+{
+ "comment": "The solver of suite v1.0's second pass (relabel.py): solver@suite-checkers, which adds the gap kind split (Proposition 8.14, Theorem 8.15). `splits`: the case-split trees zeno verifies for an instance, found by a search outside it (experiments/E22_split of that commit); relabel.py passes --splits FILE to zeno for that instance only. The certificate holds the trees: the checkers need it alone.",
+ "solver": {
+  "repository": "solver",
+  "commit": "solver@suite-checkers",
+  "zeno_sha256": "a4a75300cd0047e97bfa6a62ddf33b1525d84d01225f38ec5c6f53053aad9177",
+  "zeno_check_sha256": "cb18dcf757d3099852e6f396f5e94b48ca58a03b5c236834451179cbc095043f",
+  "zeno_front_sha256": "97ef1d04e2b76836735fe5088fca1eb71efa892d99eb0e371940ab7deb2eb640",
+  "zeno_build": "cmake --preset release; cmake --build build/release --target zeno",
+  "lean_build": "lake build zeno-check zeno-front (Mathlib v4.36.0, the toolchain of solver@suite-build)",
+  "pool_py_sha256": "0f86ae652db7db8ad4c7272bdcdee32f9563550b47ad275250d53423469117bc",
+  "describe_front_py_sha256": "1bc7e275b224655d04861fbfc1f49b1f833ca882efe5df011c3cea0758bcdf42"
+ },
+ "splits": {
+  "asymmetric-between-hubs.M.d2.c1k-0000": {
+   "path": "pool/splits/asymmetric-between-hubs.M.d2.c1k-0000.splits",
+   "sha256": "8f40de988e180700532d0e5688acd594bf7d9d91efdaac3771a2676935ea290f",
+   "source": "solver@suite-checkers experiments/E22_split/fixed/asymmetric-between-hubs.M.d2.c1k-0000.splits"
+  }
+ }
+}

@@ -1,0 +1,5 @@
+descarwin
+paradiseo
+src-paradiseo
+*.tar.gz
+!src/*.tar.gz

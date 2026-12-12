@@ -1,0 +1,184 @@
+{
+  "id": "symmetric-line.S.d3.c1k-0204",
+  "regime": "symmetric-line",
+  "index": 204,
+  "seed": 8211860339247934701,
+  "path": "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0204.dat",
+  "sha256": "53aaff4ab51e2334419f623c19f38e2f342892946724aa50e62ecc993708d240",
+  "zeno_args": [
+    "-n",
+    "8",
+    "-t",
+    "2",
+    "-p",
+    "1",
+    "-d",
+    "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0204.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0204.coords",
+    "sha256": "1b6d5ed09d128ad22c252d2d9f4098662f1d24da74a095d42a788cd3161e09e4",
+    "scale": 1,
+    "C_I": [
+      -1000,
+      0
+    ],
+    "C_G": [
+      1000,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        2209
+      ],
+      [
+        0,
+        -328
+      ],
+      [
+        0,
+        2592
+      ],
+      [
+        0,
+        -3824
+      ],
+      [
+        0,
+        1192
+      ],
+      [
+        0,
+        2902
+      ],
+      [
+        0,
+        2026
+      ],
+      [
+        0,
+        3731
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.026696542001445778,
+  "cpu_seconds": 0.023173,
+  "peak_rss_mib": 1.625,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 3,
+    "highest_level": 3,
+    "scale": 1052,
+    "levels": 1,
+    "cities": 1,
+    "max_tree": 1,
+    "settled_bracket": 1,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 0,
+    "relaxations": 14,
+    "seconds": {
+      "table": 5.209e-06,
+      "bracket": 1.2376e-05,
+      "chains": 0.0,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 3..3 (x1052, 1 levels), cities 1, max tree 1",
+    "settled: bracket 1, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 0 states, 14 relaxations",
+    "seconds: table 5.209e-06, bracket 1.2376e-05, chains 0, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.026447124997503124,
+    "path": "certificates/symmetric-line.S.d3.c1k-0204.cert",
+    "sha256": "df23420643787befb7347e09fd53e000f86b3f0ef3551272ecd369db93fd6e3e",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 1 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 8,
+      "t": 2,
+      "p": 1,
+      "s": 3,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": 1.0,
+      "kendall": {
+        "pairs": 28,
+        "concordant": 28,
+        "discordant": 0,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": 28,
+        "denominator_squared": 784
+      },
+      "spearman_rho": 1.0,
+      "crossed_pairs": 0,
+      "dominated_cities": 7,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 1,
+      "ideal": {
+        "cost": 51,
+        "makespan": 6312
+      },
+      "nadir": {
+        "cost": 51,
+        "makespan": 6312
+      },
+      "range": {
+        "cost": 0,
+        "makespan": 0
+      },
+      "supported": {
+        "extreme": 1,
+        "non_extreme": 0,
+        "supported": 1,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          51,
+          6312
+        ]
+      ],
+      "classes": [
+        "extreme"
+      ],
+      "shape_class": "single",
+      "gapped": false
+    },
+    "shape": null
+  }
+}

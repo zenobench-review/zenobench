@@ -1,0 +1,24 @@
+0 696
+14 556
+28 416
+
+# cost 0, makespan 696
+plane 1: CI->c1[0,174]p1 c1->CG[174,348]p1
+plane 2: CI->c1[0,174]p2 c1->CG[174,348]p2
+plane 3: CI->c1[0,174]p3 c1->CG[174,348]p3
+plane 4: CI->c1[0,174]p4 c1->CI[174,348] CI->c1[348,522]p5 c1->CG[522,696]p5
+plane 5: CI->c1[0,174]p6 c1->CG[174,348]p6 CG->c1[348,522] c1->CG[522,696]p4
+
+# cost 14, makespan 556
+plane 1: CI->c1[0,174]p1 c1->CG[174,348]p1
+plane 2: CI->c1[0,174]p2 c1->CG[174,348]p2
+plane 3: CI->c1[0,174]p3 c1->CG[174,348]p3
+plane 4: CI->c7[0,104]p4 c7->CI[104,208] CI->c1[208,382]p5 c1->CG[382,556]p5
+plane 5: CI->c1[0,174]p6 c1->CG[174,348]p6 CG->c7[348,452] c7->CG[452,556]p4
+
+# cost 28, makespan 416
+plane 1: CI->c1[0,174]p1 c1->CG[174,348]p1
+plane 2: CI->c1[0,174]p2 c1->CG[174,348]p2
+plane 3: CI->c1[0,174]p3 c1->CG[174,348]p3
+plane 4: CI->c7[0,104]p4 c7->CI[104,208] CI->c7[208,312]p5 c7->CG[312,416]p5
+plane 5: CI->c7[0,104]p6 c7->CG[104,208]p6 CG->c7[208,312] c7->CG[312,416]p4

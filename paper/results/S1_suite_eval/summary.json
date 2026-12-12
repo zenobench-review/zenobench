@@ -1,0 +1,1859 @@
+{
+  "experiment": "S1_suite_eval",
+  "description": "Five planners on ZenoBench v1.0, scored against its certified fronts, each with seed 1 and the same budget (20 x 60 s per instance); the greedy scheduler as a reference row; LPG-td's and MO-DaE_YAHSP's three seeds pooled, and their spread across seeds. LPG-td and OPTIC calibrated the size bands (on a disjoint development pool); Kairos, MO-DaE_YAHSP and Panino are the independent test.",
+  "command": "python3 planners/paper_numbers.py --out paper/results/S1_suite_eval",
+  "inputs": "suite/calibration/results-v1, made by (in suite/calibration; runs/ holds the pods' outputs, not part of this copy): python3 eval_bundle.py ../v1 runs/eval/bundle-222 --domain runs/eval/bundle/domain.pddl --shards 1 ; python3 collect.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --score SCORE_FRONT_PY --results results-v1/retimed --retimed ; python3 collect.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --score SCORE_FRONT_PY --results results-v1/seeds/sS --retimed --planners lpg,dae --seed S   # S = 1, 2, 3 ; python3 greedy_eval.py ../v1 runs/eval/bundle-222 --greedy runs/bin/greedy --score SCORE_FRONT_PY --results results-v1/greedy ; python3 handover_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results-v1/handover ; python3 planner_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results-v1/points ; uv run --no-project --python 3.13 --with-requirements requirements-figures.txt python front_figures.py",
+  "metrics": {
+    "instances": {
+      "certified": {
+        "small": 75,
+        "medium": 75,
+        "large": 72,
+        "all": 222
+      },
+      "open": 0,
+      "total": 222
+    },
+    "main_seed": 1,
+    "planners": {
+      "lpg": {
+        "role": "calibrator",
+        "solved": {
+          "small": 48,
+          "medium": 13,
+          "large": 7,
+          "all": 68
+        },
+        "hv": {
+          "small": 0.97,
+          "medium": 0.77,
+          "large": 0.66,
+          "all": 0.80
+        },
+        "points_share": {
+          "small": 0.8508,
+          "medium": 0.4020,
+          "large": 0.3143,
+          "all": 0.5252
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 0,
+          "large": 0,
+          "all": 0
+        }
+      },
+      "optic": {
+        "role": "calibrator",
+        "solved": {
+          "small": 13,
+          "medium": 3,
+          "large": 2,
+          "all": 18
+        },
+        "hv": {
+          "small": 0.38,
+          "medium": 0.18,
+          "large": 0.18,
+          "all": 0.24
+        },
+        "points_share": {
+          "small": 0.3151,
+          "medium": 0.0719,
+          "large": 0.0481,
+          "all": 0.1464
+        },
+        "with_valid_plan": {
+          "small": 74,
+          "medium": 47,
+          "large": 36,
+          "all": 157
+        },
+        "without_point": {
+          "small": 1,
+          "medium": 28,
+          "large": 36,
+          "all": 65
+        }
+      },
+      "kairos": {
+        "role": "test",
+        "solved": {
+          "small": 45,
+          "medium": 8,
+          "large": 5,
+          "all": 58
+        },
+        "hv": {
+          "small": 0.91,
+          "medium": 0.40,
+          "large": 0.36,
+          "all": 0.56
+        },
+        "points_share": {
+          "small": 0.7506,
+          "medium": 0.2641,
+          "large": 0.2187,
+          "all": 0.4137
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 0,
+          "large": 0,
+          "all": 0
+        }
+      },
+      "dae": {
+        "role": "test",
+        "solved": {
+          "small": 14,
+          "medium": 9,
+          "large": 5,
+          "all": 28
+        },
+        "hv": {
+          "small": 0.62,
+          "medium": 0.37,
+          "large": 0.26,
+          "all": 0.42
+        },
+        "points_share": {
+          "small": 0.2767,
+          "medium": 0.1775,
+          "large": 0.1016,
+          "all": 0.1864
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 0,
+          "large": 0,
+          "all": 0
+        }
+      },
+      "panino": {
+        "role": "test",
+        "solved": {
+          "small": 44,
+          "medium": 21,
+          "large": 1,
+          "all": 66
+        },
+        "hv": {
+          "small": 0.90,
+          "medium": 0.53,
+          "large": 0.13,
+          "all": 0.53
+        },
+        "points_share": {
+          "small": 0.7721,
+          "medium": 0.3587,
+          "large": 0.0264,
+          "all": 0.3906
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 67,
+          "large": 26,
+          "all": 168
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 8,
+          "large": 46,
+          "all": 54
+        }
+      }
+    },
+    "solved_by_any": {
+      "small": 62,
+      "medium": 31,
+      "large": 11,
+      "all": 104
+    },
+    "solved_by_any_test_planner": {
+      "small": 57,
+      "medium": 30,
+      "large": 9,
+      "all": 96
+    },
+    "solved_by_none": {
+      "small": 13,
+      "medium": 44,
+      "large": 61,
+      "all": 118
+    },
+    "complementarity": {
+      "lpg": {
+        "solved_by_others_not_lpg": {
+          "small": 14,
+          "medium": 18,
+          "large": 4,
+          "all": 36
+        },
+        "solved_by_lpg_only": {
+          "small": 5,
+          "medium": 1,
+          "large": 2,
+          "all": 8
+        },
+        "not_lpg_by": {
+          "optic": {
+            "all": 0
+          },
+          "kairos": {
+            "all": 11
+          },
+          "dae": {
+            "all": 8
+          },
+          "panino": {
+            "all": 28
+          }
+        },
+        "beaten_on": {
+          "points_share": {
+            "all": 63
+          },
+          "hv": {
+            "all": 69
+          }
+        }
+      }
+    },
+    "pooled_seeds": {
+      "lpg": {
+        "solved": {
+          "small": 55,
+          "medium": 14,
+          "large": 9,
+          "all": 78
+        },
+        "hv": {
+          "small": 0.99,
+          "medium": 0.81,
+          "large": 0.68,
+          "all": 0.83
+        },
+        "points_share": {
+          "small": 0.8909,
+          "medium": 0.4419,
+          "large": 0.3456,
+          "all": 0.5624
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 0,
+          "large": 0,
+          "all": 0
+        }
+      },
+      "dae": {
+        "solved": {
+          "small": 14,
+          "medium": 11,
+          "large": 5,
+          "all": 30
+        },
+        "hv": {
+          "small": 0.65,
+          "medium": 0.43,
+          "large": 0.30,
+          "all": 0.46
+        },
+        "points_share": {
+          "small": 0.3099,
+          "medium": 0.2133,
+          "large": 0.1111,
+          "all": 0.2128
+        },
+        "with_valid_plan": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        },
+        "without_point": {
+          "small": 0,
+          "medium": 0,
+          "large": 0,
+          "all": 0
+        }
+      },
+      "solved_by_any": {
+        "small": 65,
+        "medium": 33,
+        "large": 11,
+        "all": 109
+      },
+      "solved_by_any_test_planner": {
+        "small": 57,
+        "medium": 31,
+        "large": 9,
+        "all": 97
+      },
+      "solved_by_none": {
+        "small": 10,
+        "medium": 42,
+        "large": 61,
+        "all": 113
+      }
+    },
+    "seeds": {
+      "lpg": {
+        "s1": {
+          "solved": {
+            "small": 48,
+            "medium": 13,
+            "large": 7,
+            "all": 68
+          },
+          "hv": {
+            "small": 0.97,
+            "medium": 0.77,
+            "large": 0.66,
+            "all": 0.80
+          },
+          "points_share": {
+            "small": 0.8508,
+            "medium": 0.4020,
+            "large": 0.3143,
+            "all": 0.5252
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "s2": {
+          "solved": {
+            "small": 49,
+            "medium": 11,
+            "large": 7,
+            "all": 67
+          },
+          "hv": {
+            "small": 0.98,
+            "medium": 0.76,
+            "large": 0.63,
+            "all": 0.79
+          },
+          "points_share": {
+            "small": 0.8568,
+            "medium": 0.3803,
+            "large": 0.3189,
+            "all": 0.5214
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "s3": {
+          "solved": {
+            "small": 49,
+            "medium": 13,
+            "large": 7,
+            "all": 69
+          },
+          "hv": {
+            "small": 0.97,
+            "medium": 0.76,
+            "large": 0.63,
+            "all": 0.79
+          },
+          "points_share": {
+            "small": 0.8482,
+            "medium": 0.3953,
+            "large": 0.3163,
+            "all": 0.5227
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "solved_min": {
+          "small": 48,
+          "medium": 11,
+          "large": 7,
+          "all": 67
+        },
+        "solved_max": {
+          "small": 49,
+          "medium": 13,
+          "large": 7,
+          "all": 69
+        },
+        "hv_min": {
+          "small": 0.97,
+          "medium": 0.76,
+          "large": 0.63,
+          "all": 0.79
+        },
+        "hv_max": {
+          "small": 0.98,
+          "medium": 0.77,
+          "large": 0.66,
+          "all": 0.80
+        },
+        "mean": {
+          "solved": {
+            "small": 48.7,
+            "medium": 12.3,
+            "large": 7.0,
+            "all": 68.0
+          },
+          "without_point": {
+            "small": 0.0,
+            "medium": 0.0,
+            "large": 0.0,
+            "all": 0.0
+          },
+          "points_share": {
+            "small": 0.8519,
+            "medium": 0.3925,
+            "large": 0.3165,
+            "all": 0.5231
+          },
+          "hv": {
+            "small": 0.97,
+            "medium": 0.76,
+            "large": 0.64,
+            "all": 0.79
+          }
+        }
+      },
+      "dae": {
+        "s1": {
+          "solved": {
+            "small": 14,
+            "medium": 9,
+            "large": 5,
+            "all": 28
+          },
+          "hv": {
+            "small": 0.62,
+            "medium": 0.37,
+            "large": 0.26,
+            "all": 0.42
+          },
+          "points_share": {
+            "small": 0.2767,
+            "medium": 0.1775,
+            "large": 0.1016,
+            "all": 0.1864
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "s2": {
+          "solved": {
+            "small": 13,
+            "medium": 10,
+            "large": 4,
+            "all": 27
+          },
+          "hv": {
+            "small": 0.61,
+            "medium": 0.38,
+            "large": 0.26,
+            "all": 0.42
+          },
+          "points_share": {
+            "small": 0.2749,
+            "medium": 0.1783,
+            "large": 0.0957,
+            "all": 0.1841
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "s3": {
+          "solved": {
+            "small": 13,
+            "medium": 10,
+            "large": 5,
+            "all": 28
+          },
+          "hv": {
+            "small": 0.60,
+            "medium": 0.40,
+            "large": 0.25,
+            "all": 0.42
+          },
+          "points_share": {
+            "small": 0.2736,
+            "medium": 0.1968,
+            "large": 0.0939,
+            "all": 0.1893
+          },
+          "with_valid_plan": {
+            "small": 75,
+            "medium": 75,
+            "large": 72,
+            "all": 222
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "solved_min": {
+          "small": 13,
+          "medium": 9,
+          "large": 4,
+          "all": 27
+        },
+        "solved_max": {
+          "small": 14,
+          "medium": 10,
+          "large": 5,
+          "all": 28
+        },
+        "hv_min": {
+          "small": 0.60,
+          "medium": 0.37,
+          "large": 0.25,
+          "all": 0.42
+        },
+        "hv_max": {
+          "small": 0.62,
+          "medium": 0.40,
+          "large": 0.26,
+          "all": 0.42
+        },
+        "mean": {
+          "solved": {
+            "small": 13.3,
+            "medium": 9.7,
+            "large": 4.7,
+            "all": 27.7
+          },
+          "without_point": {
+            "small": 0.0,
+            "medium": 0.0,
+            "large": 0.0,
+            "all": 0.0
+          },
+          "points_share": {
+            "small": 0.2751,
+            "medium": 0.1842,
+            "large": 0.0971,
+            "all": 0.1866
+          },
+          "hv": {
+            "small": 0.61,
+            "medium": 0.38,
+            "large": 0.26,
+            "all": 0.42
+          }
+        }
+      }
+    },
+    "greedy": {
+      "instances": {
+        "small": 30,
+        "medium": 23,
+        "large": 18,
+        "all": 71
+      },
+      "solved": {
+        "small": 30,
+        "medium": 21,
+        "large": 17,
+        "all": 68
+      },
+      "hv": {
+        "small": 1.00,
+        "medium": 1.00,
+        "large": 1.00,
+        "all": 1.00
+      },
+      "points_share": {
+        "small": 1.0000,
+        "medium": 0.9862,
+        "large": 0.9889,
+        "all": 0.9927
+      },
+      "with_valid_plan": {
+        "small": 30,
+        "medium": 23,
+        "large": 18,
+        "all": 71
+      },
+      "without_point": {
+        "small": 0,
+        "medium": 0,
+        "large": 0,
+        "all": 0
+      },
+      "planners_on_same_instances": {
+        "lpg": {
+          "solved": {
+            "small": 17,
+            "medium": 4,
+            "large": 2,
+            "all": 23
+          },
+          "hv": {
+            "small": 0.98,
+            "medium": 0.87,
+            "large": 0.85,
+            "all": 0.91
+          },
+          "points_share": {
+            "small": 0.8143,
+            "medium": 0.4882,
+            "large": 0.4738,
+            "all": 0.6224
+          },
+          "with_valid_plan": {
+            "small": 30,
+            "medium": 23,
+            "large": 18,
+            "all": 71
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "optic": {
+          "solved": {
+            "small": 4,
+            "medium": 0,
+            "large": 0,
+            "all": 4
+          },
+          "hv": {
+            "small": 0.30,
+            "medium": 0.06,
+            "large": 0.15,
+            "all": 0.18
+          },
+          "points_share": {
+            "small": 0.2364,
+            "medium": 0.0058,
+            "large": 0.0273,
+            "all": 0.1087
+          },
+          "with_valid_plan": {
+            "small": 30,
+            "medium": 9,
+            "large": 6,
+            "all": 45
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 14,
+            "large": 12,
+            "all": 26
+          }
+        },
+        "kairos": {
+          "solved": {
+            "small": 18,
+            "medium": 1,
+            "large": 1,
+            "all": 20
+          },
+          "hv": {
+            "small": 0.89,
+            "medium": 0.42,
+            "large": 0.50,
+            "all": 0.64
+          },
+          "points_share": {
+            "small": 0.7608,
+            "medium": 0.2303,
+            "large": 0.3162,
+            "all": 0.4762
+          },
+          "with_valid_plan": {
+            "small": 30,
+            "medium": 23,
+            "large": 18,
+            "all": 71
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "dae": {
+          "solved": {
+            "small": 6,
+            "medium": 0,
+            "large": 2,
+            "all": 8
+          },
+          "hv": {
+            "small": 0.61,
+            "medium": 0.25,
+            "large": 0.25,
+            "all": 0.40
+          },
+          "points_share": {
+            "small": 0.2766,
+            "medium": 0.1023,
+            "large": 0.1496,
+            "all": 0.1879
+          },
+          "with_valid_plan": {
+            "small": 30,
+            "medium": 23,
+            "large": 18,
+            "all": 71
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 0,
+            "large": 0,
+            "all": 0
+          }
+        },
+        "panino": {
+          "solved": {
+            "small": 21,
+            "medium": 9,
+            "large": 0,
+            "all": 30
+          },
+          "hv": {
+            "small": 0.93,
+            "medium": 0.64,
+            "large": 0.14,
+            "all": 0.64
+          },
+          "points_share": {
+            "small": 0.8227,
+            "medium": 0.5157,
+            "large": 0.0089,
+            "all": 0.5169
+          },
+          "with_valid_plan": {
+            "small": 30,
+            "medium": 19,
+            "large": 5,
+            "all": 54
+          },
+          "without_point": {
+            "small": 0,
+            "medium": 4,
+            "large": 13,
+            "all": 17
+          }
+        }
+      }
+    },
+    "runs": {
+      "lpg": 12825,
+      "optic": 2548,
+      "kairos": 3639,
+      "dae": 666,
+      "panino": 3324,
+      "all": 23002
+    },
+    "valid_plans": {
+      "lpg": 78127,
+      "optic": 6180,
+      "kairos": 3280,
+      "dae": 8431,
+      "panino": 2182
+    },
+    "dae_runs": {
+      "completed": 334,
+      "out_of_memory": 332,
+      "killed": 0,
+      "segfault": 0,
+      "other": 0,
+      "runs": 666,
+      "instances_without_completed_run": 107,
+      "instances_without_completed_main_seed_run": 110
+    },
+    "families": {
+      "asymmetric-between-hubs": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 12,
+          "all": 42
+        },
+        "solved_by_any": {
+          "small": 12,
+          "medium": 3,
+          "large": 1,
+          "all": 16
+        },
+        "solved_by_any_test_planner": {
+          "small": 11,
+          "medium": 3,
+          "large": 1,
+          "all": 15
+        },
+        "solved_by_none": {
+          "small": 3,
+          "medium": 12,
+          "large": 11,
+          "all": 26
+        }
+      },
+      "asymmetric-beyond-goal": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 12,
+          "medium": 9,
+          "large": 4,
+          "all": 25
+        },
+        "solved_by_any_test_planner": {
+          "small": 10,
+          "medium": 9,
+          "large": 3,
+          "all": 22
+        },
+        "solved_by_none": {
+          "small": 3,
+          "medium": 6,
+          "large": 11,
+          "all": 20
+        }
+      },
+      "asymmetric-off-centre-line": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 13,
+          "medium": 7,
+          "large": 2,
+          "all": 22
+        },
+        "solved_by_any_test_planner": {
+          "small": 12,
+          "medium": 7,
+          "large": 2,
+          "all": 21
+        },
+        "solved_by_none": {
+          "small": 2,
+          "medium": 8,
+          "large": 13,
+          "all": 23
+        }
+      },
+      "symmetric-clusters": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 12,
+          "medium": 5,
+          "large": 2,
+          "all": 19
+        },
+        "solved_by_any_test_planner": {
+          "small": 11,
+          "medium": 5,
+          "large": 2,
+          "all": 18
+        },
+        "solved_by_none": {
+          "small": 3,
+          "medium": 10,
+          "large": 13,
+          "all": 26
+        }
+      },
+      "symmetric-line": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 13,
+          "medium": 7,
+          "large": 2,
+          "all": 22
+        },
+        "solved_by_any_test_planner": {
+          "small": 13,
+          "medium": 6,
+          "large": 1,
+          "all": 20
+        },
+        "solved_by_none": {
+          "small": 2,
+          "medium": 8,
+          "large": 13,
+          "all": 23
+        }
+      }
+    },
+    "shapes": {
+      "concave": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 12,
+          "all": 42
+        },
+        "solved_by_any": {
+          "small": 14,
+          "medium": 8,
+          "large": 0,
+          "all": 22
+        },
+        "solved_by_any_test_planner": {
+          "small": 14,
+          "medium": 8,
+          "large": 0,
+          "all": 22
+        },
+        "solved_by_none": {
+          "small": 1,
+          "medium": 7,
+          "large": 12,
+          "all": 20
+        }
+      },
+      "convex": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 14,
+          "medium": 5,
+          "large": 0,
+          "all": 19
+        },
+        "solved_by_any_test_planner": {
+          "small": 12,
+          "medium": 5,
+          "large": 0,
+          "all": 17
+        },
+        "solved_by_none": {
+          "small": 1,
+          "medium": 10,
+          "large": 15,
+          "all": 26
+        }
+      },
+      "degenerate": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 14,
+          "medium": 12,
+          "large": 8,
+          "all": 34
+        },
+        "solved_by_any_test_planner": {
+          "small": 14,
+          "medium": 11,
+          "large": 6,
+          "all": 31
+        },
+        "solved_by_none": {
+          "small": 1,
+          "medium": 3,
+          "large": 7,
+          "all": 11
+        }
+      },
+      "linear": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 14,
+          "medium": 4,
+          "large": 3,
+          "all": 21
+        },
+        "solved_by_any_test_planner": {
+          "small": 13,
+          "medium": 4,
+          "large": 3,
+          "all": 20
+        },
+        "solved_by_none": {
+          "small": 1,
+          "medium": 11,
+          "large": 12,
+          "all": 24
+        }
+      },
+      "mixed": {
+        "instances": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "solved_by_any": {
+          "small": 6,
+          "medium": 2,
+          "large": 0,
+          "all": 8
+        },
+        "solved_by_any_test_planner": {
+          "small": 4,
+          "medium": 2,
+          "large": 0,
+          "all": 6
+        },
+        "solved_by_none": {
+          "small": 9,
+          "medium": 13,
+          "large": 15,
+          "all": 37
+        }
+      }
+    },
+    "needs_handover": {
+      "no": {
+        "instances": {
+          "small": 55,
+          "medium": 42,
+          "large": 53,
+          "all": 150
+        },
+        "solved_by_any": {
+          "small": 52,
+          "medium": 29,
+          "large": 11,
+          "all": 92
+        },
+        "solved_by_any_test_planner": {
+          "small": 48,
+          "medium": 29,
+          "large": 9,
+          "all": 86
+        },
+        "solved_by_none": {
+          "small": 3,
+          "medium": 13,
+          "large": 42,
+          "all": 58
+        }
+      },
+      "yes": {
+        "instances": {
+          "small": 20,
+          "medium": 33,
+          "large": 19,
+          "all": 72
+        },
+        "solved_by_any": {
+          "small": 10,
+          "medium": 2,
+          "large": 0,
+          "all": 12
+        },
+        "solved_by_any_test_planner": {
+          "small": 9,
+          "medium": 1,
+          "large": 0,
+          "all": 10
+        },
+        "solved_by_none": {
+          "small": 10,
+          "medium": 31,
+          "large": 19,
+          "all": 60
+        },
+        "points": {
+          "handover": {
+            "reached": {
+              "small": 58,
+              "medium": 26,
+              "large": 2,
+              "all": 86
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227,
+              "all": 558
+            }
+          },
+          "other": {
+            "reached": {
+              "small": 29,
+              "medium": 38,
+              "large": 5,
+              "all": 72
+            },
+            "total": {
+              "small": 29,
+              "medium": 83,
+              "large": 69,
+              "all": 181
+            }
+          }
+        },
+        "paired": {
+          "instances": {
+            "small": 8,
+            "medium": 14,
+            "large": 5,
+            "all": 27
+          },
+          "points": {
+            "handover": {
+              "reached": {
+                "small": 21,
+                "medium": 11,
+                "large": 0,
+                "all": 32
+              },
+              "total": {
+                "small": 40,
+                "medium": 160,
+                "large": 116,
+                "all": 316
+              },
+              "reached_share": {
+                "small": 0.5250,
+                "medium": 0.0688,
+                "large": 0.0000,
+                "all": 0.1013
+              }
+            },
+            "other": {
+              "reached": {
+                "small": 29,
+                "medium": 38,
+                "large": 5,
+                "all": 72
+              },
+              "total": {
+                "small": 29,
+                "medium": 83,
+                "large": 69,
+                "all": 181
+              },
+              "reached_share": {
+                "small": 1.0000,
+                "medium": 0.4578,
+                "large": 0.0725,
+                "all": 0.3978
+              }
+            }
+          }
+        }
+      }
+    },
+    "front_recovery_example": {
+      "id": "asymmetric-beyond-goal.S.d3.c10-0228",
+      "seed": 1,
+      "points": 9,
+      "reached": 7,
+      "missing": 2,
+      "hv": 0.9994
+    },
+    "fronts": {
+      "union": {
+        "pooled_seeds": {
+          "reached": {
+            "small": 388,
+            "medium": 401,
+            "large": 379,
+            "all": 1168
+          },
+          "missed": {
+            "small": 40,
+            "medium": 353,
+            "large": 897,
+            "all": 1290
+          },
+          "not_optimal": {
+            "small": 12,
+            "medium": 243,
+            "large": 479,
+            "all": 734
+          },
+          "points": {
+            "small": 400,
+            "medium": 644,
+            "large": 858,
+            "all": 1902
+          },
+          "exact": {
+            "small": 428,
+            "medium": 754,
+            "large": 1276,
+            "all": 2458
+          },
+          "complete": {
+            "small": 66,
+            "medium": 35,
+            "large": 14,
+            "all": 115
+          }
+        },
+        "seed1": {
+          "reached": {
+            "small": 376,
+            "medium": 374,
+            "large": 322,
+            "all": 1072
+          },
+          "missed": {
+            "small": 52,
+            "medium": 380,
+            "large": 954,
+            "all": 1386
+          },
+          "not_optimal": {
+            "small": 22,
+            "medium": 228,
+            "large": 400,
+            "all": 650
+          },
+          "points": {
+            "small": 398,
+            "medium": 602,
+            "large": 722,
+            "all": 1722
+          },
+          "exact": {
+            "small": 428,
+            "medium": 754,
+            "large": 1276,
+            "all": 2458
+          },
+          "complete": {
+            "small": 64,
+            "medium": 32,
+            "large": 14,
+            "all": 110
+          }
+        }
+      },
+      "coordination": {
+        "instances": {
+          "small": 20,
+          "medium": 33,
+          "large": 19,
+          "all": 72
+        },
+        "reduction_median": {
+          "small": 0.2716,
+          "medium": 0.1429,
+          "large": 0.1000,
+          "all": 0.1441
+        },
+        "reduction_max": {
+          "small": 0.3766,
+          "medium": 0.3806,
+          "large": 0.2971,
+          "all": 0.3806
+        },
+        "fastest_reduction_median": {
+          "small": 0.2161,
+          "medium": 0.1111,
+          "large": 0.0727,
+          "all": 0.1354
+        },
+        "deadlines_unmet": {
+          "small": 14,
+          "medium": 24,
+          "large": 15,
+          "all": 53
+        },
+        "min_cost_without_transfers": {
+          "small": 20,
+          "medium": 33,
+          "large": 19,
+          "all": 72
+        },
+        "cheapest_point_needs_transfer": {
+          "small": 14,
+          "medium": 22,
+          "large": 15,
+          "all": 51
+        }
+      },
+      "complement": {
+        "only": {
+          "lpg": {
+            "small": 20,
+            "medium": 35,
+            "large": 78,
+            "all": 133
+          },
+          "optic": {
+            "small": 3,
+            "medium": 3,
+            "large": 2,
+            "all": 8
+          },
+          "kairos": {
+            "small": 3,
+            "medium": 9,
+            "large": 26,
+            "all": 38
+          },
+          "dae": {
+            "small": 9,
+            "medium": 69,
+            "large": 81,
+            "all": 159
+          },
+          "panino": {
+            "small": 23,
+            "medium": 49,
+            "large": 10,
+            "all": 82
+          }
+        },
+        "only_instances": {
+          "lpg": {
+            "small": 11,
+            "medium": 18,
+            "large": 34,
+            "all": 63
+          },
+          "optic": {
+            "small": 1,
+            "medium": 1,
+            "large": 1,
+            "all": 3
+          },
+          "kairos": {
+            "small": 1,
+            "medium": 4,
+            "large": 9,
+            "all": 14
+          },
+          "dae": {
+            "small": 1,
+            "medium": 10,
+            "large": 7,
+            "all": 18
+          },
+          "panino": {
+            "small": 7,
+            "medium": 24,
+            "large": 6,
+            "all": 37
+          }
+        },
+        "total": {
+          "lpg": 700,
+          "optic": 212,
+          "kairos": 518,
+          "dae": 517,
+          "panino": 413
+        },
+        "pairs": {
+          "lpg": {
+            "optic": 514,
+            "kairos": 293,
+            "dae": 392,
+            "panino": 414
+          },
+          "optic": {
+            "lpg": 26,
+            "kairos": 29,
+            "dae": 60,
+            "panino": 110
+          },
+          "kairos": {
+            "lpg": 111,
+            "optic": 335,
+            "dae": 282,
+            "panino": 265
+          },
+          "dae": {
+            "lpg": 209,
+            "optic": 365,
+            "kairos": 281,
+            "panino": 402
+          },
+          "panino": {
+            "lpg": 127,
+            "optic": 311,
+            "kairos": 160,
+            "dae": 298
+          }
+        }
+      },
+      "classes": {
+        "lpg": {
+          "supported": {
+            "reached": {
+              "small": 258,
+              "medium": 181,
+              "large": 179
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 49,
+              "medium": 20,
+              "large": 13
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 42,
+              "medium": 13,
+              "large": 0
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        },
+        "optic": {
+          "supported": {
+            "reached": {
+              "small": 110,
+              "medium": 40,
+              "large": 41
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 18,
+              "medium": 3,
+              "large": 0
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 2,
+              "medium": 0,
+              "large": 0
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        },
+        "kairos": {
+          "supported": {
+            "reached": {
+              "small": 214,
+              "medium": 140,
+              "large": 104
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 52,
+              "medium": 6,
+              "large": 2
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 17,
+              "medium": 0,
+              "large": 0
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        },
+        "dae": {
+          "supported": {
+            "reached": {
+              "small": 107,
+              "medium": 171,
+              "large": 156
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 38,
+              "medium": 45,
+              "large": 0
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 2,
+              "medium": 3,
+              "large": 0
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        },
+        "panino": {
+          "supported": {
+            "reached": {
+              "small": 190,
+              "medium": 96,
+              "large": 18
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 71,
+              "medium": 38,
+              "large": 0
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 38,
+              "medium": 8,
+              "large": 2
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        },
+        "any": {
+          "supported": {
+            "reached": {
+              "small": 269,
+              "medium": 283,
+              "large": 307
+            },
+            "total": {
+              "small": 279,
+              "medium": 461,
+              "large": 884
+            }
+          },
+          "unsupported": {
+            "reached": {
+              "small": 107,
+              "medium": 91,
+              "large": 15
+            },
+            "total": {
+              "small": 149,
+              "medium": 293,
+              "large": 392
+            }
+          },
+          "transfer": {
+            "reached": {
+              "small": 48,
+              "medium": 19,
+              "large": 2
+            },
+            "total": {
+              "small": 80,
+              "medium": 251,
+              "large": 227
+            }
+          }
+        }
+      },
+      "positions": {
+        "fronts": {
+          "small": 30,
+          "medium": 37,
+          "large": 39
+        },
+        "lpg": {
+          "small": [
+            0.8509,
+            0.7077,
+            0.7056,
+            0.7709,
+            0.7827
+          ],
+          "medium": [
+            0.2947,
+            0.2189,
+            0.1964,
+            0.2743,
+            0.4139
+          ],
+          "large": [
+            0.2315,
+            0.1148,
+            0.0853,
+            0.0577,
+            0.3412
+          ]
+        },
+        "optic": {
+          "small": [
+            0.4154,
+            0.4103,
+            0.3611,
+            0.3103,
+            0.2859
+          ],
+          "medium": [
+            0.1036,
+            0.0757,
+            0.027,
+            0.027,
+            0.0817
+          ],
+          "large": [
+            0.0721,
+            0.0513,
+            0.0064,
+            0.0,
+            0.0534
+          ]
+        },
+        "kairos": {
+          "small": [
+            0.7848,
+            0.6577,
+            0.6556,
+            0.6466,
+            0.6521
+          ],
+          "medium": [
+            0.2079,
+            0.1369,
+            0.2014,
+            0.1775,
+            0.2642
+          ],
+          "large": [
+            0.087,
+            0.041,
+            0.0513,
+            0.0579,
+            0.2197
+          ]
+        },
+        "dae": {
+          "small": [
+            0.4368,
+            0.3795,
+            0.4,
+            0.3564,
+            0.4376
+          ],
+          "medium": [
+            0.2301,
+            0.2671,
+            0.265,
+            0.2878,
+            0.2754
+          ],
+          "large": [
+            0.1122,
+            0.1442,
+            0.1361,
+            0.1506,
+            0.1378
+          ]
+        },
+        "panino": {
+          "small": [
+            0.9237,
+            0.5718,
+            0.4778,
+            0.4744,
+            0.3692
+          ],
+          "medium": [
+            0.3505,
+            0.2896,
+            0.2342,
+            0.1216,
+            0.1081
+          ],
+          "large": [
+            0.0645,
+            0.0064,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "any": {
+          "small": [
+            0.9808,
+            0.8731,
+            0.8639,
+            0.9282,
+            0.8763
+          ],
+          "medium": [
+            0.523,
+            0.468,
+            0.5172,
+            0.5041,
+            0.5313
+          ],
+          "large": [
+            0.3612,
+            0.2001,
+            0.1723,
+            0.1791,
+            0.4267
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,230 @@
+{
+  "id": "asymmetric-off-centre-line.S.d1.c10-0222",
+  "regime": "asymmetric-off-centre-line",
+  "index": 222,
+  "seed": 7639544458342014002,
+  "path": "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0222.dat",
+  "sha256": "f7c338bfc92ef350f05315ae2a1d05ab403198c8725bf5d544b5197a15068970",
+  "zeno_args": [
+    "-n",
+    "5",
+    "-t",
+    "4",
+    "-p",
+    "4",
+    "-d",
+    "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0222.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0222.coords",
+    "sha256": "70cecbe915c466dfcbda7757ce33f58c824ea15fbca961aabb1fc67b2ee8db78",
+    "scale": 1,
+    "C_I": [
+      0,
+      0
+    ],
+    "C_G": [
+      30,
+      0
+    ],
+    "cities": [
+      [
+        10,
+        17
+      ],
+      [
+        10,
+        -20
+      ],
+      [
+        10,
+        -3
+      ],
+      [
+        10,
+        -19
+      ],
+      [
+        10,
+        -11
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.027724250001483597,
+  "cpu_seconds": 0.023891,
+  "peak_rss_mib": 1.75,
+  "verdict": "exact",
+  "assumptions": "T+AL",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+  "stats": {
+    "lowest_level": 10,
+    "highest_level": 50,
+    "scale": 2,
+    "levels": 41,
+    "cities": 3,
+    "max_tree": 1,
+    "settled_bracket": 0,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 15,
+    "states": 0,
+    "relaxations": 416,
+    "seconds": {
+      "table": 0.0,
+      "bracket": 0.0,
+      "chains": 0.0,
+      "exact": 5.2083e-05,
+      "plans": 0.0
+    },
+    "gap_proofs": {
+      "roles": 2
+    },
+    "flights": {
+      "a1ns": false,
+      "hub_triangles": true,
+      "aligned": true,
+      "crossed_pairs": 0,
+      "route": "T+AL"
+    },
+    "bracket": {
+      "achieved": 3,
+      "fastest": "certified",
+      "gaps_certified": 2,
+      "gaps": 2
+    }
+  },
+  "report": [
+    "hub durations are aligned: C_I and C_G rank no two cities in opposite orders",
+    "central flights violate (A1-NS) but satisfy the hub triangles (T), and the durations are aligned: the bounds below hold by Theorem 5.12",
+    "non-symmetric instance: 3 achieved points; fastest makespan certified; 2 of 2 gaps certified; the front is exact, assuming T+AL",
+    "  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 30, where Phi = 30 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 30, so W certifies it too",
+    "levels 10..50 (x2, 41 levels), cities 3, max tree 1",
+    "settled: bracket 0, pairs 0, chains 0, monotone 0, exact 15",
+    "work: 0 states, 416 relaxations",
+    "seconds: table 0, bracket 0, chains 0, exact 5.2083e-05, plans 0",
+    "gap proofs: roles 2",
+    "flights: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+    "work bound: Phi 30, W 30, one-city Phi 30, one-city W 30, lemma R 20, bracket 30, lower 30, fastest achieved 30, certifies yes, needed no",
+    "price bound: searched yes, gaps tried 0, certified 0, beyond the size caps 0, fastest tried no, certified no, beyond the size caps no, out of time 0, iterations 0, evaluations 0, seconds 4.58e-07"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.02754783300042618,
+    "path": "certificates/asymmetric-off-centre-line.S.d1.c10-0222.cert",
+    "sha256": "d1be29c9f524dd40d85ce3b44ac4e0d39c41110013017245cb62398e7cc7486f",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming T+AL"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 3 points are the Pareto front of all feasible plans (version 2, fastest roles, 2 roles, 0 lagrangian, 0 balanced and 0 search gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T) (T+AL: the durations are aligned); ZenoFront.Cert2.check_sound_aligned)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 5,
+      "t": 4,
+      "p": 4,
+      "s": 4,
+      "symmetric": false,
+      "central_table": true,
+      "kendall_tau_b": -0.8944271909999159,
+      "kendall": {
+        "pairs": 10,
+        "concordant": 0,
+        "discordant": 8,
+        "tied_cost": 2,
+        "tied_duration": 0,
+        "numerator": -8,
+        "denominator_squared": 80
+      },
+      "spearman_rho": -0.9486832980505138,
+      "crossed_pairs": 0,
+      "dominated_cities": 2,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 3,
+      "ideal": {
+        "cost": 16,
+        "makespan": 30
+      },
+      "nadir": {
+        "cost": 36,
+        "makespan": 50
+      },
+      "range": {
+        "cost": 20,
+        "makespan": 20
+      },
+      "supported": {
+        "extreme": 2,
+        "non_extreme": 1,
+        "supported": 3,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          16,
+          50
+        ],
+        [
+          20,
+          46
+        ],
+        [
+          36,
+          30
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "non_extreme",
+        "extreme"
+      ],
+      "shape_class": "linear",
+      "gapped": false
+    },
+    "shape": {
+      "hypervolume": "4/25",
+      "hypervolume_float": 0.16,
+      "convexity_index": "0",
+      "convexity_index_float": 0.0,
+      "hull_convexity_index": "0",
+      "hull_convexity_index_float": 0.0,
+      "knee_strength": "0",
+      "knee_strength_float": 0.0,
+      "knee_point": null,
+      "largest_gap_squared": "32/25",
+      "largest_gap_float": 1.131370849898476,
+      "largest_gap_at": [
+        [
+          20,
+          46
+        ],
+        [
+          36,
+          30
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 1.4142135623730951,
+      "large_gaps": 0
+    }
+  }
+}

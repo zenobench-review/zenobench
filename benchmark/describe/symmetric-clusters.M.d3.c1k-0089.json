@@ -1,0 +1,188 @@
+{
+  "id": "symmetric-clusters.M.d3.c1k-0089",
+  "regime": "symmetric-clusters",
+  "index": 89,
+  "seed": 33036406429992368,
+  "path": "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0089.dat",
+  "sha256": "85a3416223279b1c0d3975298a23e91b8e78ff52dd1b8a20c4df67395b80ad05",
+  "zeno_args": [
+    "-n",
+    "9",
+    "-t",
+    "9",
+    "-p",
+    "2",
+    "-d",
+    "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0089.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0089.coords",
+    "sha256": "bd0af56b0ac00618c9706dbd9da2f1f2b8a9db44a3b19995d6d7373bdb0ddee0",
+    "scale": 1,
+    "C_I": [
+      -1000,
+      0
+    ],
+    "C_G": [
+      1000,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        -3327
+      ],
+      [
+        0,
+        -2271
+      ],
+      [
+        0,
+        -610
+      ],
+      [
+        0,
+        2800
+      ],
+      [
+        0,
+        -3452
+      ],
+      [
+        0,
+        -1050
+      ],
+      [
+        0,
+        -2382
+      ],
+      [
+        0,
+        -3489
+      ],
+      [
+        0,
+        -1128
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.026324874997953884,
+  "cpu_seconds": 0.023385,
+  "peak_rss_mib": 1.640625,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 8,
+    "highest_level": 8,
+    "scale": 1171,
+    "levels": 1,
+    "cities": 1,
+    "max_tree": 2,
+    "settled_bracket": 1,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 4,
+    "relaxations": 254,
+    "seconds": {
+      "table": 5.708e-06,
+      "bracket": 2.6875e-05,
+      "chains": 0.0,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 8..8 (x1171, 1 levels), cities 1, max tree 2",
+    "settled: bracket 1, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 4 states, 254 relaxations",
+    "seconds: table 5.708e-06, bracket 2.6875e-05, chains 0, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.026538374993833713,
+    "path": "certificates/symmetric-clusters.M.d3.c1k-0089.cert",
+    "sha256": "ad1348194a7146b1984f62fcf6b3e1a96933d9f97bb988e2db9ba2fd58625967",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 1 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 9,
+      "t": 9,
+      "p": 2,
+      "s": 16,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": 1.0,
+      "kendall": {
+        "pairs": 36,
+        "concordant": 36,
+        "discordant": 0,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": 36,
+        "denominator_squared": 1296
+      },
+      "spearman_rho": 1.0,
+      "crossed_pairs": 0,
+      "dominated_cities": 8,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 1,
+      "ideal": {
+        "cost": 2688,
+        "makespan": 18736
+      },
+      "nadir": {
+        "cost": 2688,
+        "makespan": 18736
+      },
+      "range": {
+        "cost": 0,
+        "makespan": 0
+      },
+      "supported": {
+        "extreme": 1,
+        "non_extreme": 0,
+        "supported": 1,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          2688,
+          18736
+        ]
+      ],
+      "classes": [
+        "extreme"
+      ],
+      "shape_class": "single",
+      "gapped": false
+    },
+    "shape": null
+  }
+}

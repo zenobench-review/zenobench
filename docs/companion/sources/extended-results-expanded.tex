@@ -1,0 +1,353 @@
+These analyses complement the planner comparison in the paper. The first gives a concrete example of nearly complete hypervolume with missing exact points. The others examine recovery along the front and by point class. Generation and operational records follow the figures. The figures and their data belong to the recorded experiment, not a new run.
+
+
+
+
+
+\section{Hypervolume and Missing Pareto Points}
+\hypertarget{app-front-recovery}{}
+
+Figure~\href{extended-results.html#fig-front-recovery}{1} illustrates the distinction between hypervolume and exact-point recovery \citep{zitzler2003performance}: \textsc{LPG-td} obtains an HV ratio of 0.9994 while recovering 7 of 9 Pareto points.
+The 2 missing points contribute little additional hypervolume.
+
+\begin{figure}[t]
+
+\includegraphics{assets/front-recovery.png}
+\caption{Exact front of a small beyond-goal instance and points recovered by \textsc{LPG-td} with seed 1.}
+\hypertarget{fig-front-recovery}{}
+\end{figure}
+
+\section{Recovery along the Pareto Front}
+\hypertarget{app-front-positions}{}
+
+Recovery varies along the front (Figure~\href{extended-results.html#fig-front-positions}{2}).
+On the 39 fronts of large instances considered here, combining the seed-1 results gives mean recovery of 36.1\% near the cheap end and 42.7\% near the fast end, compared with 17.2\% in the middle bin.
+Intermediate trade-offs are therefore less often recovered in these instances.
+
+\begin{figure*}[tp]
+
+\includegraphics{assets/benchmark-positions.svg}
+\caption{Exact-point recovery along the front, using seed 1.
+Points are ordered from cheapest to fastest and divided into 5 bins by relative rank.
+For each bin, we compute the fraction recovered within each instance, then average across instances within each size band with equal weight.
+Only the 106 fronts containing at least five points are included.
+``Any planner'' combines the points found by the five planners.}
+\hypertarget{fig-front-positions}{}
+\end{figure*}
+
+\section{Recovery by Point Class}
+\hypertarget{app-point-classes}{}
+
+A Pareto point is \emph{supported} if it minimises some positively weighted sum of cost and makespan.
+Otherwise, it is \emph{unsupported}.
+
+On large instances, the combined seed-1 results reach 35\% of supported points but only 4\% of unsupported points (Figure~\href{extended-results.html#fig-point-classes}{3}).
+Transfer-required points are also poorly covered.
+These categories overlap, so the figure does not separate their effects.
+
+\begin{figure*}[tp]
+
+\includegraphics{assets/benchmark-classes.svg}
+\caption{Exact-point recovery by point class, using seed 1.
+Percentages pool points across instances within each size band. The value $n$ gives the number of points in each class.
+``Any planner'' counts points reached by at least one planner.
+Supported and unsupported points form separate classes. Transfer-required points belong to one of these two classes as well.}
+\hypertarget{fig-point-classes}{}
+\end{figure*}
+
+\section{Generation and Implementation Records}
+\section{Calibration Grid and Release History}
+\hypertarget{app-calibration}{}
+
+We calibrated the bands on a separate development pool generated with different seeds.
+A content check excluded development instances identical to a candidate in the benchmark pool.
+The calibration selected the first certified development instance in seed order for each combination of family, duration scale and transport size.
+It used the four symmetric or aligned families, initially at
+\[
+s\in\{2,3,4,5,6,7,8,10,12,14,16,19,22,26,30,35,40\},
+\]
+then in the ranges $41$--$50$, $51$--$70$, $71$--$95$, $96$--$125$ and $126$--$160$.
+
+\textsc{LPG-td} and \textsc{OPTIC} determined the boundaries.
+Their calibration used the weighted and cost-bounded searches described in Appendix~E, with up to twenty 60-second runs per instance and seed.
+For calibration, valid plans were pooled across search variants and, for \textsc{LPG-td}, across its three seeds.
+The changes in mean hypervolume led to the bands $s\leq7$, $8\leq s\leq18$ and $s\geq19$.
+There was no calibration point at $s=17$ or $18$.
+The selection ceiling was $s\leq144$, the largest calibrated value.
+\textsc{Panino} also ran on the development set but did not determine these boundaries.
+The final instances are assigned to bands by $s=2t-p$, without using their planner scores.
+Table~D.2 gives the parameter ranges in the released suite.
+
+\section{Final Selection and Released Records}
+\hypertarget{app-release-history}{}
+
+The initial list was selected before planner evaluation.
+After the first runs, we removed the separate collection of structural examples and matched controls, retaining any instance already selected by the cell rule.
+This simplified the suite to one selection procedure.
+We also replaced the initial between-hubs collection with the same family--band--shape selection used elsewhere, after the updated certifier made more candidates available.
+The other families' cell selections were unchanged because descriptor normalisation is performed separately for each family.
+Newly selected instances were evaluated with the same planner protocols and budgets.
+Thus the final list postdates the first planner runs, although the selection procedure does not use their scores.
+
+\paragraph{Certification records.}
+The candidate-pool certification counts in Table~D.1 of the supplement use the original pool records for the four symmetric or aligned families.
+Only previously uncertified between-hubs candidates were rerun with the updated certifier, under the same limits: 300 seconds of wall time, 1.5\,GiB of memory, one thread and at most 30 seconds of refinement.
+The between-hubs totals combine the previously certified candidates with those certified by the new run.
+No externally supplied case-split trees were used.
+
+The released \texttt{benchmark/index.tsv} is the authoritative instance list.
+It records each draw's seed and parameters, with hashes of the data and coordinates.
+The release includes the PDDL problem, exact front, witness plans, certificate, descriptors and front without transfers for each instance.
+
+The recorded comparisons in \texttt{benchmark/nh-check.json} report identical no-transfer fronts from the C++ solver and the Lean front program for every released instance.
+The build records preserve the selection changes, solver and checker identifiers, resource limits and file hashes.
+Reproduction commands are given in Section~\href{reproduction.html#app-reproduction}{1}.
+
+\section{Released Coverage}
+
+Table~\href{extended-results.html#tab-zenobench-coverage}{1} gives the released suite's coverage by map family and front shape.
+
+\begin{table*}[t]
+
+
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Family & Instances & Front points & Linear & Convex & Concave & Mixed & $\leq2$ points \\
+\midrule
+Line & 45 & 544 & 9 & 9 & 9 & 9 & 9 \\
+Clusters & 45 & 477 & 9 & 9 & 9 & 9 & 9 \\
+Beyond goal & 45 & 471 & 9 & 9 & 9 & 9 & 9 \\
+Off-centre line & 45 & 441 & 9 & 9 & 9 & 9 & 9 \\
+Between hubs & 42 & 525 & 9 & 9 & 6 & 9 & 9 \\
+\midrule
+\textbf{Total} & \textbf{222} & \textbf{2{,}458} & \textbf{45} & \textbf{45} & \textbf{42} & \textbf{45} & \textbf{45} \\
+\bottomrule
+\end{tabular}
+\caption{\textsc{ZenoBench} coverage. Shape columns count instances. Front points are summed over each family.}
+\hypertarget{tab-zenobench-coverage}{}
+\end{table*}
+
+\section{Full Planner Configuration Table}
+
+\begin{table*}[t]
+
+
+\begin{tabular}{@{}p{0.18\textwidth}p{0.18\textwidth}p{0.28\textwidth}p{0.28\textwidth}@{}}
+\toprule
+Planner and version & Input & Searches per instance and seed & Limits per search \\
+\midrule
+\textsc{LPG-td} 1.4 & Temporal PDDL & Two initial objectives, nine weighted sums, up to nine cost limits; seeds 1--3 & 60\,s wall time, also \texttt{-cputime 60}; 4\,GiB address space \\
+\textsc{OPTIC} \texttt{770a60c} & Temporal PDDL & Two initial objectives, nine weighted sums, up to nine cost limits & 60\,s wall time; 4\,GiB address space \\
+\textsc{Kairos} 1.0.7 & Temporal PDDL; fused actions for deadlines & Two initial objectives, up to nine deadlines and nine cost limits & 60\,s wall time; one thread; internal memory limit 3072\,MiB and 4\,GiB address space \\
+\textsc{MO-DaE\textsubscript{YAHSP}} \texttt{cf58125e}, patched & Temporal PDDL with an \texttt{:action-costs} requirement & One bi-objective run; seeds 1--3 & 1{,}200 user-CPU seconds; 1{,}320\,s wall ceiling; 4\,GiB address space \\
+\textsc{Panino} \texttt{67c8c08} & Numeric PDDL with clocks & One initial horizon, up to nineteen tighter horizons & 60\,s wall time; 3\,GiB Java heap and 8\,GiB address space; pinned to one physical core \\
+\bottomrule
+\end{tabular}
+\caption{Planner configurations and search limits. \textsc{LPG-td} shares its parameter grid across the three seeds.}
+\hypertarget{tab-planner-configurations}{}
+\end{table*}
+
+The budgets use wall time for repeated searches and user-CPU time for \textsc{MO-DaE\textsubscript{YAHSP}}, with its additional wall-time ceiling.
+They are comparable nominal allocations, not identical resource measures.
+Search budgets cover planner execution; conversion and validation take place afterwards.
+
+\section{Host Scheduling and Implementation Details}
+\hypertarget{companion-host-scheduling}{}
+
+Runs use Linux x86-64 containers on AMD EPYC 9575F or 4565P processors.
+Each container has four vCPUs and an 8.0\,GB memory limit.
+The temporal-planner containers use Ubuntu 20.04, and the \textsc{Panino} containers use Ubuntu 22.04.
+A fixed single-threaded Python workload checks host speed before the searches.
+Runs from slow hosts were discarded and repeated on hosts passing the 1.2 CPU-second gate.
+The scripts ordinarily schedule one search per two vCPUs.
+The final \textsc{MO-DaE\textsubscript{YAHSP}} runs execute one at a time per container, so two processes near their address-space limit cannot exhaust the container together.
+\textsc{Panino} is pinned to one physical core, including its two hardware threads, and sets \texttt{ActiveProcessorCount=1}.
+The host checks and replacements are recorded in \texttt{planners/results/pods.md} and \texttt{slow-hosts.tsv} in that directory.
+
+The \textsc{MO-DaE\textsubscript{YAHSP}} executable uses a Debug build with optimization enabled, because its release configuration suppresses archive output.
+Two patches are applied.
+The first handles an empty feasible or infeasible subpopulation instead of aborting on an assertion.
+The second saves the last checkpoint's archive on allocation failure, including failures in YAHSP, C++ allocation and plan printing.
+For C++ allocation failure it releases a reserved 64\,MiB block before printing.
+The scripts and patches are in \texttt{planners/provenance/dae-build.sh} and \texttt{planners/provenance/images/dae/patches/}.
+All reported results use this patched executable and the final reruns.
+Saving the checkpoint and printing the archive occur inside the measured planner process, under its limits.
+A memory failure is still recorded as such, even when it returns valid plans.
+
+Only archive members containing a complete plan are converted.
+The extractor removes the implementation's printed time offsets, restores flight durations from the instance, and searches for an executable order of actions sharing an instant.
+It then applies the timestamp adjustments described below under ``Re-timing Details.''
+Members without a feasible action order remain invalid and are excluded by validation.
+The final archive is read after normal termination or one of the handled memory failures; other abnormal exits can leave no archive.
+
+The scoring pipeline validates converted plans with \textsc{VAL} \texttt{3c7a1f33}, using tolerance \texttt{-t 0.001}.
+\textsc{LPG-td} and \textsc{OPTIC} have separate printed and re-timed plan files and validation tables.
+Their reported scores use \texttt{retimed/} and \texttt{val-retimed/}.
+The \textsc{Kairos}, \textsc{MO-DaE\textsubscript{YAHSP}} and \textsc{Panino} wrappers already convert and re-time their plans before writing \texttt{raw/} and \texttt{val/}, which the scorer therefore uses in both modes.
+\textsc{Kairos} additionally has a printed-plan check against its original input, including the fused domain for deadline runs.
+
+\section{Planners Left Out}
+
+\textsc{Aries}, through the \textsc{Unified Planning} library, was considered and left out: its reader types the numeric fluents as reals, which \textsc{Aries} refuses.
+
+\section{Map Sampling Regions}
+
+Let $[L,U]$ be the prescribed range of hub-flight durations and $G$ the prescribed distance between the hubs.
+The map regions are as follows.
+\begin{itemize}
+\item \emph{Line:} the hubs are $(-L,0)$ and $(L,0)$, and cities are sampled without replacement from $(0,y)$ with $|y|\leq\lfloor\sqrt{U^2-L^2}\rfloor$.
+\item \emph{Clusters:} the hubs and line are unchanged. We first draw disjoint intervals on the line, then distribute cities among them, with at least one city in each interval. The cluster count and width are given by the stratum.
+\item \emph{Beyond goal:} the hubs are $(0,0)$ and $(G,0)$. Cities lie at $(G+u,v)$ with $u\geq1$, $|v|\leq u/2$ and $L\leq\sqrt{u^2+v^2}\leq U-G$.
+\item \emph{Off-centre line:} the hubs are $(0,0)$ and $(3L,0)$, and cities lie on $x=L$, within distance $U$ of both hubs.
+\item \emph{Between hubs:} the hubs are $(0,0)$ and $(G,0)$. A city $P=(x,y)$ satisfies $0<x<G$, lies between distances $L$ and $U$ from each hub, and satisfies $\|P-{C_I}\|+\|P-{C_G}\|\leq5G/4$.
+\end{itemize}
+Except for the clustered construction, cities are sampled uniformly without replacement from the region's integer points.
+
+\section{Selection Descriptor Definitions}
+
+The vector contains $n,t,p,s$, the numbers of solver makespan levels and retained cities, front cardinality, unsupported-point share, two convexity measures, knee strength, largest front gap, Kendall's $\tau_b$ between landing cost and $d_i+{\bar d}_i$, and the share of dominated cities.
+For selection descriptors and near-duplicate filtering, a city is removed if another is no slower to either hub and no more expensive, with at least one strict improvement.
+Exact duplicates retain one representative.
+This reduction is applied only to the descriptors and reduced-city hashes; all generated cities remain in the released \texttt{.dat} files.
+For crossed instances, matching reduced-city hashes is a selection criterion and does not establish equality of the exact fronts.
+
+Let $(x_i,y_i)$ denote cost and makespan normalised by the exact front's ideal and nadir.
+The convexity measures are the areas dominated within the unit square by the front polyline and its lower convex hull, each minus $1/2$.
+Knee strength is $\max_i(1-x_i-y_i)$, including endpoints; the largest gap is the greatest Euclidean distance between consecutive points.
+Undefined values are zero.
+Positive count features are transformed by $\log_{10}$, then every feature is min--max normalised over the eligible candidates of its family.
+Constant features become zero.
+
+\section{LPG-td Execution Options}
+
+\textsc{LPG-td} runs with seeds 1, 2 and 3 and options \texttt{-n 100 -cputime 60}.
+
+\section{Kairos Deadline Encoding and Conversion}
+
+For a deadline $D$, the search minimises cost subject to makespan at most $D$, using the following encoding.
+\begin{itemize}
+\item A timed initial literal deletes a fact \texttt{(open)} at time $D+0.999$.
+Every fused action requires this fact throughout its duration and at its end.
+For integer flight durations, this slack allows the inserted separations without admitting the next integer makespan, provided their accumulated delay is less than 0.999.
+\item The domain is \emph{fused}: besides \texttt{fly}, an action \texttt{carry}$(a,p,x,y)$ boards passenger $p$ on plane $a$ at $x$, flies the route $x\to y$ and debarks $p$ at $y$, with the duration of the flight.
+\end{itemize}
+A fused plan is translated back before validation: \texttt{carry}$(a,p,x,y)$ of duration $d$ at time $s$ becomes \texttt{board}$(p,a,x)$ and \texttt{fly}$(a,x,y)$ at $s$ and \texttt{debark}$(p,a,y)$ at $s+d$.
+\textsc{Kairos} separates every happening by a global 0.001, so each printed start is first floored to its integer instant; this only removes delays.
+The common timestamp adjustment is then applied.
+
+\section{MO-DaE Input Requirements}
+
+\textsc{MO-DaE\textsubscript{YAHSP}} searches for a bi-objective archive with \texttt{--max-seconds 1200} and seeds 1, 2 and 3.
+Default parameters are a population of 100, 700 offspring, IBEA with the hypervolume indicator, and the flip-decomposition strategy.
+The domain declares \texttt{:action-costs} instead of \texttt{:fluents}; otherwise the implementation treats \texttt{total-cost} as a resource and reports zero cost.
+Actions and problem data are unchanged.
+
+\section{Panino Clock Encoding Details}
+
+\paragraph{The task $T_M$.}
+It has the objects, facts and goal of the temporal domain, a clock $k_a$ for every plane and $k_p$ for every passenger, all $0$ at the start, and a horizon $M$.
+\begin{itemize}
+\item \texttt{fly}$(a,x,y)$ has the temporal action's conditions and effects, the condition $k_a+d(x,y)\le M$, and the effects $k_a\mathrel{+}=d(x,y)$ and $\mathit{cost}\mathrel{+}=c(y)$.
+\item \texttt{debark}$(p,a,z)$ is as in the temporal domain and sets $k_p:=k_a$.
+\item \texttt{board-now}$(p,a,z)$ is \texttt{board} with the condition $k_a\ge k_p$.
+\item \texttt{board-wait}$(p,a,z)$ is \texttt{board} with the condition $k_p>k_a$ and the effect $k_a:=k_p$.
+\item The goal is the temporal goal and $k_a\le M$ for every plane; the metric minimises the cost.
+\end{itemize}
+
+The following correspondence concerns the zero-separation model.
+It is a written argument, not a formalized PDDL equivalence result.
+
+
+\paragraph{Proposition}
+For every $M\ge 0$, the least cost of a plan of $T_M$ equals the least cost of a temporal plan of makespan at most $M$, and one exists exactly when the other does.
+Plans correspond with the same multiset of flights.
+
+
+
+
+\paragraph{Proof}
+We translate plans in both directions without changing their flights.
+This preserves cost, so it remains to check timing and action conditions.
+
+
+\paragraph{1. From a clock plan to a temporal plan.}
+
+For each \texttt{fly} of plane $a$, use its clock $k_a$ immediately before the action as the flight's start time.
+For \texttt{board} and \texttt{debark}, use $k_a$ immediately after the action.
+Keep the clock plan's order among actions assigned the same time.
+
+These times respect both kinds of route:
+\begin{itemize}
+\item Along a plane, $k_a$ never decreases.
+A flight ends at the updated clock, no later than the plane's next action.
+\item Along a passenger, \texttt{debark} sets $k_p$ to the debarking time.
+The next boarding occurs at $\max(k_a,k_p)\ge k_p$.
+\end{itemize}
+Every changing propositional fact concerns one plane, one passenger or one plane--passenger pair.
+Only their actions can change it, and their order is preserved.
+Thus each action's conditions still hold.
+The goal bounds every final plane clock by $M$, so the temporal makespan is at most $M$.
+
+
+\paragraph{2. From a temporal plan to a clock plan.}
+
+Order the temporal actions by start time, keeping their order when times are equal.
+Replace each boarding by the unique applicable form: \texttt{board-now} if $k_a\ge k_p$, and \texttt{board-wait} otherwise.
+The actions of each plane and passenger keep their order, so the propositional conditions hold as in the first direction.
+
+Before an action, the plane clock is at most its temporal start time, since the preceding action of that plane has finished.
+Induction along the sequence maintains the following bounds:
+\begin{itemize}
+\item After a flight, $k_a$ is at most that flight's end time.
+\item At boarding, $\max(k_a,k_p)$ is at most the boarding time, since both the plane and the passenger have already arrived.
+\item After debarking, $k_p=k_a$ is at most the debarking time.
+\end{itemize}
+Every flight ends by $M$, hence satisfies $k_a+d\le M$ in the clock plan.
+The final clock bounds and the goal therefore hold as well.
+
+Both translations keep exactly the same flights.
+They preserve cost and the existence of a plan within the horizon, proving the stated equality of least costs.
+
+
+
+Without the horizon in \texttt{fly}, repeated cycles along available routes can increase a plane's clock without bound.
+The proof uses only that planes share no resource other than passengers.
+
+\section{Panino Execution Options}
+
+Each search uses \texttt{-s novbfs\_lg -anytime} and has the limits in Table~2 of the paper.
+Each plan of its anytime stream is replayed with its clocks into a timed plan of the temporal domain, as in the proof, then re-timed.
+Its Java heap is 3\,GiB; the address space is capped at 8\,GiB instead of 4, because the virtual machine reserves address space it does not use.
+
+\section{Re-timing Details}
+
+Re-timing uses exact decimal arithmetic after conversion to the common actions.
+Starts are grouped by their nearest integer instant, requiring a distance strictly less than 0.25.
+Within an instant, the given order is retained when executable; otherwise the earliest listed action whose conditions hold is used.
+Every action and duration is retained, and a start is raised when necessary to place it at least 0.001 after the preceding action of its plane or passenger.
+These raises are measured from the converted input, after the planner-specific normalization above.
+\textsc{VAL} then checks the resulting plan against the common domain and its instance problem.
+This addresses, in particular, timestamp precision lost in \textsc{LPG-td}'s printed output.
+
+\section{Cost Endpoints and Transfers}
+
+Let $F$ and $F_0$ be the exact fronts with transfers allowed and forbidden.
+This comparison uses the 72 instances with $F\ne F_0$.
+
+Minimum cost remains attainable without transfers on all 72 instances in this comparison.
+On 51 of them, however, attaining the makespan of the cheapest Pareto point requires transfers.
+
+The example in Figure~F.2 of the supplement was selected for the largest relative makespan reduction among instances with 6--12 Pareto points and at least three transfer-free Pareto points.
+
+\section{Transfer Recovery Totals}
+
+For recovery, we pool all planners and recorded seeds on the 27 instances whose fronts contain both transfer-required points and points achievable without transfers.
+The pooled searches recover 10.1\% of transfer-required points and 39.8\% of the other points.
+These are ratios of point totals, so instances with larger fronts contribute more.
+The comparison holds the instance set fixed, but does not isolate transfers from other properties of the points.
+The artifact release includes the per-instance counts.
+
+\section{Recorded Certificate Audit}
+
+The recorded certificate-to-instance audit accepts all 222 certificates and rejects five negative controls.
+This audit is separate from the mathematical soundness proof and from PDDL validation.

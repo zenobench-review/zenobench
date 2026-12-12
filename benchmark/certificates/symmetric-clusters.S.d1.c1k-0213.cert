@@ -1,0 +1,18 @@
+zeno-certificate 1
+instance 3 2 1
+d 35 28 37
+dbar 35 28 37
+c 537 83 152
+assume S
+front 1
+249 168
+plan 1 1
+plane 1 6
+0 2 0 28 1
+2 4 28 56 1
+4 2 56 84 0
+2 0 84 112 0
+0 2 112 140 2
+2 4 140 168 2
+lower-bounds 0
+end

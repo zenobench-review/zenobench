@@ -1,0 +1,15 @@
+404 5372
+1288 2902
+1314 2030
+
+# cost 404, makespan 5372
+plane 1: CI->c3[0,2686]p1 c3->CG[2686,5372]p1
+plane 2: CI->c3[0,2686]p2 c3->CG[2686,5372]p2
+
+# cost 1288, makespan 2902
+plane 1: CI->c4[0,1451]p1 c4->CG[1451,2902]p1
+plane 2: CI->c4[0,1451]p2 c4->CG[1451,2902]p2
+
+# cost 1314, makespan 2030
+plane 1: CI->c2[0,1015]p1 c2->CG[1015,2030]p1
+plane 2: CI->c2[0,1015]p2 c2->CG[1015,2030]p2

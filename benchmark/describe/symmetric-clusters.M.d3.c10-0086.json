@@ -1,0 +1,606 @@
+{
+  "id": "symmetric-clusters.M.d3.c10-0086",
+  "regime": "symmetric-clusters",
+  "index": 86,
+  "seed": 222219857701586944,
+  "path": "instances/symmetric-clusters.M.d3.c10/symmetric-clusters.M.d3.c10-0086.dat",
+  "sha256": "2ce5fcc3be7ef9089546a53ef778e5f9a8195eac6d2f617cce0e6631dd7d9303",
+  "zeno_args": [
+    "-n",
+    "9",
+    "-t",
+    "20",
+    "-p",
+    "1",
+    "-d",
+    "instances/symmetric-clusters.M.d3.c10/symmetric-clusters.M.d3.c10-0086.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-clusters.M.d3.c10/symmetric-clusters.M.d3.c10-0086.coords",
+    "sha256": "ecceaded5e6b2f44d2bd7e484daf7bf7f9c4d2ad5069126502d4e4440d98039e",
+    "scale": 1,
+    "C_I": [
+      -1000,
+      0
+    ],
+    "C_G": [
+      1000,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        -3124
+      ],
+      [
+        0,
+        -2300
+      ],
+      [
+        0,
+        -665
+      ],
+      [
+        0,
+        -3390
+      ],
+      [
+        0,
+        -1838
+      ],
+      [
+        0,
+        -2037
+      ],
+      [
+        0,
+        -3205
+      ],
+      [
+        0,
+        -907
+      ],
+      [
+        0,
+        -3059
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.0264532919973135,
+  "cpu_seconds": 0.023065,
+  "peak_rss_mib": 1.765625,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 46839,
+    "highest_level": 137826,
+    "scale": 1,
+    "levels": 90988,
+    "cities": 3,
+    "max_tree": 1,
+    "settled_bracket": 797,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 0,
+    "relaxations": 1977,
+    "seconds": {
+      "table": 2.5958e-05,
+      "bracket": 0.000101083,
+      "chains": 0.0,
+      "exact": 4.2791e-05,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 46839..137826 (x1, 90988 levels), cities 3, max tree 1",
+    "settled: bracket 797, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 0 states, 1977 relaxations",
+    "seconds: table 2.5958e-05, bracket 0.000101083, chains 0, exact 4.2791e-05, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.03019387500535231,
+    "path": "certificates/symmetric-clusters.M.d3.c10-0086.cert",
+    "sha256": "0f2f2617bf377899e408120f65c30db17d7289fe518402a54dbb19f4a7805526",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 79 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 9,
+      "t": 20,
+      "p": 1,
+      "s": 39,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": -0.1143323900950059,
+      "kendall": {
+        "pairs": 36,
+        "concordant": 15,
+        "discordant": 19,
+        "tied_cost": 2,
+        "tied_duration": 0,
+        "numerator": -4,
+        "denominator_squared": 1224
+      },
+      "spearman_rho": -0.13445852909056286,
+      "crossed_pairs": 0,
+      "dominated_cities": 6,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 79,
+      "ideal": {
+        "cost": 0,
+        "makespan": 93678
+      },
+      "nadir": {
+        "cost": 234,
+        "makespan": 275652
+      },
+      "range": {
+        "cost": 234,
+        "makespan": 181974
+      },
+      "supported": {
+        "extreme": 3,
+        "non_extreme": 76,
+        "supported": 79,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          0,
+          275652
+        ],
+        [
+          1,
+          271284
+        ],
+        [
+          2,
+          266916
+        ],
+        [
+          3,
+          262548
+        ],
+        [
+          4,
+          258180
+        ],
+        [
+          5,
+          253812
+        ],
+        [
+          6,
+          249444
+        ],
+        [
+          7,
+          245076
+        ],
+        [
+          8,
+          240708
+        ],
+        [
+          9,
+          236340
+        ],
+        [
+          10,
+          231972
+        ],
+        [
+          11,
+          227604
+        ],
+        [
+          12,
+          223236
+        ],
+        [
+          13,
+          218868
+        ],
+        [
+          14,
+          214500
+        ],
+        [
+          15,
+          210132
+        ],
+        [
+          16,
+          205764
+        ],
+        [
+          17,
+          201396
+        ],
+        [
+          18,
+          197028
+        ],
+        [
+          19,
+          192660
+        ],
+        [
+          20,
+          188292
+        ],
+        [
+          21,
+          183924
+        ],
+        [
+          22,
+          179556
+        ],
+        [
+          23,
+          175188
+        ],
+        [
+          24,
+          170820
+        ],
+        [
+          25,
+          166452
+        ],
+        [
+          26,
+          162084
+        ],
+        [
+          27,
+          157716
+        ],
+        [
+          28,
+          153348
+        ],
+        [
+          29,
+          148980
+        ],
+        [
+          30,
+          144612
+        ],
+        [
+          31,
+          140244
+        ],
+        [
+          32,
+          135876
+        ],
+        [
+          33,
+          131508
+        ],
+        [
+          34,
+          127140
+        ],
+        [
+          35,
+          122772
+        ],
+        [
+          36,
+          118404
+        ],
+        [
+          37,
+          114036
+        ],
+        [
+          38,
+          109668
+        ],
+        [
+          39,
+          105300
+        ],
+        [
+          44,
+          105002
+        ],
+        [
+          49,
+          104704
+        ],
+        [
+          54,
+          104406
+        ],
+        [
+          59,
+          104108
+        ],
+        [
+          64,
+          103810
+        ],
+        [
+          69,
+          103512
+        ],
+        [
+          74,
+          103214
+        ],
+        [
+          79,
+          102916
+        ],
+        [
+          84,
+          102618
+        ],
+        [
+          89,
+          102320
+        ],
+        [
+          94,
+          102022
+        ],
+        [
+          99,
+          101724
+        ],
+        [
+          104,
+          101426
+        ],
+        [
+          109,
+          101128
+        ],
+        [
+          114,
+          100830
+        ],
+        [
+          119,
+          100532
+        ],
+        [
+          124,
+          100234
+        ],
+        [
+          129,
+          99936
+        ],
+        [
+          134,
+          99638
+        ],
+        [
+          139,
+          99340
+        ],
+        [
+          144,
+          99042
+        ],
+        [
+          149,
+          98744
+        ],
+        [
+          154,
+          98446
+        ],
+        [
+          159,
+          98148
+        ],
+        [
+          164,
+          97850
+        ],
+        [
+          169,
+          97552
+        ],
+        [
+          174,
+          97254
+        ],
+        [
+          179,
+          96956
+        ],
+        [
+          184,
+          96658
+        ],
+        [
+          189,
+          96360
+        ],
+        [
+          194,
+          96062
+        ],
+        [
+          199,
+          95764
+        ],
+        [
+          204,
+          95466
+        ],
+        [
+          209,
+          95168
+        ],
+        [
+          214,
+          94870
+        ],
+        [
+          219,
+          94572
+        ],
+        [
+          224,
+          94274
+        ],
+        [
+          229,
+          93976
+        ],
+        [
+          234,
+          93678
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "extreme"
+      ],
+      "shape_class": "convex",
+      "gapped": false
+    },
+    "shape": {
+      "hypervolume": "481531/545922",
+      "hypervolume_float": 0.8820509156985796,
+      "convexity_index": "10771/27996",
+      "convexity_index_float": 0.38473353336190885,
+      "hull_convexity_index": "10771/27996",
+      "hull_convexity_index_float": 0.38473353336190885,
+      "knee_strength": "10771/13998",
+      "knee_strength_float": 0.7694670667238177,
+      "knee_point": [
+        39,
+        105300
+      ],
+      "largest_gap_squared": "177157705/298030830084",
+      "largest_gap_float": 0.02438088278705788,
+      "largest_gap_at": [
+        [
+          0,
+          275652
+        ],
+        [
+          1,
+          271284
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 0.03626188621469475,
+      "large_gaps": 0
+    }
+  }
+}

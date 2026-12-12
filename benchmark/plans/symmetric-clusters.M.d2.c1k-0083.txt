@@ -1,0 +1,22 @@
+72 220
+2776 202
+
+# cost 72, makespan 220
+plane 1: CI->c7[0,110]p1 c7->CG[110,220]p1
+plane 2: CI->c7[0,110]p2 c7->CG[110,220]p2
+plane 3: CI->c7[0,110]p3 c7->CG[110,220]p3
+plane 4: CI->c7[0,110]p4 c7->CG[110,220]p4
+plane 5: CI->c7[0,110]p5 c7->CG[110,220]p5
+plane 6: CI->c7[0,110]p6 c7->CG[110,220]p6
+plane 7: CI->c7[0,110]p7 c7->CG[110,220]p7
+plane 8: CI->c7[0,110]p8 c7->CG[110,220]p8
+
+# cost 2776, makespan 202
+plane 1: CI->c17[0,101]p1 c17->CG[101,202]p1
+plane 2: CI->c17[0,101]p2 c17->CG[101,202]p2
+plane 3: CI->c17[0,101]p3 c17->CG[101,202]p3
+plane 4: CI->c17[0,101]p4 c17->CG[101,202]p4
+plane 5: CI->c17[0,101]p5 c17->CG[101,202]p5
+plane 6: CI->c17[0,101]p6 c17->CG[101,202]p6
+plane 7: CI->c17[0,101]p7 c17->CG[101,202]p7
+plane 8: CI->c17[0,101]p8 c17->CG[101,202]p8

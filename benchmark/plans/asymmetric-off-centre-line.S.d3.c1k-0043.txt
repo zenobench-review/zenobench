@@ -1,0 +1,15 @@
+356 7428
+1316 5721
+1890 3025
+
+# cost 356, makespan 7428
+plane 1: CI->c2[0,3512]p1 c2->CG[3512,7428]p1
+plane 2: CI->c2[0,3512]p2 c2->CG[3512,7428]p2
+
+# cost 1316, makespan 5721
+plane 1: CI->c4[0,2598]p1 c4->CG[2598,5721]p1
+plane 2: CI->c4[0,2598]p2 c4->CG[2598,5721]p2
+
+# cost 1890, makespan 3025
+plane 1: CI->c3[0,1017]p1 c3->CG[1017,3025]p1
+plane 2: CI->c3[0,1017]p2 c3->CG[1017,3025]p2

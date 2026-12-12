@@ -1,0 +1,151 @@
+diff -ruN a/cpt-yahsp/src/yahsp-seq.cpp b/cpt-yahsp/src/yahsp-seq.cpp
+--- a/cpt-yahsp/src/yahsp-seq.cpp
++++ b/cpt-yahsp/src/yahsp-seq.cpp
+@@ -58,7 +58,11 @@
+ 
+ static Node *open_list_insert(Node *node)
+ {
+-  return (Node *) gdsl_heap_insert(open_list, node);
++  /* patch (archive on memory exhaustion): gdsl returns NULL when its realloc fails, and apply_relaxed_plan then
++     dereferences it (SIGSEGV); fail as every other allocation of YAHSP does */
++  Node *inserted = (Node *) gdsl_heap_insert(open_list, node);
++  if (inserted == NULL) error(allocation, "Memory allocation error");
++  return inserted;
+ }
+ 
+ static Node *closed_list_insert(Node *node)
+@@ -67,6 +71,8 @@
+   node_compute_key(node);
+   node->id = gdsl_rbtree_get_size(closed_list);
+   gdsl_rbtree_insert(closed_list, node, &gdsl_return);
++  /* patch (archive on memory exhaustion): a failed allocation was taken for a node already seen */
++  if (gdsl_return == GDSL_ERR_MEM_ALLOC) error(allocation, "Memory allocation error");
+   return gdsl_return == GDSL_INSERTED ? node : ({ node_free(node); (Node *) NULL; });
+ }
+ 
+diff -ruN a/dae/dae.cpp b/dae/dae.cpp
+--- a/dae/dae.cpp
++++ b/dae/dae.cpp
+@@ -7,6 +7,12 @@
+ #include <algorithm>
+ #include <cstring>
+ #include <cfloat>
++#include <cstdio>
++#include <cstdlib>
++#include <new>
++#include <exception>
++#include <typeinfo>
++#include <cxxabi.h>
+ 
+ #include <eo>
+ //#include <do/make_pop.h>
+@@ -33,6 +39,71 @@
+ #endif
+ */
+ 
++/* Patch (archive on memory exhaustion): daemo prints its archive only from FinallyBlock's destructor, so a run out
++ * of memory lost every plan it had found: YAHSP's exit(100) on a failed malloc skips the destructor, and a failed
++ * operator new either aborts (an uncaught std::bad_alloc) or is swallowed by a stream insertion, which only sets
++ * badbit, and the search goes on. A reserve of 64 MiB is held from the start. At the first failed operator new, the
++ * new-handler frees it, prints the archive and ends the process (exit 101); at an exit() before the archive was
++ * printed (YAHSP's), an atexit hook does the same; and so does a terminate handler (exit 102): a failed malloc in
++ * glibc's open_memstream makes Plan throw a std::runtime_error that nothing catches. The archive is the one of the last checkpoint (its updater runs
++ * once per generation), never updated with a population that may be half evaluated. The search is unchanged. */
++static char * g_reserve = 0;
++static bool g_printed = false;
++static void * g_archive = 0;
++static void (*g_print_archive)( void * ) = 0;
++
++template< class A >
++static void print_archive( void * p )
++{
++    A & best = *static_cast< A * >( p );
++    std::cout << "[" << std::endl;
++    for( typename A::iterator it = best.begin(), end = best.end(); it != end; ++it ) {
++        if( it != best.begin() ) { std::cout << ","; }
++        std::cout << *it;
++    }
++    std::cout << "]" << std::endl;
++    std::cerr << "Pareto archive size: " << best.size() << std::endl;
++}
++
++static void print_archive_once() // g_printed only once a print is complete: a rescue during a print prints again,
++{                                 // and dae.py reads the last complete array
++    if( g_printed || !g_print_archive ) { return; }
++    g_print_archive( g_archive );
++    g_printed = true;
++}
++
++static void rescue( const char * why )
++{
++    if( g_reserve ) { free( g_reserve ); g_reserve = 0; }
++    std::set_new_handler( 0 );
++    if( g_printed || !g_print_archive ) { return; }
++    std::cerr << "memory exhausted (" << why << "): printing the archive of the last checkpoint" << std::endl;
++    print_archive_once();
++    std::cout.flush(); std::cerr.flush(); fflush( stdout ); fflush( stderr );
++}
++
++static void oom_new_handler()
++{
++    rescue( "operator new" );
++    std::_Exit( 101 );
++}
++
++static void archive_at_exit()
++{
++    rescue( "exit" );
++}
++
++static void archive_at_terminate()
++{
++    if( abi::__cxa_current_exception_type() ) { // the message the default handler prints
++        try { throw; }
++        catch( std::exception const& e ) { std::cerr << "terminate called after throwing: " << e.what() << std::endl; }
++        catch( ... ) { std::cerr << "terminate called after throwing a non-standard exception" << std::endl; }
++    }
++    rescue( "terminate" );
++    std::_Exit( 102 );
++}
++
+ std::string OrdinalForm(int n)
+ {
+     std::stringstream buffer;
+@@ -45,6 +116,9 @@
+ 
+ int main ( int argc, char* argv[] )
+ {
++    g_reserve = static_cast< char * >( malloc( 64u << 20 ) );
++    std::set_new_handler( oom_new_handler );
++    std::set_terminate( archive_at_terminate );
+     // SYSTEM
+ #ifndef NDEBUG
+     struct rlimit limit;
+@@ -373,6 +447,9 @@
+ #ifdef DAE_MO
+     moeoParetoDualObjectiveVectorComparator<T::ObjectiveVector> dual_cmp;
+     moeoUnboundedArchive<T> archive(dual_cmp);
++    g_archive = &archive;
++    g_print_archive = &print_archive< moeoUnboundedArchive<T> >;
++    atexit( archive_at_exit );
+ #endif
+ 
+     // STOPPING CRITERIA
+@@ -606,16 +683,7 @@
+             // ugly fix to output correctly formatted json
+             // FIXME backport json serialization everywhere in paradisEO
+             // std::cout << best << std::endl;
+-            std::cout << "[" << std::endl;
+-            // best is a kind of eoPop containing non-dominated solutions
+-            moeoArchive<T>::iterator idecompo=best.begin(), end=best.end();
+-            std::cout << *idecompo;// << std::endl;
+-            idecompo++;
+-            for( ; idecompo != end; ++idecompo ) {
+-                std::cout << "," << *idecompo;// << std::endl;
+-            }
+-            std::cout << "]" << std::endl;
+-            eo::log << "Pareto archive size: " << best.size() << std::endl;
++            print_archive_once(); // patch: shared with the rescue, and safe on an empty archive
+ #else
+             pop.push_back( empty_decompo );
+             // push the best result, in case it was not in the last run

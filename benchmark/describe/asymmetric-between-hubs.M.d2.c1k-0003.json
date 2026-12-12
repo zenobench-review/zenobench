@@ -1,0 +1,299 @@
+{
+  "id": "asymmetric-between-hubs.M.d2.c1k-0003",
+  "regime": "asymmetric-between-hubs",
+  "index": 3,
+  "seed": 239303450699435672,
+  "path": "instances/asymmetric-between-hubs.M.d2.c1k/asymmetric-between-hubs.M.d2.c1k-0003.dat",
+  "sha256": "4b013a8b2965d4703efd58f7213e18c34c5f4c76bf77b20f2d51e2eb1a2761da",
+  "zeno_args": [
+    "-n",
+    "3",
+    "-t",
+    "13",
+    "-p",
+    "2",
+    "-d",
+    "instances/asymmetric-between-hubs.M.d2.c1k/asymmetric-between-hubs.M.d2.c1k-0003.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/asymmetric-between-hubs.M.d2.c1k/asymmetric-between-hubs.M.d2.c1k-0003.coords",
+    "sha256": "4f970b60d92218c5788ad80349764505e5fc025294b1352e1d4bd716c8ee5d41",
+    "scale": 1,
+    "C_I": [
+      0,
+      0
+    ],
+    "C_G": [
+      300,
+      0
+    ],
+    "cities": [
+      [
+        201,
+        71
+      ],
+      [
+        100,
+        -49
+      ],
+      [
+        150,
+        -42
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.8676042919978499,
+  "cpu_seconds": 0.435566,
+  "peak_rss_mib": 30.203125,
+  "verdict": "exact",
+  "assumptions": "T",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A1-NS no, T yes, aligned no, crossed pairs 3, route none",
+  "stats": {
+    "lowest_level": 2664,
+    "highest_level": 4121,
+    "scale": 1,
+    "levels": 1458,
+    "cities": 3,
+    "max_tree": 2,
+    "settled_bracket": 0,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 79,
+    "states": 1180,
+    "relaxations": 49111,
+    "seconds": {
+      "table": 0.0,
+      "bracket": 0.0,
+      "chains": 0.0,
+      "exact": 0.405435,
+      "plans": 0.0
+    },
+    "gap_proofs": {
+      "balanced": 10,
+      "lagrangian": 3
+    },
+    "flights": {
+      "a1ns": false,
+      "hub_triangles": true,
+      "aligned": false,
+      "crossed_pairs": 3,
+      "route": "none"
+    },
+    "bracket": {
+      "achieved": 14,
+      "fastest": "certified",
+      "gaps_certified": 13,
+      "gaps": 13
+    }
+  },
+  "report": [
+    "hub durations are not aligned: 3 crossed pairs of cities, for example c2 and c3 (d 111 < 156, dbar 206 > 156)",
+    "warning: central flights violate (A1-NS), which every bound but lemma R needs (Corollary 5.4), so only lemma R, the work bound (Proposition 3.7) and the price bound (Proposition 3.8) count below (under (A\u0394) alone, short central flights can beat role configurations: Example 5.10). Theorem 5.12 does not apply either: the durations are not aligned",
+    "non-symmetric instance: 14 achieved points; fastest makespan certified; 13 of 13 gaps certified; the front is exact, assuming T",
+    "  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 3744, where Phi = 312 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights beyond the symmetry zeno requires of every table; the fastest plan found takes 3744, so W certifies it",
+    "  thread configurations (t >= p + 2; doc/theory/exact-front.md, Definition 5.23): not searched, the fastest point and every gap are certified",
+    "  gap between makespans 3744 and 3749 certified by the price bound (Proposition 3.8): a plan with makespan < 3749 costs at least 16080 (achieved: 16080; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3749 and 3754 certified by the price bound (Proposition 3.8): a plan with makespan < 3754 costs at least 15156 (achieved: 15156; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3754 and 3759 certified by the price bound (Proposition 3.8): a plan with makespan < 3759 costs at least 14232 (achieved: 14232; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3759 and 3764 certified by the price bound (Proposition 3.8): a plan with makespan < 3764 costs at least 13308 (achieved: 13308; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3764 and 3769 certified by the price bound (Proposition 3.8): a plan with makespan < 3769 costs at least 12384 (achieved: 12384; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3769 and 3774 certified by the price bound (Proposition 3.8): a plan with makespan < 3774 costs at least 11460 (achieved: 11460; prices on 9 flights, denominator 2, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3774 and 3779 certified by the price bound (Proposition 3.8): a plan with makespan < 3779 costs at least 10536 (achieved: 10536; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3779 and 3784 certified by the price bound (Proposition 3.8): a plan with makespan < 3784 costs at least 9612 (achieved: 9612; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3784 and 3789 certified by the price bound (Proposition 3.8): a plan with makespan < 3789 costs at least 8688 (achieved: 8688; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3789 and 3794 certified by the price bound (Proposition 3.8): a plan with makespan < 3794 costs at least 7764 (achieved: 7764; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3794 and 3799 certified by the price bound (Proposition 3.8): a plan with makespan < 3799 costs at least 6840 (achieved: 6840; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3799 and 3830 certified by the price bound (Proposition 3.8): a plan with makespan < 3830 costs at least 5916 (achieved: 5916; prices on 9 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "  gap between makespans 3830 and 3835 certified by the price bound (Proposition 3.8): a plan with makespan < 3835 costs at least 5454 (achieved: 5454; prices on 8 flights, denominator 1, verified on the least central table that the hub triangles (T) allow)",
+    "levels 2664..4121 (x1, 1458 levels), cities 3, max tree 2",
+    "settled: bracket 0, pairs 0, chains 0, monotone 0, exact 79",
+    "work: 1180 states, 49111 relaxations",
+    "seconds: table 0, bracket 0, chains 0, exact 0.405435, plans 0",
+    "gap proofs: balanced 10 lagrangian 3",
+    "flights: A1-NS no, T yes, aligned no, crossed pairs 3, route none",
+    "work bound: Phi 312, W 3744, one-city Phi 312, one-city W 3744, lemma R 2664, bracket 2664, lower 3744, fastest achieved 3744, certifies yes, needed yes",
+    "run configurations: applied no, timetables 0, complete yes, routes through at most 0 cities, points 0, with central flights 0, rejected 0",
+    "thread configurations: applied yes, searched no, fastest point searched no, gaps searched 0, sets of routes 0, timetables 0, work 0, complete yes, sets of routes through at most 0 cities, sets left unfinished 0, stopped at the work limit no, points 0, rejected 0, seconds 5e-07",
+    "price bound: searched yes, gaps tried 13, certified 13, beyond the size caps 0, fastest tried no, certified no, beyond the size caps no, out of time 0, iterations 0, evaluations 13, seconds 0.0104106",
+    "price program: searches 13, certified 13, finished without prices 0, no verdict 0, pivots 68",
+    "price central: searched no, gaps tried 0, certified 0, fastest tried no, certified no, pivots 0, evaluations 0, evaluations to choose the flights 0, pairs of cities 0, listed for the bounds 0, seconds 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.43701125000370666,
+    "path": "certificates/asymmetric-between-hubs.M.d2.c1k-0003.cert",
+    "sha256": "57e5418a90a6711fabe537de8c62010cdefa059543a825c0b13d421f66c4f93e",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming T"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 14 points are the Pareto front of all feasible plans (version 2, fastest work, 13 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 3,
+      "t": 13,
+      "p": 2,
+      "s": 24,
+      "symmetric": false,
+      "central_table": true,
+      "kendall_tau_b": -0.3333333333333333,
+      "kendall": {
+        "pairs": 3,
+        "concordant": 1,
+        "discordant": 2,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": -1,
+        "denominator_squared": 9
+      },
+      "spearman_rho": -0.5,
+      "crossed_pairs": 3,
+      "dominated_cities": 0,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 14,
+      "ideal": {
+        "cost": 4992,
+        "makespan": 3744
+      },
+      "nadir": {
+        "cost": 16080,
+        "makespan": 3835
+      },
+      "range": {
+        "cost": 11088,
+        "makespan": 91
+      },
+      "supported": {
+        "extreme": 3,
+        "non_extreme": 10,
+        "supported": 13,
+        "unsupported": 1,
+        "unsupported_share": "1/14",
+        "unsupported_share_float": 0.07142857142857142
+      },
+      "points": [
+        [
+          4992,
+          3835
+        ],
+        [
+          5454,
+          3830
+        ],
+        [
+          5916,
+          3799
+        ],
+        [
+          6840,
+          3794
+        ],
+        [
+          7764,
+          3789
+        ],
+        [
+          8688,
+          3784
+        ],
+        [
+          9612,
+          3779
+        ],
+        [
+          10536,
+          3774
+        ],
+        [
+          11460,
+          3769
+        ],
+        [
+          12384,
+          3764
+        ],
+        [
+          13308,
+          3759
+        ],
+        [
+          14232,
+          3754
+        ],
+        [
+          15156,
+          3749
+        ],
+        [
+          16080,
+          3744
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "unsupported",
+        "extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "extreme"
+      ],
+      "shape_class": "mixed",
+      "gapped": true
+    },
+    "shape": {
+      "hypervolume": "449/728",
+      "hypervolume_float": 0.6167582417582418,
+      "convexity_index": "41/273",
+      "convexity_index_float": 0.15018315018315018,
+      "hull_convexity_index": "341/2184",
+      "hull_convexity_index_float": 0.15613553113553114,
+      "knee_strength": "341/1092",
+      "knee_strength_float": 0.31227106227106227,
+      "knee_point": [
+        5916,
+        3799
+      ],
+      "largest_gap_squared": "561817/4769856",
+      "largest_gap_float": 0.34319804412258503,
+      "largest_gap_at": [
+        [
+          5454,
+          3830
+        ],
+        [
+          5916,
+          3799
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 0.21757131728816848,
+      "large_gaps": 1
+    }
+  }
+}

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="238" height="178" preserveAspectRatio="xMinYMin meet" viewBox="0 0 238 178" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="238" height="178"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-178)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="2" y="168.16666666666666" width="8" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<text x="14" y="169" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,338) scale(1,-1)">Exact point recovered</text>
+			<rect x="103.368" y="168.16666666666666" width="8.0" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,83%,85%); fill-rule: evenodd;"/>
+			<text x="115.368" y="169" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,338) scale(1,-1)">Exact point missed</text>
+			<rect x="2" y="157.16666666666666" width="8" height="7.0" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,35%,13%); fill-rule: evenodd;"/>
+			<text x="14" y="158" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,316) scale(1,-1)">Nonoptimal point</text>
+			<text x="0" y="138" style="font-family: Heros-Bold; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,276) scale(1,-1)">small</text>
+			<text x="43.76" y="126.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,253) scale(1,-1)">Exact front</text>
+			<rect x="86.0" y="124" width="123.28971962616822" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="209.28971962616822" y="124" width="12.710280373831779" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,83%,85%); fill-rule: evenodd;"/>
+			<text x="88.5" y="127" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,254) scale(1,-1)">388/428</text>
+			<text x="9.959999999999994" y="112.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,225) scale(1,-1)">Pooled planner front</text>
+			<rect x="86.0" y="110" width="131.92" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="217.92" y="110" width="4.0800000000000125" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,35%,13%); fill-rule: evenodd;"/>
+			<text x="88.5" y="113" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,226) scale(1,-1)">388/400</text>
+			<text x="0" y="95" style="font-family: Heros-Bold; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,190) scale(1,-1)">medium</text>
+			<text x="43.76" y="83.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,167) scale(1,-1)">Exact front</text>
+			<rect x="86.0" y="81" width="72.32891246684352" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="158.32891246684352" y="81" width="63.67108753315648" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,83%,85%); fill-rule: evenodd;"/>
+			<text x="88.5" y="84" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,168) scale(1,-1)">401/754</text>
+			<text x="9.959999999999994" y="69.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,139) scale(1,-1)">Pooled planner front</text>
+			<rect x="86.0" y="67" width="84.68322981366458" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="170.68322981366458" y="67" width="51.31677018633542" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,35%,13%); fill-rule: evenodd;"/>
+			<text x="88.5" y="70" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,140) scale(1,-1)">401/644</text>
+			<text x="0" y="52" style="font-family: Heros-Bold; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,104) scale(1,-1)">large</text>
+			<text x="43.76" y="40.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,81) scale(1,-1)">Exact front</text>
+			<rect x="86.0" y="38" width="40.394984326018815" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="126.39498432601881" y="38" width="95.60501567398119" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(81%,83%,85%); fill-rule: evenodd;"/>
+			<text x="88.5" y="41" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,82) scale(1,-1)">379/1,276</text>
+			<text x="9.959999999999994" y="26.5" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,53) scale(1,-1)">Pooled planner front</text>
+			<rect x="86.0" y="24" width="60.07459207459209" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,38%,54%); fill-rule: evenodd;"/>
+			<rect x="146.0745920745921" y="24" width="75.92540792540791" height="11" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,35%,13%); fill-rule: evenodd;"/>
+			<text x="88.5" y="27" style="font-family: Heros; font-size: 7.5px;fill: rgb(100%,100%,100%); stroke:none;" transform="translate(0,54) scale(1,-1)">379/858</text>
+			<path d="M 86,18 L 222,18 Z" style="stroke: rgb(41%,44%,50%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<path d="M 86,18 L 86,146 Z" style="stroke: rgb(41%,44%,50%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<path d="M 86,18 L 86,15.5 Z" style="stroke: rgb(41%,44%,50%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="80.22" y="7" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,14) scale(1,-1)">0%</text>
+			<path d="M 154,18 L 154,15.5 Z" style="stroke: rgb(41%,44%,50%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="145.996" y="7" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,14) scale(1,-1)">50%</text>
+			<path d="M 222,18 L 222,15.5 Z" style="stroke: rgb(41%,44%,50%); stroke-linecap: butt; stroke-width: 0.6;"/>
+			<text x="211.772" y="7" style="font-family: Heros; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,14) scale(1,-1)">100%</text>
+		</g>
+	</g>
+</svg>

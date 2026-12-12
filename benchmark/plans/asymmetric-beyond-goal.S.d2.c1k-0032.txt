@@ -1,0 +1,20 @@
+288 572
+1218 535
+1690 463
+1784 446
+
+# cost 288, makespan 572
+plane 1: CI->c4[0,384]p1 c4->CG[384,572]p1
+plane 2: CI->c4[0,384]p2 c4->CG[384,572]p2
+
+# cost 1218, makespan 535
+plane 1: CI->c3[0,366]p1 c3->CG[366,535]p1
+plane 2: CI->c3[0,366]p2 c3->CG[366,535]p2
+
+# cost 1690, makespan 463
+plane 1: CI->c1[0,331]p1 c1->CG[331,463]p1
+plane 2: CI->c1[0,331]p2 c1->CG[331,463]p2
+
+# cost 1784, makespan 446
+plane 1: CI->c2[0,322]p1 c2->CG[322,446]p1
+plane 2: CI->c2[0,322]p2 c2->CG[322,446]p2

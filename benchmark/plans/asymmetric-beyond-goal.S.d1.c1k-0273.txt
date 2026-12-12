@@ -1,0 +1,21 @@
+832 56
+2604 55
+3472 53
+
+# cost 832, makespan 56
+plane 1: CI->c6[0,38]p1 c6->CG[38,56]p1
+plane 2: CI->c6[0,38]p2 c6->CG[38,56]p2
+plane 3: CI->c6[0,38]p3 c6->CG[38,56]p3
+plane 4: CI->c6[0,38]p4 c6->CG[38,56]p4
+
+# cost 2604, makespan 55
+plane 1: CI->c1[0,37]p1 c1->CG[37,55]p1
+plane 2: CI->c1[0,37]p2 c1->CG[37,55]p2
+plane 3: CI->c1[0,37]p3 c1->CG[37,55]p3
+plane 4: CI->c1[0,37]p4 c1->CG[37,55]p4
+
+# cost 3472, makespan 53
+plane 1: CI->c5[0,36]p1 c5->CG[36,53]p1
+plane 2: CI->c5[0,36]p2 c5->CG[36,53]p2
+plane 3: CI->c5[0,36]p3 c5->CG[36,53]p3
+plane 4: CI->c5[0,36]p4 c5->CG[36,53]p4

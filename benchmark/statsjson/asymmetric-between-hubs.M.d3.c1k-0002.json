@@ -1,0 +1,317 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 4, "t": 8, "p": 6, "s": 10, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 4076, "highest": 11016, "count": 6941, "gcd": 1, "makespan_per_level": 1},
+  "cities": 4,
+  "q_max": 3,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 101},
+  "work": {"states": 670, "relaxations": 19674},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 0.165803709, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 0, "lagrangian": 9, "balanced": 3, "search": 0, "odd": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": false, "crossed_pairs": 6, "route": "none"},
+  "front": [
+    {"cost": 5014, "makespan": 5812},
+    {"cost": 4510, "makespan": 5814},
+    {"cost": 3848, "makespan": 5830},
+    {"cost": 2840, "makespan": 5832},
+    {"cost": 2744, "makespan": 5833},
+    {"cost": 2648, "makespan": 5975},
+    {"cost": 2562, "makespan": 6354},
+    {"cost": 2360, "makespan": 6486},
+    {"cost": 2274, "makespan": 6496},
+    {"cost": 2178, "makespan": 6629},
+    {"cost": 2092, "makespan": 7150},
+    {"cost": 2006, "makespan": 7813},
+    {"cost": 1920, "makespan": 8334}
+  ],
+  "certified": true,
+  "closed_by_bounds": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 5812,
+    "lower_bound": 5010,
+    "kind": "price-central",
+    "certified": true,
+    "bracket_bound": 4076,
+    "lemma_r": 4076,
+    "work_bound": {"phi": 3006, "hub_phi": 3006, "bound": 5010, "hub_bound": 5010, "certifies": false, "needed": false},
+    "price": {"level": 5811, "denominator": 7, "prices": 13, "bound": null, "central": true}
+  },
+  "price_search": {"searched": true, "gaps_tried": 12, "gaps_certified": 9, "gaps_skipped": 0, "fastest_tried": true, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 4, "program_searches": 8, "program_certified": 4, "program_without_prices": 4, "program_unfinished": 0, "pivots": 62, "seconds": 0.031428334},
+  "price_central": {
+    "searched": true,
+    "gaps_tried": 3,
+    "gaps_certified": 3,
+    "fastest_tried": true,
+    "fastest_certified": true,
+    "pivots": 47,
+    "evaluations": 4,
+    "list_evaluations": 14,
+    "pairs": 6,
+    "listed_for_bounds": 2,
+    "flights": [
+      [1, 2, 586],
+      [1, 3, 660],
+      [1, 4, 1551],
+      [2, 4, 1206],
+      [3, 4, 936]
+    ],
+    "seconds": 0.025444751
+  },
+  "run_configurations": {
+    "applied": false,
+    "timetables": 0,
+    "complete": true,
+    "route_cities": 0,
+    "rejected": 0,
+    "points": [],
+    "central_points": [0, 1, 2, 3, 4, 5, 6]
+  },
+  "thread_configurations": {
+    "applied": true,
+    "searched": true,
+    "fastest_searched": true,
+    "gaps_searched": 5,
+    "route_sets": 132,
+    "timetables": 14555,
+    "work": 14901,
+    "complete": true,
+    "route_cities": 8,
+    "sets_cut": 0,
+    "work_cut": false,
+    "rejected": 0,
+    "points": [0, 1, 2, 3, 4, 5, 6],
+    "seconds": 0.041959125
+  },
+  "gaps": [
+    {
+      "makespan_interval": [5812, 5814],
+      "cost_to_beat": 5014,
+      "level": 5813,
+      "kind": "price-central",
+      "certified": true,
+      "lower_bound": 5020,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2284,
+        "lagrangian": {"target": 5014, "value": 5020},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 5813, "denominator": 1, "prices": 14, "bound": 5014, "central": true},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [5814, 5830],
+      "cost_to_beat": 4510,
+      "level": 5829,
+      "kind": "price-central",
+      "certified": true,
+      "lower_bound": 4524,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2284,
+        "lagrangian": {"target": 4510, "value": 4524},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 5829, "denominator": 1, "prices": 14, "bound": 4510, "central": true},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [5830, 5832],
+      "cost_to_beat": 3848,
+      "level": 5831,
+      "kind": "price-central",
+      "certified": true,
+      "lower_bound": 3852,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2284,
+        "lagrangian": {"target": 3848, "value": 3852},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 5831, "denominator": 1, "prices": 13, "bound": 3848, "central": true},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [5832, 5833],
+      "cost_to_beat": 2840,
+      "level": 5832,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2840,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2284,
+        "lagrangian": {"target": 2840, "value": 2840},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 5832, "denominator": 1, "prices": 13, "bound": 2840, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [5833, 5975],
+      "cost_to_beat": 2744,
+      "level": 5974,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2744,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2092,
+        "lagrangian": {"target": 2744, "value": 2744},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 5974, "denominator": 1, "prices": 13, "bound": 2744, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [5975, 6354],
+      "cost_to_beat": 2648,
+      "level": 6353,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2648,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 2092,
+        "lagrangian": {"target": 2648, "value": 2648},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 6353, "denominator": 1, "prices": 11, "bound": 2648, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [6354, 6486],
+      "cost_to_beat": 2562,
+      "level": 6485,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 3368,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 3368, "value": 3368},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 6485, "denominator": 1, "prices": 11, "bound": 2562, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [6486, 6496],
+      "cost_to_beat": 2360,
+      "level": 6495,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2360,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 2360, "value": 2360},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 6495, "denominator": 1, "prices": 11, "bound": 2360, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [6496, 6629],
+      "cost_to_beat": 2274,
+      "level": 6628,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2274,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 2274, "value": 2268},
+        "balanced": {"target": 2274, "complete": true, "exact": false, "value": 2274, "schedule_makespan": null},
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 6628, "denominator": 1, "prices": 11, "bound": 2274, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [6629, 7150],
+      "cost_to_beat": 2178,
+      "level": 7149,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2178,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 2178, "value": 2172},
+        "balanced": {"target": 2178, "complete": true, "exact": false, "value": 2178, "schedule_makespan": null},
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 7149, "denominator": 1, "prices": 11, "bound": 2178, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [7150, 7813],
+      "cost_to_beat": 2092,
+      "level": 7812,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2092,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 2092, "value": 2092},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 7812, "denominator": 1, "prices": 11, "bound": 2092, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [7813, 8334],
+      "cost_to_beat": 2006,
+      "level": 8333,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 2006,
+      "bounds": {
+        "relaxed": 1920,
+        "roles": 1920,
+        "lagrangian": {"target": 2006, "value": 2000},
+        "balanced": {"target": 2006, "complete": true, "exact": false, "value": 2006, "schedule_makespan": null},
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 8333, "denominator": 1, "prices": 8, "bound": 2006, "central": false},
+      "split": null,
+      "open_reason": null
+    }
+  ]
+}

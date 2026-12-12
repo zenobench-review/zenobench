@@ -1,0 +1,798 @@
+{
+  "id": "asymmetric-beyond-goal.M.d2.c1k-0057",
+  "regime": "asymmetric-beyond-goal",
+  "index": 57,
+  "seed": 8321220539288528153,
+  "path": "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0057.dat",
+  "sha256": "614c0b63239f008c1cd6d1b17c9f07ae966703ed285b112a05fd72d82ec0509b",
+  "zeno_args": [
+    "-n",
+    "5",
+    "-t",
+    "12",
+    "-p",
+    "1",
+    "-d",
+    "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0057.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0057.coords",
+    "sha256": "f51572e528b4833e9f579b39246c614cdd22520bbf53f989a428589ece7de946",
+    "scale": 1,
+    "C_I": [
+      0,
+      0
+    ],
+    "C_G": [
+      200,
+      0
+    ],
+    "cities": [
+      [
+        393,
+        14
+      ],
+      [
+        323,
+        23
+      ],
+      [
+        328,
+        9
+      ],
+      [
+        350,
+        15
+      ],
+      [
+        367,
+        83
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.03032066700689029,
+  "cpu_seconds": 0.026661,
+  "peak_rss_mib": 12.578125,
+  "verdict": "exact",
+  "assumptions": "T+AL",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+  "stats": {
+    "lowest_level": 5750,
+    "highest_level": 14064,
+    "scale": 1,
+    "levels": 8315,
+    "cities": 5,
+    "max_tree": 1,
+    "settled_bracket": 0,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 655,
+    "states": 0,
+    "relaxations": 188628,
+    "seconds": {
+      "table": 0.0,
+      "bracket": 0.0,
+      "chains": 0.0,
+      "exact": 0.00351321,
+      "plans": 0.0
+    },
+    "gap_proofs": {
+      "roles": 115
+    },
+    "flights": {
+      "a1ns": false,
+      "hub_triangles": true,
+      "aligned": true,
+      "crossed_pairs": 0,
+      "route": "T+AL"
+    },
+    "bracket": {
+      "achieved": 116,
+      "fastest": "certified",
+      "gaps_certified": 115,
+      "gaps": 115
+    }
+  },
+  "report": [
+    "hub durations are aligned: C_I and C_G rank no two cities in opposite orders",
+    "central flights violate (A1-NS) but satisfy the hub triangles (T), and the durations are aligned: the bounds below hold by Theorem 5.12",
+    "non-symmetric instance: 116 achieved points; fastest makespan certified; 115 of 115 gaps certified; the front is exact, assuming T+AL",
+    "  work bound (Proposition 3.7): no plan is faster than W = ceil((2t - p) Phi / p) = 10327, where Phi = 449 is the shortest route from C_I to C_G in the central flight table, min_i (d_i + dbar_i); it needs no assumption on the central flights; the fastest plan found takes 10327, so W certifies it too",
+    "levels 5750..14064 (x1, 8315 levels), cities 5, max tree 1",
+    "settled: bracket 0, pairs 0, chains 0, monotone 0, exact 655",
+    "work: 0 states, 188628 relaxations",
+    "seconds: table 0, bracket 0, chains 0, exact 0.00351321, plans 0",
+    "gap proofs: roles 115",
+    "flights: A1-NS no, T yes, aligned yes, crossed pairs 0, route T+AL",
+    "work bound: Phi 449, W 10327, one-city Phi 449, one-city W 10327, lemma R 5750, bracket 10327, lower 10327, fastest achieved 10327, certifies yes, needed no",
+    "price bound: searched yes, gaps tried 0, certified 0, beyond the size caps 0, fastest tried no, certified no, beyond the size caps no, out of time 0, iterations 0, evaluations 0, seconds 5e-07"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.03195925000181887,
+    "path": "certificates/asymmetric-beyond-goal.M.d2.c1k-0057.cert",
+    "sha256": "9af9ad961f1bc6446310d58b6575dc44d20aab1eda5482c70a4f815e50a94626",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming T+AL"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 116 points are the Pareto front of all feasible plans (version 2, fastest roles, 115 roles, 0 lagrangian, 0 balanced and 0 search gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T) (T+AL: the durations are aligned); ZenoFront.Cert2.check_sound_aligned)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 5,
+      "t": 12,
+      "p": 1,
+      "s": 23,
+      "symmetric": false,
+      "central_table": true,
+      "kendall_tau_b": -1.0,
+      "kendall": {
+        "pairs": 10,
+        "concordant": 0,
+        "discordant": 10,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": -10,
+        "denominator_squared": 100
+      },
+      "spearman_rho": -1.0,
+      "crossed_pairs": 0,
+      "dominated_cities": 0,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 116,
+      "ideal": {
+        "cost": 5934,
+        "makespan": 10327
+      },
+      "nadir": {
+        "cost": 22241,
+        "makespan": 13478
+      },
+      "range": {
+        "cost": 16307,
+        "makespan": 3151
+      },
+      "supported": {
+        "extreme": 3,
+        "non_extreme": 44,
+        "supported": 47,
+        "unsupported": 69,
+        "unsupported_share": "69/116",
+        "unsupported_share_float": 0.5948275862068966
+      },
+      "points": [
+        [
+          5934,
+          13478
+        ],
+        [
+          6011,
+          13454
+        ],
+        [
+          6088,
+          13430
+        ],
+        [
+          6143,
+          13393
+        ],
+        [
+          6154,
+          13348
+        ],
+        [
+          6231,
+          13324
+        ],
+        [
+          6308,
+          13300
+        ],
+        [
+          6363,
+          13263
+        ],
+        [
+          6374,
+          13218
+        ],
+        [
+          6451,
+          13194
+        ],
+        [
+          6528,
+          13170
+        ],
+        [
+          6583,
+          13133
+        ],
+        [
+          6594,
+          13088
+        ],
+        [
+          6671,
+          13064
+        ],
+        [
+          6748,
+          13040
+        ],
+        [
+          6803,
+          13003
+        ],
+        [
+          6814,
+          12958
+        ],
+        [
+          6891,
+          12934
+        ],
+        [
+          6968,
+          12910
+        ],
+        [
+          7023,
+          12873
+        ],
+        [
+          7034,
+          12828
+        ],
+        [
+          7111,
+          12804
+        ],
+        [
+          7188,
+          12780
+        ],
+        [
+          7243,
+          12743
+        ],
+        [
+          7254,
+          12698
+        ],
+        [
+          7331,
+          12674
+        ],
+        [
+          7408,
+          12650
+        ],
+        [
+          7463,
+          12613
+        ],
+        [
+          7474,
+          12568
+        ],
+        [
+          7551,
+          12544
+        ],
+        [
+          7628,
+          12520
+        ],
+        [
+          7683,
+          12483
+        ],
+        [
+          7694,
+          12438
+        ],
+        [
+          7771,
+          12414
+        ],
+        [
+          7848,
+          12390
+        ],
+        [
+          7903,
+          12353
+        ],
+        [
+          7914,
+          12308
+        ],
+        [
+          7991,
+          12284
+        ],
+        [
+          8068,
+          12260
+        ],
+        [
+          8123,
+          12223
+        ],
+        [
+          8134,
+          12178
+        ],
+        [
+          8211,
+          12154
+        ],
+        [
+          8288,
+          12130
+        ],
+        [
+          8343,
+          12093
+        ],
+        [
+          8354,
+          12048
+        ],
+        [
+          8431,
+          12024
+        ],
+        [
+          8508,
+          12000
+        ],
+        [
+          8563,
+          11963
+        ],
+        [
+          8574,
+          11918
+        ],
+        [
+          8651,
+          11894
+        ],
+        [
+          8728,
+          11870
+        ],
+        [
+          8783,
+          11833
+        ],
+        [
+          8794,
+          11788
+        ],
+        [
+          8871,
+          11764
+        ],
+        [
+          8948,
+          11740
+        ],
+        [
+          9003,
+          11703
+        ],
+        [
+          9014,
+          11658
+        ],
+        [
+          9091,
+          11634
+        ],
+        [
+          9168,
+          11610
+        ],
+        [
+          9223,
+          11573
+        ],
+        [
+          9234,
+          11528
+        ],
+        [
+          9311,
+          11504
+        ],
+        [
+          9388,
+          11480
+        ],
+        [
+          9443,
+          11443
+        ],
+        [
+          9454,
+          11398
+        ],
+        [
+          9531,
+          11374
+        ],
+        [
+          9608,
+          11350
+        ],
+        [
+          9663,
+          11313
+        ],
+        [
+          9674,
+          11268
+        ],
+        [
+          9751,
+          11244
+        ],
+        [
+          9828,
+          11220
+        ],
+        [
+          9883,
+          11183
+        ],
+        [
+          9894,
+          11138
+        ],
+        [
+          9971,
+          11114
+        ],
+        [
+          10048,
+          11090
+        ],
+        [
+          10103,
+          11053
+        ],
+        [
+          10114,
+          11008
+        ],
+        [
+          10191,
+          10984
+        ],
+        [
+          10268,
+          10960
+        ],
+        [
+          10323,
+          10923
+        ],
+        [
+          10334,
+          10878
+        ],
+        [
+          10411,
+          10854
+        ],
+        [
+          10488,
+          10830
+        ],
+        [
+          10543,
+          10793
+        ],
+        [
+          10554,
+          10748
+        ],
+        [
+          10631,
+          10724
+        ],
+        [
+          10708,
+          10700
+        ],
+        [
+          10763,
+          10663
+        ],
+        [
+          10774,
+          10618
+        ],
+        [
+          10851,
+          10594
+        ],
+        [
+          10972,
+          10578
+        ],
+        [
+          10983,
+          10533
+        ],
+        [
+          10994,
+          10488
+        ],
+        [
+          11483,
+          10481
+        ],
+        [
+          11972,
+          10474
+        ],
+        [
+          12461,
+          10467
+        ],
+        [
+          12950,
+          10460
+        ],
+        [
+          13439,
+          10453
+        ],
+        [
+          13928,
+          10446
+        ],
+        [
+          14417,
+          10439
+        ],
+        [
+          14906,
+          10432
+        ],
+        [
+          15395,
+          10425
+        ],
+        [
+          15884,
+          10418
+        ],
+        [
+          16373,
+          10411
+        ],
+        [
+          16862,
+          10404
+        ],
+        [
+          17351,
+          10397
+        ],
+        [
+          17840,
+          10390
+        ],
+        [
+          18329,
+          10383
+        ],
+        [
+          18818,
+          10376
+        ],
+        [
+          19307,
+          10369
+        ],
+        [
+          19796,
+          10362
+        ],
+        [
+          20285,
+          10355
+        ],
+        [
+          20774,
+          10348
+        ],
+        [
+          21263,
+          10341
+        ],
+        [
+          21752,
+          10334
+        ],
+        [
+          22241,
+          10327
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "non_extreme",
+        "extreme"
+      ],
+      "shape_class": "mixed",
+      "gapped": true
+    },
+    "shape": {
+      "hypervolume": "41853934/51383357",
+      "hypervolume_float": 0.8145426154231223,
+      "convexity_index": "16272493/51383357",
+      "convexity_index_float": 0.3166880085316341,
+      "hull_convexity_index": "31015/97133",
+      "hull_convexity_index_float": 0.3193044588347935,
+      "knee_strength": "62030/97133",
+      "knee_strength_float": 0.638608917669587,
+      "knee_point": [
+        10994,
+        10488
+      ],
+      "largest_gap_squared": "4512693418/4991019615481",
+      "largest_gap_float": 0.030069297118749106,
+      "largest_gap_at": [
+        [
+          10994,
+          10488
+        ],
+        [
+          11483,
+          10481
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 0.024595018476053828,
+      "large_gaps": 23
+    }
+  }
+}

@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="ZenoBench companion: mathematical extensions, experiment records and reproduction instructions.">
+<title>The price-bound experiment · ZenoBench companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site-header"><a class="brand" href="index.html">ZenoBench <span>Companion</span></a><a href="https://github.com/zenobench-review/zenobench">Review repository ↗</a></header>
+<div class="layout">
+<aside aria-label="Companion navigation"><nav class="pages"><a href="index.html">Companion material</a><a href="reproduction.html">Artifacts and reproduction</a><a href="extended-results.html">Extended experimental results</a><a href="price-bound.html">The price-bound experiment</a><a href="mathematical-notes.html">Additional mathematical results</a><a href="certificates.html">Certificate reference</a><a href="formalization.html">Formalization map</a></nav></aside>
+<main id="content">
+<h1>The price-bound experiment</h1>
+<p>This is a separate, earlier experiment on small instances. It
+measures the effect of enabling the price bound on an unfiltered sample,
+including failures. Its solver version, assumptions and sample differ
+from those of the released benchmark. The full protocol and results are
+retained below.</p>
+<div id="app-price-bound">
+
+</div>
+<section id="purpose-and-sample" class="level3">
+<h3>Purpose and Sample</h3>
+<p>This earlier experiment measures the effect of the price bound on an
+unfiltered sample, including instances that remain uncertified. It
+compares the same instances with the price search disabled and enabled.
+The sample is separate from <span class="smallcaps">ZenoBench</span> and
+satisfies (T), without requiring the full triangle inequality. The
+results refer to the recorded solver version, identified in Section <a
+href="reproduction.html#app-reproduction">1</a>.</p>
+<p>The sample contains 300 small non-symmetric instances, with 150
+aligned and 150 crossed instances. The other bounds remain enabled in
+both settings. An independent flow model, which allows central flights,
+checks the relevant deadlines. Its role is to distinguish a weak lower
+bound from a candidate front that actually misses a better plan. The
+generation and checking protocol follows.</p>
+</section>
+<section id="results" class="level3">
+<h3>Results</h3>
+<div id="sec-reach">
+
+</div>
+<table>
+<caption>Crossed instances whose fastest makespan, gaps and complete
+fronts are certified, with the price bound off and on.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Crossed instances</th>
+<th style="text-align: right;">Prices off</th>
+<th style="text-align: right;">Prices on</th>
+<th style="text-align: right;">Total</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Fastest makespan certified</td>
+<td style="text-align: right;">108</td>
+<td style="text-align: right;">141</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gaps certified</td>
+<td style="text-align: right;">19</td>
+<td style="text-align: right;">184</td>
+<td style="text-align: right;">230</td>
+</tr>
+<tr>
+<td style="text-align: left;">Complete fronts certified</td>
+<td style="text-align: right;">67</td>
+<td style="text-align: right;">122</td>
+<td style="text-align: right;">150</td>
+</tr>
+</tbody>
+</table>
+<div id="tab-price-results">
+
+</div>
+<p>Table <a href="price-bound.html#tab-price-results">1</a> separates
+the three outcomes. A gap is the region between consecutive candidate
+front points. Certifying every gap alone does not establish the fastest
+makespan; a complete-front certificate establishes both and the minimum
+cost. Enabling prices increases the number of certified crossed fronts
+from 67 to 122, on the same 150 instances. All 150 aligned fronts were
+already certified without prices. Both checkers accept all 55
+certificates that use the price bound. On this sample, the price bound
+extends certification beyond the aligned reduction.</p>
+<p>The failures have different causes. Of the 46 gaps still open, the
+flow model finds a better feasible cost in 6. For the other 40, the
+candidate cost is correct at the tested deadline, but the bound does not
+establish it. The first case requires better witness plans. The second
+requires a stronger bound or a better search for prices. A failed
+certificate by itself does not distinguish these cases.</p>
+<p>No checked price bound exceeded the independently computed optimum,
+and all reference models were resolved. These tests check the
+implementation on the sampled instances. The general guarantee comes
+from the soundness theorem. The sample is small and does not establish
+certification rates on larger benchmark instances.</p>
+</section>
+<section id="the-matched-price-bound-experiment" class="level3">
+<h3>The Matched Price-Bound Experiment</h3>
+<p>The recorded experiment uses seed 0 and alternates aligned and
+crossed instances. It draws
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+from the multiset
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>2</mn><mo>,</mo><mn>2</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>3</mn><mo>,</mo><mn>4</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{2,2,3,3,4\}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+uniformly from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,\ldots,3</annotation></semantics></math>.
+For one plane,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>t</mi><annotation encoding="application/x-tex">t</annotation></semantics></math>
+is uniform on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mn>2</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,2\}</annotation></semantics></math>.
+Otherwise, a uniform draw from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>,</mo><mi>…</mi><mo>,</mo><mi>p</mi><mo>+</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p,\ldots,p+3</annotation></semantics></math>
+is capped at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math>.
+Hub durations are independently uniform on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{1,\ldots,9\}</annotation></semantics></math>,
+and landing costs on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>9</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,\ldots,9\}</annotation></semantics></math>.
+For aligned instances, the two duration vectors are sorted in the same
+order. Symmetric draws and draws that do not match the requested family
+are rejected.</p>
+<p>For each instance, a fair coin chooses whether the central table is
+tight. For distinct cities, its entries are
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>D</mi><mrow><mi>j</mi><mi>i</mi></mrow></msub><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mn>1</mn><mo>,</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">}</mo><mo>+</mo><msub><mi>e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">D_{ij}=D_{ji}=\max\{1,|d_i-d_j|,|{\bar d}_i-{\bar d}_j|\}+e_{ij}.</annotation></semantics></math>
+Here
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_{ij}=0</annotation></semantics></math>
+for a tight table, and otherwise is uniform on
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mi>…</mi><mo>,</mo><mn>3</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">\{0,\ldots,3\}</annotation></semantics></math>.
+Diagonal entries are zero. This construction satisfies (T). It does not
+impose the full triangle inequality between central cities.</p>
+<p>The solver runs on each instance with the price search disabled and
+enabled. The harness checks that the candidate front is unchanged by
+this switch. Timing uses 3 interleaved repetitions of each setting,
+executed in sequence, and records the median.</p>
+</section>
+<section id="independent-checks-and-failure-categories" class="level3">
+<h3>Independent Checks and Failure Categories</h3>
+<p>For each gap left uncertified before prices, the reference flow model
+computes the least cost at deadline
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_{i+1}-1</annotation></semantics></math>.
+For each initially uncertified fastest makespan, it tests feasibility at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_1-1</annotation></semantics></math>.
+The model permits central flights and uses CP-SAT with 1 worker and a
+600-second limit per model. Every returned plan is re-simulated. All
+models needed by the recorded run were resolved. The flow model is an
+independent computational check, not a formally verified oracle.</p>
+<p>The price search is also asked to reach the reference cost and that
+cost plus one at each tested level. The standard probe uses 1000
+iterations. For gaps where the reference cost is correct but remains
+unproved, an extended probe uses 5000 iterations. A bound above the
+reference optimum, or an infeasibility claim where a feasible plan
+exists, counts as a violation. There were 0 instances with a violation.
+Both independent checkers accept all 55 written certificates that use
+prices.</p>
+<table>
+<caption>Causes of certification failure on the recorded sample, as
+determined by the independent flow model.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">Outcome after enabling prices</th>
+<th style="text-align: right;">Aligned</th>
+<th style="text-align: right;">Crossed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Instances</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">150</td>
+</tr>
+<tr>
+<td style="text-align: left;">Complete fronts certified</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">122</td>
+</tr>
+<tr>
+<td style="text-align: left;">Fastest makespans unproved</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td style="text-align: left;">Better plan exists</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lower bound falls short</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td style="text-align: left;">Gaps unproved</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">46</td>
+</tr>
+<tr>
+<td style="text-align: left;">Better plan exists</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td style="text-align: left;">Lower bound falls short</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">40</td>
+</tr>
+</tbody>
+</table>
+</section>
+<footer class="page-footer"><p>Companion to the accompanying manuscript and supplement. Experimental results retain their recorded scope and version. <a href="data/build-manifest.json">Build and source manifest</a> · <a href="data/resolved-values.json">Resolved numerical values</a></p><p><a href="sources/price-bound-expanded.tex">Resolved source of this page</a> · <a href="index.html#source-archive">Original source archive</a></p><p>Math is rendered locally as MathML. These pages work without scripts or external font services.</p></footer>
+</main>
+</div>
+</body>
+</html>

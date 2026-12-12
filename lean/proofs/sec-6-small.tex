@@ -1,0 +1,278 @@
+\section{Plans without hand-over and small fleets}
+\label{sec:small}
+
+A passenger \emph{changes plane} if two different planes carry it. This section gives the front of the
+plans in which no passenger does, for any durations, under (H) alone or under (A1-NS); the front of all
+plans with one plane; and the front with at most two planes, read off the role loads.
+
+\begin{definition}[Plans without hand-over, odd partitions]
+\label{note:Definition5.14}
+A plan has \emph{no hand-over} if whenever a leg of plane $k$ and a leg of plane $k'$ carry the same
+passenger, $k=k'$. The \emph{crossing weight} of a central city $x$ is $w_x=d_x+\dbar_x$, and
+$w(Y)=\sum_{x\in Y}w_x$. An \emph{odd partition} is a partition $X_1,\dots,X_p$ in which every $|X_k|$
+is odd; its \emph{point} is $(c(X),\max_kw(X_k))$. $\mathcal O$ is the set of the points of the odd
+partitions with $|X|=2t-p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are the sets of the points
+of the feasible plans without hand-over and of the plans of the variant of
+Definition~\ref{note:Definition1.2} (planes ending anywhere) without hand-over, and $\mathcal
+F_{\rm nh}=\mathrm{Min}\,\mathcal A_{\rm nh}$.
+\end{definition}
+\lean{ZenoFront.NoHandover, ZenoFront.Network.wcross, ZenoFront.oddPoints, ZenoFront.achievableNH,
+ZenoFront.achievableAnywhereNH; partial: ZenoFront.noHandover\_of\_one, ZenoFront.achievableNH\_one}
+
+With one plane, every plan has no hand-over.
+
+\begin{lemma}[Crossing bound, returns]
+\label{note:Lemma5.15}
+Nothing is assumed on the durations, which may be 0.
+\begin{enumerate}[label=(\alph*)]
+\item Let a list of legs, each a flight, form a route from $\CI$ that arrives in $\CG$ at some leg, and
+  let every central leg $i\to j$ of it satisfy $d_j\le d_i+d_c(i,j)$. Then it lands in a central city
+  $y$ with $w_y$ at most the sum of the durations of its legs.
+\item Let $E$ be a finite multiset of legs, each a flight, such that every central leg $i\to j$ of $E$
+  satisfies $d_i\le d_c(i,j)+d_j$, every central city has at most as many departures as arrivals among
+  the legs of $E$, and $\CI$ has at least $k$ more arrivals than departures. Then some sub-multiset $Y$
+  of the central landings of $E$ (one copy of city $i$ for every leg of $E$ that lands in $i$) has
+  $|Y|=k$ and $w(Y)$ at most the sum of the durations of the legs of $E$.
+\end{enumerate}
+\end{lemma}
+\lean{ZenoFront.exists\_cross\_landing\_half, ZenoFront.exists\_returns; partial:
+ZenoFront.exists\_cross\_landing\_half\_aux, ZenoFront.exists\_returns\_aux}
+
+\begin{proof}
+(a) We prove more: for a route from a location $a$ that is $\CI$, or a central city with $d_a\le B$ for
+a budget $B$, and that arrives in $\CG$ at some leg, some $y$, a landing of the route or $a$ itself, has
+$w_y$ at most $B$ plus the durations of its legs. By induction on the legs; let the first leg go from $a$
+to $b$. If $b=\CG$, then $a$ is a central city, as no flight joins the hubs, and the leg lasts
+$\dbar_a$: take $y=a$. If $b=\CI$, apply the induction to the rest of the route from $\CI$ (budget 0),
+which still arrives in $\CG$. If $b$ is a central city $z$, apply it from $z$ with budget $B$ plus the
+duration of the leg, which is at least $d_z$: the leg lasts $d_z$ from $\CI$, and $d_c(a,z)\ge d_z-d_a$
+from a central $a$. The lemma is the case $a=\CI$, $B=0$, where $y\ne a$.
+
+(b) We prove more, with a multiset $V$ of \emph{virtual legs} $(z,D)$ from a central city $z$ to $\CI$,
+of duration $D\ge d_z$: if every central city has at most as many departures, those of $V$ included, as
+arrivals in $E$, and $\CI$ at least $k$ more arrivals, those of $V$ included, than departures in $E$, then
+some $Y$ with $|Y|=k$ among the central landings of $E$ has $w(Y)$ at most the durations of $E$ plus
+those of $V$. By strong induction on $|E|$. If $k=0$, take $Y=\emptyset$. If $V$ is empty, some leg of
+$E$ arrives in $\CI$, from a central city $z$, and lasts $d_z$: remove it and add the virtual leg
+$(z,d_z)$. Otherwise take a virtual leg $(z,D)$; as $z$ has a departure, some leg $e$ of $E$ arrives in
+$z$; remove it. If $e$ comes from $\CG$, it lasts $\dbar_z$: drop $(z,D)$, apply the induction with
+$k-1$ and add $z$ to $Y$, as $w_z\le\dbar_z+D$. If $e$ comes from $\CI$, drop $(z,D)$ and keep $k$. If
+$e$ comes from a central city $z'$, replace $(z,D)$ by $(z',D+d_c(z',z))$, a virtual leg since
+$d_{z'}\le d_c(z',z)+d_z\le d_c(z',z)+D$. In every case the counts keep their inequalities and the total
+duration does not grow. The lemma is the case $V=\emptyset$.
+\end{proof}
+
+\begin{theorem}[Converse without hand-over]
+\label{note:Theorem5.16}
+Assume $p\le t$, and (H) or (A1-NS). Every plan of the variant without hand-over, in particular every
+feasible plan without hand-over, with makespan $M$, gives an odd partition $X_1,\dots,X_p$ with
+$|X|=2t-p$, $X\le\mathcal L$, the multiset of the plan's central landings (so $c(X)$ is at most the
+plan's cost for every cost function $c$), and $w(X_k)\le M$ for every plane $k$.
+\end{theorem}
+\lean{ZenoFront.FeasibleAnywhere.exists\_oddPartition\_hub, ZenoFront.Feasible.exists\_oddPartition\_hub,
+ZenoFront.FeasibleAnywhere.exists\_oddPartition\_A1NS, ZenoFront.Feasible.exists\_oddPartition\_A1NS}
+
+\begin{proof}
+Under (A1-NS), first split every central leg $a\to b$ into $a\to h\to b$ through a hub, as in Step~1 of
+the proof of Theorem~\ref{note:Theorem5.3}. Each new leg carries the passenger of the leg it replaces, on
+the same plane, so the plan keeps no hand-over; it stays a plan of the variant (feasible if it was), with
+the same central landings and a makespan no larger, and it has no central leg. So in both cases every
+central leg of the plan satisfies both halves of (H).
+
+\emph{One plane.} Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without hand-over, the legs
+carrying a passenger $\pi\in S_k$ are legs of plane $k$; let $E$ be the legs of plane $k$ that carry
+nobody. Along a route from $a$ that ends at $b$, every location $v$ has
+$\#\{\text{departures}\}+[v=b]=\#\{\text{arrivals}\}+[v=a]$, by induction on the legs. Apply it to the
+route of plane $k$, from $\CI$ to its last location $f$ ($f=\CI$ for an empty route), and to the legs of
+each $\pi\in S_k$, a route from $\CI$ to $\CG$ in some order, and subtract: in $E$, every central city has
+at most as many departures as arrivals (one more arrival at $f$ if $f$ is central), and $\CI$ has
+$m_k-1+[f=\CI]$ more arrivals than departures. If $m_k\ge1$, Lemma~\ref{note:Lemma5.15}(a) on the legs of
+each $\pi\in S_k$ gives a landing $y_\pi$ with $w_{y_\pi}$ at most their durations, and
+Lemma~\ref{note:Lemma5.15}(b) on $E$ gives $m_k-1$ landings with weights at most the durations of $E$.
+These $2m_k-1$ landings are landings of distinct legs of plane $k$, and their weights sum to at most its
+flight time, hence at most its last arrival, hence at most $M$. If $m_k=0$, the group is empty. Every
+passenger rides at least one leg, so exactly one plane, and $\sum_km_k=t$.
+
+\emph{Planes carrying nobody.} While some $m_j=0$: as $\sum_km_k=t\ge p$, some $m_i\ge2$, so plane $i$
+has at least 3 landings in its group; remove two of them, $a$ and $b$, give $\{a\}$ to plane $j$, and set
+$m_i:=m_i-1$, $m_j:=1$. The sum of the $m_k$ stays $t$, the groups stay among the old landings, and every
+new group is a sub-multiset of an old one, so its weight stays at most $M$. At the end every group has
+$2m_k-1$ landings, an odd number, and $|X|=2t-p$.
+\end{proof}
+
+\begin{theorem}[Front without hand-over]
+\label{note:Theorem5.17}
+(a) For every central table and all durations, every odd partition $X$ with $|X|=2t-p$ is flown by a
+feasible plan without hand-over whose central landings are exactly $X$, of cost $c(X)$ and makespan
+$\max_kw(X_k)$: every plane flies its group as crossings, $\CI\to x\to\CG$ carrying a new passenger and
+$\CG\to x\to\CI$ empty, alternately, from time 0 without waiting. (b) Assume $p\le t$, and (H) or
+(A1-NS). Then
+\[
+\mathcal F_{\rm nh}=\mathrm{Min}\,\mathcal A'_{\rm nh}=\mathrm{Min}\,\mathcal O.
+\]
+\end{theorem}
+\lean{ZenoFront.exists\_noHandover\_plan, ZenoFront.exists\_noHandover\_plan\_crossings,
+ZenoFront.minimal\_achievableNH\_iff\_oddPoints\_hub,
+ZenoFront.minimal\_achievableAnywhereNH\_iff\_oddPoints\_hub,
+ZenoFront.minimal\_achievableNH\_iff\_oddPoints\_A1NS,
+ZenoFront.minimal\_achievableAnywhereNH\_iff\_oddPoints\_A1NS}
+
+\begin{proof}
+(a) The plan is the template (Lemma~\ref{note:Lemma5.5}) of the scheduled configuration with no
+drop-off, no pick-up and the crossings $\mathrm{Cr}_k=X_k$. It is valid, as every $|X_k|$ is odd, and has
+$2t-p$ landings. Its role loads are $\delta(X_k)+\bar\delta(X_k)=w(X_k)$ and it has no link, so its
+template value is $\max_kw(X_k)$. Every passenger rides the two legs of one crossing, which are legs of
+one plane. (b) By (a), $\mathcal O\subseteq\mathcal A_{\rm nh}\subseteq\mathcal A'_{\rm nh}$, a feasible
+plan being a plan of the variant; by Theorem~\ref{note:Theorem5.16}, every point of $\mathcal A'_{\rm
+nh}$, hence of $\mathcal A_{\rm nh}$, is weakly dominated by a point of $\mathcal O$.
+Lemma~\ref{note:Lemma1.7}(a) applies to both inclusions.
+\end{proof}
+
+\begin{corollary}[One plane]
+\label{note:Corollary5.18}
+Assume (H) and $p=1\le t$. Then $\mathcal F=\mathrm{Min}\,\mathcal O$: the front of all the feasible
+plans is the set of the minimal points of $(c(X),w(X))$ over the multisets $X$ of $2t-1$ central
+landings. This holds whether the instance is aligned or not.
+\end{corollary}
+\lean{ZenoFront.minimal\_achievable\_iff\_oddPoints\_one\_hub; partial: ZenoFront.achievableNH\_one,
+ZenoFront.noHandover\_of\_one}
+
+\begin{proof}
+With one plane every plan has no hand-over, so $\mathcal A=\mathcal A_{\rm nh}$, and
+Theorem~\ref{note:Theorem5.17}(b) applies; a multiset of $2t-1$ landings is an odd partition on one
+plane.
+\end{proof}
+
+\subsection*{Harmful waiting with two planes and with five}
+
+For a role configuration, $\max_k\lambda_k$ is its largest role load (0 if $p=0$), and $\mathcal
+K_\lambda$ is the set of the points $(c(\mathrm{cfg}),\max_k\lambda_k(\mathrm{cfg}))$ of the role
+configurations with $2t-p$ landings.
+
+\begin{corollary}[No harmful waiting with two planes]
+\label{note:Corollary5.19}
+Let $p\le2$. On every instance (any durations, zero allowed, any central table), every role
+configuration is scheduled by a valid scheduled configuration $S$ with $M_{\rm tmpl}(S)=\max_k\lambda_k$;
+so $m(\mathrm{cfg})=\max_k\lambda_k$ (Corollary~\ref{note:Corollary5.6}). Under (A1-NS), or under (T) for
+an aligned instance, with $p\le t$, $\mathcal F=\mathrm{Min}\,\mathcal K_\lambda$, and a list is the
+Pareto front of the feasible plans iff it is the Pareto front of $\mathcal K_\lambda$.
+\end{corollary}
+\lean{ZenoFront.RoleConfig.exists\_sched\_tmpl\_eq\_maxRoleLoad,
+ZenoFront.RoleConfig.leastTmpl\_eq\_maxRoleLoad,
+ZenoFront.SchedDominated.minimal\_achievable\_iff\_loadPoints,
+ZenoFront.SchedDominated.isParetoFront\_achievable\_iff\_loadPoints,
+ZenoFront.minimal\_achievable\_iff\_loadPoints, ZenoFront.isParetoFront\_achievable\_iff\_loadPoints,
+ZenoFront.minimal\_achievable\_iff\_loadPoints\_aligned,
+ZenoFront.isParetoFront\_achievable\_iff\_loadPoints\_aligned; partial: ZenoFront.block\_le,
+ZenoFront.TwoPlanes.sched, ZenoFront.TwoPlanes.sched\_valid, ZenoFront.TwoPlanes.sched\_tmpl}
+
+\begin{proof}
+Every $\lambda_k$ is at most $M_{\rm tmpl}(S)$ for every $S$ that schedules the configuration, so it
+suffices to build one valid $S$ that schedules it and whose link terms are all at most
+$\max_k\lambda_k$.
+
+\emph{Self links.} Let a link $(v,j;\,v,l)$ at $x$ join a drop-off and a pick-up of the same plane $v$.
+As $\mathrm{Dr}_v[j]=\mathrm{Pk}_v[l]=x$, $\mathrm{Pre}_v(j)+2d_x\le2\delta(\mathrm{Dr}_v)$ and
+$2\dbar_x+\mathrm{Suf}_v(l)\le2\bar\delta(\mathrm{Pk}_v)$, so its term is at most
+$2\delta(\mathrm{Dr}_v)+2\bar\delta(\mathrm{Pk}_v)\le\lambda_v$, whatever the orders. If $p\le1$, every
+link is a self link, and any valid $S$ that schedules the configuration will do; one exists by the proof
+of Corollary~\ref{note:Corollary5.6}.
+
+\emph{One block.} Let $L=(x_0,\dots,x_{m-1})$ list cities in nondecreasing order of
+$\varepsilon_x=d_x-\dbar_x$, and let $f(j)=2\sum_{i<j}d_{x_i}+d_{x_j}+\dbar_{x_j}+2\sum_{i>j}\dbar_{x_i}$.
+If $\varepsilon_{x_j}\ge0$, every $x_i$ with $i\ge j$ has $\dbar_{x_i}\le d_{x_i}$, so $f(j)\le
+2\delta(L)$. Otherwise every $x_i$ with $i\le j$ has $d_{x_i}<\dbar_{x_i}$, so $f(j)\le2\bar\delta(L)$.
+In both cases $f(j)\le\max(2\delta(L),2\bar\delta(L))$.
+
+\emph{Two planes.} Let $p=2$, and write $\bar k$ for the plane other than $k$; $\cap$ and $-$ of
+multisets take the minimum and the truncated difference of multiplicities. By the balance
+$\mathrm{Dr}_1+\mathrm{Dr}_2=\mathrm{Pk}_1+\mathrm{Pk}_2$, city by city
+$\mathrm{Pk}_{\bar k}-\mathrm{Dr}_{\bar k}=\mathrm{Dr}_k-\mathrm{Pk}_k$. Let $L_k$ list
+$\mathrm{Dr}_k-\mathrm{Pk}_k$ in nondecreasing order of $\varepsilon$, and $\Sigma_k$ list
+$\mathrm{Dr}_k\cap\mathrm{Pk}_k$ in any order. Then $\mathrm{Dr}_k=L_k+\Sigma_k$ and
+$\mathrm{Pk}_k=\Sigma_k+L_{\bar k}$ as multisets. Let $S$ give plane $k$ the drop-offs $L_k$ then
+$\Sigma_k$ and the pick-ups $\Sigma_k$ then $L_{\bar k}$, and match the $l$-th pick-up of $\Sigma_k$ to
+the $l$-th drop-off of $\Sigma_k$, and the $j$-th pick-up of $L_{\bar k}$ on plane $k$ to the $j$-th
+drop-off of $L_{\bar k}$ on plane $\bar k$. It is valid (the matching is a bijection between slots of
+the same city, and $|\mathrm{Cr}_k|$ is odd) and schedules the configuration. The links of the first kind
+are self links. A link of the second kind, at the $j$-th city of $L=L_{\bar k}$, has
+$\mathrm{Pre}=2\sum_{i<j}d(L[i])$, as $L$ begins the drop-offs of $\bar k$, and
+$\mathrm{Suf}=2\sum_{i>j}\dbar(L[i])$, as $L$ ends the pick-ups of $k$: its term is $f(j)\le
+\max(2\delta(L),2\bar\delta(L))\le\max(\lambda_{\bar k},\lambda_k)$ by the block bound, since $L$ is
+part of the drop-offs of $\bar k$ and of the pick-ups of $k$.
+
+\emph{The front.} Under (A1-NS), Theorem~\ref{note:Theorem5.3}, and under (T) for an aligned instance,
+Theorem~\ref{note:Theorem5.12}, give the conclusion of Theorem~\ref{note:Theorem5.3}; by
+Corollaries~\ref{note:Corollary5.6} and~\ref{note:Corollary5.13}(b), $\mathcal F=\mathrm{Min}\,\mathcal
+K$ and $\mathcal K=\mathcal K_\lambda$ by the first part. For the lists: $\mathcal
+K_\lambda\subseteq\mathcal K_S\subseteq\mathcal A$, by the schedules above and
+Lemma~\ref{note:Lemma5.5}, and every point of $\mathcal A$ is weakly dominated by a point of $\mathcal
+K_S$, which is weakly dominated by the point of the role configuration it schedules, in $\mathcal
+K_\lambda$, with the same cost and $\max_k\lambda_k\le M_{\rm tmpl}(S)$. Lemma~\ref{note:Lemma1.7} then
+gives the claim on lists as in the proof of Corollary~\ref{note:Corollary5.6}.
+\end{proof}
+
+\begin{example}[Harmful waiting within the triangle inequality]
+\label{note:Example5.20}
+Take $n=2$, $d=(2,1)$, $\dbar=(3,1)$, $c=(0,1)$, $t=11$ and $p=5$, so $s=17$. The central table
+$d_c(1,2)=d_c(2,1)=3$, $d_c(1,1)=4$, $d_c(2,2)=2$ satisfies (A$\Delta$), hence (T), and (A1-NS); the
+instance is aligned, and $\dbar_x\le d_x+d_y+\dbar_y$ and $d_x\le\dbar_x+d_y+\dbar_y$ for all cities
+$x,y$. For every central table satisfying (A1-NS) or (T):
+\begin{enumerate}[label=(\alph*)]
+\item Some role configuration with 17 landings has cost 5 and every $\lambda_k=14$, and every role
+  configuration with 17 landings and every $\lambda_k\le14$ costs at least 5.
+\item Every valid scheduled configuration with 17 landings and cost at most 5 has $M_{\rm tmpl}>14$. In
+  particular the configuration of (a) has $m(\mathrm{cfg})>14=\max_k\lambda_k$.
+\item Every feasible plan of makespan at most 14 costs at least 6, and some feasible plan has cost 6 and
+  makespan 14.
+\end{enumerate}
+So $(5,14)$ is a minimal point of $\mathcal K_\lambda$, but no feasible plan has cost at most 5 and
+makespan at most 14: the conclusion of Corollary~\ref{note:Corollary5.19} fails for $p=5$.
+\end{example}
+\lean{ZenoFront.TriWaiting.net\_ATri, ZenoFront.TriWaiting.net\_ATriHub2, ZenoFront.TriWaiting.net\_A1NS,
+ZenoFront.TriWaiting.net\_aligned, ZenoFront.TriWaiting.net\_phi, ZenoFront.TriWaiting.cfg5\_load,
+ZenoFront.TriWaiting.cheapest\_roleConfig, ZenoFront.TriWaiting.tmpl\_gt\_of\_cost\_le,
+ZenoFront.TriWaiting.maxRoleLoad\_lt\_leastTmpl, ZenoFront.TriWaiting.cost\_ge\_of\_makespan\_le,
+ZenoFront.TriWaiting.mem\_achievable\_6\_14, ZenoFront.TriWaiting.leastCost\_14,
+ZenoFront.TriWaiting.harmful\_waiting, ZenoFront.TriWaiting.front\_ne\_loadPoints; partial:
+ZenoFront.Sched.Valid.sum\_load\_eq}
+
+\begin{proof}
+The kernel decides the hypotheses on the table and the inequalities on $d,\dbar$ (finite checks).
+
+(a) Planes 1 and 2 drop off three times at city 1 and cross at city 2 ($\lambda_k=12+2$); planes 3, 4 and
+5 cross at city 2 and pick up twice at city 1 ($\lambda_k=2+12$). The balance holds (six drop-offs and six
+pick-ups at city 1), there are 17 landings, and the cost is 5, one per crossing. For the lower bound, the
+role loads of a role configuration sum to $\sum(d_x+\dbar_x)$ over its landings: by the balance,
+$2\delta(\sum_k\mathrm{Dr}_k)+2\bar\delta(\sum_k\mathrm{Pk}_k)=(\delta+\bar\delta)(\sum_k\mathrm{Dr}_k)
++(\delta+\bar\delta)(\sum_k\mathrm{Pk}_k)$. Here $d_x+\dbar_x$ is 5 at city 1 and 2 at city 2, and the
+cost counts the landings at city 2, so $\sum_k\lambda_k+3c=85$ for 17 landings. Loads at most 14 on five
+planes give $3c\ge15$.
+
+(b) Let $c(S)\le5$ and, against the claim, $M_{\rm tmpl}(S)\le14$; then every $\lambda_k\le14$, so by
+the identity every $\lambda_k=14$ and $c(S)=5$. A plane with $a$ drop-offs and $b$ pick-ups at city 1,
+$x$ crossings at city 1 and $y$ landings at city 2 has $\lambda_k=4a+6b+5x+2y$ and an odd number of
+crossings. If $y=0$, $x$ is odd and $\lambda_k$ is odd; so every plane costs at least 1, hence exactly
+1. If its landing at city 2 is not a crossing, $x$ is odd again; so it is a crossing, $x$ is even,
+$4a+6b+5x=12$, and $(a,b,x)=(3,0,0)$ or $(0,2,0)$: every plane is a \emph{dropper} (drop-offs at 1, 1, 1
+and a crossing at 2) or a \emph{picker} (a crossing at 2 and pick-ups at 1, 1). The balance at city 1
+gives $3D=2P$ with $D+P=5$: two droppers and three pickers. The first pick-up of a picker has
+$\mathrm{Suf}=6$, at city 1, and is matched to the $j$-th drop-off of a dropper (a picker has no drop-off), with
+$\mathrm{Pre}=4j$: its term $4j+11\le14$ forces $j=0$. So $\mathrm{mate}$ sends the first pick-ups of the
+three pickers injectively to the first drop-offs of the two droppers, which is impossible. A scheduled
+configuration of the configuration of (a) has cost 5, so $m(\mathrm{cfg})>14$.
+
+(c) Theorem~\ref{note:Theorem5.3} under (A1-NS), or Theorem~\ref{note:Theorem5.12} under (T) (the
+instance is aligned for every table), turns a feasible plan of cost $C$ and makespan at most 14 into a
+valid $S$ with 17 landings, $c(S)\le C$ and $M_{\rm tmpl}(S)\le14$; by (b), $C\ge c(S)\ge6$. For the
+plan, let plane 1 cross once at city 1 and four times at city 2 ($\lambda_1=13$, cost 4), planes 2 and 3
+cross at city 2 and pick up twice at city 1 (14, cost 1 each), planes 4 and 5 drop off twice at city 1
+and cross at city 1 (13, cost 0), the pick-ups of plane 2 matched in order to the drop-offs of plane 4,
+those of plane 3 to those of plane 5. The configuration is valid with 17 landings, the link terms are
+$0+5+6=11$ and $4+5+0=9$, so $M_{\rm tmpl}=14$, and its template is a feasible plan of cost 6 and makespan
+14 (Lemma~\ref{note:Lemma5.5}).
+
+Finally, a point of $\mathcal K_\lambda$ below $(5,14)$ has every $\lambda_k\le14$, so cost at least 5
+by (a), and then $\sum_k\lambda_k=70$, so its largest load is 14: $(5,14)$ is minimal. By (c) no feasible
+plan has cost at most 5 and makespan at most 14.
+\end{proof}

@@ -1,0 +1,77 @@
+52 76
+84 72
+100 66
+140 64
+192 60
+236 44
+244 36
+280 34
+328 32
+332 26
+380 24
+
+# cost 52, makespan 76
+plane 1: CI->c6[0,38]p1 c6->CG[38,76]p1
+plane 2: CI->c6[0,38]p2 c6->CG[38,76]p2
+plane 3: CI->c6[0,38]p3 c6->CG[38,76]p3
+plane 4: CI->c6[0,38]p4 c6->CG[38,76]p4
+
+# cost 84, makespan 72
+plane 1: CI->c12[0,36]p1 c12->CG[36,72]p1
+plane 2: CI->c12[0,36]p2 c12->CG[36,72]p2
+plane 3: CI->c12[0,36]p3 c12->CG[36,72]p3
+plane 4: CI->c12[0,36]p4 c12->CG[36,72]p4
+
+# cost 100, makespan 66
+plane 1: CI->c5[0,33]p1 c5->CG[33,66]p1
+plane 2: CI->c5[0,33]p2 c5->CG[33,66]p2
+plane 3: CI->c5[0,33]p3 c5->CG[33,66]p3
+plane 4: CI->c5[0,33]p4 c5->CG[33,66]p4
+
+# cost 140, makespan 64
+plane 1: CI->c3[0,32]p1 c3->CG[32,64]p1
+plane 2: CI->c3[0,32]p2 c3->CG[32,64]p2
+plane 3: CI->c3[0,32]p3 c3->CG[32,64]p3
+plane 4: CI->c3[0,32]p4 c3->CG[32,64]p4
+
+# cost 192, makespan 60
+plane 1: CI->c4[0,30]p1 c4->CG[30,60]p1
+plane 2: CI->c4[0,30]p2 c4->CG[30,60]p2
+plane 3: CI->c4[0,30]p3 c4->CG[30,60]p3
+plane 4: CI->c4[0,30]p4 c4->CG[30,60]p4
+
+# cost 236, makespan 44
+plane 1: CI->c9[0,22]p1 c9->CG[22,44]p1
+plane 2: CI->c9[0,22]p2 c9->CG[22,44]p2
+plane 3: CI->c9[0,22]p3 c9->CG[22,44]p3
+plane 4: CI->c9[0,22]p4 c9->CG[22,44]p4
+
+# cost 244, makespan 36
+plane 1: CI->c7[0,18]p1 c7->CG[18,36]p1
+plane 2: CI->c7[0,18]p2 c7->CG[18,36]p2
+plane 3: CI->c7[0,18]p3 c7->CG[18,36]p3
+plane 4: CI->c7[0,18]p4 c7->CG[18,36]p4
+
+# cost 280, makespan 34
+plane 1: CI->c8[0,17]p1 c8->CG[17,34]p1
+plane 2: CI->c8[0,17]p2 c8->CG[17,34]p2
+plane 3: CI->c8[0,17]p3 c8->CG[17,34]p3
+plane 4: CI->c8[0,17]p4 c8->CG[17,34]p4
+
+# cost 328, makespan 32
+plane 1: CI->c1[0,16]p1 c1->CG[16,32]p1
+plane 2: CI->c1[0,16]p2 c1->CG[16,32]p2
+plane 3: CI->c1[0,16]p3 c1->CG[16,32]p3
+plane 4: CI->c1[0,16]p4 c1->CG[16,32]p4
+
+# cost 332, makespan 26
+plane 1: CI->c10[0,13]p1 c10->CG[13,26]p1
+plane 2: CI->c10[0,13]p2 c10->CG[13,26]p2
+plane 3: CI->c10[0,13]p3 c10->CG[13,26]p3
+plane 4: CI->c10[0,13]p4 c10->CG[13,26]p4
+
+# cost 380, makespan 24
+plane 1: CI->c11[0,12]p1 c11->CG[12,24]p1
+plane 2: CI->c11[0,12]p2 c11->CG[12,24]p2
+plane 3: CI->c11[0,12]p3 c11->CG[12,24]p3
+plane 4: CI->c11[0,12]p4 c11->CG[12,24]p4

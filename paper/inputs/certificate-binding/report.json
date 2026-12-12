@@ -1,0 +1,4060 @@
+{
+  "assumptions": {
+    "H": 15,
+    "S": 90,
+    "T": 27,
+    "T+AL": 90
+  },
+  "bound": 222,
+  "central_certificates": 11,
+  "command": "python3 paper/scripts/check_binding.py --check",
+  "failures": 0,
+  "families": {
+    "asymmetric-between-hubs": 42,
+    "asymmetric-beyond-goal": 45,
+    "asymmetric-off-centre-line": 45,
+    "symmetric-clusters": 45,
+    "symmetric-line": 45
+  },
+  "fastest_bounds": {
+    "balanced": 19,
+    "closed": 90,
+    "odd": 15,
+    "price": 16,
+    "price-central": 4,
+    "roles": 71,
+    "work": 7
+  },
+  "formats": {
+    "1": 90,
+    "2": 132
+  },
+  "gap_bounds": {
+    "balanced": 137,
+    "lagrangian": 53,
+    "odd": 358,
+    "price": 115,
+    "price-central": 10,
+    "relaxed": 931,
+    "roles": 632
+  },
+  "instances": 222,
+  "listed_central_entries": 19,
+  "negative_controls": [
+    {
+      "case": "wrong passenger count",
+      "failures": [
+        "instance [5, 9, 1] != [5, 10, 1]"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "wrong reference front",
+      "failures": [
+        "front differs from the committed exact front"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "unknown assumption",
+      "failures": [
+        "assumption UNKNOWN fails on the intended table"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "changed listed central entry",
+      "failures": [
+        "central entry 1 3 24 is not the intended table's"
+      ],
+      "rejected": true
+    },
+    {
+      "case": "assumption violated by intended central table",
+      "failures": [
+        "assumption T+AL fails on the intended table"
+      ],
+      "rejected": true
+    }
+  ],
+  "records": [
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 17
+      },
+      "id": "asymmetric-between-hubs.M.d1.c10-0006",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c10-0006.cert": "73be46f9ee03c1fe22a06db4183fe47b8398f221753f140ad870ee141f94cac9",
+        "describe/asymmetric-between-hubs.M.d1.c10-0006.json": "0e24a57caa31e9df232138d0a62688ed30ac8245a93b8fe3aad98512b82b2c64",
+        "instances/asymmetric-between-hubs.M.d1.c10/asymmetric-between-hubs.M.d1.c10-0006.dat": "8bb40884ffca106c0976923687fdf2d0211fb413ffc179e41d27efbb9ed7e701"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {},
+      "id": "asymmetric-between-hubs.M.d1.c10-0009",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c10-0009.cert": "1ba0852c0c1130267959033d496670997aab5ca7c14d7b52afb3d61121c9a1d9",
+        "describe/asymmetric-between-hubs.M.d1.c10-0009.json": "6638193a3b7f754c59b44500b3b693fa70e9b5bb8c014f5b252c696bbff3252c",
+        "instances/asymmetric-between-hubs.M.d1.c10/asymmetric-between-hubs.M.d1.c10-0009.dat": "e9d113fec57fd5d92b9e2ba1ca174af272059e5505e9b3142aee903854d636f2"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 21
+      },
+      "id": "asymmetric-between-hubs.M.d1.c10-0017",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c10-0017.cert": "16883eda41c2c0a017cd2dc630e4cee94acfbcbf94d8546b2958bfcd7cf401be",
+        "describe/asymmetric-between-hubs.M.d1.c10-0017.json": "8282338e5f6b1e46bb117831fccf29fc2023dc7cd12e598c738a64f7aade36fb",
+        "instances/asymmetric-between-hubs.M.d1.c10/asymmetric-between-hubs.M.d1.c10-0017.dat": "eefda2d7702d8b958f9e01e6de26b0debb776f3b2e8868eb1b073227266dd551"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 27
+      },
+      "id": "asymmetric-between-hubs.M.d1.c10-0022",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c10-0022.cert": "a9a9c5f2ac13dce31d15b73039d56f18eae9cb8c66689d76c85aed3b1b9f32f5",
+        "describe/asymmetric-between-hubs.M.d1.c10-0022.json": "438e27ffc0e12c2cdcb3c90bcfd9d4eeb70b3a64d204526ac194ad17a4a1c9dd",
+        "instances/asymmetric-between-hubs.M.d1.c10/asymmetric-between-hubs.M.d1.c10-0022.dat": "0cad20e07b0af48f81da502f77c2fa283d7e2b20f60979181ca5552d3f204ae1"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 46
+      },
+      "id": "asymmetric-between-hubs.M.d1.c1k-0007",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c1k-0007.cert": "46cfaf41481f317b53933107995d7def676873bd11b8e794aa0e978e30ce2400",
+        "describe/asymmetric-between-hubs.M.d1.c1k-0007.json": "e45413d34d6c7aab95e7de2c5722e16ba84b40e47d38d409492a28bb1c2188bc",
+        "instances/asymmetric-between-hubs.M.d1.c1k/asymmetric-between-hubs.M.d1.c1k-0007.dat": "d77c2644527be6d4e0c52aa885fadeac8e5ef9c01e2f4a1e33d55759eddc9343"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.M.d1.c1k-0011",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c1k-0011.cert": "8f850e2e57d52b6c0e8dddd353f4e8dc1f84876dee0c2b6a74d5adeae381a088",
+        "describe/asymmetric-between-hubs.M.d1.c1k-0011.json": "a6e88153a62b78931886ca2a63f19a878e88b18cb936989fbb362a296195d442",
+        "instances/asymmetric-between-hubs.M.d1.c1k/asymmetric-between-hubs.M.d1.c1k-0011.dat": "b79df2714d18cac55c419d402397387afd58210be202dfa5b6a85aeb2675425d"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price-central",
+      "gaps": {
+        "price": 7,
+        "price-central": 2
+      },
+      "id": "asymmetric-between-hubs.M.d1.c1k-0023",
+      "listed_central_entries": 2,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c1k-0023.cert": "88dd9105f76a5a6ad89f633145b82c8ca139537ec4ed45870199c2b2379f5d6a",
+        "describe/asymmetric-between-hubs.M.d1.c1k-0023.json": "884ab83225ed10a7c3cc99d939564a898779c818796eff1b3d15a0a7ccf92280",
+        "instances/asymmetric-between-hubs.M.d1.c1k/asymmetric-between-hubs.M.d1.c1k-0023.dat": "6a985f8aaefbfe87b487beaad5917b2b9d98b6856719d666947c78351fef2625"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 107
+      },
+      "id": "asymmetric-between-hubs.M.d1.c1k-0025",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d1.c1k-0025.cert": "1f8dee1d3798d9ec01fb91f1e6be586e495a04a3e9915c420fc0504c2894ce4f",
+        "describe/asymmetric-between-hubs.M.d1.c1k-0025.json": "0e3f921eac36b843ad43bbd1ce1c58a560e847da6c4043a5b0d854ab551ab7db",
+        "instances/asymmetric-between-hubs.M.d1.c1k/asymmetric-between-hubs.M.d1.c1k-0025.dat": "9cf040a940bc5f3b7ecfa23ef4587c053eab1d1f48cc1095aeba2c045a6750af"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 1
+      },
+      "id": "asymmetric-between-hubs.M.d2.c10-0004",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d2.c10-0004.cert": "d015b80e0b4b96193b98fe73381aacfd816ab6d2cc6c5902220602ce4bed2a45",
+        "describe/asymmetric-between-hubs.M.d2.c10-0004.json": "d7d0235a4ff27342a6ab0605ef9f651fcf87c4d848eb29c54578ab3dd37bf71c",
+        "instances/asymmetric-between-hubs.M.d2.c10/asymmetric-between-hubs.M.d2.c10-0004.dat": "7935103ec4d2198aa1ac8029f3996232ba02e76754e6ef778ad14b3e26db644e"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.M.d2.c10-0019",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d2.c10-0019.cert": "aaac051663b1f0eb402ebae28fb5392533916117dce7b81d9d63fbb747ed56eb",
+        "describe/asymmetric-between-hubs.M.d2.c10-0019.json": "87be64cb8a9ae7f507932bc331543c0ffece36eb99d308f0262b1f8853f57023",
+        "instances/asymmetric-between-hubs.M.d2.c10/asymmetric-between-hubs.M.d2.c10-0019.dat": "09ca939c9062bd2b585235ab246b83aca0f690e5c188b580a3c7ef58619d2307"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 13
+      },
+      "id": "asymmetric-between-hubs.M.d2.c1k-0003",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d2.c1k-0003.cert": "57e5418a90a6711fabe537de8c62010cdefa059543a825c0b13d421f66c4f93e",
+        "describe/asymmetric-between-hubs.M.d2.c1k-0003.json": "63834d10ee48e96d7ebeddd1588e76d2224a29e366ca72f839ec9bb9fc8cce5c",
+        "instances/asymmetric-between-hubs.M.d2.c1k/asymmetric-between-hubs.M.d2.c1k-0003.dat": "4b013a8b2965d4703efd58f7213e18c34c5f4c76bf77b20f2d51e2eb1a2761da"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.M.d2.c1k-0014",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d2.c1k-0014.cert": "135952f32cf6f33bdb30ac8c1ef14c1608493babb9795f583542e28430cb6966",
+        "describe/asymmetric-between-hubs.M.d2.c1k-0014.json": "396967f9a32098488728c0dc1979c39fd729e493797fa51464f53b49f2130cde",
+        "instances/asymmetric-between-hubs.M.d2.c1k/asymmetric-between-hubs.M.d2.c1k-0014.dat": "1f38d0d74cd7adb376935ad34576b2abaa1bc00c653b23747aa0809c220ce6a3"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 19,
+        "price-central": 3
+      },
+      "id": "asymmetric-between-hubs.M.d3.c10-0001",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c10-0001.cert": "e70a0b4900b0644be6a54612e02dae7e3d0ce4aca32e76f06768ab06f895dc51",
+        "describe/asymmetric-between-hubs.M.d3.c10-0001.json": "ed9d6034bf046eb4ad83600cc5598074b66fdf4d4ec59ac04aa25286ed537c9f",
+        "instances/asymmetric-between-hubs.M.d3.c10/asymmetric-between-hubs.M.d3.c10-0001.dat": "3d85ab4bc8afd19af1882116c947e0211bb79430eabeab2a9af5e7045d834aa4"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 1
+      },
+      "id": "asymmetric-between-hubs.M.d3.c10-0014",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c10-0014.cert": "8e6401202fe333fdf450557da850b15fba133b4a718568a736fb29ace5a818e2",
+        "describe/asymmetric-between-hubs.M.d3.c10-0014.json": "5e93189977efdbf571b031d1b88765cd5c9d3438b39974ec0c521d0d7a6d354c",
+        "instances/asymmetric-between-hubs.M.d3.c10/asymmetric-between-hubs.M.d3.c10-0014.dat": "6b693a12b89431d62fb806f8f03743974e196f902e8f1033283cae2351261404"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.M.d3.c10-0019",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c10-0019.cert": "b05cb05d158c6e5b0a6164858bee39a7657637f6903df7519b1093e1b93a6bf1",
+        "describe/asymmetric-between-hubs.M.d3.c10-0019.json": "73b2bdac376997aa40b8e0cc92ca24206207a735e8b12ad798a240b163344c8c",
+        "instances/asymmetric-between-hubs.M.d3.c10/asymmetric-between-hubs.M.d3.c10-0019.dat": "9ba8ebde9f83e408a67c223b99435464c582fb6fb4b9405bf2e1a465a07c24b2"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price-central",
+      "gaps": {
+        "price": 9,
+        "price-central": 3
+      },
+      "id": "asymmetric-between-hubs.M.d3.c1k-0002",
+      "listed_central_entries": 5,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c1k-0002.cert": "293aefb5ba6f018bb24de5d3024a795d21a55bba526b10abd48b72e28c45852b",
+        "describe/asymmetric-between-hubs.M.d3.c1k-0002.json": "d7e49c895c4c4a6cfd646ffea4d6d75300d2fad00b8818294d1473a5d03bee5c",
+        "instances/asymmetric-between-hubs.M.d3.c1k/asymmetric-between-hubs.M.d3.c1k-0002.dat": "ff1cf775296ff87a40ab2ed5095162fc960ff9a35bf002c1101f9c1f5c5d42f2"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.M.d3.c1k-0004",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c1k-0004.cert": "c5dcb88aef78f225e1c6b854bddb1b979d4dc9c87533c653a3bd524372acc914",
+        "describe/asymmetric-between-hubs.M.d3.c1k-0004.json": "457c7d78ee84cd39ad58dace7145c2ab757632d9afecc3c4cf0bfb227fe63018",
+        "instances/asymmetric-between-hubs.M.d3.c1k/asymmetric-between-hubs.M.d3.c1k-0004.dat": "c502a339187964b558ea0ccaebe60ffa21cff34a5d71e1373f3d35b8ccb2363a"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {},
+      "id": "asymmetric-between-hubs.M.d3.c1k-0014",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.M.d3.c1k-0014.cert": "14cefe211bf61b9624809d0cf34683741c662b10e4cc9dbe72d93ff751e68d13",
+        "describe/asymmetric-between-hubs.M.d3.c1k-0014.json": "743b0b7b55bc79218e6e6003f33b6529fb2f5c6e30705b7b7d92ed204ac09337",
+        "instances/asymmetric-between-hubs.M.d3.c1k/asymmetric-between-hubs.M.d3.c1k-0014.dat": "5ec2c764e1b8195e226ef0cbb04f7892a98c7a9ab8aa4b0e411c23f8bc97255e"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 4
+      },
+      "id": "asymmetric-between-hubs.S.d1.c10-0007",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c10-0007.cert": "058027adf96c82df00a9401636ca09c48a2f859ebfd969478a6e82d2c05c5fec",
+        "describe/asymmetric-between-hubs.S.d1.c10-0007.json": "dc002297947ad7cc54c7a5b4c1bcffd7a3dc7da989e5bab4c95b6ac7d5d64cb3",
+        "instances/asymmetric-between-hubs.S.d1.c10/asymmetric-between-hubs.S.d1.c10-0007.dat": "4f67adc899e56afd4a0c47c3b90dbd72fa4489135ca844c7a4f5d9dcfa38723d"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 3
+      },
+      "id": "asymmetric-between-hubs.S.d1.c10-0010",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c10-0010.cert": "84c703b4e9f3a75efd6c3f56b553f23005438fb82b8fe1863406fe409a97bcaa",
+        "describe/asymmetric-between-hubs.S.d1.c10-0010.json": "6c280826daac31c51acbfac221e843defbe152a68026fe0c8f32c8c8ab9290b3",
+        "instances/asymmetric-between-hubs.S.d1.c10/asymmetric-between-hubs.S.d1.c10-0010.dat": "e5e034fcf42ba84c0c64fc80ed274645548ce27f5dffe7ec45decc6259ca6a7d"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 6
+      },
+      "id": "asymmetric-between-hubs.S.d1.c10-0021",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c10-0021.cert": "dca824e220fe2cd1cd6c2d15aa76673cdeb57ee0e964a48b0580dbbb5d0a57a1",
+        "describe/asymmetric-between-hubs.S.d1.c10-0021.json": "ea2a1cf91ff248f4c5ea2048b427e6b2d349af433dfd891d963fc09acfb74c59",
+        "instances/asymmetric-between-hubs.S.d1.c10/asymmetric-between-hubs.S.d1.c10-0021.dat": "eebba1fc8c5e23b511de1aebd0875fdd9de1a2ff7aa90846e67e80f916c492af"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 6
+      },
+      "id": "asymmetric-between-hubs.S.d1.c10-0032",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c10-0032.cert": "635824a697cbc135d9d1cb84892dddae1529d2c3c147ebbd21ee8bc1e7a917aa",
+        "describe/asymmetric-between-hubs.S.d1.c10-0032.json": "8d270cc699e1e4811a4c67160e44d220d2520ab0957231170490d0ea653cc14b",
+        "instances/asymmetric-between-hubs.S.d1.c10/asymmetric-between-hubs.S.d1.c10-0032.dat": "53de8a1eeb1712c51a71db16f7ced29fbd7ba2cd6bc4860ebee642ecf348d5f4"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.S.d1.c1k-0003",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c1k-0003.cert": "406b8ad30cbb8734e9e0d4a5bd186028574f309c909920a3070894f7fa24d802",
+        "describe/asymmetric-between-hubs.S.d1.c1k-0003.json": "f6a8780d0ab3979cd35e10fefafa8846aae5985228057b60874021dd4f95f90a",
+        "instances/asymmetric-between-hubs.S.d1.c1k/asymmetric-between-hubs.S.d1.c1k-0003.dat": "4b7fcc6b0f4068057630f72aba0d615c2f125db7c075fd78fbc8e28912bcdcbb"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price-central",
+      "gaps": {
+        "price-central": 2
+      },
+      "id": "asymmetric-between-hubs.S.d1.c1k-0009",
+      "listed_central_entries": 4,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c1k-0009.cert": "277294a2957e8af40a435c0ac019a2a0bbdd112483e86ae9028253c22b2b4985",
+        "describe/asymmetric-between-hubs.S.d1.c1k-0009.json": "885efddc76ff55c9a20fc4108abefb19077bf92052e9fe98f376c60cc8f34fd8",
+        "instances/asymmetric-between-hubs.S.d1.c1k/asymmetric-between-hubs.S.d1.c1k-0009.dat": "072f24020ee5919a7fae14f0073c0980a9c0c3c1ef442bcfe99eecb8fbd15551"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 3
+      },
+      "id": "asymmetric-between-hubs.S.d1.c1k-0027",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c1k-0027.cert": "7d86347c52ee5e1a982ffbd57d167e1de4a6eb94ff9c9bed9a79c6ed69dc61ba",
+        "describe/asymmetric-between-hubs.S.d1.c1k-0027.json": "cc09aede8a0cd120df8c8c0d3dd94cb460c7805d80e811eba5c9d0add2ecf060",
+        "instances/asymmetric-between-hubs.S.d1.c1k/asymmetric-between-hubs.S.d1.c1k-0027.dat": "3d8c034f97aef15165d50771df61cd4fa9d3d94d5aacc79dbbac8e67d99d88d3"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.S.d1.c1k-0038",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c1k-0038.cert": "3b242f8943b5376a1b967329a0beddf4d001a050b2b1a9bf65f01ef95f95e9cd",
+        "describe/asymmetric-between-hubs.S.d1.c1k-0038.json": "7053f22fc55352a4792cbe0d17c99090ebc2d9140f2dbd4b562770ed2bbd06a1",
+        "instances/asymmetric-between-hubs.S.d1.c1k/asymmetric-between-hubs.S.d1.c1k-0038.dat": "853dc3caa1eb7c4dd77bea94317008a55682aabe8fd50ddfcde403e15760fe96"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {},
+      "id": "asymmetric-between-hubs.S.d1.c1k-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d1.c1k-0041.cert": "658e1ac42e0c3c66b0e45abac728fbdad47161db55522fa31516761e50e17b62",
+        "describe/asymmetric-between-hubs.S.d1.c1k-0041.json": "edeb326a25a410093ceb17f737294e8444c21a9b36fd5f29dd60f0801c6fdb52",
+        "instances/asymmetric-between-hubs.S.d1.c1k/asymmetric-between-hubs.S.d1.c1k-0041.dat": "b16e3744a66824f15020f1dac1e7cbca4f46eff373db36be970a756a847b1823"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 15
+      },
+      "id": "asymmetric-between-hubs.S.d2.c10-0005",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d2.c10-0005.cert": "9f1400548aebd97e0d33c4c77e48da411000da33cfddb471f3be8dee0928343e",
+        "describe/asymmetric-between-hubs.S.d2.c10-0005.json": "524160fa16ac506b0f744831d580479c158d0d427e6c6a4c08a3994a651f0c86",
+        "instances/asymmetric-between-hubs.S.d2.c10/asymmetric-between-hubs.S.d2.c10-0005.dat": "3cba9580554d7eb44049c6381f9d5f056a49352aabdc92b76af61311a0a7b3a0"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 3
+      },
+      "id": "asymmetric-between-hubs.S.d2.c10-0018",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d2.c10-0018.cert": "3b5c9ac4ec51873e2aa8e460739ba576cbaa3029a8f2c0c87a9b21fa4a9f18da",
+        "describe/asymmetric-between-hubs.S.d2.c10-0018.json": "b01fc317b7a58f7a4155294c42409d43529ab6412c12c80a0e3a6716b8c79154",
+        "instances/asymmetric-between-hubs.S.d2.c10/asymmetric-between-hubs.S.d2.c10-0018.dat": "b9f67b3ad6b925e778b6f61829518ead8169aa905121984121ae47ef6cf67ae6"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {},
+      "id": "asymmetric-between-hubs.S.d2.c10-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d2.c10-0041.cert": "d91b3995a18773c09b8a0a24bdf3260bb038eace72ec34d3d86623a08c1427c5",
+        "describe/asymmetric-between-hubs.S.d2.c10-0041.json": "14a883423d3b677a19801293d1975c444772a8afce1e89bca0e68c0dff1f489e",
+        "instances/asymmetric-between-hubs.S.d2.c10/asymmetric-between-hubs.S.d2.c10-0041.dat": "4f79afcb452ac80c2361619765f94ddad24fbb82d1c783d77c05c72b1057b405"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 5
+      },
+      "id": "asymmetric-between-hubs.S.d2.c1k-0001",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d2.c1k-0001.cert": "b47186b7ce981fbf6492ae15243f24c8112b89fca02c6907db7b577b7264983a",
+        "describe/asymmetric-between-hubs.S.d2.c1k-0001.json": "9380ada60e6ebb5040e84b55730c12a59b561811898d82df72546f059b0fa72f",
+        "instances/asymmetric-between-hubs.S.d2.c1k/asymmetric-between-hubs.S.d2.c1k-0001.dat": "0d69e44b21030de2d75514d59a338be465e999e1eabbafdc81a175687746b48f"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.S.d3.c10-0004",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0004.cert": "5eae9b864447f80c6f560e38de287ebb49150c27be7fff9390208832c5111a52",
+        "describe/asymmetric-between-hubs.S.d3.c10-0004.json": "b7ae6f4001132d0fa9cab0c1f94d16b0b4569aa04617ba82a6842fcd58d5a69a",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0004.dat": "0a0f166fd1a6785987afbfb7821885b43c45fdc12d531250df91b28e3f8a9d24"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 2
+      },
+      "id": "asymmetric-between-hubs.S.d3.c10-0005",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0005.cert": "5025c4ed90ae6f05623fd1b3e3e68d6cc9f99834269e5e814337d13af590dbaa",
+        "describe/asymmetric-between-hubs.S.d3.c10-0005.json": "d50acc54ae811404332291fa4555ce5ceab8a6928d245b91ae68f8f72c02fb7d",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0005.dat": "61219e1369c3abab3c236883e35afeb3d8ae9fd54c2e07d3294db6eec298c808"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 4
+      },
+      "id": "asymmetric-between-hubs.S.d3.c10-0027",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0027.cert": "0965ac5b689b28d8880b2054fd544c900e7cade387663e2c35ce4d9864a44247",
+        "describe/asymmetric-between-hubs.S.d3.c10-0027.json": "6b560d1a2910674c48090ad047e6a9f57fd1fb2cdb04a0d96c1a54273377c057",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0027.dat": "276fb3966b050afa4eaab052e19227fabd169f2e081d5dc83e6e89b2adbc63eb"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {},
+      "id": "asymmetric-between-hubs.S.d3.c10-0029",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0029.cert": "e2d635f47ce55f99d8d74787134c85f5a8c7b6569991809695084e1a5705fd1a",
+        "describe/asymmetric-between-hubs.S.d3.c10-0029.json": "b78308d4ccffdad7ed5e56c761d7b561816f20007e4bcf1c1d2d1037e8124256",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0029.dat": "27fd85a442faa310888bbf0a3baad4d3add96ee2dd9b12842138a8318f034fdd"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 18
+      },
+      "id": "asymmetric-between-hubs.S.d3.c10-0032",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0032.cert": "37c2bd71d986133d9fe79cbf88588aba3991fa6d5e15e87dc1d445b2610533a4",
+        "describe/asymmetric-between-hubs.S.d3.c10-0032.json": "eca7c1fb0ea3fc1aa52766b14380e1ba2b970f39dc90679e8d6cd788a7101581",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0032.dat": "43399540102eb43d72d6c0c421daebf5e52d8356d43a6f6dda55b9b757e66ca5"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 7
+      },
+      "id": "asymmetric-between-hubs.S.d3.c10-0040",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c10-0040.cert": "1831b164d494fad9400c5575a344064039810db883e085e9587ffd0621f82e20",
+        "describe/asymmetric-between-hubs.S.d3.c10-0040.json": "cdb8dbb795cbdcada0aabd9892479040b67cde1da7b4d4c01d9afa92848739c0",
+        "instances/asymmetric-between-hubs.S.d3.c10/asymmetric-between-hubs.S.d3.c10-0040.dat": "ce7bb2f69350ee281b44d727e7929ce68d0dfb950dd21bdad7ff578d3f919843"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 7
+      },
+      "id": "asymmetric-between-hubs.S.d3.c1k-0023",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c1k-0023.cert": "4118f11bb8da05e5f94d1874984389213893f1c45bbeadd44fe5e27d901a170a",
+        "describe/asymmetric-between-hubs.S.d3.c1k-0023.json": "7a50bc317824f0381997c4efb61017de404e487356f6055abee567f49f3391c3",
+        "instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0023.dat": "97c203adbf1e71799cc3a0d12d34d60bc504750963eaee3a9fe8ad63209d49bc"
+      }
+    },
+    {
+      "assumptions": [
+        "H"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "odd",
+      "gaps": {
+        "odd": 101
+      },
+      "id": "asymmetric-between-hubs.S.d3.c1k-0035",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c1k-0035.cert": "be2a461b9e176fc5e43ab1ebcd272e3bef0e7433d4aab11da699cb0c01c52c4d",
+        "describe/asymmetric-between-hubs.S.d3.c1k-0035.json": "d2fed9b79e1ec9d75ad41c7aee76cd05b8db6c04a8dde0148d27225e9ee5d0e1",
+        "instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0035.dat": "689b6653949384859aa5bd9a2037c28c5c1c89b70c2faeb8b40f87f0d85fa1ee"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price-central",
+      "gaps": {
+        "price": 3
+      },
+      "id": "asymmetric-between-hubs.S.d3.c1k-0037",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c1k-0037.cert": "80d322ac793965a102f7c9e8b90bb3207569dd0a4dbc699748fea69f588ff3b6",
+        "describe/asymmetric-between-hubs.S.d3.c1k-0037.json": "8febb0a2d935c2224be68ebb43df1294d65ae976bbb3dd3f9ec845adbe34f4b9",
+        "instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0037.dat": "93292465fe8678edab8cedbe96c4dad353072e51d9d49066d2201b93798fd5cf"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "price",
+      "gaps": {
+        "price": 1
+      },
+      "id": "asymmetric-between-hubs.S.d3.c1k-0039",
+      "listed_central_entries": 1,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c1k-0039.cert": "1c2b99e35d78307384391b5c7db54b8462c04f2cac4aea7f8af88530a24714dd",
+        "describe/asymmetric-between-hubs.S.d3.c1k-0039.json": "a207627ae6c1986a1c098ec9dfb0ac68a552fcc1476d54ebcd635fb71d9e38bc",
+        "instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0039.dat": "21ea0ce552f80d941d2fa638a9cf464d79429455c600ef78389d9eebf406604a"
+      }
+    },
+    {
+      "assumptions": [
+        "T"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "work",
+      "gaps": {
+        "price": 1
+      },
+      "id": "asymmetric-between-hubs.S.d3.c1k-0048",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-between-hubs.S.d3.c1k-0048.cert": "4b1f67555956563053f5fbd0d89e41d0c8e2586061a4043283cbad54e6ec4cae",
+        "describe/asymmetric-between-hubs.S.d3.c1k-0048.json": "9ab92018e5a90a9d1410e6dfeefbcc1bab944670b3d95f94aa7f8f32c942754e",
+        "instances/asymmetric-between-hubs.S.d3.c1k/asymmetric-between-hubs.S.d3.c1k-0048.dat": "f1670493d0ee169151929d8de693be47b728558642579f4c888fe9fa3d1268ad"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "balanced": 3,
+        "lagrangian": 2
+      },
+      "id": "asymmetric-beyond-goal.L.d1.c1k-0018",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.L.d1.c1k-0018.cert": "83326d493db64588b1d55ae2205b74f537e62c368a2b328fd1e202f5b80ec210",
+        "describe/asymmetric-beyond-goal.L.d1.c1k-0018.json": "94a22a207591197655981267af33557b278f2a12dea9b2645446a3fb9ee03a2c",
+        "instances/asymmetric-beyond-goal.L.d1.c1k/asymmetric-beyond-goal.L.d1.c1k-0018.dat": "854db9f838dbd0dfd7a3ea1fc3a46ecc6a5df3674dc80bb6877bd993c9f47d01"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {},
+      "id": "asymmetric-beyond-goal.M.d1.c10-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d1.c10-0041.cert": "616fff0cdef1fe8cd5838687579bd0bf52a778980930ce08007cc536575bff71",
+        "describe/asymmetric-beyond-goal.M.d1.c10-0041.json": "0a926b2c2eb6b3669b9b735eb942a79a2aae26101e8def2a691fca7244d86a69",
+        "instances/asymmetric-beyond-goal.M.d1.c10/asymmetric-beyond-goal.M.d1.c10-0041.dat": "a802214e5d3f44895e9f6cdf0bf02b440af144a859300c85ab145a6322051834"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 1,
+        "lagrangian": 2
+      },
+      "id": "asymmetric-beyond-goal.M.d1.c10-0128",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d1.c10-0128.cert": "c2f8e3abe29e43a82b63c0ae9377c0fdb35b551637c0297e67a73a38075f61f8",
+        "describe/asymmetric-beyond-goal.M.d1.c10-0128.json": "b1fb16752092af6802c83a2ad5609157efbb5e6b3b706dad05187a5c681da26e",
+        "instances/asymmetric-beyond-goal.M.d1.c10/asymmetric-beyond-goal.M.d1.c10-0128.dat": "20abda7693f54dbf54fb51c4f4e3bca5573f3fcc80e19083e7c32647ff385f0c"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 3
+      },
+      "id": "asymmetric-beyond-goal.M.d1.c10-0143",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d1.c10-0143.cert": "50b356409e8dfc9fefc71bd7a591ea9e283aa16fc0174a99b01a3fbea3b1ddbf",
+        "describe/asymmetric-beyond-goal.M.d1.c10-0143.json": "baa947e426bd98630809abc88a20bcdd3c32274557ea829202b3e312bc20368b",
+        "instances/asymmetric-beyond-goal.M.d1.c10/asymmetric-beyond-goal.M.d1.c10-0143.dat": "ccb69017f54c4f94edb2b2aa26819774dfbba0a04df4ca495788ad03de1a8e25"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 38
+      },
+      "id": "asymmetric-beyond-goal.M.d2.c10-0072",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d2.c10-0072.cert": "9f8406f3f5d84b952d1198b3ad51bf12382e9abc35e984902ac63ec7640b4fca",
+        "describe/asymmetric-beyond-goal.M.d2.c10-0072.json": "0c38e74c2d391453cb3408f726c5a725645aafceb60d17c602e191f800a29dde",
+        "instances/asymmetric-beyond-goal.M.d2.c10/asymmetric-beyond-goal.M.d2.c10-0072.dat": "22aa42a62b76ec75133cd18f9944a53187b88b08b214c5cbef3230aa81b5fa58"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 115
+      },
+      "id": "asymmetric-beyond-goal.M.d2.c1k-0057",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d2.c1k-0057.cert": "9af9ad961f1bc6446310d58b6575dc44d20aab1eda5482c70a4f815e50a94626",
+        "describe/asymmetric-beyond-goal.M.d2.c1k-0057.json": "e270dc7bd4b9a92309014e14b05bf65ff6aebdfd75b12220bb233c103deca04d",
+        "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0057.dat": "614c0b63239f008c1cd6d1b17c9f07ae966703ed285b112a05fd72d82ec0509b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 2,
+        "lagrangian": 9
+      },
+      "id": "asymmetric-beyond-goal.M.d2.c1k-0088",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d2.c1k-0088.cert": "51684d94754342af464aca3cc4840c5d172cfb4dfa4f850fbfcf05f886cb8324",
+        "describe/asymmetric-beyond-goal.M.d2.c1k-0088.json": "bd6262f18240a3565aaa65ab1b9ba6859f1df114b293d2230a73af56b662b177",
+        "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0088.dat": "35e28b44468919d92f77f0b4df6cff7da31c505371b688acb8c71a36a3b05c92"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 46
+      },
+      "id": "asymmetric-beyond-goal.M.d2.c1k-0116",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d2.c1k-0116.cert": "3aa1126da69e0b8c4302b25a82cfe35d18d83e3aafd1bc099592d6aa1f540b04",
+        "describe/asymmetric-beyond-goal.M.d2.c1k-0116.json": "d1c82545804700d2219e69158e43b185d4e5098466c335c87e3c4a1973352be5",
+        "instances/asymmetric-beyond-goal.M.d2.c1k/asymmetric-beyond-goal.M.d2.c1k-0116.dat": "370c3bdc76d3216c4ae39d6d5c7b5a50c4789e7b83c4dc23376c8905b4ccc1e0"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 19
+      },
+      "id": "asymmetric-beyond-goal.M.d3.c1k-0056",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.M.d3.c1k-0056.cert": "14cef6dc92223a023bf588f947d12029649b3e036a15b92b540e5d5faf1c4785",
+        "describe/asymmetric-beyond-goal.M.d3.c1k-0056.json": "20a793230fa4ee668bc362a9636962130b85433b8024b640315220f59ae3b432",
+        "instances/asymmetric-beyond-goal.M.d3.c1k/asymmetric-beyond-goal.M.d3.c1k-0056.dat": "fe809c2fc255c84a1db383db367eafca6f5049e4648f04d0b051c8cec56566c0"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {},
+      "id": "asymmetric-beyond-goal.S.d1.c10-0173",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c10-0173.cert": "e6c963410e48432cb133af1a991ea350dd9052ef944be78d1e8a774aca0195a0",
+        "describe/asymmetric-beyond-goal.S.d1.c10-0173.json": "897416433e36dd92e25d1f59091758da64d525428b0480d72bed8244f71b5b37",
+        "instances/asymmetric-beyond-goal.S.d1.c10/asymmetric-beyond-goal.S.d1.c10-0173.dat": "2e4397b015401334564e41c9fb9d1a5b98802f1ce92b64af5e516a178b92f2c5"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 9
+      },
+      "id": "asymmetric-beyond-goal.S.d1.c1k-0012",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c1k-0012.cert": "b601f7e8493ed56f8559e303099684da802815013fd56b500d4332194967dc1a",
+        "describe/asymmetric-beyond-goal.S.d1.c1k-0012.json": "6493895911a9bc6dfd741d2270e2f9e45e292f038372d1bd7826d14879e512e0",
+        "instances/asymmetric-beyond-goal.S.d1.c1k/asymmetric-beyond-goal.S.d1.c1k-0012.dat": "4a277db457feae5893a18a71e34c2dfa43933933d7efba44b8d62f87e3305968"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.S.d1.c1k-0271",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c1k-0271.cert": "8e2cfae74bbc694472e1332b6f6f11b2d343caaf142592262cb24bf4ff30d0e3",
+        "describe/asymmetric-beyond-goal.S.d1.c1k-0271.json": "aee34446795556b67f5e4bb5a545a997616382eacccb9f85ff5af6769c68798f",
+        "instances/asymmetric-beyond-goal.S.d1.c1k/asymmetric-beyond-goal.S.d1.c1k-0271.dat": "63fb14f7079901e50c7b62df280e7a538dea3a48aecfffa1d5ff2b3255a5d922"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-beyond-goal.S.d1.c1k-0273",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c1k-0273.cert": "b2d96c1ce90aa7bc9efd0df355aa33f55b7e8ecd3cd7313375f73925ec317a2d",
+        "describe/asymmetric-beyond-goal.S.d1.c1k-0273.json": "3b38e7f1b42f2892179d355ed6f9c62190712d3033baefa74275bf20b2412cd2",
+        "instances/asymmetric-beyond-goal.S.d1.c1k/asymmetric-beyond-goal.S.d1.c1k-0273.dat": "ffe3df3a18eb8739ecfe765702e2ecdf41514a9ced44aa299bfa4fab49e4ec5d"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "lagrangian": 2
+      },
+      "id": "asymmetric-beyond-goal.S.d1.c1k-0296",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c1k-0296.cert": "3c6be946ac9104b94be7f1f8072e4f5ff5024398caf57f35b242f33459ec1c83",
+        "describe/asymmetric-beyond-goal.S.d1.c1k-0296.json": "1aeae9453d1f0cd7ca93f73ff7b18ebf17869ba6efb673a915058147ea34d9a0",
+        "instances/asymmetric-beyond-goal.S.d1.c1k/asymmetric-beyond-goal.S.d1.c1k-0296.dat": "580843548aad7727c6b622ebea02af18d38b215a4d608d708f5d2fcf2e99a4e4"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "lagrangian": 3,
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.S.d1.c1k-0297",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d1.c1k-0297.cert": "38f55e38e698576ab6f7940147ded36ed8060f8c3ab0394beb104a409112ff32",
+        "describe/asymmetric-beyond-goal.S.d1.c1k-0297.json": "292307cbf3cd8342774268905c3d6d770cd7df405fcddae6e15edcc3a2639077",
+        "instances/asymmetric-beyond-goal.S.d1.c1k/asymmetric-beyond-goal.S.d1.c1k-0297.dat": "0a00fc4e3af229addce24587d8af98d340c1fb8e7b57d7805fe202347bafa351"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.S.d2.c10-0030",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d2.c10-0030.cert": "6086767562bef2920f3d42b886abd8e64dce6b3daf79975393c1b093c65133b0",
+        "describe/asymmetric-beyond-goal.S.d2.c10-0030.json": "fda0df2012010713f55fa3d9904a885366cd54dd16706e837eeb2c574c071339",
+        "instances/asymmetric-beyond-goal.S.d2.c10/asymmetric-beyond-goal.S.d2.c10-0030.dat": "cd6dcefff44fe38b7f645b1444576cdb3a11d30424f0f6f9da02467cb8d4b7cd"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "lagrangian": 3,
+        "roles": 1
+      },
+      "id": "asymmetric-beyond-goal.S.d2.c10-0091",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d2.c10-0091.cert": "15b0f1c49c1bc00a70f17f9d0d0d7d6273319a62b4e69f62c0ec59017f3cec7e",
+        "describe/asymmetric-beyond-goal.S.d2.c10-0091.json": "d71eaddd1307244e32f0cae82682260e3741551cd2b36175a74f38d57bb7bdfd",
+        "instances/asymmetric-beyond-goal.S.d2.c10/asymmetric-beyond-goal.S.d2.c10-0091.dat": "4014bcf87da42d4fcb046b2ab80515ff0c0fc360fd6221b6d4e13c9ba841d0ef"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-beyond-goal.S.d2.c10-0168",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d2.c10-0168.cert": "1104d0508c7ec67994d3f51005bb60e7af69c5fb9e4cbbb49176441f2ead24c6",
+        "describe/asymmetric-beyond-goal.S.d2.c10-0168.json": "0ff9a55b87b4b4c8c533d569fc32a9b2e7de80009c8388001089fde7556b95bf",
+        "instances/asymmetric-beyond-goal.S.d2.c10/asymmetric-beyond-goal.S.d2.c10-0168.dat": "9d5b7b053d1e1435cfaaf4aa5b437f4faca6e78db91edb72a171bf1a5f879048"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.S.d2.c1k-0032",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d2.c1k-0032.cert": "b4ae6a24639dec1c2be2b428bab67e28fcc3255ea2d21842715b25587dbfeae8",
+        "describe/asymmetric-beyond-goal.S.d2.c1k-0032.json": "adddd36eca12873e6de195db53125dffc058d894d18adbd555f9ff4bd9888bfc",
+        "instances/asymmetric-beyond-goal.S.d2.c1k/asymmetric-beyond-goal.S.d2.c1k-0032.dat": "dbabeb51b2406655908b48b3f2317905291a971a19592769af7eb6bb11aa707e"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 18
+      },
+      "id": "asymmetric-beyond-goal.S.d2.c1k-0252",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d2.c1k-0252.cert": "528bc0ddad67333d9fa3c36d2d071683b6622285637f6249dba44b2360bc18a7",
+        "describe/asymmetric-beyond-goal.S.d2.c1k-0252.json": "d40d665156a5af9e527e364efab85a26e22b87d31e7d317b827b82eec836a303",
+        "instances/asymmetric-beyond-goal.S.d2.c1k/asymmetric-beyond-goal.S.d2.c1k-0252.dat": "55ced0693221be799671207d9c7fe2023ffec9c27ed81d96541eadd34d88abb4"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c10-0106",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c10-0106.cert": "c424a2acb312bfd2c833bbb646a008b888762e4164cf87ec59cc274457b00831",
+        "describe/asymmetric-beyond-goal.S.d3.c10-0106.json": "3a0203879d15d84cc7a3512445974723afca8de0a42deeb3b46292a7ffc9322d",
+        "instances/asymmetric-beyond-goal.S.d3.c10/asymmetric-beyond-goal.S.d3.c10-0106.dat": "9661f0dbeb747ecb345482b9cb2f633735ac0e5cefd0f1701e7d0269723dae3b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {},
+      "id": "asymmetric-beyond-goal.S.d3.c10-0208",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c10-0208.cert": "d1f888d1895260adaf07985033f44fbd091cfc5e8820e52ea924f205558f0ba8",
+        "describe/asymmetric-beyond-goal.S.d3.c10-0208.json": "c75366f06eecab3b6c61324005d1e9e672b37792f9aa37de918c619db34c44f3",
+        "instances/asymmetric-beyond-goal.S.d3.c10/asymmetric-beyond-goal.S.d3.c10-0208.dat": "2c605c28c7b785460f4c215deafcf765c37d3ca6688805ebd17e5f4a5aaff0c9"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "balanced": 1,
+        "lagrangian": 5,
+        "roles": 2
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c10-0228",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c10-0228.cert": "47a816cfef87c1118f9e1353869f6d5a4e0764e4d702310951fbef6750cd15be",
+        "describe/asymmetric-beyond-goal.S.d3.c10-0228.json": "2d6637c498d1449b8ecea0d26fe8f9996efe280c97852073d13257b5a92650e5",
+        "instances/asymmetric-beyond-goal.S.d3.c10/asymmetric-beyond-goal.S.d3.c10-0228.dat": "f3569f12d24b9ab78aa64d91cd8ad150a1a08001ee5c1562f06fe938962a6445"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {},
+      "id": "asymmetric-beyond-goal.S.d3.c10-0299",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c10-0299.cert": "0fda742b610a3178dec2bd9cc5f0f347f529932f7edf1d596145c8491fb50e1c",
+        "describe/asymmetric-beyond-goal.S.d3.c10-0299.json": "43580e9d0cf8e3cf207bd37cf83aa9ff6b0e7362468659d5571375d7c6c9c7f5",
+        "instances/asymmetric-beyond-goal.S.d3.c10/asymmetric-beyond-goal.S.d3.c10-0299.dat": "ecb156602761067df0aa1f33102fa807a741642d8772e4a6e26c3832b974d9dd"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {},
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0021",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0021.cert": "978bed4451a83621680ec34d7aee97bb6c10d9c7f540aa5a1a10239ea72e9926",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0021.json": "572d0624d413130d17e3cb1a0221c92c2a98070aaa5d7d03bbaf286101a2dabe",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0021.dat": "15396545cc8103ad3133f666c658f61ba6b0736f1101df9c470866d43761d27b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "balanced": 8,
+        "lagrangian": 1,
+        "roles": 7
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0028",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0028.cert": "66fc4988a943fca2475897b467bc030278dcf73192059a12c1810c5a6b1feaae",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0028.json": "5391279d65d5e0e46f74e18aa9b2581836c652ed2eb11bba51326d61603f90cc",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0028.dat": "185516805239f35579b36b0dbd7f59c3cb46eab0cc4315f52646c8ffab4992a3"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 7
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0141",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0141.cert": "d12381a4dec46d2e67f802038155d7bd58b85f2ea62cc9812341726fecd9ffa2",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0141.json": "de5f6853bb2bde7ce93e310067be3f268857ae4303c0f38bb7d0873ce797be91",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0141.dat": "317a38bd9fc625a02dca89f214fe6158b734bb95a209e40bb43d98ff175a44b2"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 19
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0177",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0177.cert": "e16ff89ae003d9e07428b9e5c780af112087f912bbd8e85ade94b423f0c45693",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0177.json": "abdea4e3c92c73a9d29d1c77d7ad08e581b9309ddf40ee498b8e05afa3936e5f",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0177.dat": "ef2b7cb5e833a46013faf08bfce0d03966fc81c15f858c6076c534dfcfc5c43a"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 2
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0246",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0246.cert": "c8c6edb0b59038d10e5a22060441bcf22eb4868ad3f715c67ca2ef4a1e56dda0",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0246.json": "0577656622253ae478cff164dc0897fefbb266624c608ac6cb3d22b905a89596",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0246.dat": "3ffb853d3b51f1566ef3e292cd9b1f9bfde8868b6bf56518df7752f32d951dff"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 3,
+        "lagrangian": 2
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0265",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0265.cert": "3ee25ada505473d5f284122fba1dd4050a93aa4546692f0c7222c30ba78ba8ea",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0265.json": "36a3e9b71aa83cf9582656af8b6521fa8f29daf8fba55700c39af54c9c616a36",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0265.dat": "cc304aa3039f5dbe11ccf9721c1db8ff047e475779b5e8900f2fd3e1a0857363"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 13
+      },
+      "id": "asymmetric-beyond-goal.S.d3.c1k-0286",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.S.d3.c1k-0286.cert": "f21c18ca1447cdc02c8f4191b92e9908d253e1050b463f0789bf117084971ede",
+        "describe/asymmetric-beyond-goal.S.d3.c1k-0286.json": "64e119ec28f82c617d4c4134e3979a988a3510c20a0bc13e8d0e555e432ed135",
+        "instances/asymmetric-beyond-goal.S.d3.c1k/asymmetric-beyond-goal.S.d3.c1k-0286.dat": "6211d61823af76824be0364208a528d3364785632080c9c86b7cd38652596c7d"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-beyond-goal.TP16.d1.c100-0022",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP16.d1.c100-0022.cert": "56d8621d1b453aaba6ce948faa72a0fa8ecc45dc16c9ff43f295046986929488",
+        "describe/asymmetric-beyond-goal.TP16.d1.c100-0022.json": "e71a57b1e7c5f87bd5780f2ff4040d9f841059b65ce325f4ae7aa0ef2922f20b",
+        "instances/asymmetric-beyond-goal.TP16.d1.c100/asymmetric-beyond-goal.TP16.d1.c100-0022.dat": "303845c640fdaf636af1d6226da2b07b95281b4eeed359cd891e5d9f8c5cc3a5"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-beyond-goal.TP16.d1.c100-0046",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP16.d1.c100-0046.cert": "92bbc6e1ee66ec54f4fce7be0118c22267a2da4a6bef4ed36517fdce6d5c7f7a",
+        "describe/asymmetric-beyond-goal.TP16.d1.c100-0046.json": "e96524a76400a27fefed00b32ac3b37f9775d3063aa82e5da0c5244ebf30fe1a",
+        "instances/asymmetric-beyond-goal.TP16.d1.c100/asymmetric-beyond-goal.TP16.d1.c100-0046.dat": "2b23f7bbd3da117770fcbd460ef905f0539909b49f5bf34eda1ac879ca5bedd2"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.TP16.d1.c100-0054",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP16.d1.c100-0054.cert": "a6ee7b5cdd36f0a3f9361d421c2f07dfd05a5d7e53e81fc252dda490f8356fe1",
+        "describe/asymmetric-beyond-goal.TP16.d1.c100-0054.json": "37dc2b618cf1211c1da5fb368dd185afc4363cca959f8d114d3e55ba0818071f",
+        "instances/asymmetric-beyond-goal.TP16.d1.c100/asymmetric-beyond-goal.TP16.d1.c100-0054.dat": "509b146a82701cd693d412f9b9228dc8aabfd10b6aa6135aa5540d2aeeb9016a"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-beyond-goal.TP22.d1.c100-0000",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP22.d1.c100-0000.cert": "0dc5db31c73f6f2c59da62ff98c94089751f6a708c5c095e7e03027280d1c414",
+        "describe/asymmetric-beyond-goal.TP22.d1.c100-0000.json": "5d5a2e52271592c3699b945e1fe4c1cf2c9e2207ff03462a19340c84efe729fc",
+        "instances/asymmetric-beyond-goal.TP22.d1.c100/asymmetric-beyond-goal.TP22.d1.c100-0000.dat": "2bcd28cf45795c01df8f029ab8d1bc73edd3f3e0c5a0597927e646d771c796c1"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 9
+      },
+      "id": "asymmetric-beyond-goal.TP22.d1.c100-0023",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP22.d1.c100-0023.cert": "7c93cf94e2cb6943bea57f7b261df903a07885f501acc25ab0b37594013b2a61",
+        "describe/asymmetric-beyond-goal.TP22.d1.c100-0023.json": "212e296a8992aa38025ae687a3cc00837b0867221a27f7aba88bdd0ed6a9c0d0",
+        "instances/asymmetric-beyond-goal.TP22.d1.c100/asymmetric-beyond-goal.TP22.d1.c100-0023.dat": "22c2ff442eec766c7d4a9b70273d0d49d08f97f5a808957d9fdeedd8a05049b8"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 4
+      },
+      "id": "asymmetric-beyond-goal.TP22.d1.c100-0056",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP22.d1.c100-0056.cert": "ed2fd3fc34565167b803cbabfddd25ca792193ee0c4ce2e6192b558cc9643b1e",
+        "describe/asymmetric-beyond-goal.TP22.d1.c100-0056.json": "67a78dae312788b6c92d8af34506d59223b24160896e2f3bdd444e146c1d6b30",
+        "instances/asymmetric-beyond-goal.TP22.d1.c100/asymmetric-beyond-goal.TP22.d1.c100-0056.dat": "c17ba99730250f1e4afe087400d178f28ed932550a2b91277e8ae1d7ae5a1675"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-beyond-goal.TP22.d1.c100-0061",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP22.d1.c100-0061.cert": "327859cbff217032833bfe5332a88d4562c76aafedd0a150db6596836983b123",
+        "describe/asymmetric-beyond-goal.TP22.d1.c100-0061.json": "f7af224f5fa802fdc0268a0e75ee0625872b6c5a91bcf0a307817302ea437b50",
+        "instances/asymmetric-beyond-goal.TP22.d1.c100/asymmetric-beyond-goal.TP22.d1.c100-0061.dat": "02f49175e162194d3a4fafa4fac4c0de60b8c91fe7d1d28a54e5f1f88edc8c48"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-beyond-goal.TP22.d1.c100-0070",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP22.d1.c100-0070.cert": "ef130abb52cd681c45bbb1103d0c0e5a08a9a8717385c9172b060160259449e8",
+        "describe/asymmetric-beyond-goal.TP22.d1.c100-0070.json": "4a4a360cd9a5f6ab2d83c9e286ee1ff6e9017d4ede2c33807a39f7ebb819d085",
+        "instances/asymmetric-beyond-goal.TP22.d1.c100/asymmetric-beyond-goal.TP22.d1.c100-0070.dat": "3f714e92a15124e5be63dfa35102d8aab0e10082c27b54b23d1cc981940da4f9"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 5
+      },
+      "id": "asymmetric-beyond-goal.TP32.d1.c100-0000",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP32.d1.c100-0000.cert": "eddf91d7b30d6f7c504505257e9a3c34c7de3302cacc306721ad1606e7273fc5",
+        "describe/asymmetric-beyond-goal.TP32.d1.c100-0000.json": "b6291cb3079fa998e4a5127bf83308bc16a39c29f7b6ca9b17301a2b004b343e",
+        "instances/asymmetric-beyond-goal.TP32.d1.c100/asymmetric-beyond-goal.TP32.d1.c100-0000.dat": "7dd7b25e7c729e19aecbc47324fcf828ca68f58f5cdbb4781607530ea2bf3365"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-beyond-goal.TP32.d1.c100-0072",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP32.d1.c100-0072.cert": "09d4965218cd721109761be079d535b67ebc9ff33544bc5983e5b021548f8c5a",
+        "describe/asymmetric-beyond-goal.TP32.d1.c100-0072.json": "9d59ef3b8ee8e16ad9b54c3c8c06b8449e2f423936094d68cc2abb440814b507",
+        "instances/asymmetric-beyond-goal.TP32.d1.c100/asymmetric-beyond-goal.TP32.d1.c100-0072.dat": "5b01d49fb88a8b93b8f2ae80796b9bc2dfab74a47d4ee8553f3a3ef1846a4826"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 7
+      },
+      "id": "asymmetric-beyond-goal.TP4.d1.c100-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP4.d1.c100-0041.cert": "53b5b4db5d5389db10cfb91ff662b8086e6ca99219a29bfd2506e8871ce5dac1",
+        "describe/asymmetric-beyond-goal.TP4.d1.c100-0041.json": "806018745b88239e9703ae79583b88a0202fd8a3611ce38f9b091c5b3a31230b",
+        "instances/asymmetric-beyond-goal.TP4.d1.c100/asymmetric-beyond-goal.TP4.d1.c100-0041.dat": "9f0d43cec1d64d818006e48c15a6846a1108db6cf50e5e5a877376a527ff459c"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 8
+      },
+      "id": "asymmetric-beyond-goal.TP4.d1.c100-0046",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP4.d1.c100-0046.cert": "d99f69ceceb95d1341e8941db127b621e01af891f2ecce3f0664d8eada000826",
+        "describe/asymmetric-beyond-goal.TP4.d1.c100-0046.json": "4bda05157571d5665ea2b32ed3d85fd3ff733f0816aa452ed587353da3aac37b",
+        "instances/asymmetric-beyond-goal.TP4.d1.c100/asymmetric-beyond-goal.TP4.d1.c100-0046.dat": "7f81b7b79b0082ba528a6a74e0415f1835d5c1ce7a7a55479378c170ee9d4d5e"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 7
+      },
+      "id": "asymmetric-beyond-goal.TP8.d1.c100-0026",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP8.d1.c100-0026.cert": "70cf36965b27949fd385ad6c71655e00e9f415aa8c4046aae86fee730c7be73a",
+        "describe/asymmetric-beyond-goal.TP8.d1.c100-0026.json": "bc74ed7df1524eef1a8cc671680b4fa3ecbf9376026c6102520e79e94a0aa9f9",
+        "instances/asymmetric-beyond-goal.TP8.d1.c100/asymmetric-beyond-goal.TP8.d1.c100-0026.dat": "6169b0c87d8ccc564855d4b8d0d29a1a6c2ab901dbfa73d0944b4cff70dd2fe5"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 10
+      },
+      "id": "asymmetric-beyond-goal.TP8.d1.c100-0038",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-beyond-goal.TP8.d1.c100-0038.cert": "6b7e82fb92cf323736187f919ccc5d12c25eb65e3c5f6bb9a46bc5a9963eae42",
+        "describe/asymmetric-beyond-goal.TP8.d1.c100-0038.json": "e41e86889feba1d2ac3fc098fe2e9b2e8ecf580b9ef804782cea56fa24c75d7c",
+        "instances/asymmetric-beyond-goal.TP8.d1.c100/asymmetric-beyond-goal.TP8.d1.c100-0038.dat": "24af3412e60ec5f22a3b31c878cee13434bd428576a10d5f9e7e7a7d20fe0bc3"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "lagrangian": 5
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c10-0000",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c10-0000.cert": "f0f89f08aa773372f02c8f1fb308dca75a233a255e69379d577b0a8617adabdd",
+        "describe/asymmetric-off-centre-line.M.d1.c10-0000.json": "b10ba9b8487f7ba06bf4fdd9882948c57c7e2d48986da280b425ebb657c90f87",
+        "instances/asymmetric-off-centre-line.M.d1.c10/asymmetric-off-centre-line.M.d1.c10-0000.dat": "62b410af7ed47e4d5e3141090c24ead9fb2ee4bc1bf548fbd7dafc4bf10301c4"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 27
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c10-0006",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c10-0006.cert": "afa4d6dd7b57a31bb4b323101ffec01dee11d8ec20f20b406dfe69b9882d736a",
+        "describe/asymmetric-off-centre-line.M.d1.c10-0006.json": "33e5be54ba6729075d11ef0beeebeab024b99d9ae997f699121b925a0b48799a",
+        "instances/asymmetric-off-centre-line.M.d1.c10/asymmetric-off-centre-line.M.d1.c10-0006.dat": "1f58c7dae5a7085807ae72d75bec2760e4757ba8b9feb3ed2adaab7433828afc"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {},
+      "id": "asymmetric-off-centre-line.M.d1.c10-0061",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c10-0061.cert": "6542ad9c6edf6a1871c04240a65a1e5d1a90bffd91481547b1b02e69962e32f7",
+        "describe/asymmetric-off-centre-line.M.d1.c10-0061.json": "8bae161b1556620a0ec7d1cc60dc9248acc22c01026db6c7a9366d87f77f39ec",
+        "instances/asymmetric-off-centre-line.M.d1.c10/asymmetric-off-centre-line.M.d1.c10-0061.dat": "30c90d9d05fcbc21a75e8f35191d5ec91a5df27227b3e3855897df24b69795a0"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 2,
+        "lagrangian": 2
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c10-0121",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c10-0121.cert": "d79baa1a28b17747c366ad688350d82edf5c600f5eb224ccef5b2f7bf8901cea",
+        "describe/asymmetric-off-centre-line.M.d1.c10-0121.json": "17ede76490f2d34b05094db77ac04c578b1128d36908f6480a592d83ee08304b",
+        "instances/asymmetric-off-centre-line.M.d1.c10/asymmetric-off-centre-line.M.d1.c10-0121.dat": "69c2543562078bb49b9d5fa795189891f89fa6a3b5a8d9093041bf43e1d46c52"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 3,
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c10-0183",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c10-0183.cert": "78618005b850666f254bce50bc55d9157669e1b8297b2c7b76c23f69b5107894",
+        "describe/asymmetric-off-centre-line.M.d1.c10-0183.json": "3faeeca9ceaa0a28fff77863034b67d0f6ac2cff76eed667ef7eb8294081857d",
+        "instances/asymmetric-off-centre-line.M.d1.c10/asymmetric-off-centre-line.M.d1.c10-0183.dat": "1649e680361de5ae258d986ea533e7e599113b70d26eee1e0fe55037c8183e3f"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 1
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c1k-0008",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c1k-0008.cert": "d115314be76aeb569e0f52fa8b673559544b5761595ad93f1abe0faaed8319a8",
+        "describe/asymmetric-off-centre-line.M.d1.c1k-0008.json": "c8e1e50239a68db5ea7487b65d9315ad10e8e722b727ddf690a15f4684c92e17",
+        "instances/asymmetric-off-centre-line.M.d1.c1k/asymmetric-off-centre-line.M.d1.c1k-0008.dat": "2a089788a5b283ca6c4fa70211afe8bec228f2809cbb8c8790d03ef9e12a9854"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 6
+      },
+      "id": "asymmetric-off-centre-line.M.d1.c1k-0138",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d1.c1k-0138.cert": "5b2135430c5594fee0bdad002d7c573752539b1acd47858bd49e02bc46c09734",
+        "describe/asymmetric-off-centre-line.M.d1.c1k-0138.json": "d63af6865099c4745ed1685ced37f696874c1ae05b41a68a5380d471cfa3d159",
+        "instances/asymmetric-off-centre-line.M.d1.c1k/asymmetric-off-centre-line.M.d1.c1k-0138.dat": "bf0525359d2c467facb5077ea6bc27c65b51dfddd354214729fe3d51c59f549c"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {},
+      "id": "asymmetric-off-centre-line.M.d2.c10-0039",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d2.c10-0039.cert": "14f73388933bcb446f270d809becf185e3de7d908c376f26b1ec8c16ddbc2609",
+        "describe/asymmetric-off-centre-line.M.d2.c10-0039.json": "9cb23a05bca790efee5e0777c14cf90cb21cc9c66b150116a6a6ade81f63450f",
+        "instances/asymmetric-off-centre-line.M.d2.c10/asymmetric-off-centre-line.M.d2.c10-0039.dat": "729fdc9f4bb58f3e659341fe081074394b5c642114c56c4657f21263c8c4310b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "balanced": 43,
+        "lagrangian": 1,
+        "roles": 12
+      },
+      "id": "asymmetric-off-centre-line.M.d2.c10-0186",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d2.c10-0186.cert": "e99478b37a745e70a9254401a267c33b313423474d96506a26811d0dc579d367",
+        "describe/asymmetric-off-centre-line.M.d2.c10-0186.json": "7032d4d6e92bee367637b83bc09d102d14b8449ca7ac5f5a01b077bf2d5101a7",
+        "instances/asymmetric-off-centre-line.M.d2.c10/asymmetric-off-centre-line.M.d2.c10-0186.dat": "b0f68dea8192fd0f06e28b246ffb101e78a4c6a1b3668a8e459a9cbb768c6c39"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 43,
+        "lagrangian": 1,
+        "roles": 3
+      },
+      "id": "asymmetric-off-centre-line.M.d2.c10-0190",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d2.c10-0190.cert": "63ddf44a6685fb41e39ad9a44c98b19e4d7199efcc1f53ccd0eeab51b6de9374",
+        "describe/asymmetric-off-centre-line.M.d2.c10-0190.json": "c0d9dcf14f479d7e966aff8a280220f2c6dca2a1cafc6b33b1ff003de8a4a7cd",
+        "instances/asymmetric-off-centre-line.M.d2.c10/asymmetric-off-centre-line.M.d2.c10-0190.dat": "4369045dd4386f75c7068cc456a5fa982e9e38d96676e4adae0ebf3aa158893a"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 2,
+        "lagrangian": 7
+      },
+      "id": "asymmetric-off-centre-line.M.d2.c1k-0023",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d2.c1k-0023.cert": "f10181a401b3672b90b84c82e28831e0205b7cf962681d188a57f4074919358e",
+        "describe/asymmetric-off-centre-line.M.d2.c1k-0023.json": "6fd92a5965b339efb5dfe82fcf6e78b434750f6b4e4463ddf12e9a1d4e5198d5",
+        "instances/asymmetric-off-centre-line.M.d2.c1k/asymmetric-off-centre-line.M.d2.c1k-0023.dat": "61f2247182c96f54f8347efecf4b84da2d1c735df9bb9443c3917521098c1fab"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {},
+      "id": "asymmetric-off-centre-line.M.d3.c10-0004",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.M.d3.c10-0004.cert": "30e031d417d87de704c73da0ab6114a81448f66ead117cdb4f35b1211fbeb70e",
+        "describe/asymmetric-off-centre-line.M.d3.c10-0004.json": "7cd2d497c15d033e777f9e4a991501f413c0545495e6e1238fb66c1ea174c8da",
+        "instances/asymmetric-off-centre-line.M.d3.c10/asymmetric-off-centre-line.M.d3.c10-0004.dat": "14851839b6d405617baf7fd9cf4c77535875cad8045a852670e4ba75b8f7672b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c10-0151",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c10-0151.cert": "88d8afd1ef1443b003b8297aecdb11ba58c648ed2b5990bdabdca5bc101d6a5d",
+        "describe/asymmetric-off-centre-line.S.d1.c10-0151.json": "0c5e428b2e4d314e84a71e332f9670e7ae3e585f3604c6782775d7a6667176ec",
+        "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0151.dat": "71240ec124651678fa47a306f2ee1d8ec7c4966eead8f92ab9b6f5d67292c4a5"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c10-0222",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c10-0222.cert": "d1be29c9f524dd40d85ce3b44ac4e0d39c41110013017245cb62398e7cc7486f",
+        "describe/asymmetric-off-centre-line.S.d1.c10-0222.json": "48ccf4d297962178db23d2ccddfe770f65bf015ad0a3fbcfe2bdbb30e25c369b",
+        "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0222.dat": "f7c338bfc92ef350f05315ae2a1d05ab403198c8725bf5d544b5197a15068970"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "lagrangian": 3
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c10-0227",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c10-0227.cert": "912e56fb64062d216f32e300e91dcd77a3e3e59cb61ab53087a6b09a4c451f7f",
+        "describe/asymmetric-off-centre-line.S.d1.c10-0227.json": "2c01c742e819532bef9b0935b51c366cd340fea2f00ce4afb7ba78d6fe0e4747",
+        "instances/asymmetric-off-centre-line.S.d1.c10/asymmetric-off-centre-line.S.d1.c10-0227.dat": "7e3c88e3c5b43f6eb21b52324ce446ab283577d654f95f7b7417dac3c71129a8"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 17
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0021",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0021.cert": "228f2f38005ecbbee5c87fadeb8bde6bc68dca9f6f39bbc307838ab6d6686e44",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0021.json": "50e2d7525bf4ffa5723d2ab5e7a8b710209ede46f6993236cdf6c6f69995f8c4",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0021.dat": "8ca27f8184d12f474e2b92c410da8016cede98a863d1599f736dfc40782a73b2"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0093",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0093.cert": "9426f3f05208e7a1b0d222e5346593fc5c985468e90c112a95147347a93c4529",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0093.json": "d82fbb121053924e520bb6b3f0e5aafb131447ddc4253c9b87b603806437e212",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0093.dat": "c26360f31e0ca4dd419f6a2f3908cb7b449b1187f2c30098d3da9e2596f69865"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0105",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0105.cert": "c06c8b7484f5a08eebd72af276873ddfa9cf16f949466dadf5128ba79d2578fb",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0105.json": "6e39cb1bc9304efd2ef6e810743105649181d7ae2c875970fa5486f975efe589",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0105.dat": "6ba1fdcac5175e4a9c3651942d36d18c77791fd6f2e83d306be942b6a53dd1f3"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "balanced": 4,
+        "lagrangian": 3,
+        "roles": 8
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0158",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0158.cert": "bac5051cdc1c97e616776d67193bb6baef6a763b7aabbf1ac0260346c3e43b90",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0158.json": "bc87e576fc247a66a61b87a4c09efe836eabb0747cab0a386c92f87dc1b1c1c4",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0158.dat": "d452bc4b8462c436a38f4ee6cc33fca6ce38866cb5a94e928581a8c5893e80a6"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "lagrangian": 2
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0171",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0171.cert": "c4e7404458e4d34c664abdc749c362173d76b590370b1d67a1a32ee408e2ef8c",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0171.json": "0a2aa36923104f291d973a52e251c1586c9f3b92d4c490c4f267c24000f2bc8c",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0171.dat": "fa2f5b99ee0af7c663153ec806048fb69285937899551bb0532d9c1b357fe09d"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.S.d1.c1k-0191",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d1.c1k-0191.cert": "51528882653bea0c8be1e058e1c6a211806e8fe5f6c06b35ee3b573a038c7d8b",
+        "describe/asymmetric-off-centre-line.S.d1.c1k-0191.json": "1d64f5e6b279105185cb31dd692def1bb06291405243c046fcaefd40405c08d1",
+        "instances/asymmetric-off-centre-line.S.d1.c1k/asymmetric-off-centre-line.S.d1.c1k-0191.dat": "143b7803346aea43f7251f0ee7138aebd038dce23f53c1326c537ab0788bb43f"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 5
+      },
+      "id": "asymmetric-off-centre-line.S.d2.c10-0181",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d2.c10-0181.cert": "86d00f640e13fe572d78f4a03e958eff8af85e5f54135b5786df1c5a5577a220",
+        "describe/asymmetric-off-centre-line.S.d2.c10-0181.json": "9515cd9413ae86121090041d91b326ce3e5ac26d704208f5beeaf3698de1c8d3",
+        "instances/asymmetric-off-centre-line.S.d2.c10/asymmetric-off-centre-line.S.d2.c10-0181.dat": "b11353b1cbde3fdca5450ccd207b7eef49fa9c104a0e89c2a0a4a53b91cca173"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 6,
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.S.d2.c10-0196",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d2.c10-0196.cert": "08a6a59396cad03d70f3d98732b70388a1fa48c0a8e077662abb17c1b2fa9188",
+        "describe/asymmetric-off-centre-line.S.d2.c10-0196.json": "be656c34e976cf58cc43fc5748ccb742b8eada40021e987ff58007f162f5c539",
+        "instances/asymmetric-off-centre-line.S.d2.c10/asymmetric-off-centre-line.S.d2.c10-0196.dat": "6b83b1a2b816940a63ee7b23d752c7468b1f216c3506dcac396877911e40661f"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "balanced",
+      "gaps": {
+        "balanced": 4
+      },
+      "id": "asymmetric-off-centre-line.S.d2.c1k-0112",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d2.c1k-0112.cert": "364375d5f425c7dddb142a98d7face3f7f14dcc6b2c0e4bcb391e8258adfe361",
+        "describe/asymmetric-off-centre-line.S.d2.c1k-0112.json": "a23fa8fd47e10f0fc28674a9fcfadffcab7b2f44e393c076c2615be34bace990",
+        "instances/asymmetric-off-centre-line.S.d2.c1k/asymmetric-off-centre-line.S.d2.c1k-0112.dat": "7e9c8782a8e65976d8b44c423c4d9c41a70c5f214b5f5638a2b96c47f514db6b"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 63
+      },
+      "id": "asymmetric-off-centre-line.S.d2.c1k-0147",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d2.c1k-0147.cert": "a49e20d124a882ca79333daaa3ab90efda71fb066163550f4d2c9e5c6be13745",
+        "describe/asymmetric-off-centre-line.S.d2.c1k-0147.json": "0009e82fba7a571901f174d79b76b520f71a5df2e6fbdf1ed21a9f068fd88130",
+        "instances/asymmetric-off-centre-line.S.d2.c1k/asymmetric-off-centre-line.S.d2.c1k-0147.dat": "8dcdf92cbe4510879386cd2259dabe29a3af6038af7a78f061a175abec141aab"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 6
+      },
+      "id": "asymmetric-off-centre-line.S.d2.c1k-0270",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d2.c1k-0270.cert": "ceadb2b7f20aecb9d1bc929a732e9088904a8bf2beae618d309c7061f1594ae0",
+        "describe/asymmetric-off-centre-line.S.d2.c1k-0270.json": "e17d7558d15d8ccd885d03fb3c6717c409f8a410ccff2509d8ab8b6ed7d72e79",
+        "instances/asymmetric-off-centre-line.S.d2.c1k/asymmetric-off-centre-line.S.d2.c1k-0270.dat": "e72cd0033a278da5033558e523b948a575b09d7bde769d8a3431173e7b7079a0"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 9
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c10-0040",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c10-0040.cert": "69fdb98110068a7602a0e02cddfc20941ff7241739d04b9d84fa6c4790bc3b4c",
+        "describe/asymmetric-off-centre-line.S.d3.c10-0040.json": "5baff8ac91b668844f76da281b0ad888196a26ff1d73db7d70b95dc02014b447",
+        "instances/asymmetric-off-centre-line.S.d3.c10/asymmetric-off-centre-line.S.d3.c10-0040.dat": "3438a0baf82fc853c9054642fdc0718a14107a37fd1698cf3894e39d6f19c3d4"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 19
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c10-0055",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c10-0055.cert": "de984e602da4862e404d9fbf30db370381088398dc5665f71d1a882a752beaa0",
+        "describe/asymmetric-off-centre-line.S.d3.c10-0055.json": "13b574ae91e0d5d1319f4fc4994cc7cc9af0ed8e4931d9c1768d0028e486269b",
+        "instances/asymmetric-off-centre-line.S.d3.c10/asymmetric-off-centre-line.S.d3.c10-0055.dat": "2d17c3c75ee81df519f9335f1edb84885450d4814ff138864eb4bc7b7b053cd9"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 38
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c10-0126",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c10-0126.cert": "9ef31c119d2833da0fe753ee1832a5b43868d31893df7ce88d4bcfdc755f3b52",
+        "describe/asymmetric-off-centre-line.S.d3.c10-0126.json": "fdc144434b2c5e0627f5651b1dbea0ef4e55e57000f418a6fda0fd9a84465b04",
+        "instances/asymmetric-off-centre-line.S.d3.c10/asymmetric-off-centre-line.S.d3.c10-0126.dat": "95ae691ba46565442b2abb6ef53bf7a79d94ede8801611ed5b6cb9cdce757bfa"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {},
+      "id": "asymmetric-off-centre-line.S.d3.c10-0214",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c10-0214.cert": "da5e8dfaed259322c14cfc29c3c03df82faaccbc3291eec6d273860825f9b3a2",
+        "describe/asymmetric-off-centre-line.S.d3.c10-0214.json": "9d2fddc60deb99111457d8fd8607e38549694b3a7626144702ac6bc6d5d87ba1",
+        "instances/asymmetric-off-centre-line.S.d3.c10/asymmetric-off-centre-line.S.d3.c10-0214.dat": "2522c771930b2ff035c3e5f01770acf3e62a697ae983675587fd91ba1a8d2a74"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c1k-0043",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c1k-0043.cert": "d3428b6e8088e457b9746621afc5f21d3a700f537112fa2fff7c163d50ff2838",
+        "describe/asymmetric-off-centre-line.S.d3.c1k-0043.json": "d9f69b8d8b4c72a96c33a61e9b8c236be086c60b1382fac0a04687d423105b07",
+        "instances/asymmetric-off-centre-line.S.d3.c1k/asymmetric-off-centre-line.S.d3.c1k-0043.dat": "fa1bbe3bbf1c8936ae81a20fa3ed1a61b5d1533019116d93f84994c000f5a1a6"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c1k-0192",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c1k-0192.cert": "d03340f2b9645a76fe8717d55a31e202da82b1b4edb846b419ad9e4bdd94114f",
+        "describe/asymmetric-off-centre-line.S.d3.c1k-0192.json": "99bfa795587abd990017b8c32173fcf7ddf1914c51fce06423ed63562ae3d3a9",
+        "instances/asymmetric-off-centre-line.S.d3.c1k/asymmetric-off-centre-line.S.d3.c1k-0192.dat": "878689b895e9a5c338384b156636941c9ff4a3717df996e740db4c74bc803688"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.S.d3.c1k-0202",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.S.d3.c1k-0202.cert": "08272da47c1e525b35b5e9981fa5179560607dd0cf8dfd48ea2b3f2c9e8680b6",
+        "describe/asymmetric-off-centre-line.S.d3.c1k-0202.json": "1fae5800928db527a9fd19cf89b0c72110da0f8d6d8c678ff6fe44c15173b413",
+        "instances/asymmetric-off-centre-line.S.d3.c1k/asymmetric-off-centre-line.S.d3.c1k-0202.dat": "020ae4a8f5223328cb1bc2a020b73c10c4d07fb3bb3c19da0752910f2c3a38d0"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-off-centre-line.TP16.d1.c100-0003",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP16.d1.c100-0003.cert": "4b218598c54cf505ddbdc5ac5b67b5037b4811af8c979dc1d30a005a3430ad41",
+        "describe/asymmetric-off-centre-line.TP16.d1.c100-0003.json": "9ca6d671d3fbc1de33cabe2326798558966f62defad14377e95daf5c70225ab0",
+        "instances/asymmetric-off-centre-line.TP16.d1.c100/asymmetric-off-centre-line.TP16.d1.c100-0003.dat": "1a3ea5f7fbf270b9ee0969e7572ba7eb3e72c9d984ba2a0e5bc3421d8c7e597c"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP16.d1.c100-0035",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP16.d1.c100-0035.cert": "ab647467542fee162ae644091dd2066ebd4ca72e4c20e6817b07d87e37071b28",
+        "describe/asymmetric-off-centre-line.TP16.d1.c100-0035.json": "36c1b6f5743821c2e5779a4c67708bd5557d3dc61110fcc9d03bd7f9fbeb41cb",
+        "instances/asymmetric-off-centre-line.TP16.d1.c100/asymmetric-off-centre-line.TP16.d1.c100-0035.dat": "66e57ba7147dda8de6c4956d853281467d2f4c28bc30e1d003b1fa7db6a980bc"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.TP16.d1.c100-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP16.d1.c100-0041.cert": "be0bbcbba29a0dcdecc89fa58b7bcf48ccc9b94cc8d014016ebcb550657c3863",
+        "describe/asymmetric-off-centre-line.TP16.d1.c100-0041.json": "867fd20697897e31165e415cf68f9cd323d48fbbef9f578140d4a0141846db7a",
+        "instances/asymmetric-off-centre-line.TP16.d1.c100/asymmetric-off-centre-line.TP16.d1.c100-0041.dat": "da196eacdcd128a3283dd59429a28a0d1e38222ef48c9ead2092d62a57ec4de7"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 4
+      },
+      "id": "asymmetric-off-centre-line.TP22.d1.c100-0060",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP22.d1.c100-0060.cert": "cbeb5f21221ff6f54b396f9c156dad97c1e96d56090fdb5715bfdb3fe1af40af",
+        "describe/asymmetric-off-centre-line.TP22.d1.c100-0060.json": "a00b4edf94d509ad7169f2acaabf54a75f6cf44e02da322d21e173c5d73a9140",
+        "instances/asymmetric-off-centre-line.TP22.d1.c100/asymmetric-off-centre-line.TP22.d1.c100-0060.dat": "6cbb748ae3f8b78414c69312f5f72aa93ca98b5e2a5323a99cf62f503fdc8016"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 1
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0007",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0007.cert": "093c194e239f39dd379131419fa6584bae42698ab26528656cbce5fe41ade574",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0007.json": "3ae3888ab487ea8de16f687e0b9060656584ab8ac49de1724a8e772b319c0f44",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0007.dat": "14e0d8fe55dffefba57637aeec0450af2b11e1071b2e684ac0efb7930913e5c5"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0028",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0028.cert": "644ad7901368dea7188648917788d0ee6b5121016d26c379d978417f33dfb08a",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0028.json": "b2af0f12880523586ce8b3dd4eed54d448f9609301efe5e8ff59d7db8fc0ebcf",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0028.dat": "b3295b746d6cdc39f54341097a3055bc5111f8f3dcd48e1ef68e63f41e73dbaf"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 3
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0037",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0037.cert": "be26201d910235ac972ac1e78229673fd9e27c1d77de4bc7cac02dfc6bcbba13",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0037.json": "2d15cd6d61e5e2d14cfef81fb085cdf61b6321a517f7a19c6abefe2e3a942282",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0037.dat": "e3cab51d6589f10335e6b539ba35e7255dc532186873fd1866d5a00c82ae7d7c"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0048",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0048.cert": "2ed266b7192ce9ea285e7214448b1d23ea897615b8342c87503812a39f5d71cb",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0048.json": "0a1b6e1e9a0865d03389c1bf1f3ad7b065ada5daac4392e2681b605d9ff62e9b",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0048.dat": "5b13879a2473d642ee353a8122876910018d557c147792fa6c2710267d016789"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0051",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0051.cert": "735acb61fc1b4462bc81040204c68445759d7d305fcb4209a99da9fddc7789c1",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0051.json": "28d51982c4c1842201a9cc03278f18e2904713b863e6ba397e11aefc058fb9c7",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0051.dat": "f31f16f24279016f93bf09fe1796f11d94d31d9ff741a5d1d6abfdcd8e084746"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP32.d1.c100-0066",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP32.d1.c100-0066.cert": "42df3252dfeacad64cb2c8a733098ec8541a447c9314478aca22a541f464f987",
+        "describe/asymmetric-off-centre-line.TP32.d1.c100-0066.json": "3104cefe1f647c1156a5618790e8f97884331d44f8401760ffe6ec28ff8c332c",
+        "instances/asymmetric-off-centre-line.TP32.d1.c100/asymmetric-off-centre-line.TP32.d1.c100-0066.dat": "a9d1a9225a70da32433a7ab66817737bad99641026201f7b80129c06d81d0024"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 9
+      },
+      "id": "asymmetric-off-centre-line.TP4.d1.c100-0018",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP4.d1.c100-0018.cert": "cf7cd2cc32fe3417c04cdac2ff6684d099184b64f9a2f95ccd1be81c75aecb4c",
+        "describe/asymmetric-off-centre-line.TP4.d1.c100-0018.json": "664666db07f535d75002a7da493ab824c7ab58aff0bdf28061654bbc4c837765",
+        "instances/asymmetric-off-centre-line.TP4.d1.c100/asymmetric-off-centre-line.TP4.d1.c100-0018.dat": "a79c6e1147874f3b8b9bc8f9b6b4055f9e9fb79fc5d898b92323d283beeda546"
+      }
+    },
+    {
+      "assumptions": [
+        "T+AL"
+      ],
+      "bound": true,
+      "certificate_format": 2,
+      "fastest": "roles",
+      "gaps": {
+        "roles": 2
+      },
+      "id": "asymmetric-off-centre-line.TP8.d1.c100-0056",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/asymmetric-off-centre-line.TP8.d1.c100-0056.cert": "2d0b720bde3a932f88f52935e3c7445d45eaf6f80083e0a0546dce316c1a3ac7",
+        "describe/asymmetric-off-centre-line.TP8.d1.c100-0056.json": "72e6e1b813abc449dfa82657c80341f8974d40cbf23d38820a18c71c96d8f4de",
+        "instances/asymmetric-off-centre-line.TP8.d1.c100/asymmetric-off-centre-line.TP8.d1.c100-0056.dat": "aaee1b0f5cbb38aa257846f60d4e1e0d25869fb09068492cbddc9c8db448dddf"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 6
+      },
+      "id": "symmetric-clusters.L.d1.c10-0063",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.L.d1.c10-0063.cert": "df3c4c501e9101ca913ec5c7385af95056296211ff7a1c4a680f9febb109c4c6",
+        "describe/symmetric-clusters.L.d1.c10-0063.json": "6b09cdc8e216f357650fc07df9cdc0d6ab0d9b5796a246b8b7456693cf7cb5cb",
+        "instances/symmetric-clusters.L.d1.c10/symmetric-clusters.L.d1.c10-0063.dat": "fd518ebb15d0b6ed4fd8b65841832c3c06b5eaa95ea02ef26002f36c719dd041"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 73
+      },
+      "id": "symmetric-clusters.L.d1.c10-0070",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.L.d1.c10-0070.cert": "043f3bdb7631e9ea7a6348d1ce04bc74caf12efc55ba92eaa20c62a3fb1f2ebf",
+        "describe/symmetric-clusters.L.d1.c10-0070.json": "3d823defec95e3e245180136d0765909d2934a55ce69f01b7f922f5c333af8bd",
+        "instances/symmetric-clusters.L.d1.c10/symmetric-clusters.L.d1.c10-0070.dat": "1eb533538baf6e813f6cafc5f30d84f1e7ad4e00d994c94cf750906d14814af0"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 26
+      },
+      "id": "symmetric-clusters.L.d2.c10-0003",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.L.d2.c10-0003.cert": "c2f63ba83cae195d4b6f764e63ce8db286bf3f52037aa3c08d8b711d9424c32a",
+        "describe/symmetric-clusters.L.d2.c10-0003.json": "ab65d230b3d277c0c648ac34ec954d17303bbdf470d9a7e289791a4ad70123d9",
+        "instances/symmetric-clusters.L.d2.c10/symmetric-clusters.L.d2.c10-0003.dat": "66737c9ce9afc4991d0041fa9c519b95f2dccfff6173b3cd8793db950889d059"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-clusters.L.d2.c1k-0044",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.L.d2.c1k-0044.cert": "e0581e39a167823bd5914fcc8233b819a81d580c28203d5c4ef0a94af2312034",
+        "describe/symmetric-clusters.L.d2.c1k-0044.json": "f136c53b79e258beebbe6471659651e2aaeb7db977a7fc937c67fa537eec2a16",
+        "instances/symmetric-clusters.L.d2.c1k/symmetric-clusters.L.d2.c1k-0044.dat": "4c78125e3a3fffce7eb86fded8191571044bf746510230d74a27ef136e869ea0"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-clusters.M.d1.c10-0136",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d1.c10-0136.cert": "cb1f0015cf5d556358421c4caefd21f5bcbe3b0f8b433afa31f8e37f3431491a",
+        "describe/symmetric-clusters.M.d1.c10-0136.json": "43b40bd821ca45fc54c338af6c3db03c31efa1abc256b2414c469e587b3f52a9",
+        "instances/symmetric-clusters.M.d1.c10/symmetric-clusters.M.d1.c10-0136.dat": "15637d7cdffebbad8d2faea9f84db8ea29179e4e77cdef1e5ac90bbc67cc6616"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.M.d2.c10-0058",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d2.c10-0058.cert": "b41dac8ed57808927a01f8cfe01cac7d6bfe8e0de1d2a9d224bc09c8f5951cdb",
+        "describe/symmetric-clusters.M.d2.c10-0058.json": "30557b4d673f35a6a4b865e5185769e574399af7aeab28992698ed0f1f4580af",
+        "instances/symmetric-clusters.M.d2.c10/symmetric-clusters.M.d2.c10-0058.dat": "5d2978b37c1009287e383292a9fa7b5bc9b076e7d6edc3da0ef39c9d6ca55fa3"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-clusters.M.d2.c1k-0083",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d2.c1k-0083.cert": "bc9e0ccf2cd3eafa705ea74844c741fbf4933c180ca621a2a8ca7e8826fe69b1",
+        "describe/symmetric-clusters.M.d2.c1k-0083.json": "3adc656e5a579673405f6132d44f9a80b5adc817ba80d66faaa7ba99d6601cd8",
+        "instances/symmetric-clusters.M.d2.c1k/symmetric-clusters.M.d2.c1k-0083.dat": "521b2e1d1d91de9794faf1194a72d0f83d20176866cb8f170584c62b9dcbf8a3"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 78
+      },
+      "id": "symmetric-clusters.M.d3.c10-0086",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d3.c10-0086.cert": "0f2f2617bf377899e408120f65c30db17d7289fe518402a54dbb19f4a7805526",
+        "describe/symmetric-clusters.M.d3.c10-0086.json": "e34e3fb660ebf0ef0c2e01a1566c264beda73e9cb867712ce0d84c5bbf037c0f",
+        "instances/symmetric-clusters.M.d3.c10/symmetric-clusters.M.d3.c10-0086.dat": "2ce5fcc3be7ef9089546a53ef778e5f9a8195eac6d2f617cce0e6631dd7d9303"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 35
+      },
+      "id": "symmetric-clusters.M.d3.c1k-0023",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d3.c1k-0023.cert": "400eb38de92013439dc285dcd08346052120f2655c1a932ed345f3b5ff8751f2",
+        "describe/symmetric-clusters.M.d3.c1k-0023.json": "3717878ad16c9a0f895a9ba95a76ab8d8d2d2e8fe9a140337fd7443cfba7ee89",
+        "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0023.dat": "9214369d0460930fe41e8f0e8e3cbbaee3517b6dd48934c0b8437fbb8dbf92c7"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 38
+      },
+      "id": "symmetric-clusters.M.d3.c1k-0078",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d3.c1k-0078.cert": "69401b4b6c32462fa3a645990668c2e3a8f6904ae5e1b6b0deb0eca78ef47bc2",
+        "describe/symmetric-clusters.M.d3.c1k-0078.json": "2ec04c8be6aacacf64d6c452f39f366b7781b4c9011d141980d19b3f0d742b1a",
+        "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0078.dat": "8fd81edf9d4e5ff84a904c3ec3aa4293515021f4c7ca30cbe48001042e679307"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-clusters.M.d3.c1k-0089",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.M.d3.c1k-0089.cert": "ad1348194a7146b1984f62fcf6b3e1a96933d9f97bb988e2db9ba2fd58625967",
+        "describe/symmetric-clusters.M.d3.c1k-0089.json": "72b9ac1ac7e11ad63c565ff9d1ac51db26f6c6e186aeecfc50cb946fabb67feb",
+        "instances/symmetric-clusters.M.d3.c1k/symmetric-clusters.M.d3.c1k-0089.dat": "85a3416223279b1c0d3975298a23e91b8e78ff52dd1b8a20c4df67395b80ad05"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.S.d1.c10-0103",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c10-0103.cert": "14f9cbef952870f46741a8e0297b2fbdef0049a6233999db578be9d73ed90fc9",
+        "describe/symmetric-clusters.S.d1.c10-0103.json": "81ef2678a612b5276d3024d8337ffbc7fa8e6a7a9392cef47f9efb014dcabeee",
+        "instances/symmetric-clusters.S.d1.c10/symmetric-clusters.S.d1.c10-0103.dat": "8ddc741a1fdac9823d5c66ce211dae32e1796e1e4dd1c84f0e1ca959e28da634"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 4
+      },
+      "id": "symmetric-clusters.S.d1.c10-0200",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c10-0200.cert": "500ba647be92b373f06d44f9910439c45107e857080eedbdc9e35ba59a0bc40a",
+        "describe/symmetric-clusters.S.d1.c10-0200.json": "5dadf7f61fbcec22247a5c8eb3b996f1cb618c3c0ebc75a9b706152699edbcd5",
+        "instances/symmetric-clusters.S.d1.c10/symmetric-clusters.S.d1.c10-0200.dat": "ed0ba00012fccd8451e27f8f271bebe229cbeccb8de3941d8467b1154022d44f"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-clusters.S.d1.c10-0277",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c10-0277.cert": "8f95a02e37f2c39163fb55fbf641005b3e9f069a790e4353e852a422ab64c8bf",
+        "describe/symmetric-clusters.S.d1.c10-0277.json": "f0165d071b628a9b2f76a49c8192d5077e2bccffc7aa2a54eae0290f2fca800b",
+        "instances/symmetric-clusters.S.d1.c10/symmetric-clusters.S.d1.c10-0277.dat": "b473d02e5859de4b606f79b4e5190303e141240686925ec7aafa95a324887c12"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 4
+      },
+      "id": "symmetric-clusters.S.d1.c1k-0023",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c1k-0023.cert": "c11a30c1d252608a7d1c510047e4426050f758978ac4866001da2e3649d38dc0",
+        "describe/symmetric-clusters.S.d1.c1k-0023.json": "927b4f2dab80f075f2c251cd52a095b136ac28dd6fd192e48d921b52c54577dc",
+        "instances/symmetric-clusters.S.d1.c1k/symmetric-clusters.S.d1.c1k-0023.dat": "1bfec779f2a2ab7af5a879c273a3c9e801ee4522d7cde77992ea1b16af6e2cfc"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 6
+      },
+      "id": "symmetric-clusters.S.d1.c1k-0148",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c1k-0148.cert": "8999a244b87170ca7f994304b3c1f1a74d93d839aa6b23eddc17927127163a06",
+        "describe/symmetric-clusters.S.d1.c1k-0148.json": "34f73ac820623e588ec65a438429367266fdb737302907577abf524111e77cbb",
+        "instances/symmetric-clusters.S.d1.c1k/symmetric-clusters.S.d1.c1k-0148.dat": "b575bb87da1eb74efb435145c959be3d5b6e5b68bdcd51cfba02db15a36b8f36"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-clusters.S.d1.c1k-0213",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d1.c1k-0213.cert": "a208ac72354dbe50718a29aa9473a5fcc8fa6c969ae5864ede4f7eed332c7f89",
+        "describe/symmetric-clusters.S.d1.c1k-0213.json": "99cabbe6d956475a1f25e9416c25e70736c87a0946f933ae870d6c4b894ffa62",
+        "instances/symmetric-clusters.S.d1.c1k/symmetric-clusters.S.d1.c1k-0213.dat": "1b4ea0aa337747653d1c8b1288eaecd0bda7925d946811052115ff35c5fbccdb"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.S.d2.c10-0036",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d2.c10-0036.cert": "8311c2fc15ae00d2e303905307b0baada6f501f050cfe4d76363bd06f554ea15",
+        "describe/symmetric-clusters.S.d2.c10-0036.json": "3f55218fb5924794b81412274d3aa9c7c6bb946c85d311300af0aeff9d69a75d",
+        "instances/symmetric-clusters.S.d2.c10/symmetric-clusters.S.d2.c10-0036.dat": "607cf0398d7f43bd258655d08e8f6b416dbeb2f4c90ff1d2fd5303e56b5e59f6"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-clusters.S.d2.c10-0053",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d2.c10-0053.cert": "c3a0521483dc649a6b969de18a9658e6638880da748f833f824597d1b6395fef",
+        "describe/symmetric-clusters.S.d2.c10-0053.json": "ac9cd948a0884f336aac0e692321e76c05f69b3e88206c75ec93cfeca8932b8f",
+        "instances/symmetric-clusters.S.d2.c10/symmetric-clusters.S.d2.c10-0053.dat": "cecf1a9fa24fbfeac8eea35bb63c751870891387b1897b903b78bf6dfa115238"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.S.d2.c10-0121",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d2.c10-0121.cert": "10c90e2aa5e3b89fd83a98f95d778d573d7695bb66ee763d64306c8c91bc2198",
+        "describe/symmetric-clusters.S.d2.c10-0121.json": "6fda79e25b4483b8c6eb7e8a4b80e85bb6bf5f0515b0ca2e1eb88cf9b16d6d2f",
+        "instances/symmetric-clusters.S.d2.c10/symmetric-clusters.S.d2.c10-0121.dat": "4a6166029bdd3bc34e209401cb43705518f0fc2ca57b0cbf7c42589beb247fa2"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 16
+      },
+      "id": "symmetric-clusters.S.d2.c1k-0198",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d2.c1k-0198.cert": "da3c81d9fe1a03ba38989f48959369f173c70aeb01c54996505f659d84b673ce",
+        "describe/symmetric-clusters.S.d2.c1k-0198.json": "e51b4358b150c7d7a90446654d8f61733bcbe2de72c247249c5faf602a1f4d0d",
+        "instances/symmetric-clusters.S.d2.c1k/symmetric-clusters.S.d2.c1k-0198.dat": "4fb8a811515cc7f3ff89c6c16b2796721a8540fcfe748c2ebd391f6b132e1ff4"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 6
+      },
+      "id": "symmetric-clusters.S.d2.c1k-0261",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d2.c1k-0261.cert": "379ddf55b0a75d61410867ea73089dec8a449b00b7faed38ded4456867c13777",
+        "describe/symmetric-clusters.S.d2.c1k-0261.json": "af1ccf0cb5647780d2ba7008c6995868809185c7b82af789bef0552fd0ec2df2",
+        "instances/symmetric-clusters.S.d2.c1k/symmetric-clusters.S.d2.c1k-0261.dat": "b9afd084df65debfb7af52d6a7b070183e987ae4e9f162056eb4e43b7b4e1c02"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 7
+      },
+      "id": "symmetric-clusters.S.d3.c10-0006",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c10-0006.cert": "2d2b5b98cc67c3eb317e7c843d57f2c5e6fd6ea1fb7ab7d4888fc640c5748c45",
+        "describe/symmetric-clusters.S.d3.c10-0006.json": "1549761f2ba598502a7822fc7d76487876cd5357eb146c114527af511e3343e1",
+        "instances/symmetric-clusters.S.d3.c10/symmetric-clusters.S.d3.c10-0006.dat": "3a78079774d90c1d4aa4c78888e9b1d7e577959e8b28cd934d390d615ce6e4e3"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-clusters.S.d3.c10-0057",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c10-0057.cert": "8833d1883628ad9b9601b7593bf035165bb3fa957c96cb396c5a9ecc99873b11",
+        "describe/symmetric-clusters.S.d3.c10-0057.json": "0e6c8d7b63b7ee176d8236642d14f77f0269b22afd8b482d0514fe2f0d6436e0",
+        "instances/symmetric-clusters.S.d3.c10/symmetric-clusters.S.d3.c10-0057.dat": "28d21609212ab50996cba3a0ee1967d929476538b9d056a030ac2216417bcda4"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 19
+      },
+      "id": "symmetric-clusters.S.d3.c10-0166",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c10-0166.cert": "cde0ebfc911a351f85331ca0582bd3a4f97c56151445120146277c2ac26d6ec6",
+        "describe/symmetric-clusters.S.d3.c10-0166.json": "e443c622e90476e1e22a0529a8bc8b0cfd8b36b7807d6a42c50e7884d58030bd",
+        "instances/symmetric-clusters.S.d3.c10/symmetric-clusters.S.d3.c10-0166.dat": "7426a58af3afc3a5ea3921fda0cd3af8164bb1244b6c91dccc462eca977ff346"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 6
+      },
+      "id": "symmetric-clusters.S.d3.c10-0175",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c10-0175.cert": "af88bb23d7456008bdced2fbca7c380094e04566223deafc2365ce69cdb95b1f",
+        "describe/symmetric-clusters.S.d3.c10-0175.json": "0bbfb82a4225c3d991ca60cfb422668553fe31b8d4e06d6319838f6323f12cfa",
+        "instances/symmetric-clusters.S.d3.c10/symmetric-clusters.S.d3.c10-0175.dat": "5de0f8dc9a7cf054563f334ac62f9ba59e8335ecee29ae3f0509102f94768c2a"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 9
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0043",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0043.cert": "79919e28cb24309551162c793a42200ce8cd51a6444198b2c8cec52af5206af4",
+        "describe/symmetric-clusters.S.d3.c1k-0043.json": "362914a64b5263e0f79f10855466817a236bbeb4f2ea9968c0bd615ed28b84ea",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0043.dat": "248bd0de5a1f2a6e468dfe964abf92e43f40ea7a03dc91f2e8871f2384e2cd19"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0058",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0058.cert": "f15760139ae1f1400d6e81bca2ecbf5cd9884c451cadc425e7ccff97ad4666e1",
+        "describe/symmetric-clusters.S.d3.c1k-0058.json": "ef52eec4194472f88fe54e5e817687af8bd1548077be706a4f086417204e9bb4",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0058.dat": "e9d79737dc5e1fae9682ded570fc9f33eace4b5ac9190c088126ba71d7f07a70"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 19
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0085",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0085.cert": "5fb4a3214834dcfcf58356b59f2df07d3b194723fdf94ad8767a056e80ed2bcb",
+        "describe/symmetric-clusters.S.d3.c1k-0085.json": "0919ac222ee412785314b70b0d58475c0609c739be6a29ee7889888fd4cad433",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0085.dat": "f3e87bb0c8f084ae05dbf71e683bde8a552e7f175a43a38ce723381b912fc782"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0138",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0138.cert": "b62d8f6f65866fc7727be8b3b672d4afe16730232d6886f7105ac7b079188b4d",
+        "describe/symmetric-clusters.S.d3.c1k-0138.json": "e2eee75bdcb05e2f061fd8ace6fb1540235c92716c6ecbb88086d8fb83f3d687",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0138.dat": "3516f8aedcd658b8190ff8abbe44407394f36c783cc4a8820f213f8ebdc72961"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0140",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0140.cert": "77438bb387603c011e1aa9aacb60fc0c58c68bab3e69a918db4ba8012628ba07",
+        "describe/symmetric-clusters.S.d3.c1k-0140.json": "782c06375d076f5948eba50da4cd39865c1de583f272223802d1b25a89d309f8",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0140.dat": "46b38222e18d22ea87bf347a711a766265d70467bdb1e9f2dc56611997e659f2"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-clusters.S.d3.c1k-0196",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.S.d3.c1k-0196.cert": "7409543e82e867d5bde4813a2362e66e155377e7f315b82cedfd3ab0877a5f26",
+        "describe/symmetric-clusters.S.d3.c1k-0196.json": "be43c9fbeaf83fac3cc1621d61fe8090ae8f2840558aca6c9db87bd9398c162c",
+        "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0196.dat": "6f7b65fb42b6c19f6d4c2c2f79ebcde9be52155a5c047862f0aa79d8a2b6fe34"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.TP12.d1.c100-0042",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP12.d1.c100-0042.cert": "e71d70c32ce0a23bad7b50b4847b1d4e9f900444ee64f8434853335572330be2",
+        "describe/symmetric-clusters.TP12.d1.c100-0042.json": "b9bd91a61119efc16ee52678a9feddab149ebcc53ae825a6a040970c257d6d19",
+        "instances/symmetric-clusters.TP12.d1.c100/symmetric-clusters.TP12.d1.c100-0042.dat": "9ae242508d3efc5023004271375244d332ffb42898823265903ff390b45ac022"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 7
+      },
+      "id": "symmetric-clusters.TP16.d1.c100-0029",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP16.d1.c100-0029.cert": "9dd8558abfd80826677e8c71d8a6523d221c7205141084c10032376152d3acd0",
+        "describe/symmetric-clusters.TP16.d1.c100-0029.json": "19fb12c82f0002ce7f4e0140afd3e9376a32fad5902bb4894914430f0ab2f3ef",
+        "instances/symmetric-clusters.TP16.d1.c100/symmetric-clusters.TP16.d1.c100-0029.dat": "61472b9e965a94d32570de738cc41d521581b762469e14479bb4a1a4232df30c"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 10
+      },
+      "id": "symmetric-clusters.TP16.d1.c100-0036",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP16.d1.c100-0036.cert": "ccd3bac549248bb42b85c74036b05d80fd0277b23aad5bf9e92aa9c56f31fdf7",
+        "describe/symmetric-clusters.TP16.d1.c100-0036.json": "8a0667ae0fa518173c932e0ff85062e75ccc42798d3efe659ad3f7d97342e685",
+        "instances/symmetric-clusters.TP16.d1.c100/symmetric-clusters.TP16.d1.c100-0036.dat": "d03038bd3ce253753a83090db9a9fa53e55d7bb1a22f438be91838be0a6f50a7"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-clusters.TP16.d1.c100-0065",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP16.d1.c100-0065.cert": "13fab84dfa73fa4b7a0c020d4abcaa9a2f3c6d2af3d846de4604bee555312a2b",
+        "describe/symmetric-clusters.TP16.d1.c100-0065.json": "ed6a2b821a4d7b0e7a69dd75ce40720ce0d95ef51722888bf9a258c3a77f5042",
+        "instances/symmetric-clusters.TP16.d1.c100/symmetric-clusters.TP16.d1.c100-0065.dat": "6e7bac3bba682130a7d5a9562f9ce60a277573cc9a3699871dc74b0fb9d7abe8"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-clusters.TP22.d1.c100-0015",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP22.d1.c100-0015.cert": "d49444e2923d9ff097a43938db9cc454ad242406df015eed1d0de592272e3ac3",
+        "describe/symmetric-clusters.TP22.d1.c100-0015.json": "f1b8c3b2699644456f165c89a72392950da9ec31feba31e8f32e0ad805481773",
+        "instances/symmetric-clusters.TP22.d1.c100/symmetric-clusters.TP22.d1.c100-0015.dat": "f93d5f144d6ac805290b207a445c27da39cde73bf1a163518334900a81c9434b"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.TP22.d1.c100-0032",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP22.d1.c100-0032.cert": "3da3bd4dc094bfb6e7df9f1255631c3fc646719695b83afcfebec3d07b9326bb",
+        "describe/symmetric-clusters.TP22.d1.c100-0032.json": "b94c9e75dd200af3e07fb9cb2458c24cda923939dd3772f46a637319970b28e6",
+        "instances/symmetric-clusters.TP22.d1.c100/symmetric-clusters.TP22.d1.c100-0032.dat": "b73a1ba02fc7c8a741101b7ee899e696c9ad78c0a0b1454115eea4eb8663d479"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.TP22.d1.c100-0054",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP22.d1.c100-0054.cert": "1cafe0d9b20fb979d9ed45dc9a3d016a09c8152721ef60b6a738695d78192616",
+        "describe/symmetric-clusters.TP22.d1.c100-0054.json": "1b15b5224c25269e11ae75de063b532831c153a7c8225d20ed70c120b70b642d",
+        "instances/symmetric-clusters.TP22.d1.c100/symmetric-clusters.TP22.d1.c100-0054.dat": "4d6ba95bdc66013bc034f246062bc4d1fabf4ab288e31c633ca69c9f724763cd"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-clusters.TP32.d1.c100-0022",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP32.d1.c100-0022.cert": "da56351985ac65e5c426c7067d2383985b1e28bb427c8e92d76dca4dd717a073",
+        "describe/symmetric-clusters.TP32.d1.c100-0022.json": "f1f476b117bb60fc4670838e2b96421f3b93a440678c053d4e33ce47a61f9ea9",
+        "instances/symmetric-clusters.TP32.d1.c100/symmetric-clusters.TP32.d1.c100-0022.dat": "721700ef99cb73c232138c2311948e43d03a9049c79e90995dea1af5d3cdcda1"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-clusters.TP32.d1.c100-0050",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP32.d1.c100-0050.cert": "18ba7a5d363c11e47c16425a26dd279a2652d69ecd53706ec9274d063ff60b09",
+        "describe/symmetric-clusters.TP32.d1.c100-0050.json": "f04b34bc13487627a50e53c2bf43bfd29a122c41a695b5cf392d06c356d6c34b",
+        "instances/symmetric-clusters.TP32.d1.c100/symmetric-clusters.TP32.d1.c100-0050.dat": "94e49f665b06fafb43f941882c8b28f72e92e598559d69f370f11e25c0cff1c0"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.TP32.d1.c100-0073",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP32.d1.c100-0073.cert": "dae7cb19d954104c000653f46f8d11ec41ad52722b01feebf3e86ca743726fb1",
+        "describe/symmetric-clusters.TP32.d1.c100-0073.json": "bceb5d3889189b92025dffb88e264526cd5262dba8030b87745ac80065e12899",
+        "instances/symmetric-clusters.TP32.d1.c100/symmetric-clusters.TP32.d1.c100-0073.dat": "c0cd78f6b5d0315aceaacd24f1d7b40ccba3e01c5b7fca3f04c1c8a0a00ee54e"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-clusters.TP4.d1.c100-0056",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP4.d1.c100-0056.cert": "bf764db73980352bf788c6116f81013a74808f7cc8a9df766af0d2f702231462",
+        "describe/symmetric-clusters.TP4.d1.c100-0056.json": "c30fb0b7128b1e4f018a1480206e4b177efcd3bb159dc8b3b1f6a7ca2dc53aea",
+        "instances/symmetric-clusters.TP4.d1.c100/symmetric-clusters.TP4.d1.c100-0056.dat": "c4548b277834f047f7cee54433cc49516bedda08af11e4337b2465d5e9281213"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 11
+      },
+      "id": "symmetric-clusters.TP4.d1.c100-0072",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP4.d1.c100-0072.cert": "53a883abf69f3357dd66a00ed1fb5d915817c1ee3ba1ef474b83aea65045de78",
+        "describe/symmetric-clusters.TP4.d1.c100-0072.json": "f64df6aa51174d450953e29744b3d4ef3bef4b0c207e228dd91e6c0a0cc7f77d",
+        "instances/symmetric-clusters.TP4.d1.c100/symmetric-clusters.TP4.d1.c100-0072.dat": "fbb2a8ffb401d13557c6ee0d36d4e6a554e42b47c76a821a20bd11e2ef82a9a5"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 4
+      },
+      "id": "symmetric-clusters.TP8.d1.c100-0057",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-clusters.TP8.d1.c100-0057.cert": "f64a2f2038540591fd5984fa81d8a42f3c345763181faf027509f4e0266174bd",
+        "describe/symmetric-clusters.TP8.d1.c100-0057.json": "170247de261b637b6e0aaf8828d21cade3050097315a54e8bbb75610d0022c9c",
+        "instances/symmetric-clusters.TP8.d1.c100/symmetric-clusters.TP8.d1.c100-0057.dat": "78112edc5ccae2b0a3863bb615024e6e7b1a69552b073da957656d3466483cf2"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 7
+      },
+      "id": "symmetric-line.L.d1.c10-0051",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.L.d1.c10-0051.cert": "ebdba712cef7bf7e6f83414d98b245aa5b4f287d4baf83b3735ac933f0f6685f",
+        "describe/symmetric-line.L.d1.c10-0051.json": "2ad9a513d93b8093b7dad2646c691735f500c703b49273d1859274958028606f",
+        "instances/symmetric-line.L.d1.c10/symmetric-line.L.d1.c10-0051.dat": "1deab6a3ce4791094130d08a541f70504e847d605b6d947851c2d8e43ecb635c"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 15
+      },
+      "id": "symmetric-line.L.d2.c1k-0026",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.L.d2.c1k-0026.cert": "de4dab8577911561248172a45e2e251404e4930c7b4ca316805126ee84ecb90c",
+        "describe/symmetric-line.L.d2.c1k-0026.json": "70be9110f82ca920d0528854df5463703953ccb8976668349dc85200e9549bd8",
+        "instances/symmetric-line.L.d2.c1k/symmetric-line.L.d2.c1k-0026.dat": "4436037854eb5f4e6b830fa78faa2160d68d2ac409d5b64c0d4b77dc3be477f3"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.M.d1.c10-0009",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d1.c10-0009.cert": "ed3eb822c3d303bdc38a70b72337fd89365484c8e89572595cbbb03462232af3",
+        "describe/symmetric-line.M.d1.c10-0009.json": "b6018822ffec8d8f0809ae5ec63dfdf89476c42dd411ec6f7a220bb6ef5c8efb",
+        "instances/symmetric-line.M.d1.c10/symmetric-line.M.d1.c10-0009.dat": "3e036f39e962e7fff8e5802a4e3fed9ca6d7a9b7980184ec89f73fb2722e0b31"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 129
+      },
+      "id": "symmetric-line.M.d1.c10-0126",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d1.c10-0126.cert": "0d9eb9e1b1e85972fa3517154747c0d871f65cd04d873f28ed250d8ea668801d",
+        "describe/symmetric-line.M.d1.c10-0126.json": "9d86c5d42b640a573398179b47b0454f1e3ca0b0ba1d095320215af85aa14b41",
+        "instances/symmetric-line.M.d1.c10/symmetric-line.M.d1.c10-0126.dat": "cd0672bc261e4ce77c64d8248c8f6360f4b578773978ac0ae8da253bfb061c59"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 15
+      },
+      "id": "symmetric-line.M.d1.c1k-0026",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d1.c1k-0026.cert": "57c35d501eac2a2dce0bccd46cdacd901a2fd4f0d715e9ac6c38635c1d813c35",
+        "describe/symmetric-line.M.d1.c1k-0026.json": "dc94fb40a44229d093effe004b013928d2eefed6cdf7e77c306395be6abbc871",
+        "instances/symmetric-line.M.d1.c1k/symmetric-line.M.d1.c1k-0026.dat": "70513c823cc77c0e7b628048560cb7e2f4dc1dae4bd292895e6676c2af3765c6"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 17
+      },
+      "id": "symmetric-line.M.d2.c10-0011",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d2.c10-0011.cert": "232d41622c9e89a483fefc1accc9d7fe0c505e7e1a9c23ba088a834749c4bc68",
+        "describe/symmetric-line.M.d2.c10-0011.json": "f5f55cff54c8ecfc3e8d6486462c1e1b5f0f48bc4c537699ff501e3b67c68641",
+        "instances/symmetric-line.M.d2.c10/symmetric-line.M.d2.c10-0011.dat": "94f34ecdb0cf62241d701063741142e73d90d0c6a99de9f710fdea47f7c214a5"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 64
+      },
+      "id": "symmetric-line.M.d2.c10-0095",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d2.c10-0095.cert": "820c15e6b1fbaf89dad60cbec4a4759fcda858ccb315349e0963e1e7258d9cb2",
+        "describe/symmetric-line.M.d2.c10-0095.json": "280483dbacd6cab111761a2ec1dea241ee9ae60273f331055c42f3a844b2d646",
+        "instances/symmetric-line.M.d2.c10/symmetric-line.M.d2.c10-0095.dat": "f2cad6fcfdde928d898ec6843287248bb5cb47ab7cc3ec09c884a4e322cff641"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.M.d2.c1k-0158",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d2.c1k-0158.cert": "8c47499ee95d3045b8de60641521fe42dc4465491c63247f1aa4c9216a4f9ad1",
+        "describe/symmetric-line.M.d2.c1k-0158.json": "9c0272ed96996a2ae2d8d21416cc2fd1e241e9ed4f2acb97fa31e720b242dceb",
+        "instances/symmetric-line.M.d2.c1k/symmetric-line.M.d2.c1k-0158.dat": "13463894cbeca6c49760452eb1c16be4cf7dba5fd58541711be62edec6fd8376"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 27
+      },
+      "id": "symmetric-line.M.d3.c10-0078",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d3.c10-0078.cert": "2fab0b592e024e32be8605ea1c5dbf79d2f51fbea5daf84ae4c53acd06fb31e2",
+        "describe/symmetric-line.M.d3.c10-0078.json": "4fc12db81b9b34ed38d703f212b748383741e152f1e5425a36f9275b0ee35123",
+        "instances/symmetric-line.M.d3.c10/symmetric-line.M.d3.c10-0078.dat": "431b69254f3606eb326eee2f70f47c88514349613b9ea5de5a1fcbd44fe68cdf"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-line.M.d3.c1k-0053",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.M.d3.c1k-0053.cert": "520a1fad765cc101623a0a1935437ef385e5e43aa6dfb5f9e17b2b1b720bc158",
+        "describe/symmetric-line.M.d3.c1k-0053.json": "08f0295163df8dfb96f31e86a11c67b22bbca40275d5b89e82152db3d6616f49",
+        "instances/symmetric-line.M.d3.c1k/symmetric-line.M.d3.c1k-0053.dat": "ea0dd157ba4f5a64fe5659f107e6286961641edb625d4410fd2664e208363990"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.S.d1.c10-0005",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c10-0005.cert": "5461e5e21163d2322930a53afdcc3c1bc4697a1cbd3440c39747d86ef3ed739e",
+        "describe/symmetric-line.S.d1.c10-0005.json": "9102ca7440ae461126ba56276a4669dfb50ec16e49705b4a2d9c61e2d4a01e95",
+        "instances/symmetric-line.S.d1.c10/symmetric-line.S.d1.c10-0005.dat": "45e8c743fdc53ed8dca7e1cb43d0c6e2542284d72ea5e3555af3ee5fc3d743af"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 14
+      },
+      "id": "symmetric-line.S.d1.c10-0006",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c10-0006.cert": "e899c0974b075f0cb4b11a66ec644d931608afc0cce3260d54fce0444f01003b",
+        "describe/symmetric-line.S.d1.c10-0006.json": "c48b3e6e3a99d46f35d57ff25d8141c23c3a3f6bb69e310e8203344080bb29fd",
+        "instances/symmetric-line.S.d1.c10/symmetric-line.S.d1.c10-0006.dat": "fdadde6fac264967181d8414f0b64a86031ccc899b84f6f8ac126ac9018deb55"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 18
+      },
+      "id": "symmetric-line.S.d1.c1k-0083",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c1k-0083.cert": "2a392cc6c040dccd3f1ea9dd6ca55005949783fe3279ed528ead2dda87529fad",
+        "describe/symmetric-line.S.d1.c1k-0083.json": "9c4580a2f3be8ec3c41d119b4b627a88c35778a43d441402a65384c216fc01f1",
+        "instances/symmetric-line.S.d1.c1k/symmetric-line.S.d1.c1k-0083.dat": "714e5a939e93d2a0b528ed3c9c714b7057625d96bf0b9b6dd429b2ffbb04c150"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-line.S.d1.c1k-0093",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c1k-0093.cert": "b7f2ae0cd6db5d743fc7b6c08912562a276684d9ec1a47e850809b9a4471d7df",
+        "describe/symmetric-line.S.d1.c1k-0093.json": "eebcf48d300faf755a65040b47874ccdabe8002b64a9a418ffca34690982d08b",
+        "instances/symmetric-line.S.d1.c1k/symmetric-line.S.d1.c1k-0093.dat": "f60433f231bf9fb7cc6db39e26bf6d631ea9d0aa57bb8abf332053a7d1836759"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d1.c1k-0097",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c1k-0097.cert": "caa4a494291f6fbba2669d88602c4f6d8d9b9836e066265c0153941b3dd1558d",
+        "describe/symmetric-line.S.d1.c1k-0097.json": "44110d05e93bfc3e68b30861a5f656fcd875f5888f482bf6e61223f45d25e9f4",
+        "instances/symmetric-line.S.d1.c1k/symmetric-line.S.d1.c1k-0097.dat": "25391a41855bd8afbb2395ee5ec312f981aab861c6d2001a06c86503444dd326"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 7
+      },
+      "id": "symmetric-line.S.d1.c1k-0125",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d1.c1k-0125.cert": "69451f2468ae1f4896f2077c73f1d4ebc7ce7b0b11e91afdc4ae75dc00363547",
+        "describe/symmetric-line.S.d1.c1k-0125.json": "b322fcc54bb82522c01dd1cedc556d4f1a39a67292f7b2c0fae1847515c8dbb8",
+        "instances/symmetric-line.S.d1.c1k/symmetric-line.S.d1.c1k-0125.dat": "b3b8a9b6e87f810f9f918a38ac29b2acd677faa03ebb9589fd161d2176d916be"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d2.c10-0078",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c10-0078.cert": "a30579c1684d0cee6f5512b78e4c1a700efa3dbc26fffd9edc0954c768603683",
+        "describe/symmetric-line.S.d2.c10-0078.json": "9f03acc28f9f6ad5fac325773f5349ded61544a62f3d30ea81e006df4a4e47ec",
+        "instances/symmetric-line.S.d2.c10/symmetric-line.S.d2.c10-0078.dat": "9418d67b72e622ceef169f76725ea9019837ecf477e9a2b96a32d7ac9a9e6bcf"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.S.d2.c10-0119",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c10-0119.cert": "2bfec8bf02a6a08ca479d2765bf508bd9a271ff505f2bbe434e704843f66a7c0",
+        "describe/symmetric-line.S.d2.c10-0119.json": "45831e7b69ee43ed83ef9f657e7c8c43cdeea0f080e0cbe4a4874413e812a8d5",
+        "instances/symmetric-line.S.d2.c10/symmetric-line.S.d2.c10-0119.dat": "ccd25d3ef568d80917f9211ba8a6b8afeeb1c1e15dcdf9b2a3401657893ab476"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d2.c10-0163",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c10-0163.cert": "b28129844656006e6a76c99c9fb5e8f698a3b9f6833cdd54103d03895502e6ab",
+        "describe/symmetric-line.S.d2.c10-0163.json": "a689467c3bcc8798345738f7acd18dafe3c66f8f46250eedf74e1c7288ac5deb",
+        "instances/symmetric-line.S.d2.c10/symmetric-line.S.d2.c10-0163.dat": "07fc42ee036b18a4335b2d5dfa1ac3a0fbb6d52a0e9e9d8c26a5fb15824ca23e"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-line.S.d2.c10-0286",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c10-0286.cert": "0b60dc340ef12be6d5afe37c92481738ad72cd71a5c36fc2b1a820fc87c1140d",
+        "describe/symmetric-line.S.d2.c10-0286.json": "7b5c51bb877236e4c2edd6e273591c8305f23260ec82f28361f3e91590b0b4c8",
+        "instances/symmetric-line.S.d2.c10/symmetric-line.S.d2.c10-0286.dat": "5a9e658c34adcdcc49d72b783667f4c5a528099074c3646ef58ada8e4ad17398"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-line.S.d2.c10-0298",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c10-0298.cert": "ae4be144d6251ed6dc36d09b9c77d7a42df22c1e09427a896743760384f9f6cf",
+        "describe/symmetric-line.S.d2.c10-0298.json": "4b88ee6a5f26fa35309aefeec060361f4a47cc798b0796a6f4d6ce9b9402ff8b",
+        "instances/symmetric-line.S.d2.c10/symmetric-line.S.d2.c10-0298.dat": "f6c6db0abbec8d3f462d7e13c98fbcfd8ca7d153ff78e5b8907e7351073c73e5"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-line.S.d2.c1k-0007",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c1k-0007.cert": "e8b8fda7d202f000caf40f02d699315301f20694122fd17f60f13f2fdc5c321e",
+        "describe/symmetric-line.S.d2.c1k-0007.json": "d913b7626e9ba679e97f585df8e223da30959d92a64d6f74d6abf98cbe382d98",
+        "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0007.dat": "330c9ac356d4d052ae5fc3ffc54a7b3e788484010a3c92a040830d2c27646df3"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.S.d2.c1k-0164",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c1k-0164.cert": "ef446d42fec273da9ede7075e5ffe061ee001a7f9e7681679d3fb781d32bc2de",
+        "describe/symmetric-line.S.d2.c1k-0164.json": "f75e7278e465a959748cb123ff54eeea72ba406b340f0ca2072b183974313289",
+        "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0164.dat": "a6dd0c4c57568feefec05f71531de0bc21d16e13b12885c6b5546bde950826f7"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 38
+      },
+      "id": "symmetric-line.S.d2.c1k-0202",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d2.c1k-0202.cert": "36d7833d12a61c114e2cc6306f948cb826a18d90adfa244e73903216da3479b4",
+        "describe/symmetric-line.S.d2.c1k-0202.json": "3c614fa0bfa05eb130e6720b8942d2011337b5615c0ef42a9886128875e646e3",
+        "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0202.dat": "94a9bda944a9a534b8b43915e1820831599025f0c5e1fc4dae44bed03f2958c8"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 23
+      },
+      "id": "symmetric-line.S.d3.c10-0016",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c10-0016.cert": "5e9ce01207def47ae041f528ba015e00b2886127b2fc10fa6b457e4762ef33da",
+        "describe/symmetric-line.S.d3.c10-0016.json": "c89d1cb43a77d8e6ead0099dfb51e2f7e1350185e365be13668ae1d12acd7b40",
+        "instances/symmetric-line.S.d3.c10/symmetric-line.S.d3.c10-0016.dat": "3797a1e70fc2cbe3d261143f04ebe1faccdae2a64ea05d9dc3a3fe43054a58aa"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 5
+      },
+      "id": "symmetric-line.S.d3.c1k-0041",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0041.cert": "ffce5a7a1b0fe099e9f9a38235a0838e8ab52fc155fc5520140e76c22fa3eb50",
+        "describe/symmetric-line.S.d3.c1k-0041.json": "737ef3a8522f5794887b55e50ef754291e7cb4b0314f34d2f0090dedcea736a1",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0041.dat": "67a48d72f737b44f0a8c61bec8e30e84f577462455d13c5b194d0904c9434950"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d3.c1k-0103",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0103.cert": "6e1990cd57444556b3b0e95cee54373b707da0f2230dc97ad98bdb671346a59e",
+        "describe/symmetric-line.S.d3.c1k-0103.json": "f80a50cc63e6b90abc71ff9a6947b3bff3a3c77064506b6a8395d373d9c4ca59",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0103.dat": "37c57ea5b7f2f1f2d2ec83273144cad54bc627c9b89dca97cc1ebb6730d4570d"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d3.c1k-0111",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0111.cert": "94a485589404135d70155781dcc5aabf8f65db17396937aa85252de404ce8312",
+        "describe/symmetric-line.S.d3.c1k-0111.json": "71bcd3630730711d0b8669a65eda6758adbc76c3bb6d06aca592c434009dc758",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0111.dat": "7f8aad9858e6bbc6666eb99e661a9a2eadd4a9f20986e51b0c52adb94567ef75"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 9
+      },
+      "id": "symmetric-line.S.d3.c1k-0151",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0151.cert": "6b8bdcbff21e92778023aced02a954486fdf7c4bbc51f2f80c3a7ffb7fd2819c",
+        "describe/symmetric-line.S.d3.c1k-0151.json": "2d3d57211a8c84463bd46624bca298878045a745461731b66e85bd90ffde2897",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0151.dat": "2de348b7ed2f34e45e3127cd0637dd5d29e17bef3bcaa1c0095c4fcaca5b4280"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 34
+      },
+      "id": "symmetric-line.S.d3.c1k-0166",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0166.cert": "19d6db26c534d65112da5b948d53ac4fa9c40743e9a80ae17ebc64bef07db382",
+        "describe/symmetric-line.S.d3.c1k-0166.json": "8c29adc92ab894ec8683fc67e07aad39b95696b42caf2042d76a0bdb4b7e9544",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0166.dat": "44c483e4e01914e58f4d9fc236c9cbd451dc1f0e10d8e557043e563b446b7708"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {},
+      "id": "symmetric-line.S.d3.c1k-0204",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0204.cert": "df23420643787befb7347e09fd53e000f86b3f0ef3551272ecd369db93fd6e3e",
+        "describe/symmetric-line.S.d3.c1k-0204.json": "225a7ee5f5c00cc352608833e513d292325912eac1fae0ae8f57ae3d92be66c7",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0204.dat": "53aaff4ab51e2334419f623c19f38e2f342892946724aa50e62ecc993708d240"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.S.d3.c1k-0246",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.S.d3.c1k-0246.cert": "b15433322921511027dced625c799241f1b245029ad1357cccaf6645c1c0c2ca",
+        "describe/symmetric-line.S.d3.c1k-0246.json": "d8d84581447aa398e2dc9f7bb4242d3c253701bdade0ce76f34bfdc227a5b8f8",
+        "instances/symmetric-line.S.d3.c1k/symmetric-line.S.d3.c1k-0246.dat": "378e5eb447f9317fa203c120fe6fb53a527cd1e7354d5f587f46be0a66d7aad6"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-line.TP12.d1.c100-0069",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP12.d1.c100-0069.cert": "f589471214faa0d8a4e228ee6b9bccd18a7a6f692819dbb2e74a648dc34beb0e",
+        "describe/symmetric-line.TP12.d1.c100-0069.json": "46e32c5c62cff45360a4dab22157c4171303a776ea67ae4735da5b239d33d3c7",
+        "instances/symmetric-line.TP12.d1.c100/symmetric-line.TP12.d1.c100-0069.dat": "c107a07f29c2b97a50f7340fca7e3c502a0491ed94ae4930e71a0540b123ffa2"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-line.TP16.d1.c100-0021",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP16.d1.c100-0021.cert": "44fa55ace25dbb49f7ba1cf290e0ce91e3ba9b8577ee2b5e008ca88c6b6f7ca8",
+        "describe/symmetric-line.TP16.d1.c100-0021.json": "3f9b954c6d6dae7eb1ef5a86c609a5782a93f202732a7bdcebca841feafaea2e",
+        "instances/symmetric-line.TP16.d1.c100/symmetric-line.TP16.d1.c100-0021.dat": "343abb783a575adae477b0670f9649605fd7712309eb06b5a3da57c4df4f82bc"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.TP16.d1.c100-0029",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP16.d1.c100-0029.cert": "0de819592aa451e149a4a7812c6773f92141fa1733a77cf1b09016ba01342213",
+        "describe/symmetric-line.TP16.d1.c100-0029.json": "2df5b2c20fe74072d1d18d07b06e453c555ff3f7646c6512cf651b69870f4dd6",
+        "instances/symmetric-line.TP16.d1.c100/symmetric-line.TP16.d1.c100-0029.dat": "33c0eca660c1efc5c9eef4f18b1484aa69e09056f19d80aeb3ca190d7463eb4e"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-line.TP16.d1.c100-0058",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP16.d1.c100-0058.cert": "1f52ba38dbe034409561f6d5c4d9adacbb9b96683033e7cc487169c9331711bc",
+        "describe/symmetric-line.TP16.d1.c100-0058.json": "68802eafbf4f2fa638746f45f035b6c46613f44ea9eacb6e09661929ce25e243",
+        "instances/symmetric-line.TP16.d1.c100/symmetric-line.TP16.d1.c100-0058.dat": "7e1c4f3d9dea3fa9960629be4106931826de48949c381d58fdc5355f79a621f4"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.TP22.d1.c100-0051",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP22.d1.c100-0051.cert": "150a64841a83bfcf9a6347e1edf5f913468a02d385d0a941f6dec577b42db83f",
+        "describe/symmetric-line.TP22.d1.c100-0051.json": "da80e4db89891750622517005775e131e81a31a90456fe617429f116f01818ce",
+        "instances/symmetric-line.TP22.d1.c100/symmetric-line.TP22.d1.c100-0051.dat": "97af45b912f173f47fcddf37f47025722afcfbedb6eadaa77d59eb84a079ff0b"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.TP22.d1.c100-0072",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP22.d1.c100-0072.cert": "a8344134c2d85c16e9b53433c069f61ac81bed2162009144d67856f6688d36ba",
+        "describe/symmetric-line.TP22.d1.c100-0072.json": "1c045e8976b8dec4462b1da21837fdfb6812c4f3eefc51ba6acf67617c9f98c0",
+        "instances/symmetric-line.TP22.d1.c100/symmetric-line.TP22.d1.c100-0072.dat": "e54892f2e1ecea6385f583a1070e01f84ec6a0f439532fd10a461d7c290f25ab"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 4
+      },
+      "id": "symmetric-line.TP32.d1.c100-0010",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP32.d1.c100-0010.cert": "d84afbde1f117b84475fbc6e5e75b171fd883774a141bb5798bd9b0850bea8b4",
+        "describe/symmetric-line.TP32.d1.c100-0010.json": "4ad6978e800e6973c50bc5c8fffa9d31edd1453b754c81298e82bff3ce91c0c8",
+        "instances/symmetric-line.TP32.d1.c100/symmetric-line.TP32.d1.c100-0010.dat": "eb0d2cb36d9bc2b97e0f13d42b5a08049c109080b23cccb86323c643a4b3bae5"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 3
+      },
+      "id": "symmetric-line.TP32.d1.c100-0046",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP32.d1.c100-0046.cert": "71ddb414d25f6c648d416bae67fbea20fb872f0d46e2dfc191fda3c9c021e930",
+        "describe/symmetric-line.TP32.d1.c100-0046.json": "b6499a9126dd12f1ac4decf0ae41d8c52adc8d1251283ab4902e4cacfc9b3c32",
+        "instances/symmetric-line.TP32.d1.c100/symmetric-line.TP32.d1.c100-0046.dat": "116d9e1776a49d4d2ebe36e38d0bccd26d8ad7a1a5bd06a7a58e595dc6cd7a6e"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 7
+      },
+      "id": "symmetric-line.TP32.d1.c100-0056",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP32.d1.c100-0056.cert": "9ed8d9d479928fc627408e98d9102e0101a39c8942a3e74ecbd846ff92718cda",
+        "describe/symmetric-line.TP32.d1.c100-0056.json": "571be4bacedfe9b50b91d056efc896450a26d5e33248644f4b05fe8a45fcb710",
+        "instances/symmetric-line.TP32.d1.c100/symmetric-line.TP32.d1.c100-0056.dat": "2ea647746d8730e3abe38a539d2419e81054c4e8f4eb6791e26140eb29dba0a2"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 1
+      },
+      "id": "symmetric-line.TP32.d1.c100-0074",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP32.d1.c100-0074.cert": "217c55317e01a19187d02ee2f45eed30b528c0d3e89e4887f09ef9abc5051079",
+        "describe/symmetric-line.TP32.d1.c100-0074.json": "9b8769cb59e5f98d668105434bd12f91fd31af68c1e0fa6459cf6a3b9bba8fcc",
+        "instances/symmetric-line.TP32.d1.c100/symmetric-line.TP32.d1.c100-0074.dat": "6f2a9518e2be955273760a9f90c35f92ad2edee470230956a5e71eba19bf93e9"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 10
+      },
+      "id": "symmetric-line.TP4.d1.c100-0050",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP4.d1.c100-0050.cert": "4a35d313838499904a155e0d1d4ca426d9227f7f3123d8ee03e1e1d8328b19ee",
+        "describe/symmetric-line.TP4.d1.c100-0050.json": "bdbd096a15487d3bfbcac65cfad3e8d00f34bf77b9451d785d66a1e4ca1bf289",
+        "instances/symmetric-line.TP4.d1.c100/symmetric-line.TP4.d1.c100-0050.dat": "0d68e683f4e62d546a04d12fb1efa7a1649c5ffb2cd2fce5365746453eb9dfae"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 8
+      },
+      "id": "symmetric-line.TP8.d1.c100-0002",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP8.d1.c100-0002.cert": "4801ec2ddd72739bb6aaffb120794bfe0c6f42befd637fe5aad903521d4c6916",
+        "describe/symmetric-line.TP8.d1.c100-0002.json": "ed72c05d0f00e96f11dd036fdbbf42c8e03f96a8d87406f7c91b2db22c3e5a37",
+        "instances/symmetric-line.TP8.d1.c100/symmetric-line.TP8.d1.c100-0002.dat": "73c0e3cff2886f3b5b01caa5a9af6b5b3c7f1118fce121178471f0a55c44dc67"
+      }
+    },
+    {
+      "assumptions": [
+        "S"
+      ],
+      "bound": true,
+      "certificate_format": 1,
+      "fastest": "closed",
+      "gaps": {
+        "relaxed": 2
+      },
+      "id": "symmetric-line.TP8.d1.c100-0014",
+      "listed_central_entries": 0,
+      "sha256": {
+        "certificates/symmetric-line.TP8.d1.c100-0014.cert": "836a9f6371f9e57f89aa3b0af31ba5a17574da750ac90b1f5c2276e1471bc663",
+        "describe/symmetric-line.TP8.d1.c100-0014.json": "bd491ba346e76638cbdb07ab2de05f9eccc4c4ca497f57e4d597d03e0def90f1",
+        "instances/symmetric-line.TP8.d1.c100/symmetric-line.TP8.d1.c100-0014.dat": "cb7f8f6bfa8ac72e81b4f0ef6ea2319ac55a2a11de04aba2be6a32a8c81becaf"
+      }
+    }
+  ],
+  "schema": 1,
+  "scope": "Binding of shipped certificates to intended suite inputs; no certificate or PDDL checker is run.",
+  "sources_sha256": {
+    "paper/scripts/certificate_binding.py": "fcb0d2322944f5db3602c4e62e7753ba1d6b71e36fc0539ea078cb6f556140e4",
+    "paper/scripts/check_binding.py": "347c5e1b72904724a0ea7b724445b784fa8e125d764cde77e9d59b046adb8942"
+  },
+  "suite_index_sha256": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd"
+}

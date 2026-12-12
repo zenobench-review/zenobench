@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 2, "t": 7, "p": 5, "s": 9, "symmetric": true, "central_table": true},
+  "levels": {"lowest": 40, "highest": 42, "count": 3, "gcd": 1, "makespan_per_level": 2},
+  "cities": 2,
+  "q_max": 3,
+  "settled": {"bracket": 3, "pairs": 0, "chains": 0, "monotone": 0, "exact": 0},
+  "work": {"states": 2, "relaxations": 201},
+  "seconds": {"table": 4.542e-06, "bracket": 3.2125e-05, "chains": 3.34e-07, "exact": 0, "plans": 0},
+  "gap_proofs": {"relaxed": 2, "forest": 0},
+  "flights": {"central_table": true, "a1": false, "triangle": true, "route": "AD"},
+  "front": [
+    {"cost": 70, "makespan": 80},
+    {"cost": 62, "makespan": 82},
+    {"cost": 54, "makespan": 84}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {"makespan": 80, "lower_bound": 80, "kind": "closed", "certified": true},
+  "relaxation_below_front": {"gaps": 0, "levels": 0},
+  "gaps": [
+    {
+      "makespan_interval": [80, 82],
+      "cost_to_beat": 70,
+      "level": 40,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 70,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [82, 84],
+      "cost_to_beat": 62,
+      "level": 41,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 62,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    }
+  ]
+}

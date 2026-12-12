@@ -1,0 +1,21 @@
+12 532
+16 522
+20 494
+
+# cost 12, makespan 532
+plane 1: CI->c8[0,266]p1 c8->CG[266,532]p1
+plane 2: CI->c8[0,266]p2 c8->CG[266,532]p2
+plane 3: CI->c8[0,266]p3 c8->CG[266,532]p3
+plane 4: CI->c8[0,266]p4 c8->CG[266,532]p4
+
+# cost 16, makespan 522
+plane 1: CI->c5[0,261]p1 c5->CG[261,522]p1
+plane 2: CI->c5[0,261]p2 c5->CG[261,522]p2
+plane 3: CI->c5[0,261]p3 c5->CG[261,522]p3
+plane 4: CI->c5[0,261]p4 c5->CG[261,522]p4
+
+# cost 20, makespan 494
+plane 1: CI->c1[0,247]p1 c1->CG[247,494]p1
+plane 2: CI->c1[0,247]p2 c1->CG[247,494]p2
+plane 3: CI->c1[0,247]p3 c1->CG[247,494]p3
+plane 4: CI->c1[0,247]p4 c1->CG[247,494]p4

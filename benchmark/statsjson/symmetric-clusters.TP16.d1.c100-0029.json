@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 10, "t": 16, "p": 16, "s": 16, "symmetric": true, "central_table": true},
+  "levels": {"lowest": 11, "highest": 37, "count": 27, "gcd": 1, "makespan_per_level": 2},
+  "cities": 8,
+  "q_max": 1,
+  "settled": {"bracket": 27, "pairs": 0, "chains": 0, "monotone": 0, "exact": 0},
+  "work": {"states": 6, "relaxations": 1797},
+  "seconds": {"table": 3.916e-06, "bracket": 6.0542e-05, "chains": 0, "exact": 0, "plans": 0},
+  "gap_proofs": {"relaxed": 7, "forest": 0},
+  "flights": {"central_table": true, "a1": false, "triangle": true, "route": "AD"},
+  "front": [
+    {"cost": 1136, "makespan": 22},
+    {"cost": 928, "makespan": 24},
+    {"cost": 800, "makespan": 26},
+    {"cost": 384, "makespan": 36},
+    {"cost": 176, "makespan": 42},
+    {"cost": 160, "makespan": 44},
+    {"cost": 112, "makespan": 70},
+    {"cost": 32, "makespan": 74}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {"makespan": 22, "lower_bound": 22, "kind": "closed", "certified": true},
+  "relaxation_below_front": {"gaps": 0, "levels": 0},
+  "gaps": [
+    {
+      "makespan_interval": [22, 24],
+      "cost_to_beat": 1136,
+      "level": 11,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 1136,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [24, 26],
+      "cost_to_beat": 928,
+      "level": 12,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 928,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [26, 36],
+      "cost_to_beat": 800,
+      "level": 17,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 800,
+      "relaxation_below_front": false,
+      "levels": 5,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [36, 42],
+      "cost_to_beat": 384,
+      "level": 20,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 384,
+      "relaxation_below_front": false,
+      "levels": 3,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [42, 44],
+      "cost_to_beat": 176,
+      "level": 21,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 176,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [44, 70],
+      "cost_to_beat": 160,
+      "level": 34,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 160,
+      "relaxation_below_front": false,
+      "levels": 13,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [70, 74],
+      "cost_to_beat": 112,
+      "level": 36,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 112,
+      "relaxation_below_front": false,
+      "levels": 2,
+      "levels_relaxation_below": 0
+    }
+  ]
+}

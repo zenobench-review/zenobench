@@ -1,0 +1,122 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 9, "t": 4, "p": 4, "s": 4, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 20, "highest": 114, "count": 95, "gcd": 1, "makespan_per_level": 1},
+  "cities": 8,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 26},
+  "work": {"states": 0, "relaxations": 736},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 7.9084e-05, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 7, "lagrangian": 0, "balanced": 0, "search": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": true, "crossed_pairs": 0, "route": "T+AL"},
+  "front": [
+    {"cost": 384, "makespan": 40},
+    {"cost": 328, "makespan": 44},
+    {"cost": 296, "makespan": 46},
+    {"cost": 224, "makespan": 48},
+    {"cost": 104, "makespan": 51},
+    {"cost": 100, "makespan": 52},
+    {"cost": 4, "makespan": 54},
+    {"cost": 0, "makespan": 57}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 40,
+    "lower_bound": 40,
+    "kind": "roles",
+    "certified": true,
+    "bracket_bound": 40,
+    "lemma_r": 20,
+    "work_bound": {"phi": 40, "hub_phi": 40, "bound": 40, "hub_bound": 40, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "seconds": 6.67e-07},
+  "gaps": [
+    {
+      "makespan_interval": [40, 44],
+      "cost_to_beat": 384,
+      "level": 43,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 384,
+      "bounds": {"relaxed": 0, "roles": 384, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [44, 46],
+      "cost_to_beat": 328,
+      "level": 45,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 328,
+      "bounds": {"relaxed": 0, "roles": 328, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [46, 48],
+      "cost_to_beat": 296,
+      "level": 47,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 296,
+      "bounds": {"relaxed": 0, "roles": 296, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [48, 51],
+      "cost_to_beat": 224,
+      "level": 50,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 224,
+      "bounds": {"relaxed": 0, "roles": 224, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [51, 52],
+      "cost_to_beat": 104,
+      "level": 51,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 104,
+      "bounds": {"relaxed": 0, "roles": 104, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [52, 54],
+      "cost_to_beat": 100,
+      "level": 53,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 100,
+      "bounds": {"relaxed": 0, "roles": 100, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [54, 57],
+      "cost_to_beat": 4,
+      "level": 56,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 4,
+      "bounds": {"relaxed": 0, "roles": 4, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    }
+  ]
+}

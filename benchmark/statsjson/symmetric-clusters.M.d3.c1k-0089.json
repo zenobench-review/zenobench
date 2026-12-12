@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 9, "t": 9, "p": 2, "s": 16, "symmetric": true, "central_table": true},
+  "levels": {"lowest": 8, "highest": 8, "count": 1, "gcd": 1171, "makespan_per_level": 2342},
+  "cities": 1,
+  "q_max": 2,
+  "settled": {"bracket": 1, "pairs": 0, "chains": 0, "monotone": 0, "exact": 0},
+  "work": {"states": 4, "relaxations": 254},
+  "seconds": {"table": 5.708e-06, "bracket": 2.6875e-05, "chains": 0, "exact": 0, "plans": 0},
+  "gap_proofs": {"relaxed": 0, "forest": 0},
+  "flights": {"central_table": true, "a1": false, "triangle": true, "route": "AD"},
+  "front": [
+    {"cost": 2688, "makespan": 18736}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {"makespan": 18736, "lower_bound": 18736, "kind": "closed", "certified": true},
+  "relaxation_below_front": {"gaps": 0, "levels": 0},
+  "gaps": []
+}

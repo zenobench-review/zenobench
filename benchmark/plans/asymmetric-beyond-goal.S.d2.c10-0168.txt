@@ -1,0 +1,10 @@
+4 568
+14 472
+
+# cost 4, makespan 568
+plane 1: CI->c4[0,384]p1 c4->CG[384,568]p1
+plane 2: CI->c4[0,384]p2 c4->CG[384,568]p2
+
+# cost 14, makespan 472
+plane 1: CI->c1[0,336]p1 c1->CG[336,472]p1
+plane 2: CI->c1[0,336]p2 c1->CG[336,472]p2

@@ -1,0 +1,67 @@
+---
+title: "Getting started"
+subtitle: "Build zeno, compute a front, and check it"
+---
+
+`zeno` computes the exact Pareto front of a MultiZenoTravel instance and can write a certificate
+that proves it. A separate checker, written and proved correct in Lean, verifies that certificate.
+
+## Build
+
+You need CMake 3.21 or later and a C++23 compiler (GCC 13, Clang 16 or Apple Clang 15, or later).
+There are no other dependencies.
+
+Get [the source code]({{< meta zs-home >}}). From the folder that holds `CMakeLists.txt`:
+
+```sh
+cmake --preset release
+cmake --build --preset release
+```
+
+The solver is `build/release/zeno`. The commands below assume it is on your `PATH`.
+
+## Compute a front
+
+Two central cities, three passengers and two planes, with the default generator:
+
+```sh
+zeno -n 2 -t 3 -p 2
+```
+```text
+4 8
+6 6
+8 4
+```
+
+Each line is a point of the front, `cost makespan`, from the cheapest plan to the fastest.
+[Instances](../instances/model.qmd) shows the other ways to describe an instance: generator
+options, a data file, or a random map.
+
+## Check it
+
+Ask for a certificate, then check it:
+
+```sh
+zeno -n 2 -t 3 -p 2 --certificate front.cert
+zeno check front.cert
+```
+```text
+certificate accepted, assuming S
+```
+
+`zeno check` is the solver's own checker. For a check that does not trust the solver's code, build
+the Lean tools and run `zeno-check` on the same file:
+
+```sh
+cd lean
+lake exe cache get      # the Mathlib build cache, several GB
+lake build zeno-check
+.lake/build/bin/zeno-check ../front.cert
+```
+
+You need [elan](https://github.com/leanprover/elan). The toolchain version is pinned in
+`lean/lean-toolchain`. [Certificates and checking](certificates.qmd) says what a certificate proves.
+
+## Next
+
+- [Command line](cli.qmd): every command and option.

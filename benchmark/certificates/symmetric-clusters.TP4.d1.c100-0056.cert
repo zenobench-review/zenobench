@@ -1,0 +1,53 @@
+zeno-certificate 1
+instance 3 4 4
+d 12 22 32
+dbar 12 22 32
+c 70 59 43
+assume S
+front 3
+280 24
+236 44
+172 64
+plan 1 4
+plane 1 2
+0 1 0 12 1
+1 4 12 24 1
+plane 2 2
+0 1 0 12 2
+1 4 12 24 2
+plane 3 2
+0 1 0 12 3
+1 4 12 24 3
+plane 4 2
+0 1 0 12 4
+1 4 12 24 4
+plan 2 4
+plane 1 2
+0 2 0 22 1
+2 4 22 44 1
+plane 2 2
+0 2 0 22 2
+2 4 22 44 2
+plane 3 2
+0 2 0 22 3
+2 4 22 44 3
+plane 4 2
+0 2 0 22 4
+2 4 22 44 4
+plan 3 4
+plane 1 2
+0 3 0 32 1
+3 4 32 64 1
+plane 2 2
+0 3 0 32 2
+3 4 32 64 2
+plane 3 2
+0 3 0 32 3
+3 4 32 64 3
+plane 4 2
+0 3 0 32 4
+3 4 32 64 4
+lower-bounds 2
+1 relaxed
+2 relaxed
+end

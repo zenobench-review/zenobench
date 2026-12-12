@@ -1,0 +1,10 @@
+ZenoBench
+Copyright the authors.
+
+The source code (C++, Python, shell scripts, the CMake build and the Lean
+development) is licensed under the Apache License, Version 2.0 (LICENSE).
+The documentation, the website content and the data (instances, fronts,
+plans, certificates and results) are licensed under the Creative Commons
+Attribution 4.0 International licence (LICENSES/CC-BY-4.0.txt).
+Third-party files bundled in the website keep their own licences, stated in
+the files themselves.

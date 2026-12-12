@@ -1,0 +1,164 @@
+{
+  "id": "symmetric-line.S.d2.c1k-0164",
+  "regime": "symmetric-line",
+  "index": 164,
+  "seed": 123374987320534758,
+  "path": "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0164.dat",
+  "sha256": "a6dd0c4c57568feefec05f71531de0bc21d16e13b12885c6b5546bde950826f7",
+  "zeno_args": [
+    "-n",
+    "3",
+    "-t",
+    "7",
+    "-p",
+    "5",
+    "-d",
+    "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0164.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-line.S.d2.c1k/symmetric-line.S.d2.c1k-0164.coords",
+    "sha256": "4d192675a73bbb02d739b98fcf4ee804689f6e43cc025993aea22cde2d4281f1",
+    "scale": 1,
+    "C_I": [
+      -100,
+      0
+    ],
+    "C_G": [
+      100,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        331
+      ],
+      [
+        0,
+        317
+      ],
+      [
+        0,
+        278
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.033274000001256354,
+  "cpu_seconds": 0.026289,
+  "peak_rss_mib": 1.8125,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 2,
+    "highest_level": 2,
+    "scale": 295,
+    "levels": 1,
+    "cities": 1,
+    "max_tree": 3,
+    "settled_bracket": 1,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 1,
+    "relaxations": 96,
+    "seconds": {
+      "table": 6.083e-06,
+      "bracket": 2.5958e-05,
+      "chains": 4.59e-07,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 2..2 (x295, 1 levels), cities 1, max tree 3",
+    "settled: bracket 1, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 1 states, 96 relaxations",
+    "seconds: table 6.083e-06, bracket 2.5958e-05, chains 4.59e-07, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.027774082991527393,
+    "path": "certificates/symmetric-line.S.d2.c1k-0164.cert",
+    "sha256": "ef446d42fec273da9ede7075e5ffe061ee001a7f9e7681679d3fb781d32bc2de",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 1 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 3,
+      "t": 7,
+      "p": 5,
+      "s": 9,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": 1.0,
+      "kendall": {
+        "pairs": 3,
+        "concordant": 3,
+        "discordant": 0,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": 3,
+        "denominator_squared": 9
+      },
+      "spearman_rho": 1.0,
+      "crossed_pairs": 0,
+      "dominated_cities": 2,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 1,
+      "ideal": {
+        "cost": 1323,
+        "makespan": 1180
+      },
+      "nadir": {
+        "cost": 1323,
+        "makespan": 1180
+      },
+      "range": {
+        "cost": 0,
+        "makespan": 0
+      },
+      "supported": {
+        "extreme": 1,
+        "non_extreme": 0,
+        "supported": 1,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          1323,
+          1180
+        ]
+      ],
+      "classes": [
+        "extreme"
+      ],
+      "shape_class": "single",
+      "gapped": false
+    },
+    "shape": null
+  }
+}

@@ -1,0 +1,112 @@
+/* Site-wide additions to the cosmo theme (the provenance boxes are in provenance.css). */
+
+/* Wide tables scroll inside their box instead of the page. */
+.table-responsive, main table {
+  display: block;
+  overflow-x: auto;
+}
+main table code {
+  white-space: nowrap;
+}
+
+/* The knowledge-commit log: number, date and commit on one line each. */
+.history-log td:nth-child(-n+3) {
+  white-space: nowrap;
+}
+.history-log td:last-child code {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Long inline code (signatures, paths, commands) may break across lines outside tables. */
+main p code, main li code, main dt code, main dd code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A blueprint node's body. MathJax does not break long inline formulas: on narrow screens it scrolls
+   sideways instead of the page. */
+.node-body {
+  overflow-x: auto;
+  border-left: 3px solid var(--zs-rule);
+  padding: 0.2em 0 0.2em 1em;
+  margin: 0.4em 0 1.4em;
+}
+
+/* Under a node's title, its one badge; under its statement, the line naming its Lean
+   declarations. The proof, the remarks and the Lean source are closed <details>. */
+.node-badge {
+  margin-top: -0.4em;
+}
+.node-gap {
+  font-size: 0.9em;
+  color: var(--zs-ink-2);
+  margin-left: 0.3em;
+}
+.node-lean {
+  font-size: 0.9em;
+  color: var(--zs-ink-2);
+  margin: -0.3em 0 0.5em;
+}
+.node-lean a {
+  color: inherit;
+}
+details.node-more {
+  margin: 0.25em 0;
+}
+details.node-more > summary {
+  cursor: pointer;
+  font-size: 0.9em;
+  color: var(--zs-ink-2);
+  width: fit-content;
+}
+details.node-more > summary:hover {
+  color: var(--zs-ink);
+}
+details.node-more[open] {
+  margin-bottom: 0.8em;
+}
+details.node-more[open] > summary {
+  margin-bottom: 0.5em;
+}
+
+/* The main results at the top of the blueprint. */
+.main-results dt {
+  font-weight: 400;
+  margin-top: 0.9em;
+}
+.main-results dd {
+  margin-left: 1.2em;
+  margin-bottom: 0;
+}
+
+/* Wide display equations scroll in their own box on narrow screens. */
+mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Lean and shell listings: a little tighter than the theme, and wrapped rather than scrolled
+   (Quarto's code-overflow: wrap does not reach languages it does not highlight, such as lean). */
+pre.sourceCode, div.sourceCode pre, pre {
+  font-size: 0.86em;
+}
+main pre, main pre code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+
+
+/* Keyboard-ish option names in definition lists. */
+dl dt code {
+  font-weight: 600;
+}
+
+/* Dark mode: inline code on the page surface rather than darkly's light chip. */
+body.quarto-dark :not(pre) > code {
+  background-color: var(--zs-surface-2);
+  color: var(--zs-ink);
+}

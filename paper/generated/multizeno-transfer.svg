@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180mm" height="63.43mm" viewBox="0 0 1050 370">
+<title>MultiZenoTravel: a passenger transfer reduces makespan</title>
+<desc>Two planes transport three passengers. Passenger a waits at city C1 from 1 to 3, then changes planes. The plan costs 12 and finishes at time 4.</desc>
+<rect width="1050" height="370" fill="white"/>
+<text x="20" y="29" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17232D">(a)  The instance</text>
+<text x="390" y="29" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="20" font-weight="700" text-anchor="start" fill="#17232D">(b)  A plan with a passenger transfer</text>
+<polyline points="354,13 354,351" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<polyline points="52,181 173,99" fill="none" stroke="#7A8792" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="173,99 294,181" fill="none" stroke="#7A8792" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="52,181 173,262" fill="none" stroke="#7A8792" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="173,262 294,181" fill="none" stroke="#7A8792" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="173,99 173,262" fill="none" stroke="#7A8792" stroke-width="1.5" stroke-linejoin="round"/>
+<rect x="92" y="112" width="24" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="104" y="130" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17232D">1</text>
+<rect x="230" y="112" width="24" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="242" y="130" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17232D">1</text>
+<rect x="92" y="213" width="24" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="104" y="231" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17232D">2</text>
+<rect x="230" y="213" width="24" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="242" y="231" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17232D">2</text>
+<rect x="161" y="167" width="24" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="173" y="185" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#17232D">3</text>
+<rect x="21" y="156" width="62" height="50" rx="4" fill="#F3F5F7" stroke="#17232D" stroke-width="1.2"/>
+<text x="52" y="177" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17232D">Start</text>
+<text x="52" y="198" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">I</tspan></text>
+<rect x="263" y="156" width="62" height="50" rx="4" fill="#F3F5F7" stroke="#17232D" stroke-width="1.2"/>
+<text x="294" y="177" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17232D">Goal</text>
+<text x="294" y="198" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">G</tspan></text>
+<circle cx="173" cy="99" r="22" fill="white" stroke="#17232D" stroke-width="1.4"/>
+<text x="173" y="106" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<circle cx="173" cy="262" r="22" fill="white" stroke="#17232D" stroke-width="1.4"/>
+<text x="173" y="269" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">2</tspan></text>
+<text x="173" y="60" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Landing cost 3</text>
+<text x="173" y="310" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Landing cost 1</text>
+<text x="173" y="347" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="middle" fill="#52606D">Edge labels: flight duration</text>
+<polyline points="465,76 465,305" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="465" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">0</text>
+<polyline points="601,76 601,305" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="601" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">1</text>
+<polyline points="737,76 737,305" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="737" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">2</text>
+<polyline points="873,76 873,305" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="873" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">3</text>
+<polyline points="1009,76 1009,305" fill="none" stroke="#DCE2E7" stroke-width="1" stroke-linejoin="round"/>
+<text x="1009" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">4</text>
+<text x="443" y="66" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="15" font-weight="400" text-anchor="end" fill="#52606D">Time</text>
+<text x="445" y="126" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#17232D">Plane 1</text>
+<text x="445" y="277" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="end" fill="#17232D">Plane 2</text>
+<rect x="465" y="99" width="136" height="43" rx="0" fill="#FFF0DF" stroke="#A34B11" stroke-width="1.5"/>
+<text x="533.0" y="127" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#A34B11">a</text>
+<rect x="601" y="99" width="136" height="43" rx="0" fill="#F7F8F9" stroke="none" stroke-width="1.2"/>
+<polyline points="601,99 737,99 737,142 601,142 601,99" fill="none" stroke="#85909B" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="669.0" y="126" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">empty</text>
+<rect x="737" y="99" width="136" height="43" rx="0" fill="#EDF1FC" stroke="#254A98" stroke-width="1.5"/>
+<text x="805.0" y="127" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#254A98">b</text>
+<rect x="873" y="99" width="136" height="43" rx="0" fill="#EDF1FC" stroke="#254A98" stroke-width="1.5"/>
+<text x="941.0" y="127" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#254A98">b</text>
+<text x="465" y="165" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Start</text>
+<text x="601" y="165" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<text x="737" y="165" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Start</text>
+<text x="873" y="165" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<text x="1009" y="165" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Goal</text>
+<rect x="465" y="250" width="136" height="43" rx="0" fill="#E7F4F1" stroke="#12655E" stroke-width="1.5"/>
+<text x="533.0" y="278" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#12655E">c</text>
+<rect x="601" y="250" width="136" height="43" rx="0" fill="#E7F4F1" stroke="#12655E" stroke-width="1.5"/>
+<text x="669.0" y="278" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#12655E">c</text>
+<rect x="737" y="250" width="136" height="43" rx="0" fill="#F7F8F9" stroke="none" stroke-width="1.2"/>
+<polyline points="737,250 873,250 873,293 737,293 737,250" fill="none" stroke="#85909B" stroke-width="1.2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<text x="805.0" y="277" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="400" text-anchor="middle" fill="#52606D">empty</text>
+<rect x="873" y="250" width="136" height="43" rx="0" fill="#FFF0DF" stroke="#A34B11" stroke-width="1.5"/>
+<text x="941.0" y="278" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#A34B11">a</text>
+<text x="465" y="316" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Start</text>
+<text x="601" y="316" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<text x="737" y="316" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Goal</text>
+<text x="873" y="316" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<text x="1009" y="316" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="400" text-anchor="middle" fill="#17232D">Goal</text>
+<polyline points="601,172 601,204 873,204 873,247" fill="none" stroke="#A34B11" stroke-width="2" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<circle cx="601" cy="172" r="3.2" fill="#A34B11" stroke="#A34B11" stroke-width="1.4"/>
+<polygon points="873,247 868,238 878,238" fill="#A34B11"/>
+<rect x="656.0" y="177" width="162" height="24" rx="0" fill="white" stroke="none" stroke-width="1.2"/>
+<text x="737.0" y="195" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#A34B11">a waits at C<tspan baseline-shift="-25%" font-size="70%">1</tspan></text>
+<text x="737" y="347" font-family="Bitstream Vera Sans, DejaVu Sans, sans-serif" font-size="16" font-weight="700" text-anchor="middle" fill="#17232D">Cost 12  ·  Makespan 4  ·  Without transfers: at least 6</text>
+</svg>

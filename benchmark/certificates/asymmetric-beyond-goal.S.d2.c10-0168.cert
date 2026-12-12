@@ -1,0 +1,27 @@
+zeno-certificate 2
+instance 6 2 2
+d 336 387 356 384 388 392
+dbar 136 188 156 184 189 192
+c 7 7 9 2 2 2
+assume T+AL
+front 2
+14 472
+4 568
+fastest roles
+plan 1 2
+plane 1 2
+0 1 0 336 1
+1 7 336 472 1
+plane 2 2
+0 1 0 336 2
+1 7 336 472 2
+plan 2 2
+plane 1 2
+0 4 0 384 1
+4 7 384 568 1
+plane 2 2
+0 4 0 384 2
+4 7 384 568 2
+lower-bounds 1
+1 roles
+end

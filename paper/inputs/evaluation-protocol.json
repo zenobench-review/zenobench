@@ -1,0 +1,28 @@
+{
+  "source": "experiments/E14_price_bound/run.py",
+  "source_commit": "solver@ledger",
+  "source_sha256": "8cea662e00881ff57605436f52f6dae5441aa3a798ba09f085f3f46b153b9456",
+  "reference_limit_seconds": 600,
+  "reference_workers": 1,
+  "timing_repeats": 3,
+  "price_iterations": 1000,
+  "extended_price_iterations": 5000,
+  "central_extra_max": 3,
+  "n_draw": [
+    2,
+    2,
+    3,
+    3,
+    4
+  ],
+  "p_min": 1,
+  "p_max": 3,
+  "t_one_min": 1,
+  "t_one_max": 2,
+  "t_cap": 5,
+  "t_extra_max": 3,
+  "duration_min": 1,
+  "duration_max": 9,
+  "cost_min": 0,
+  "cost_max": 9
+}

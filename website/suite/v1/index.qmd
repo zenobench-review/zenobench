@@ -1,0 +1,22 @@
+---
+title: "ZenoBench v1"
+description: "The instances of ZenoBench v1, each with its exact Pareto front."
+page-layout: full
+toc: false
+css: explorer.css
+---
+
+{{< include _revision.md >}}
+
+```{=html}
+<div id="mz-suite">
+  <nav id="mz-tabs" aria-label="Views of the suite">
+    <a href="#overview" data-v="overview"><b>Overview</b><small>The suite at a glance</small></a>
+    <a href="#browse" data-v="browse"><b>Browse</b><small>Filter and open the instances</small></a>
+    <a href="#compare" data-v="compare"><b>Compare<span class="pill" id="npin" hidden>0</span></b><small>Pinned instances side by side</small></a>
+  </nav>
+  <div id="mz-view"><p class="muted">Loading the suite…</p></div>
+  <noscript><p>The explorer needs JavaScript. The data it shows is in <a href="data/index.json">data/index.json</a>.</p></noscript>
+</div>
+<script src="explorer.js"></script>
+```

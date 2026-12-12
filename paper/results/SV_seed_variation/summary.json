@@ -1,0 +1,142 @@
+{
+  "experiment": "SV_seed_variation",
+  "description": "Mean and sample standard deviation of three seed-level suite summaries.",
+  "command": "python3 paper/scripts/gen_seed_variation.py",
+  "metrics": {
+    "seed_count": 3,
+    "instances": {
+      "small": 75,
+      "medium": 75,
+      "large": 72,
+      "all": 222
+    },
+    "planners": {
+      "lpg": {
+        "small": {
+          "full": {
+            "mean": 48.67,
+            "sd": 0.58
+          },
+          "points_percent": {
+            "mean": 85.19,
+            "sd": 0.44
+          },
+          "hv": {
+            "mean": 0.9734,
+            "sd": 0.0048
+          }
+        },
+        "medium": {
+          "full": {
+            "mean": 12.33,
+            "sd": 1.15
+          },
+          "points_percent": {
+            "mean": 39.25,
+            "sd": 1.11
+          },
+          "hv": {
+            "mean": 0.7649,
+            "sd": 0.0012
+          }
+        },
+        "large": {
+          "full": {
+            "mean": 7.00,
+            "sd": 0.00
+          },
+          "points_percent": {
+            "mean": 31.65,
+            "sd": 0.23
+          },
+          "hv": {
+            "mean": 0.6404,
+            "sd": 0.0133
+          }
+        },
+        "all": {
+          "full": {
+            "mean": 68.00,
+            "sd": 1.00
+          },
+          "points_percent": {
+            "mean": 52.31,
+            "sd": 0.19
+          },
+          "hv": {
+            "mean": 0.7949,
+            "sd": 0.0048
+          }
+        }
+      },
+      "dae": {
+        "small": {
+          "full": {
+            "mean": 13.33,
+            "sd": 0.58
+          },
+          "points_percent": {
+            "mean": 27.51,
+            "sd": 0.15
+          },
+          "hv": {
+            "mean": 0.6088,
+            "sd": 0.0098
+          }
+        },
+        "medium": {
+          "full": {
+            "mean": 9.67,
+            "sd": 0.58
+          },
+          "points_percent": {
+            "mean": 18.42,
+            "sd": 1.09
+          },
+          "hv": {
+            "mean": 0.3829,
+            "sd": 0.0121
+          }
+        },
+        "large": {
+          "full": {
+            "mean": 4.67,
+            "sd": 0.58
+          },
+          "points_percent": {
+            "mean": 9.71,
+            "sd": 0.41
+          },
+          "hv": {
+            "mean": 0.2562,
+            "sd": 0.0087
+          }
+        },
+        "all": {
+          "full": {
+            "mean": 27.67,
+            "sd": 0.58
+          },
+          "points_percent": {
+            "mean": 18.66,
+            "sd": 0.26
+          },
+          "hv": {
+            "mean": 0.4182,
+            "sd": 0.0022
+          }
+        }
+      }
+    },
+    "main": {
+      "lpg": {
+        "mean": 68.0,
+        "sd": 1.0
+      },
+      "dae": {
+        "mean": 27.7,
+        "sd": 0.6
+      }
+    }
+  }
+}

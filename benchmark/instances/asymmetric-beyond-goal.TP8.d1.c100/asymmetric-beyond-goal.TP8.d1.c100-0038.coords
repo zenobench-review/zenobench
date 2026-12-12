@@ -1,0 +1,19 @@
+# bench/tools/pool.py, asymmetric-beyond-goal-0038
+# C_I, C_G, then the central cities c1..cn: label,x,y. Integer coordinates, one unit of length
+# per unit of time: each flight but C_I-C_G lasts its rounded length, then its shortest path.
+# zeno generate -n 12 -t T -p P --metric plane --hubs apart --coords FILE -r 1 rebuilds d, dbar
+# and the central table of the data file.
+CI,0,0
+CG,20,0
+c1,34,6
+c2,37,-8
+c3,35,7
+c4,35,1
+c5,36,-8
+c6,31,-5
+c7,36,-7
+c8,32,6
+c9,38,1
+c10,39,3
+c11,32,5
+c12,36,3

@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 5, "t": 8, "p": 8, "s": 8, "symmetric": true, "central_table": true},
+  "levels": {"lowest": 20, "highest": 35, "count": 16, "gcd": 1, "makespan_per_level": 2},
+  "cities": 5,
+  "q_max": 1,
+  "settled": {"bracket": 16, "pairs": 0, "chains": 0, "monotone": 0, "exact": 0},
+  "work": {"states": 0, "relaxations": 158},
+  "seconds": {"table": 4.125e-06, "bracket": 2.5625e-05, "chains": 0, "exact": 0, "plans": 0},
+  "gap_proofs": {"relaxed": 4, "forest": 0},
+  "flights": {"central_table": true, "a1": false, "triangle": true, "route": "AD"},
+  "front": [
+    {"cost": 728, "makespan": 40},
+    {"cost": 432, "makespan": 60},
+    {"cost": 360, "makespan": 62},
+    {"cost": 192, "makespan": 64},
+    {"cost": 24, "makespan": 70}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {"makespan": 40, "lower_bound": 40, "kind": "closed", "certified": true},
+  "relaxation_below_front": {"gaps": 0, "levels": 0},
+  "gaps": [
+    {
+      "makespan_interval": [40, 60],
+      "cost_to_beat": 728,
+      "level": 29,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 728,
+      "relaxation_below_front": false,
+      "levels": 10,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [60, 62],
+      "cost_to_beat": 432,
+      "level": 30,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 432,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [62, 64],
+      "cost_to_beat": 360,
+      "level": 31,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 360,
+      "relaxation_below_front": false,
+      "levels": 1,
+      "levels_relaxation_below": 0
+    },
+    {
+      "makespan_interval": [64, 70],
+      "cost_to_beat": 192,
+      "level": 34,
+      "kind": "relaxed",
+      "certified": true,
+      "relaxation": 192,
+      "relaxation_below_front": false,
+      "levels": 3,
+      "levels_relaxation_below": 0
+    }
+  ]
+}

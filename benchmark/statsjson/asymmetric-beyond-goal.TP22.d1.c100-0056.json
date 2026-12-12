@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 8, "t": 22, "p": 22, "s": 22, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 30, "highest": 116, "count": 87, "gcd": 1, "makespan_per_level": 1},
+  "cities": 5,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 18},
+  "work": {"states": 0, "relaxations": 14520},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 0.000194667, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 4, "lagrangian": 0, "balanced": 0, "search": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": true, "crossed_pairs": 0, "route": "T+AL"},
+  "front": [
+    {"cost": 1892, "makespan": 50},
+    {"cost": 1562, "makespan": 52},
+    {"cost": 1122, "makespan": 54},
+    {"cost": 550, "makespan": 56},
+    {"cost": 132, "makespan": 58}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 50,
+    "lower_bound": 50,
+    "kind": "roles",
+    "certified": true,
+    "bracket_bound": 50,
+    "lemma_r": 30,
+    "work_bound": {"phi": 50, "hub_phi": 50, "bound": 50, "hub_bound": 50, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "seconds": 3.75e-07},
+  "gaps": [
+    {
+      "makespan_interval": [50, 52],
+      "cost_to_beat": 1892,
+      "level": 51,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 1892,
+      "bounds": {"relaxed": 132, "roles": 1892, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [52, 54],
+      "cost_to_beat": 1562,
+      "level": 53,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 1562,
+      "bounds": {"relaxed": 132, "roles": 1562, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [54, 56],
+      "cost_to_beat": 1122,
+      "level": 55,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 1122,
+      "bounds": {"relaxed": 132, "roles": 1122, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [56, 58],
+      "cost_to_beat": 550,
+      "level": 57,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 550,
+      "bounds": {"relaxed": 132, "roles": 550, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    }
+  ]
+}

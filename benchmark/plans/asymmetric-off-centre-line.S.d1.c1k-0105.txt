@@ -1,0 +1,21 @@
+1772 68
+3292 61
+3720 52
+
+# cost 1772, makespan 68
+plane 1: CI->c3[0,32]p1 c3->CG[32,68]p1
+plane 2: CI->c3[0,32]p2 c3->CG[32,68]p2
+plane 3: CI->c3[0,32]p3 c3->CG[32,68]p3
+plane 4: CI->c3[0,32]p4 c3->CG[32,68]p4
+
+# cost 3292, makespan 61
+plane 1: CI->c1[0,28]p1 c1->CG[28,61]p1
+plane 2: CI->c1[0,28]p2 c1->CG[28,61]p2
+plane 3: CI->c1[0,28]p3 c1->CG[28,61]p3
+plane 4: CI->c1[0,28]p4 c1->CG[28,61]p4
+
+# cost 3720, makespan 52
+plane 1: CI->c2[0,23]p1 c2->CG[23,52]p1
+plane 2: CI->c2[0,23]p2 c2->CG[23,52]p2
+plane 3: CI->c2[0,23]p3 c2->CG[23,52]p3
+plane 4: CI->c2[0,23]p4 c2->CG[23,52]p4

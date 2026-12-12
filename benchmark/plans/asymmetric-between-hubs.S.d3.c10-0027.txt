@@ -1,0 +1,30 @@
+0 3557
+15 3440
+18 3439
+21 3357
+30 3015
+
+# cost 0, makespan 3557
+plane 1: CI->c4[0,1590]p1 c4->CG[1590,3557]p1
+plane 2: CI->c4[0,1590]p2 c4->CG[1590,3557]p2
+plane 3: CI->c4[0,1590]p3 c4->CG[1590,3557]p3
+
+# cost 15, makespan 3440
+plane 1: CI->c5[0,2033]p1 c5->CG[2033,3440]p1
+plane 2: CI->c5[0,2033]p2 c5->CG[2033,3440]p2
+plane 3: CI->c5[0,2033]p3 c5->CG[2033,3440]p3
+
+# cost 18, makespan 3439
+plane 1: CI->c3[0,1750]p1 c3->CG[1750,3439]p1
+plane 2: CI->c3[0,1750]p2 c3->CG[1750,3439]p2
+plane 3: CI->c3[0,1750]p3 c3->CG[1750,3439]p3
+
+# cost 21, makespan 3357
+plane 1: CI->c1[0,1957]p1 c1->CG[1957,3357]p1
+plane 2: CI->c1[0,1957]p2 c1->CG[1957,3357]p2
+plane 3: CI->c1[0,1957]p3 c1->CG[1957,3357]p3
+
+# cost 30, makespan 3015
+plane 1: CI->c2[0,1675]p1 c2->CG[1675,3015]p1
+plane 2: CI->c2[0,1675]p2 c2->CG[1675,3015]p2
+plane 3: CI->c2[0,1675]p3 c2->CG[1675,3015]p3

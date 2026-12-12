@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 3, "t": 13, "p": 5, "s": 21, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 20, "highest": 36, "count": 17, "gcd": 5, "makespan_per_level": 5},
+  "cities": 2,
+  "q_max": 5,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 6},
+  "work": {"states": 305, "relaxations": 10770},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 0.000370917, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 0, "lagrangian": 0, "balanced": 0, "search": 0, "odd": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": false, "crossed_pairs": 2, "route": "none"},
+  "front": [
+    {"cost": 21, "makespan": 130}
+  ],
+  "certified": true,
+  "closed_by_bounds": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 130,
+    "lower_bound": 126,
+    "kind": "price",
+    "certified": true,
+    "bracket_bound": 100,
+    "lemma_r": 100,
+    "work_bound": {"phi": 30, "hub_phi": 30, "bound": 126, "hub_bound": 126, "certifies": false, "needed": false},
+    "price": {"level": 129, "denominator": 6, "prices": 8, "bound": null, "central": false}
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": true, "fastest_certified": true, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 1, "program_searches": 1, "program_certified": 1, "program_without_prices": 0, "program_unfinished": 0, "pivots": 11, "seconds": 0.000194833},
+  "price_central": {
+    "searched": false,
+    "gaps_tried": 0,
+    "gaps_certified": 0,
+    "fastest_tried": false,
+    "fastest_certified": false,
+    "pivots": 0,
+    "evaluations": 0,
+    "list_evaluations": 0,
+    "pairs": 0,
+    "listed_for_bounds": 0,
+    "flights": [],
+    "seconds": 0
+  },
+  "run_configurations": {
+    "applied": false,
+    "timetables": 0,
+    "complete": true,
+    "route_cities": 0,
+    "rejected": 0,
+    "points": [],
+    "central_points": []
+  },
+  "thread_configurations": {
+    "applied": true,
+    "searched": false,
+    "fastest_searched": false,
+    "gaps_searched": 0,
+    "route_sets": 0,
+    "timetables": 0,
+    "work": 0,
+    "complete": true,
+    "route_cities": 0,
+    "sets_cut": 0,
+    "work_cut": false,
+    "rejected": 0,
+    "points": [],
+    "seconds": 6.67e-07
+  },
+  "gaps": []
+}

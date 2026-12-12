@@ -1,0 +1,510 @@
+\section{Non-symmetric and aligned instances}
+\label{sec:nonsymmetric}
+
+Visits, their types $A,\bar A,B,\bar B$ and their role weights are those of Section~\ref{sec:bounds}.
+
+\begin{definition}[Role configuration]
+\label{note:Definition5.1}
+A \emph{role configuration} on $p$ planes gives every plane $k$ multisets $\mathrm{Dr}_k$ (drop-offs),
+$\mathrm{Pk}_k$ (pick-ups) and $\mathrm{Cr}_k$ (crossings) of central cities, with $|\mathrm{Cr}_k|$ odd
+and $\sum_k\mathrm{Dr}_k=\sum_k\mathrm{Pk}_k$ (the \emph{balance}). Its groups are
+$X_k=\mathrm{Dr}_k+\mathrm{Pk}_k+\mathrm{Cr}_k$, its landings $X=\sum_kX_k$, its cost $c(X)$, and the
+\emph{role load} of plane $k$ is
+\[
+\lambda_k=2\delta(\mathrm{Dr}_k)+2\bar\delta(\mathrm{Pk}_k)+\delta(\mathrm{Cr}_k)+\bar\delta(\mathrm{Cr}_k).
+\]
+The configurations for $t$ passengers are those with $|X|=2t-p$.
+\end{definition}
+\lean{ZenoFront.RoleConfig, ZenoFront.RoleConfig.groups, ZenoFront.RoleConfig.roleLoad}
+
+A drop-off and the pick-up of the same passenger form a \emph{link}; with $N$ links,
+$|X|=2N+\sum_k|\mathrm{Cr}_k|$, and the passengers are the $N$ linked ones and one per crossing of type
+$A$, that is $(|\mathrm{Cr}_k|+1)/2$ on plane $k$.
+
+\begin{definition}[Scheduled configuration, template value]
+\label{note:Definition5.2}
+A \emph{scheduled configuration} $S$ gives every plane $k$ an ordered list
+$\mathrm{Dr}_k=(\mathrm{Dr}_k[0],\mathrm{Dr}_k[1],\dots)$ of drop-offs, an ordered list $\mathrm{Pk}_k$ of
+pick-ups and a multiset $\mathrm{Cr}_k$ of crossings, and maps every pick-up slot $(v,l)$ to a drop-off
+slot $\mathrm{mate}(v,l)=(u,j)$. It is \emph{valid} if every $|\mathrm{Cr}_k|$ is odd, the drop-off
+$\mathrm{Dr}_u[j]$ of $\mathrm{mate}(v,l)$ is at the city of $\mathrm{Pk}_v[l]$, $\mathrm{mate}$ is
+injective, and there are as many drop-offs as pick-ups in all. Its size $|S|$, cost $c(S)$ and role loads
+$\lambda_k$ are those of Definition~\ref{note:Definition5.1}, read on the lists. A \emph{link}
+$(u,j;\,v,l)$ at $x$ is a pick-up slot $(v,l)$ at $x$ with $\mathrm{mate}(v,l)=(u,j)$. With
+$\mathrm{Pre}_u(j)=2\sum_{j'<j}d(\mathrm{Dr}_u[j'])$ and
+$\mathrm{Suf}_v(l)=2\sum_{l'>l}\dbar(\mathrm{Pk}_v[l'])$, the \emph{term} of the link is
+$\mathrm{Pre}_u(j)+d_x+\dbar_x+\mathrm{Suf}_v(l)$, and the \emph{template value} of $S$ is
+\[
+M_{\rm tmpl}(S)=\max\Bigl(\max_k\lambda_k,\ \max_{\text{links}}\ \mathrm{Pre}_u(j)+d_x+\dbar_x+\mathrm{Suf}_v(l)\Bigr).
+\]
+$S$ \emph{schedules} a role configuration if its lists and multisets are that configuration's
+drop-offs, pick-ups and crossings. The \emph{landings} of $S$ are the cities of its drop-offs, pick-ups
+and crossings, as a multiset.
+\end{definition}
+\lean{ZenoFront.Sched, ZenoFront.Sched.Valid, ZenoFront.Sched.size, ZenoFront.Sched.cost,
+ZenoFront.Sched.load, ZenoFront.Sched.pre, ZenoFront.Sched.suf, ZenoFront.Sched.term,
+ZenoFront.Sched.tmpl, ZenoFront.Sched.Schedules, ZenoFront.Sched.landings}
+
+\begin{theorem}[Schedulable domination]
+\label{note:Theorem5.3}
+Assume (A1-NS) and $p\le t$. Every feasible plan with cost $C$ and makespan $M$ gives a valid scheduled
+configuration $S$ with $|S|=2t-p$, $c(S)\le C$ and $M_{\rm tmpl}(S)\le M$. Moreover the landings of $S$
+form a sub-multiset of the multiset $\mathcal L$ of the plan's \emph{central landings}, which has one
+copy of city $i$ for every leg that lands in $i$. So $S$ does not depend on the costs, and $c(S)\le
+c(\mathcal L)$, the plan's cost, for every cost function $c$. The template of $S$
+(Lemma~\ref{note:Lemma5.5}) is then a feasible plan with exactly the landings of $S$, of cost $c(S)$ and
+makespan $M_{\rm tmpl}(S)\le M$.
+\end{theorem}
+\lean{ZenoFront.schedulableDomination\_all, ZenoFront.schedulableDomination\_template;
+partial: ZenoFront.Feasible.split, ZenoFront.exists\_transfer\_pw, ZenoFront.exists\_rewired,
+ZenoFront.exists\_links, ZenoFront.toSched\_landings\_le, ZenoFront.exists\_sched\_of}
+
+\begin{proof}
+\emph{Step 1: no central flights.} Replace every central leg $a\to b$ by $a\to h\to b$ through the hub
+$h$ with $\mathrm{dur}(a,h)+\mathrm{dur}(h,b)\le d_c(a,b)$, which (A1-NS) provides, leaving at the same
+time; the plane reaches $b$ no later and waits there, and a passenger on board stays on board through
+$h$. The plan stays feasible, its central landings are the same, and its makespan does not grow. Every
+route is now a sequence of visits. By Lemma~\ref{note:Lemma3.2}(b), every passenger $\pi$ rides a leg
+$\alpha_\pi:\CI\to x$ followed by a leg $\beta_\pi:x\to\CG$ that leaves no earlier than $\alpha_\pi$
+arrives. For a visit $\gamma$ at $x$, $a(\gamma)$ is the arrival of its first leg in $x$ and
+$e(\gamma)$ the departure of its second leg, so $a(\gamma)\le e(\gamma)$.
+
+\emph{Step 2: rewiring.} Next to the routes keep a set of \emph{loops}, empty at first: closed
+sequences of visits whose legs all depart and arrive at one time $\tau$. A passenger is \emph{carried
+through} if $\alpha_\pi$ and $\beta_\pi$ are the two legs of one visit, of a route or of a loop;
+otherwise it is a \emph{hand-off} from the visit $\gamma$ of $\alpha_\pi$ to the visit $\gamma'$ of
+$\beta_\pi$, both at its city $x$. While one of the following moves applies, apply it.
+\begin{itemize}
+\item \emph{Exchange.} $\gamma$ is on the route of $u$, $\gamma'$ on the route of $v\ne u$, and
+  $a(\gamma')\le e(\gamma)$. Give $u$ the legs of $v$ from $\beta_\pi$ on, and $v$ the legs of $u$ after
+  $\alpha_\pi$. Both routes stay valid: $\beta_\pi$ leaves after $\alpha_\pi$ arrives, and the second
+  leg of $\gamma$ leaves after the first leg of $\gamma'$ arrives.
+\item \emph{Cut.} $\gamma$ and $\gamma'$ are on one route, $\gamma'$ before $\gamma$. The route gives
+  $e(\gamma')\le a(\gamma)$ and the passenger $a(\gamma)\le e(\gamma')$, so every leg from $\beta_\pi$
+  to $\alpha_\pi$ departs and arrives at $\tau=e(\gamma')$; they form a closed walk at $x$. Remove it
+  from the route, which keeps the first leg of $\gamma'$ followed by the second leg of $\gamma$, a visit
+  at $x$ since $a(\gamma')\le\tau\le e(\gamma)$. The walk becomes a loop, made of the visit
+  $(\alpha_\pi,\beta_\pi)$ and the visits strictly between $\gamma'$ and $\gamma$.
+\item \emph{Splice.} One of $\gamma,\gamma'$ is a visit $F$ of a loop at time $\tau$, the other a visit
+  $\theta$ of a route, and $e(\gamma)>a(\gamma')$. Then $a(\theta)\le\tau\le e(\theta)$: if
+  $F=\gamma$, then $e(\gamma)=\tau>a(\theta)$, and $\tau\le e(\theta)$ by the passenger; if
+  $F=\gamma'$, then $a(\theta)\le\tau$ by the passenger and $e(\theta)>\tau$. Insert the loop into the
+  route at $\theta$: the first leg of $\theta$, the second leg of $F$, the loop around to $F$, the first
+  leg of $F$, the second leg of $\theta$. The route stays valid and $\pi$ is carried through.
+\end{itemize}
+Every move keeps the multiset of legs, hence the central landings and the cost, and keeps every route's
+last leg or exchanges two of them, hence the makespan bound. It carries one more passenger through and
+none fewer: it breaks only the visits $\gamma$ and $\gamma'$, and a visit that carries another passenger
+through holds both of its legs, so it is neither. So the moves stop. Then every hand-off from $\gamma$
+to $\gamma'$ has $e(\gamma)\le a(\gamma')$: between two routes since the exchange does not apply; on one
+route since the cut does not apply, so $\gamma'$ comes after $\gamma$; between a loop and a route since
+the splice does not apply; between two loops at times $\tau,\tau'$, since $e(\gamma)=\tau$ is when
+$\alpha_\pi$ arrives and $a(\gamma')=\tau'$ when $\beta_\pi$ leaves.
+
+\emph{Step 3: links.} Draw an arrow $\gamma\to\gamma'$ for every passenger, from the visit of
+$\alpha_\pi$ to the visit of $\beta_\pi$ (a loop $\gamma\to\gamma$ if it is carried through). A leg
+carries one passenger, so a visit has at most one outgoing and one incoming arrow; an arrow leaves a
+visit entered from $\CI$ and enters a visit left towards $\CG$; and $e(\gamma)\le a(\gamma')$ when
+$\gamma\ne\gamma'$. We claim there is a set $\Lambda$ of \emph{links}, pairs of a drop-off visit $B$ and
+a pick-up visit $\bar B$ at the same city with $a(B)\le e(\bar B)$, each visit in at most one link, such
+that $t\le|\Lambda|+\#A$, where $\#A$ is the number of visits of type $A$. By induction on $\#A$: if
+$\#A=0$, an arrow leaves a visit entered from $\CI$ and not of type $A$, a $B$, and enters a visit left
+towards $\CG$, a $\bar B$; so $\gamma\ne\gamma'$, $a(\gamma)\le e(\gamma)\le a(\gamma')\le
+e(\gamma')$, and the arrows are links. Otherwise remove a visit $w$ of type $A$ and replace two arrows
+$\mu\to w\to\nu$ by one arrow $\mu\to\nu$; for $\mu\ne\nu$, still $e(\mu)\le a(w)\le e(w)\le a(\nu)$. This loses at
+most one arrow, and $\#A$ drops by one.
+
+\emph{Step 4: the configuration.} Attach every loop to some plane. Order the visits of plane $k$: the
+drop-off visits of its loops, then its route, then the other visits of its loops. Its linked $B$ visits,
+in this order, are its drop-offs; its linked $\bar B$ visits, in this order, its pick-ups, each matched
+to the drop-off of its link; its $A$ and $\bar A$ visits are its crossings, $2a_k+1$ of them with $a_k$
+its number of $\bar A$ visits (Lemma~\ref{note:Lemma3.1}, on the route and on the loops). The
+configuration is valid. Distinct visits have distinct first legs, each a leg of the plan landing in the
+visit's city, so the landings form a sub-multiset of $\mathcal L$, and the cost is at most
+$c(\mathcal L)$ for every $c$.
+
+\emph{Step 5: the template value.} By Lemma~\ref{note:Lemma3.4}(c), a visit of a route lasts its role
+weight, a visit of a loop lasts 0, and the visits of plane $k$ last at most $M$ in all, so
+$\lambda_k\le M$. Take a link from the $j$-th drop-off $\gamma$ of $u$ to the $l$-th pick-up $\gamma'$
+of $v$, at $x$. If $\gamma$ is on the route, $u$ flies its earlier drop-offs before it, so
+$\mathrm{Pre}_u(j)+d_x\le a(\gamma)$; if $\gamma$ is in a loop, $\mathrm{Pre}_u(j)=d_x=0$. If $\gamma'$
+is on the route, $v$ flies $\dbar_x$ to $\CG$ after $e(\gamma')$ and then its later pick-ups, all by
+$M$, so $e(\gamma')+\dbar_x+\mathrm{Suf}_v(l)\le M$; if $\gamma'$ is in a loop at time $\tau$, then
+$\dbar_x=\mathrm{Suf}_v(l)=0$ and $e(\gamma')=\tau\le M$. As $a(\gamma)\le e(\gamma')$, the term of the
+link is at most $M$. So $M_{\rm tmpl}\le M$.
+
+\emph{Step 6: shrinking.} With all of $\Lambda$ and all crossings the configuration has
+$|\Lambda|+\sum_k(a_k+1)=|\Lambda|+\#A\ge t$ passengers, $D=|\Lambda|+\#A-t$ too many. If
+$D\le|\Lambda|$, keep $|\Lambda|-D$ links and all crossings. Otherwise keep no link, and $2(a_k-b_k)+1$
+crossings of plane $k$, with $b_k\le a_k$ and $\sum_kb_k=\#A-t$, which is possible as $\#A-t\le\#A-p=
+\sum_ka_k$. Either way the configuration has $t$ passengers, so $2t-p$ landings. Dropping links and
+crossings, with the same orders, keeps it valid with landings in $\mathcal L$, and raises no role load,
+$\mathrm{Pre}$, $\mathrm{Suf}$ or link term, so $M_{\rm tmpl}\le M$ still.
+
+By Lemma~\ref{note:Lemma5.5}, the template of $S$ is a feasible plan with the landings of $S$, of cost
+$c(S)$ and makespan $M_{\rm tmpl}(S)$.
+\end{proof}
+
+\begin{corollary}[Role-load bound]
+\label{note:Corollary5.4}
+Assume (A1-NS) and $p\le t$. Every feasible plan with cost $C$ and makespan $M$ gives a role
+configuration with $2t-p$ landings, cost at most $C$ and every $\lambda_k\le M$.
+\end{corollary}
+\lean{ZenoFront.Feasible.exists\_roleConfig\_of\_domination, ZenoFront.Sched.load\_le\_tmpl}
+
+\begin{proof}
+Take the $S$ of Theorem~\ref{note:Theorem5.3} and the role configuration it schedules: $\mathrm{mate}$
+pairs every pick-up with a drop-off of the same city, injectively, and there are as many of each, so the
+balance holds. Its cost is $c(S)\le C$, and every $\lambda_k$ is a term of $M_{\rm tmpl}(S)\le M$.
+\end{proof}
+
+\begin{lemma}[Template plans]
+\label{note:Lemma5.5}
+Let $S$ be a valid scheduled configuration with $|S|=2t-p$. Then $p\le t$, and for every network with
+these durations, whatever its central table, the \emph{template} of $S$ is a feasible plan whose central
+landings are exactly the landings of $S$, so of cost $c(S)$, and of makespan exactly $M_{\rm tmpl}(S)$.
+In the template every plane $k$, from time 0,
+\begin{enumerate}
+\item flies its drop-offs in order, $\CI\to x\to\CI$, the first leg carrying a new passenger, which it
+  leaves in $x$;
+\item flies its crossings, $\CI\to x\to\CG$ carrying a new passenger and $\CG\to x\to\CI$ empty,
+  alternately, beginning and ending with the former;
+\item flies its pick-ups in order, $\CG\to y\to\CG$, leaving $y$ at the later of its arrival and the
+  arrival of the passenger dropped by the matched drop-off, and carrying that passenger to $\CG$.
+\end{enumerate}
+Every other leg leaves as soon as the plane arrives. Nothing is assumed on the durations; zero durations
+are allowed.
+\end{lemma}
+\lean{ZenoFront.Sched.tmplPlan\_spec, ZenoFront.Sched.Valid.count\_eq; partial:
+ZenoFront.Sched.tmplPlan, ZenoFront.Sched.exists\_plan, ZenoFront.Sched.planLandings\_tmplPlan}
+
+\begin{proof}
+\emph{Count.} Let $N$ be the number of drop-offs and $Q=\sum_k(|\mathrm{Cr}_k|+1)/2$ the number of
+crossings of type $A$. As every $|\mathrm{Cr}_k|$ is odd, $|S|=2N+2Q-p$, so $N+Q=t$, and $Q\ge p$ gives
+$p\le t$. The passengers are numbered by the drop-off slots and the crossings of type $A$.
+
+\emph{Routes.} The drop-offs start and end in $\CI$; an odd number of crossings leads from $\CI$ to
+$\CG$; the pick-ups start and end in $\CG$. Every leg is a hub flight of its duration, so every plane
+flies a route from $\CI$ at time 0 to $\CG$. Drop-offs never wait, so the $j$-th drop-off of $u$, at
+$x$, reaches $x$ at $\mathrm{Pre}_u(j)+d_x$.
+
+\emph{Makespan.} Let $\varphi_k(l)$ be the time plane $k$ leaves $\CG$ for its $l$-th pick-up, so
+$\varphi_k(0)=2\delta(\mathrm{Dr}_k)+\delta(\mathrm{Cr}_k)+\bar\delta(\mathrm{Cr}_k)$. If that pick-up
+is at $y$ and its link comes from $(u,j)$, the plane is back in $\CG$ at
+$\varphi_k(l+1)=\max(\varphi_k(l)+2\dbar_y,\ \mathrm{Pre}_u(j)+d_y+\dbar_y)$. Since
+$\mathrm{Suf}_k(l-1)=2\dbar_y+\mathrm{Suf}_k(l)$, this reads
+$\varphi_k(l+1)+\mathrm{Suf}_k(l)=\max(\varphi_k(l)+\mathrm{Suf}_k(l-1),\ \text{the term of the
+link})$, and $\varphi_k(0)+\mathrm{Suf}_k(-1)=\lambda_k$. Unrolling, plane $k$ ends at the maximum of
+$\lambda_k$ and of the terms of the links into it, and the makespan is $M_{\rm tmpl}(S)$.
+
+\emph{Passengers.} $\mathrm{mate}$ is injective between two sets of the same size, so it is a
+bijection, each pick-up slot at the city of its drop-off slot. The passenger of a drop-off slot rides the
+drop-off's first leg $\CI\to x$ and then the second leg $x\to\CG$ of the matched pick-up, which leaves no
+earlier than the first arrives; the passenger of a crossing rides its two legs. These are routes from
+$\CI$ at time 0 to $\CG$, and every other leg is empty. Every drop-off, pick-up and crossing lands once
+in its city and then in a hub, so the central landings are the landings of $S$, and the cost is $c(S)$.
+\end{proof}
+
+\begin{corollary}[Non-symmetric front]
+\label{note:Corollary5.6}
+Assume (A1-NS) and $p\le t$. Let $\mathcal K_S$ be the set of the points $(c(S),M_{\rm tmpl}(S))$ of the
+valid scheduled configurations $S$ with $|S|=2t-p$, and $\mathcal K$ the set of the points
+$(c(\mathrm{cfg}),m(\mathrm{cfg}))$ of the role configurations with $2t-p$ landings, where
+$m(\mathrm{cfg})$ is the least $M_{\rm tmpl}(S)$ over the valid $S$ that schedule $\mathrm{cfg}$; every
+role configuration has one, so $m(\mathrm{cfg})$ is attained. Then
+\[
+\mathcal F=\mathrm{Min}\,\mathcal K_S=\mathrm{Min}\,\mathcal K,
+\]
+and a list is the Pareto front of the feasible plans iff it is the Pareto front of $\mathcal K_S$.
+\end{corollary}
+\lean{ZenoFront.minimal\_achievable\_iff\_schedPoints, ZenoFront.minimal\_achievable\_iff\_configPoints,
+ZenoFront.isParetoFront\_achievable\_iff\_schedPoints}
+
+\begin{proof}
+$\mathcal K_S\subseteq\mathcal A$ by Lemma~\ref{note:Lemma5.5}, and every point of $\mathcal A$ is
+weakly dominated by a point of $\mathcal K_S$ by Theorem~\ref{note:Theorem5.3};
+Lemma~\ref{note:Lemma1.7}(a) gives $\mathcal F=\mathrm{Min}\,\mathcal K_S$. A Pareto front of
+$\mathcal A$ lists points of $\mathrm{Min}\,\mathcal A=\mathrm{Min}\,\mathcal K_S\subseteq\mathcal K_S$
+(Lemma~\ref{note:Lemma1.7}(b)) and dominates $\mathcal K_S\subseteq\mathcal A$; a Pareto front of
+$\mathcal K_S$ lies in $\mathcal A$ and dominates $\mathcal A$ through $\mathcal K_S$; incomparability is
+the same condition. Every role configuration is scheduled by a valid $S$: order its drop-offs and
+pick-ups in any way and match them city by city, which the balance allows. So $m(\mathrm{cfg})$ is the
+least element of a non-empty set of natural numbers, attained by some $S$, and $\mathcal
+K\subseteq\mathcal K_S$. The point of a valid $S$ is weakly dominated by the point of the configuration
+it schedules, which has the same cost and $m(\mathrm{cfg})\le M_{\rm tmpl}(S)$.
+Lemma~\ref{note:Lemma1.7}(a) gives $\mathrm{Min}\,\mathcal K_S=\mathrm{Min}\,\mathcal K$.
+\end{proof}
+
+\begin{example}[A crossed point that needs a central flight]
+\label{note:Example5.10}
+Take $n=2$, $d=(1,3)$, $\dbar=(3,1)$, $c=(6,1)$, $t=3$, $p=2$, and the central table
+$d_c(1,2)=d_c(2,1)=2$, $d_c(1,1)=d_c(2,2)=0$. (A$\Delta$) holds, (A1-NS) fails, and the two cities are
+crossed. The instance has a feasible plan of cost 15 and makespan 8 that flies the central flight
+$2\to1$; it is feasible for every central table in which that flight lasts 2:
+\begin{itemize}
+\item plane 1: $\CI\to1$ [0,1] carrying passenger 1, left in 1; $1\to\CI$ [1,2]; $\CI\to2$ [2,5] and
+  $2\to\CG$ [5,6] carrying passenger 2; $\CG\to2$ [6,7]; $2\to\CG$ [7,8] carrying passenger 3;
+\item plane 2: $\CI\to2$ [0,3] carrying passenger 3, left in 2; $2\to1$ [3,5]; $1\to\CG$ [5,8] carrying
+  passenger 1.
+\end{itemize}
+Every valid scheduled configuration with 4 landings has $M_{\rm tmpl}>8$. So no plan that flies hub
+flights only reaches makespan 8 at cost at most 15, and the point of the front that weakly dominates
+$(15,8)$ needs a central flight.
+\end{example}
+\lean{ZenoFront.Shuttle.net\_ATri, ZenoFront.Shuttle.not\_net\_A1NS, ZenoFront.Shuttle.plan\_feasible, ZenoFront.Shuttle.plan\_cost,
+ZenoFront.Shuttle.plan\_makespan, ZenoFront.Shuttle.front\_le, ZenoFront.Shuttle.net\_not\_aligned,
+ZenoFront.Shuttle.lt\_tmpl, ZenoFront.Shuttle.not\_schedDominated}
+
+\begin{proof}
+(A$\Delta$) is a finite check, decided by the kernel; (A1-NS) fails as $2<\min(d_1+d_2,\
+\dbar_1+\dbar_2)=4$; the cities are crossed since $d_1<d_2$ and $\dbar_1>\dbar_2$. The plan is checked by
+the sound simulator for optional durations, with two landings in city 1 and three in city 2, so cost
+$2\cdot6+3\cdot1=15$, and makespan 8. Let $S$ be valid with 4 landings and every role load at most 8.
+Every crossing weighs $d_i+\dbar_i=4$. Without a drop-off and pick-up pair, the 4 landings are crossings
+in groups of odd sizes on two planes, so one plane has three, weighing 12. With a pair, at most two
+crossings remain, one per plane; the pair's drop-off and pick-up at the same city weigh $2d_i$ and
+$2\dbar_i$, that is 2 and 6 in some order, so the plane with the 6 has load at least $4+6=10$. Hence
+$M_{\rm tmpl}(S)>8$. A plan of hub flights only stays feasible after lengthening the central flights
+until (A1-NS) holds, and Theorem~\ref{note:Theorem5.3} then gives a valid $S$ with 4 landings and
+$M_{\rm tmpl}(S)$ at most its makespan; so such a plan has makespan above 8.
+\end{proof}
+
+\begin{corollary}[Family of objectives]
+\label{note:Corollary5.11}
+Assume (A1-NS) and $p\le t$. Let a feasible plan have makespan $M$ and central landings $\mathcal L$.
+Then one valid scheduled configuration $S$ with $|S|=2t-p$ and $M_{\rm tmpl}(S)\le M$, with landings
+$X$, satisfies all of the following.
+\begin{enumerate}
+\item \emph{Additive costs.} $c(S)=c(X)\le c(\mathcal L)$ for every cost function $c$ on the cities.
+\item \emph{Quotas.} $X(i)\le\mathcal L(i)$ for every city $i$.
+\item \emph{Max-type objectives.} Every city of $X$ is a city the plan lands in, so $\max_{i\in
+  X}w_i\le\max_{i\in\mathcal L}w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a
+  maximum over no city is 0).
+\end{enumerate}
+The template of $S$ is a feasible plan whose central landings are exactly $X$ and whose makespan is
+$M_{\rm tmpl}(S)\le M$.
+\end{corollary}
+\lean{ZenoFront.schedulableDomination\_family, ZenoFront.Sched.cost\_eq\_cost\_landings}
+
+\begin{proof}
+Take the $S$ of Theorem~\ref{note:Theorem5.3}, so $X\le\mathcal L$; (1)--(3) hold for every
+sub-multiset, as in the proof of Corollary~\ref{note:Corollary4.9}. By Lemma~\ref{note:Lemma5.5} its
+template is a feasible plan with central landings $X$ and makespan $M_{\rm tmpl}(S)$.
+\end{proof}
+
+\subsection*{Aligned instances}
+
+\begin{theorem}[Schedulable domination, aligned instances]
+\label{note:Theorem5.12}
+Assume (T), an aligned instance (Definition~\ref{note:Definition1.8}) and $p\le t$. Every feasible plan
+with cost $C$ and makespan $M$ gives a valid scheduled configuration $S$ with $|S|=2t-p$, $c(S)\le C$
+and $M_{\rm tmpl}(S)\le M$, whose landings form a sub-multiset of the multiset $\mathcal L$ of the plan's
+central landings. So $S$ does not depend on the costs, and $c(S)\le c(\mathcal L)$ for every cost
+function $c$. The template of $S$ is then a feasible plan with exactly the landings of $S$, of cost
+$c(S)$ and makespan $M_{\rm tmpl}(S)\le M$. With a crossed pair the conclusion can fail under
+(A$\Delta$): the instance of Example~\ref{note:Example5.10} satisfies (A$\Delta$), its two cities are
+crossed, and for $t=3$, $p=2$ no valid scheduled configuration with 4 landings has $M_{\rm tmpl}\le8$,
+the makespan of the plan of Example~\ref{note:Example5.10}.
+\end{theorem}
+\lean{ZenoFront.schedulableDomination\_aligned, ZenoFront.schedulableDomination\_template\_aligned,
+ZenoFront.Shuttle.net\_not\_aligned, ZenoFront.Shuttle.lt\_tmpl, ZenoFront.Shuttle.not\_schedDominated;
+partial: ZenoFront.Feasible.exists\_legSys, ZenoFront.LegSys.OK.exists\_normal, ZenoFront.hub\_times,
+ZenoFront.LegSys.OK.pair\_flown, ZenoFront.LegSys.OK.pay\_inj, ZenoFront.LegSys.OK.exists\_pax\_pair,
+ZenoFront.PairSys.OK.exists\_sched}
+
+\begin{proof}
+The legs of the plan are kept, each taken with its plane and position so that equal flights stay
+distinct; who follows whom is rearranged. If $t=0$ then $p=0$ and the empty configuration works; let
+$t\ge1$, so $p\ge1$, as a passenger rides a leg. For a leg $\ell$, $\mathrm{dep}(\ell)$ and $\mathrm{arr}(\ell)$ are its departure and arrival.
+For a partial injection $f$ of a finite set, the \emph{track} of an element without predecessor is the
+list of its iterates up to an element without successor; tracks are without repetition and pairwise
+disjoint, and $f$ permutes the elements on no track (its \emph{cycles}).
+
+\emph{Step 1: a normal leg system.} A \emph{leg system} on the legs of the plan consists of a partial
+injection $\mathrm{succ}$ (the \emph{succession}) such that $\mathrm{succ}(\ell)$ leaves where $\ell$
+arrives, no earlier, a leg without successor arrives in $\CG$, and the legs without predecessor are $p$
+legs leaving $\CI$; a partial injection $\mathrm{next}$ (the \emph{chains}) such that
+$\mathrm{next}(\ell)$ leaves the central city where $\ell$ lands, no earlier; and for every passenger
+$\pi$ a first leg $\alpha_\pi$ leaving $\CI$, distinct passengers having distinct first legs, such that a
+leg that is some $\alpha_\pi$ or some $\mathrm{next}(\ell)$ and has no next leg arrives in $\CG$. The
+\emph{chain} of $\pi$ is the track of $\mathrm{next}$ from $\alpha_\pi$ (which leaves a hub, so is no
+$\mathrm{next}(\ell)$); it ends with a leg $\beta_\pi$ arriving in $\CG$, all its other legs land in
+central cities, and a leg lies in the chain of at most one passenger. The plan gives a leg system:
+$\mathrm{succ}$ is the next leg of the same plane, and the chain of $\pi$ is the one of
+Lemma~\ref{note:Lemma3.2}(a), from its last departure from $\CI$ up to its next arrival in $\CG$; $\mathrm{next}$ is injective as a leg
+carries at most one passenger.
+
+A leg $i$ is a \emph{hand-off} if $\mathrm{next}(i)$ is defined and differs from $\mathrm{succ}(i)$.
+For $i$ with $\mathrm{succ}(i)=j$, the stop of $i$ \emph{brings} if $\mathrm{next}(i)=k\ne j$, and
+\emph{takes} if $\mathrm{next}(l)=j$ for some $l\ne i$. The system is \emph{normal} if no stop brings
+and takes. Suppose the stop of $i$ does both; $i$ and $l$ land in a city $x$, and $j$ and $k$ leave it.
+If $\mathrm{arr}(l)\le\mathrm{dep}(k)$, set $\mathrm{next}(i)=j$ and $\mathrm{next}(l)=k$; both are in
+order, by the succession and by hypothesis. Otherwise let $\tau$ be the predecessor of $k$ under
+$\mathrm{succ}$ (it exists, as $k$ leaves a central city) and set $\mathrm{succ}(i)=k$,
+$\mathrm{succ}(\tau)=j$: $\mathrm{arr}(i)\le\mathrm{dep}(k)$ by the chain, and
+$\mathrm{arr}(\tau)\le\mathrm{dep}(k)<\mathrm{arr}(l)\le\mathrm{dep}(j)$. Each move keeps the domains
+and images of $\mathrm{succ}$ and $\mathrm{next}$ and the first legs, so it gives a leg system on the same
+legs. After it $i$ is no hand-off and no leg becomes one: in the second move, $\tau$ was a hand-off if it
+is one, as $\mathrm{next}(\tau)\ne k=\mathrm{next}(i)$. By induction on the number of hand-offs, some
+normal leg system has the legs of the plan; fix it.
+
+\emph{Step 2: hub times.} Let legs follow one another through central cities, each leaving the city
+where the previous one lands, no earlier, the first leaving a hub $h$ at $\sigma$ and the last arriving
+in a hub $h'$ at $\varphi$. Then
+\begin{equation}
+\label{eq:s5-hubtimes}
+\sigma+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi\quad\text{for every city $x$ they land in.}
+\end{equation}
+Indeed, by induction along the legs and the first and third inequalities of (T), a leg landing in $x$
+arrives no earlier than $\sigma+\mathrm{dur}(h,x)$; by the second and fourth, a leg leaving $x$ leaves no
+later than $\varphi-\mathrm{dur}(x,h')$. A \emph{segment} is the track of $\mathrm{succ}$ from a leg $o$
+leaving a hub (its \emph{start}) to the first leg $\omega=\mathrm{seg}(o)$ arriving in a hub (its
+\emph{end}); $\mathrm{seg}$ is a bijection from the starts to the ends, and a leg lies in at most one
+segment. Write $\sigma(o)=\mathrm{dep}(o)$ and $\varphi(\omega)=\mathrm{arr}(\omega)$. By~\eqref{eq:s5-hubtimes}:
+\begin{enumerate}[label=(\alph*)]
+\item $\sigma(o)+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(\mathrm{seg}(o))$ for every city $x$
+  the segment of $o$, from $h$ to $h'$, lands in;
+\item $\sigma(\alpha_\pi)+d_x+\dbar_x\le\varphi(\beta_\pi)$ for every city $x$ the chain of $\pi$ lands
+  in.
+\end{enumerate}
+
+\emph{Step 3: full paths.} Draw an \emph{arrow} from the segment of $\alpha_\pi$ to the segment that
+$\beta_\pi$ ends. Distinct passengers have distinct $\alpha_\pi$ and distinct $\beta_\pi$, so the arrows
+form a partial injection of the segments; a segment with an outgoing arrow starts in $\CI$, one with an
+incoming arrow ends in $\CG$. A \emph{full path} is a track of arrows
+$\gamma_0\to\dots\to\gamma_{m+1}$, $m\ge0$, with $\gamma_0$ from $\CI$ to $\CI$ and $\gamma_{m+1}$
+starting in $\CG$; then $\gamma_1,\dots,\gamma_m$ go from $\CI$ to $\CG$ and $\gamma_{m+1}$ from $\CG$ to
+$\CG$. Write $o_i,\omega_i,\sigma_i,\varphi_i$ for the start, end and hub times of $\gamma_i$, and $\pi_i$ for
+the passenger of $\gamma_i\to\gamma_{i+1}$, so $\alpha_{\pi_i}=o_i$ and $\beta_{\pi_i}=\omega_{i+1}$. A chain
+follows $\mathrm{succ}$ up to a hand-off. So if $\beta_\pi$ is not the end of the segment of
+$\alpha_\pi$, the chain of $\pi$ has a first hand-off, whose first leg lies in the segment of
+$\alpha_\pi$, and a last hand-off $(b,b')$, with $b'$ in the segment that $\beta_\pi$ ends and not its
+start. On a full path this applies to $\pi_0$ and $\pi_m$; let $u$ be the city where the first hand-off
+of $\pi_0$ lands and $v$ the city where the last hand-off of $\pi_m$ lands. Then $\gamma_0$ and the chain
+of $\pi_0$ land in $u$, and $\gamma_{m+1}$ (by the leg before $b'$) and the chain of $\pi_m$ land in
+$v$.
+
+\emph{Step 4: re-pairing.} We pair every start with an end. Off the full paths, $o$ keeps
+$\mathrm{seg}(o)$. On a full path:
+\begin{itemize}
+\item \textbf{(R)} if $\dbar_u\le\dbar_v$. Let $j'\in\{1,\dots,m+1\}$ have the largest $\varphi_{j'}$.
+  The pairs are $(o_i,\omega_i)$ for $i<j'$, $(o_i,\omega_{i+1})$ for $j'\le i\le m$, and $(o_{m+1},\omega_{j'})$. The
+  \emph{drop-off} $(o_0,\omega_0)$ and the \emph{pick-up} $(o_{m+1},\omega_{j'})$ are at $u$:
+  $\sigma_0+2d_u\le\varphi_0$ by (a); $\sigma_{m+1}+2\dbar_u\le\sigma_{m+1}+2\dbar_v\le\varphi_{m+1}\le
+  \varphi_{j'}$ by (a); and the \emph{link inequality}
+  \[\textstyle\text{(Lk)}\qquad \sigma_0+d_u+\dbar_u\le\varphi_1\le\varphi_{j'}\]
+  by (b). For $1\le i\le m$ the pair of $o_i$ is at the city $y_i$ where $o_i$ lands:
+  $\sigma_i+d_{y_i}+\dbar_{y_i}$ is at most $\varphi_i$ by (a) and at most $\varphi_{i+1}$ by (b) for
+  $\pi_i$.
+\item \textbf{(F)} otherwise; then $d_v\le d_u$, by alignment for $(u,v)$. Let $j\in\{0,\dots,m\}$ have
+  the least $\sigma_j$. The pairs are $(o_i,\omega_{i+1})$ for $i<j$, $(o_j,\omega_0)$, and $(o_i,\omega_i)$ for
+  $j<i\le m+1$. The drop-off $(o_j,\omega_0)$ and the pick-up $(o_{m+1},\omega_{m+1})$ are at $v$:
+  $\sigma_j+2d_v\le\sigma_0+2d_u\le\varphi_0$; $\sigma_{m+1}+2\dbar_v\le\varphi_{m+1}$; and
+  \[\textstyle\text{(Lk)}\qquad \sigma_j+d_v+\dbar_v\le\sigma_m+d_v+\dbar_v\le\varphi_{m+1}\]
+  by (b) for $\pi_m$. For $1\le i\le m$ the pair with end $\omega_i$ is at the city $z_i$ that $\omega_i$ leaves,
+  by (b) for $(o_{i-1},\omega_i)$ (the chain of $\pi_{i-1}$) and by (a) for $(o_i,\omega_i)$.
+\end{itemize}
+In both cases the starts of the path are permuted cyclically before $\mathrm{seg}$ is applied, and
+different full paths have different segments, so the pairs form a bijection from the starts to the
+ends. Off the full paths, a segment between the two hubs takes the city of one of its legs, chosen in
+Step~5, and satisfies (a); a segment from a hub to itself is \emph{idle}, without a city. So every pair
+$P$ from $h$ to $h'$ has times $\sigma(P)\le\varphi(P)$ (of its start and end), and either a city $x$ with
+weight $w(P)=\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(P)-\sigma(P)$, or is idle with $h=h'$; the
+only pairs with a city from a hub to itself are the drop-offs ($2d_x$) and pick-ups ($2\dbar_x$) of the
+full paths, and a pair between the two hubs weighs $d_x+\dbar_x$.
+
+\emph{Step 5: payment.} Every pair with a city gets a leg of the plan landing in that city, distinct
+pairs getting distinct legs. On a full path, let $(b,b')$ be the hand-off of its \emph{link}: the first
+hand-off of $\pi_0$ for (R), the last of $\pi_m$ for (F). The drop-off is paid by $b$, the
+\emph{bringing stop}, and the pick-up by the predecessor of $b'$ under $\mathrm{succ}$, the
+\emph{taking stop}; both land in the link's city. For (R) the pair of $o_i$ ($1\le i\le m$) is paid by
+$o_i$; for (F) the pair with end $\omega_i$ by the predecessor of $\omega_i$. A segment $\rho$ between the two hubs,
+off the full paths, is paid by its start, unless the start is the taking stop of the link of an (R) path.
+In that case $\pi_0$ of that path rides $\rho$ from $b'$ on, and not to the end of $\rho$, since
+$\rho\ne\gamma_1$; so it leaves $\rho$ by a later hand-off $(i',k')$, $i'\in\rho$, and $i'$ pays $\rho$.
+
+These legs are pairwise distinct. (i) A bringing stop brings and a taking stop takes, so no leg is both,
+by normality; a bringing stop lies in the chain of its link's passenger, which determines the path, and a
+taking stop determines $b'$, hence $b$. (ii) $o_i$ on an (R) path is no stop of a link: it has a next leg,
+so it takes nothing (if it brings, by normality; if not, $\mathrm{next}(o_i)=\mathrm{succ}(o_i)$ is the
+image of no other leg), and it lies only in the chain of $\pi_i$, which is the link's passenger of no
+path. The predecessor $q$ of $\omega_i$ on an (F) path is followed by $\omega_i$, the next leg of the previous leg
+of the chain of $\pi_{i-1}$; if that leg is $q$, $q$ brings nothing, and otherwise $q$ takes, so by
+normality it brings nothing; and it is a taking stop only of a link of passenger $\pi_{i-1}$, which is
+the link's passenger of no path. (iii) The start of $\rho$, when it pays, is no stop of a link: not a
+taking stop of an (R) link by choice, nor of an (F) link, which lies in some $\gamma_{m+1}$; and a
+bringing stop that leaves a hub is the first leg of its passenger, $o_0$ or $o_m$ of a full path. The leg
+$i'$ brings, so takes nothing; it is no bringing stop of an (R) link, which lies in some $\gamma_0$, nor
+of an (F) link, which lies in the chain of that path's last passenger, while $i'$ lies in the chain of
+the first passenger of an (R) path, a different passenger. (iv) The remaining paying legs lie in the segment of their pair ($o_i$ and the predecessor
+of $\omega_i$ in $\gamma_i$, the payer of $\rho$ in $\rho$), and a leg lies in one segment.
+
+\emph{Step 6: passengers.} Every passenger gets the link of a full path or a pair from $\CI$ to $\CG$
+(a \emph{crossing}), distinct passengers getting distinct ones. On an (R) path $\pi_0$ gets the link and
+$\pi_i$ the pair of $o_i$; on an (F) path $\pi_m$ gets the link and $\pi_{i-1}$ the pair with end $\omega_i$
+($1\le i\le m$). Off the full paths, let $\rho$ be the segment of $\alpha_\pi$. If the arrows from $\rho$
+lead to a segment starting in $\CG$, $\pi$ gets $\rho$: it ends in $\CG$, as otherwise
+it has no incoming arrow and its track is a full path. Otherwise $\pi$ gets the segment $\rho'$ that
+$\beta_\pi$ ends, which starts in $\CI$, as otherwise $\rho'$ has no outgoing arrow and ends the track.
+The pairs of the full paths and those of the other segments are distinct. Off the full paths, two
+passengers of the first kind have distinct $\alpha$, two of the second distinct $\beta$; a passenger
+of each kind getting the same segment would put both on one track, whose last segment would start both
+in $\CG$ and in $\CI$.
+
+\emph{Step 7: the configuration.} Let $\mathrm{nxt}$ send a pair $(o,\omega)$ to the pair whose start is
+$\mathrm{succ}(\omega)$; that pair leaves the hub where $\omega$ arrives, no earlier. $\mathrm{nxt}$ is a partial
+injection of the pairs; its pairs without predecessor are the $p$ pairs whose start has no predecessor
+under $\mathrm{succ}$, and a pair without successor arrives in $\CG$. Its $p$ tracks are the planes: the
+pairs $P_1,\dots,P_r$ of a track go from $\CI$ to $\CG$ through hubs, with $0\le\sigma(P_1)\le
+\varphi(P_1)\le\sigma(P_2)\le\dots\le\varphi(P_r)\le M$, every arrival being at most $M$. On a cycle,
+$\sigma\le\varphi\le\sigma\circ\mathrm{nxt}$ all around forces all its times to be equal (to some
+$\tau\le M$), so its pairs with a city weigh 0; and it returns to its hub, so it has as many pairs from
+$\CI$ to $\CG$ as back. Attach every cycle to some plane. Plane $k$ gets as drop-offs the drop-off pairs
+of its cycles, then those of its track in order; as pick-ups those of its track in order, then those of
+its cycles; as crossings the cities of its pairs between the two hubs, track and cycles. Each pick-up is
+matched to the drop-off of its link. The crossings of plane $k$ number $2a_k+1$, with $a_k$ the number of
+its pairs from $\CG$ to $\CI$, so the configuration is valid. Telescoping along the track, the pairs
+before $P$ weigh at most $\sigma(P)$ in all, those after $Q$ at most $M-\varphi(Q)$, and the track at
+most $M$; the cycles weigh 0. Hence $\lambda_k\le M$; and for a link with drop-off $P$ (slot $(u,j)$)
+and pick-up $Q$ (slot $(v,l)$) at $x$, $\mathrm{Pre}_u(j)\le\sigma(P)$ and $\mathrm{Suf}_v(l)\le
+M-\varphi(Q)$ (also when $P$ or $Q$ is on a cycle), so (Lk), $\sigma(P)+d_x+\dbar_x\le\varphi(Q)$, bounds
+the term of the link by $M$. By Step~6 the configuration has $|\Lambda|+\#A\ge t$ passengers, with
+$\Lambda$ its links and $\#A=\sum_k(a_k+1)$. Step~6 of the proof of Theorem~\ref{note:Theorem5.3} (which
+uses $p\le t$) shrinks it to a valid $S$ with $|S|=2t-p$ and $M_{\rm tmpl}(S)\le M$ whose landings are
+cities of distinct pairs, paid by distinct legs of the plan landing in those cities; so they form a
+sub-multiset of $\mathcal L$. Lemma~\ref{note:Lemma5.5} gives the template.
+
+\emph{Example~\ref{note:Example5.10}.} There $d=(1,3)$ and $\dbar=(3,1)$, so the two cities are
+crossed. Let $S$ be valid with 4 landings and $M_{\rm tmpl}(S)\le8$, so its role loads are at most 8. A
+crossing weighs 4 in either city and every plane has an odd number of them, so every plane has exactly
+one, and $S$ has one drop-off and one pick-up, at one city. They weigh 2 and 6 in some order, and the
+plane with the heavier one has role load at least 10, a contradiction.
+\end{proof}
+
+\begin{corollary}[Aligned instances: role loads, the front, a family of objectives]
+\label{note:Corollary5.13}
+Assume (T), an aligned instance and $p\le t$.
+\begin{enumerate}[label=(\alph*)]
+\item Every feasible plan with makespan $M$ gives a role configuration with $2t-p$ landings, taken among
+  the central landings of the plan (so of cost at most the plan's, for every cost function), and every
+  $\lambda_k\le M$.
+\item With $\mathcal K_S$ and $\mathcal K$ as in Corollary~\ref{note:Corollary5.6}, $\mathcal
+  F=\mathrm{Min}\,\mathcal K_S=\mathrm{Min}\,\mathcal K$, and a list is the Pareto front of the feasible
+  plans iff it is the Pareto front of $\mathcal K_S$. Hence two central tables that satisfy (T), for the
+  same hub durations and costs, give the same front.
+\item Every feasible plan gives one valid scheduled configuration with the properties (1)--(3) of
+  Corollary~\ref{note:Corollary5.11}, whose template is a feasible plan with its landings and makespan
+  $M_{\rm tmpl}(S)$.
+\end{enumerate}
+\end{corollary}
+\lean{ZenoFront.Feasible.exists\_roleConfig\_aligned, ZenoFront.minimal\_achievable\_iff\_schedPoints\_aligned,
+ZenoFront.isParetoFront\_achievable\_iff\_schedPoints\_aligned,
+ZenoFront.minimal\_achievable\_iff\_configPoints\_aligned, ZenoFront.minimal\_achievable\_congr\_aligned,
+ZenoFront.schedulableDomination\_family\_aligned}
+
+\begin{proof}
+The proofs of Corollaries~\ref{note:Corollary5.4}, \ref{note:Corollary5.6} and~\ref{note:Corollary5.11}
+use (A1-NS) only through the conclusion of Theorem~\ref{note:Theorem5.3}, and
+Theorem~\ref{note:Theorem5.12} gives that conclusion. For the last claim of (b): $\mathcal K_S$ reads
+only the hub durations and the costs, and alignment is a property of the hub durations.
+\end{proof}

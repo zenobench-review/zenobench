@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 6, "t": 4, "p": 4, "s": 4, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 8, "highest": 32, "count": 25, "gcd": 3, "makespan_per_level": 3},
+  "cities": 2,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 12},
+  "work": {"states": 0, "relaxations": 320},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 4.4416e-05, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 1, "lagrangian": 0, "balanced": 0, "search": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": true, "crossed_pairs": 0, "route": "T+AL"},
+  "front": [
+    {"cost": 8, "makespan": 33},
+    {"cost": 4, "makespan": 48}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 33,
+    "lower_bound": 33,
+    "kind": "roles",
+    "certified": true,
+    "bracket_bound": 33,
+    "lemma_r": 24,
+    "work_bound": {"phi": 33, "hub_phi": 33, "bound": 33, "hub_bound": 33, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "seconds": 5.42e-07},
+  "gaps": [
+    {
+      "makespan_interval": [33, 48],
+      "cost_to_beat": 8,
+      "level": 15,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 8,
+      "bounds": {"relaxed": 4, "roles": 8, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    }
+  ]
+}

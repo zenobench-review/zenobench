@@ -1,0 +1,7 @@
+solver/build/
+lean/.lake/
+__pycache__/
+.venv/
+planners/runs/
+.DS_Store
+paper/experiments/results/

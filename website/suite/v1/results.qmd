@@ -1,0 +1,50 @@
+---
+title: "Planner results"
+subtitle: "Five multi-objective temporal planners on the 222 instances of ZenoBench v1."
+bibliography: results.bib
+link-citations: true
+---
+
+<!-- The table and data/results.json are written by site/gen_results.py from the planner
+     evaluation's results folder. Do not edit them by hand. -->
+
+Each planner ran on every instance with the same budget. A planner finds the **full front** of an
+instance when its valid plans reach every point of the exact front. **Points** is the mean share of
+exact points found, **HV** the mean hypervolume ratio (1 is the whole front), and **No plan** the
+number of instances without a valid plan. [Evaluate a planner](../../instances/evaluate.qmd#indicators)
+defines them.
+
+{{< include _results-table.md >}}
+
+Each instance's sheet in the [explorer](index.qmd) shows the five planners' scores on it.
+[results.json](data/results.json) holds them all.
+
+## How the planners ran {#setup}
+
+| Planner | Version | Input | Budget per instance | Memory |
+|---|---|---|---|---|
+| LPG-td | 1.4 | temporal PDDL | up to 20 searches of 60 s | 4 GiB address space |
+| OPTIC | [`770a60c`](https://github.com/roveri-marco/optic/tree/770a60c4e0c0914924326329bd250722d1342d3e) | temporal PDDL | up to 20 searches of 60 s | 4 GiB address space |
+| Kairos | [1.0.7](https://pypi.org/project/kairos-planner/1.0.7/) | temporal PDDL | up to 20 searches of 60 s, one thread | 3 GiB internal, 4 GiB address space |
+| MO-DaE_YAHSP | [`cf58125e`](https://github.com/jdreo/descarwin/tree/cf58125e040b6fe99309554c92c64e2319cfc486) | temporal PDDL | one run of 1,200 CPU s | 4 GiB address space |
+| Panino | [`67c8c08`](https://github.com/ipc2026-numeric/team-3/tree/67c8c08a1ccca8538bfaaa236534ebd6cf1d778e) | numeric PDDL with clocks | up to 20 searches of 60 s, one core | 3 GiB Java heap, 8 GiB address space |
+
+- **Searches.** MO-DaE_YAHSP searches for several trade-offs at once. The other planners run
+  repeated searches with different objectives or limits, and their plans are pooled. LPG-td and
+  OPTIC first search for a cheap plan and a short plan, then for plans under a cost limit.
+- **Seed.** The table uses seed 1 of every planner.
+- **Validation.** Plans are converted to the common temporal domain, re-timed and validated with
+  VAL. Only accepted plans are scored, with each makespan rounded down.
+- **Machines.** Cloud instances with 4 vCPU and 8 GB of memory, all on AMD Zen 5.
+- **Size bands.** LPG-td and OPTIC also set the size bands, on a separate set of instances. Kairos,
+  Panino and MO-DaE_YAHSP played no part in building the benchmark.
+
+::: {.content-visible unless-profile="anon"}
+To add a planner, run it as [Evaluate a planner](../../instances/evaluate.qmd) describes and
+[submit its results](../../instances/evaluate.qmd#submit).
+:::
+
+## References {#references .unnumbered}
+
+::: {#refs}
+:::

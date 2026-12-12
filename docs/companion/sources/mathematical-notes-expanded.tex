@@ -1,0 +1,1402 @@
+These results supplement the proofs supplied with the paper. They retain the original structural proofs under weaker or alternative assumptions, optional model variants, another exact dynamic program, the detailed counted step bound, and implementation notes. References to the supplement use the numbering of the accompanying manuscript.
+
+
+\section{Notation and assumptions}
+There are $n$ central cities, $t$ passengers and $p$ planes, with $1\le p\le t$.
+The hubs are ${C_I}$ and ${C_G}$, and $s=2t-p$.
+Flights through central city $i$ take $d_i$ to or from ${C_I}$ and ${\bar d}_i$ to or from ${C_G}$.
+The central-flight duration from $i$ to $j$ is $D_{ij}$, and landing at $i$ costs $c_i$.
+Costs and durations are nonnegative integers.
+The mathematical model permits a dependent action to begin when its predecessor ends.
+Unless a variant explicitly says otherwise, planes and passengers finish at ${C_G}$.
+The hypotheses used below are
+\[
+\begin{aligned}
+\text{(S)}\quad & d_i={\bar d}_i,\\
+\text{(H)}\quad & |d_i-d_j|\le D_{ij},\\
+\text{(T)}\quad & \max\{|d_i-d_j|,|{\bar d}_i-{\bar d}_j|\}\le D_{ij},\\
+\text{(A1-NS)}\quad & \min\{d_i+d_j,{\bar d}_i+{\bar d}_j\}\le D_{ij}.
+\end{aligned}
+\]
+The last three conditions hold for all ordered city pairs, including $i=j$.
+Alignment means that the vectors $d$ and ${\bar d}$ order every pair of cities in the same direction, with ties allowed.
+Full triangles mean $\delta(a,b)\le\delta(a,x)+\delta(x,b)$ whenever $a\ne b$ and the three flights are available.
+The crossed characterization additionally requires positive durations between distinct locations.
+The supplement gives the complete plan model and constructions.
+
+
+
+\section{Representation overview}
+The following overview accompanied the structural proof. Its parity characterization and transfer-forest proof are retained in Supplement, Section~A.2.
+
+For a multiset $Y$ of cities, write $c(Y)=\sum_{i\in Y}c_i$ and $\delta(Y)=\sum_{i\in Y}d_i$.
+A repeated city represents a repeated landing.
+In a symmetric instance, a partition $X_1,\ldots,X_p$ assigns landings to planes.
+It is \emph{admissible} when its transfers can form a forest that leaves an odd number of crossings on each plane.
+Its attainable point is
+\hypertarget{eq-symmetric-point}{}
+\begin{equation}
+  \bigl(c(X),\ 2\max_k\delta(X_k)\bigr),\qquad X=\sum_kX_k. 
+  
+\tag{1}\end{equation}
+The parity definition and its equivalence to a transfer forest are proved in the structural appendix of the supplement.
+
+For non-symmetric durations, each landing also has a role.
+A drop-off is a visit ${C_I}\to i\to{C_I}$, a pick-up a visit ${C_G}\to i\to{C_G}$, and a crossing a visit between the hubs through $i$.
+A \emph{scheduled configuration} orders the drop-offs and pick-ups, matches them at the same city, and assigns an odd number of crossings to each plane.
+Its makespan includes the waiting required by this matching.
+
+
+\section{Additional endpoint scope}
+
+The symmetric result also permits planes to end anywhere.
+
+
+\section{Independence from landing objectives}
+
+The converse proofs choose their landings without using $c$.
+For their selected multiset $X\le\mathcal L$, every nonnegative city cost satisfies $c(X)\le c(\mathcal L)$.
+Also $X(i)\le\mathcal L(i)$ city by city, and every city in $X$ occurs in $\mathcal L$, so every maximum of nonnegative integer city weights can only decrease.
+Finally, scheduled representations depend on $d,{\bar d},c,t,p$ but not on the central table.
+Under alignment, their minimal points are therefore the front for every central table satisfying (T).
+
+
+\section{Unrestricted plane endpoints}
+
+For completeness, the symmetric endpoint variant follows by retaining only the parts of plane routes used by passenger chains.
+Close a retained route ending at city $x$ by an empty flight to ${C_G}$.
+The passenger chain through its last retained flight still needs at least $d_x={\bar d}_x$ time to reach ${C_G}$, so the closing flight does not exceed the old makespan.
+Discard routes carrying no passenger, apply symmetric domination to the remaining $q$ planes, then use Lemma~\href{mathematical-notes.html#lem-partition-size}{10} to restore $p$ planes.
+This preserves the front when planes may end anywhere.
+
+
+\section{Scheduling with at most two planes}
+For a multiset $Y$, write $\delta(Y)=\sum_{i\in Y}d_i$ and $\bar\delta(Y)=\sum_{i\in Y}{\bar d}_i$.
+A role configuration gives plane $k$ drop-off, pick-up and crossing multisets $\mathrm{Dr}_k,\mathrm{Pk}_k,\mathrm{Cr}_k$, with odd crossing counts and balanced drop-offs and pick-ups at each city.
+Its role load is $\lambda_k=2\delta(\mathrm{Dr}_k)+2\bar\delta(\mathrm{Pk}_k)+\delta(\mathrm{Cr}_k)+\bar\delta(\mathrm{Cr}_k)$.
+The scheduled-construction result and its link terms are given in Supplement, Proposition~A.5 and Equation~(A.2).
+
+
+
+
+\paragraph{Proposition 1 (Scheduling with at most two planes)}
+\hypertarget{prop-two-plane-scheduling}{}
+For every role configuration on at most two planes, there is an order and matching with makespan equal to the largest role load.
+Under (A1-NS), or under (T) and alignment, with $1\le p\le t$, the full front is therefore the set of minimal role-load points.
+
+
+
+\paragraph{Proof}
+Every schedule's makespan is at least its largest role load.
+We construct an order and matching whose link terms satisfy the same bound.
+At each city, match a plane's common drop-off and pick-up copies to itself.
+The remaining drop-offs of either plane equal the remaining pick-ups of the other, by balance.
+Sort each such transfer list $L=(x_0,\ldots,x_{m-1})$ by nondecreasing $d_x-{\bar d}_x$.
+Place this list first among the sender's drop-offs and last among the receiver's pick-ups.
+Its $j$th link has term
+\[
+ 2\sum_{i<j}d_{x_i}+d_{x_j}+{\bar d}_{x_j}
+       +2\sum_{i>j}{\bar d}_{x_i}.
+\]
+If $d_{x_j}\ge{\bar d}_{x_j}$, all later cities have the same inequality, so this term is at most $2\delta(L)$.
+Otherwise all earlier cities satisfy $d_{x_i}\le{\bar d}_{x_i}$, so it is at most $2\bar\delta(L)$.
+Hence the term is bounded by the larger of the sender's and receiver's role loads.
+For a self link at $x$, its prefix plus $2d_x$ is at most the plane's total drop-off weight, and $2{\bar d}_x$ plus its suffix is at most the total pick-up weight.
+Its link term is therefore at most that plane's role load, whatever its position.
+Equation~(A.2) now gives the result.
+Under (A1-NS), or under (T) and alignment, Theorem~\href{mathematical-notes.html#thm-general-structural-reduction}{4} therefore identifies the full front with the minimal role-load points.
+
+
+
+
+\section{Transfer-city representatives}
+\hypertarget{companion-transfer-representatives}{}
+
+The supplement's basic symmetric recurrence allows every city as a transfer label.
+The following optional restriction reduces those choices while preserving the minimum cost $E(T)$.
+
+A dominated city may be replaced by a city whose duration and cost are no larger.
+Choose one representative for each city by a deterministic scan, retaining the city itself when none improves it.
+Replacing landings by their representatives does not increase any load or the cost.
+It also preserves admissibility: apply the replacement to each set $\eta_k$ and retain the images occurring an odd number of times.
+The size of each set keeps the same parity, and each image city still belongs to an even number of the sets.
+The representatives therefore suffice as transfer-edge labels.
+
+Restricted candidates are also unrestricted candidates, and the replacement produces a restricted candidate no more expensive than any original one.
+The two minima therefore agree.
+Bounding every city-indexed loop by $n$ gives the same conservative asymptotic bound for both versions.
+The precise constants and counted-program theorem below apply specifically to the representative-based version.
+
+
+\section{Alternative parity-state dynamic program}
+Here $s=2t-p$, $c(Y)=\sum_{i\in Y}c_i$, and $\delta(Y)=\sum_{i\in Y}d_i$.
+The table $G[m,T]$ is the minimum cost of $m$ landings whose total duration weight is at most $T$, with value $+\infty$ when no choice fits.
+The value $E(T)$ is the minimum cost of an admissible assignment of $s$ landings to $p$ planes, each with duration load at most $T$.
+A parity witness is the family of city sets in the admissibility definition of Supplement, Section~A.2.
+
+A second dynamic program processes planes in order.
+Its state $(k,j,\sigma)$ records processed planes, used landings and the cities whose witness counts are currently odd.
+Let $w=\min(p-1,t-p)$.
+A minimum-entry witness touches at most $w$ cities, since its bipartite forest gives at most $p-1$ touched cities and its entries use at most $2(t-p)$ landings.
+It therefore suffices to keep sets $\sigma$ of at most $w$ representatives.
+A plane option consists of a group size $m$ and a set $H$ satisfying
+\[
+ |H|+1\le m,\quad |H|\equiv m+1\pmod2,\quad \delta(H)\le T.
+\]
+It costs $c(H)+G[m-|H|,T-\delta(H)]$, adds $m$ to the landing count and replaces $\sigma$ by its symmetric difference with $H$.
+The least cost from $(0,0,\emptyset)$ to $(p,s,\emptyset)$ is $E(T)$.
+A complete path gives a parity witness, proving one inequality, and a minimum-entry witness of an optimal partition gives a path for the other.
+
+
+\section{Exact step constants and counted implementation}
+
+The following bound concerns the symmetric transfer-forest algorithm.
+A counted step is one iteration of a minimum loop, one table cell, one scanned element of a membership test or one level of the final scan.
+Computing and testing the representative labels contributes at most $2n^2$ steps.
+Constant work outside loops is not counted.
+
+
+\paragraph{Theorem 2 (Counted symmetric algorithm)}
+\hypertarget{thm-symmetric-steps}{}
+At level $T$, the counted transfer-forest dynamic program returns the same value as its uncounted version in at most
+\[
+ P(n,t,p,T)=30(n+1)^2(p+1)^2(t+1)^2(T+1)
+\]
+steps.
+For $1\le p\le t$, computing the one-plane table once through $T_{\mathrm{top}}=(2t-p)d_{\max}$ and scanning every level with that dynamic program returns the verified solver's list in at most
+\[
+ (T_{\mathrm{top}}+1)P(n,t,p,T_{\mathrm{top}})
+\]
+steps, including the table construction.
+Under (S) and (H), this list is the complete front.
+
+
+
+\paragraph{Proof}
+Attach a counter to each recurrence and induct on its table order to show that the value component equals the uncounted value.
+Counting the cells and minimum iterations of the four forest tables, including representative scans, gives at most
+\[
+ 7(p+1)^2(n+1)^2(T+1)(s+2)^2
+\]
+steps at one level.
+Since $s\le2t$, we have $(s+2)^2\le4(t+1)^2$.
+The coefficient 7 therefore becomes 28, leaving room within $P$ for the shared table and scan.
+The one-plane table takes at most $(s+1)(T_{\mathrm{top}}+1)(n+1)$ steps.
+Put $A=(n+1)^2(p+1)^2(t+1)^2$.
+At each of the $T_{\mathrm{top}}+1$ levels, the forest computation uses at most $28A(T_{\mathrm{top}}+1)$ steps.
+The scan and the table contribute, per level, at most
+\[
+ 1+(s+1)(n+1)\le2A\le2A(T_{\mathrm{top}}+1).
+\]
+Adding these bounds gives $(T_{\mathrm{top}}+1)P(n,t,p,T_{\mathrm{top}})$.
+The scan and interval splitting return the same breakpoints by Theorem~B.1.
+
+
+
+The bound is polynomial in the numerical duration bound, and therefore pseudo-polynomial in the durations under this step model.
+It is not a polynomial bound in the binary input length or a step bound for the non-symmetric scheduled-configuration search.
+
+
+\section{Implementation and search details}
+
+\hypertarget{app-solver-implementation}{}
+
+The C++ solver stores the one-plane values in a table indexed by landing count and duration budget.
+It also stores nondominated duration--cost pairs for combining crossings and reconstructs plans from retained choices.
+These are implementation decisions.
+The Lean correctness and step-count theorems concern the mathematical functions above, not a verification of the C++ program.
+
+For non-symmetric instances, the solver maintains feasible points and lower bounds on the gaps between them.
+It uses scheduled configurations when (A1-NS), or alignment with (T), makes them complete.
+A role configuration stores each plane's drop-off, pick-up and crossing multisets.
+The search enumerates plane contents in a canonical order, checks the city-by-city balance, and prunes them with lower bounds on the remaining roles.
+For a candidate, it searches drop-off orders and matching choices.
+With those choices fixed, pick-ups are ordered by release time, the passenger's availability minus the flight duration from the goal hub.
+The template formula then evaluates the resulting schedule.
+
+\paragraph{Optimal pick-up order.}
+\hypertarget{companion-pickup-order}{}
+Fix the role configuration, drop-off orders and matching.
+All drop-offs precede their plane's pick-ups, so changing the pick-up order does not change passenger availability.
+For pick-up $j$, let $A_j$ be that availability and $b_j$ the flight duration between its city and the goal hub.
+Put $r_j=A_j-b_j$ and $w_j=2b_j$.
+Starting from the goal hub at time $a$, this pick-up returns at
+\[
+ f_j(a)=\max\{a+b_j,A_j\}+b_j
+       =\max\{a,r_j\}+w_j.
+\]
+The value $r_j$ may be negative.
+For $r_i\le r_j$, an adjacent exchange gives
+\[
+\begin{aligned}
+ f_j(f_i(a))
+ &=\max\{a+w_i+w_j,\ r_i+w_i+w_j,\ r_j+w_j\}\\
+ &\le\max\{a,r_j\}+w_i+w_j
+ =f_i(f_j(a)).
+\end{aligned}
+\]
+Every later pick-up has a nondecreasing completion function $f$, so this exchange cannot delay the rest of the route.
+Repeatedly exchanging inversions proves that nondecreasing $r_j$ order minimizes each plane's finish time, and hence the template makespan, for the fixed choices above.
+The matching and landing cost are unchanged.
+
+A completed gap search has two possible results: a better plan, or proof that no scheduled configuration lies in that gap.
+The latter applies to all feasible plans only under the structural hypotheses just stated.
+A search interrupted by its work or time limit returns an unresolved gap.
+The search for configurations with central flights has a different role.
+It tries return routes, block orders and connecting cities, solves their timing constraints, and retains only plans accepted by the plan checker.
+Its mathematical family is complete under Theorem~A.9, but the implementation uses work limits and does not derive an exact-front verdict from this search.
+
+
+\hypertarget{alg-nonsymmetric-search}{}
+\paragraph{Non-symmetric front search, schematic}
+\begin{verbatim}
+Obtain feasible points and valid lower bounds
+while an unresolved gap has search budget:
+  if scheduled configurations are complete for the instance:
+    Search role assignments, orders and matchings
+    Retain a found plan or a completed gap proof
+  end if
+  Search central-flight configurations for better plans
+  Check new plans and update the nondominated points
+  Try the applicable bounds to close remaining gaps
+end while
+if witnesses and bounds establish all certificate obligations:
+  Return the front and its certificate
+else:
+  Return feasible points, bounds and unresolved gaps
+end if
+\end{verbatim}
+
+
+Algorithm~\href{mathematical-notes.html#alg-nonsymmetric-search}{1} summarizes these roles, rather than fixing their implementation order.
+Certificate generation and checking are described in Appendix~C.
+The symmetric bound of Theorem~\href{mathematical-notes.html#thm-symmetric-steps}{2} does not cover these searches, witness reconstruction or certificate generation.
+
+
+\section{No-transfer front with unrestricted plane endpoints}
+
+A plan has no passenger transfer when all flights carrying a given passenger belong to one plane.
+Set $w_i=d_i+{\bar d}_i$ and define
+\begin{align*}
+ G_w[0,T]&=0,\\
+ G_w[m+1,T]&=\min_{i:w_i\le T}\{c_i+G_w[m,T-w_i]\}.
+\end{align*}
+As proved in Appendix~B, this is the least cost of $m$ landings with total $w$-weight at most $T$.
+An infeasible entry has value $\infty$.
+An odd partition has an odd number of landings in every group.
+Let $E_{\mathrm{odd}}(T)$ be its least cost at total size $s$, with each group's $w$-weight at most $T$.
+At a fixed level, compute
+\begin{align*}
+ O_0(0)&=0,\qquad O_0(u)=\infty\ (u>0),\\
+ O_{j+1}(u)&=\min_{\substack{1\le r\le u\\r\text{ odd}}}
+ \{G_w[r,T]+O_j(u-r)\}.
+\end{align*}
+Then $O_p(s)=E_{\mathrm{odd}}(T)$ because the odd group sizes sum to $s$ and the groups have no linking constraint.
+Each finite entry is attained by choosing one attaining multiset for each group.
+The breakpoints, the first finite value and subsequent strict decreases, give $(E_{\mathrm{odd}}(T),T)$, without a factor of two.
+
+
+\paragraph{Proposition 3 (No-transfer front)}
+\hypertarget{prop-general-no-transfer-front}{}
+Under (H) or (A1-NS), with $1\le p\le t$, these breakpoints form the front of plans in which no passenger changes plane, including the variant with unrestricted plane endpoints.
+With one plane and (H), they form the front of all plans, whether the instance is aligned or crossed.
+
+
+
+\paragraph{Proof}
+Every odd partition is flown by alternating loaded forward and empty backward crossings, independently on each plane.
+Its cost is the partition cost and its makespan is the largest group weight.
+For the converse under (H), first consider a route from ${C_I}$ to its first arrival in ${C_G}$.
+Before that arrival, (H) bounds the flight time to each central city $x$ from below by $d_x$, resetting the bound whenever the route returns to ${C_I}$.
+If the final flight leaves $y$, the route therefore flies for at least $d_y+{\bar d}_y=w_y$.
+It supplies a central landing of weight at most its total flight time.
+
+We also need a return bound.
+Let $E$ be a multiset of empty flights in which every central city has at least as many arrivals as departures, and ${C_I}$ has at least $k$ more arrivals than departures.
+Then $k$ distinct central landings have total weight at most the durations in $E$.
+To prove this, allow temporary flights $(z,D)$ from a central city $z$ to ${C_I}$ with $D\ge d_z$, included in the flow counts and duration budget.
+Induct on the number of ordinary flights.
+For $k=0$, take no landing.
+If there is no temporary flight, remove an arrival $z\to{C_I}$ and replace it by $(z,d_z)$.
+Otherwise choose $(z,D)$.
+The flow inequality provides an ordinary arrival at $z$.
+Remove it.
+If it comes from ${C_G}$, remove the temporary flight, reduce $k$ by one and select this landing, since $w_z\le D+{\bar d}_z$.
+If it comes from ${C_I}$, remove the temporary flight and keep $k$.
+If it comes from a central city $z'$, replace $(z,D)$ by $(z',D+D_{z'z})$.
+Condition (H) gives $d_{z'}\le D_{z'z}+d_z\le D_{z'z}+D$.
+Each step preserves the flow inequalities and uses no more than the original duration budget.
+The bound follows by starting with no temporary flight.
+
+Now let a plane carry $m\ge1$ passengers and finish at $f$.
+For any route from $a$ to $b$, departures at a location minus arrivals equal $[v=a]-[v=b]$.
+Subtract the flows of its $m$ passenger routes from the plane route.
+Among the remaining empty flights, every central city has at least as many arrivals as departures, and ${C_I}$ has $m-1+[f={C_I}]$ more arrivals than departures.
+Each passenger route supplies one landing by the crossing bound, and the empty flights supply $m-1$ by the return bound.
+These are $2m-1$ distinct landing occurrences whose total weight is at most the plane's flight time, hence at most the plan's makespan.
+
+If a plane carries no passenger, take two landings from a group of size at least three and give one to that plane.
+Such a group exists while an empty plane remains because $t\ge p$.
+Repeat until every plane has a positive odd group.
+The total size is then $2t-p$, all weights remain at most the old makespan, and all selected landings belong to the plan.
+Under (A1-NS), first replace central flights by hub detours on the same plane, which preserves the absence of transfers and reduces to this argument.
+The two domination directions establish the front, and breakpoint enumeration is correct as above.
+With one plane, no passenger can change planes.
+
+
+
+
+\section{Structural results under the original assumptions}
+\hypertarget{app-general-structural-proofs}{}
+
+The article uses positive durations between distinct locations and the full triangle inequality throughout.
+The results below retain their original, weaker or alternative assumptions, including zero-duration cases.
+The full converse proofs are retained here so that removing these cases from the article does not change their formal scope.
+The assignments, scheduled configurations and cost-function recurrences are defined in the accompanying supplement.
+
+
+\paragraph{Theorem 4 (Compact structural reduction)}
+\hypertarget{thm-general-structural-reduction}{}
+Assume $1\le p\le t$ and either (S) and (H), (A1-NS), or alignment and (T).
+For every feasible plan, a reduced representation with $s$ landings has no later makespan and uses every city no more often than the plan lands there.
+Conversely, every valid such representation gives a feasible plan with its stated cost and makespan.
+Its minimal points are therefore exactly the Pareto front.
+
+
+
+
+\paragraph{Proof}
+The symmetric converse below gives the assignment, and Proposition~\href{mathematical-notes.html#prop-general-symmetric-construction}{11} constructs its plan.
+The two scheduled converses below give the other cases, and Proposition~A.5 constructs their plans.
+The converse selects a submultiset of the original landings, so nonnegative landing costs cannot increase.
+These two directions give the same minimal objective pairs.
+
+
+
+\subsection{The Symmetric Converse}
+
+
+\paragraph{Proposition 5 (Symmetric domination)}
+\hypertarget{prop-general-symmetric-domination}{}
+Under (S) and (H), every feasible plan gives an admissible assignment with $2t-p$ landings taken from its central landings and $2\delta(X_k)$ no larger than the flight time of plane $k$.
+
+
+
+\paragraph{Proof}
+Let $M$ be the plan's makespan and $F_k$ the total flight time of plane $k$.
+We select central landings from the plan, with two requirements: their weights must fit each plane's flight time, and their multiplicities must admit a parity witness.
+The first requirement comes from the hub triangles.
+For the second, we mark selected landings and re-pair the marks until each block of a route needs at most one.
+
+
+\paragraph{1. Give each route segment a weight budget.}
+
+Split plane $k$'s route at hub visits into $\sigma_k\ge1$ segments.
+Each segment lands at least once, since no flight joins the hubs.
+For any city $x$ it visits, (H) bounds the flight time from the starting hub to $x$ by $d_x$ from below.
+Symmetry gives the same lower bound from $x$ to the final hub.
+The segment therefore flies for at least $2d_x$.
+
+A \emph{block} will be one segment, or two segments of the same plane merged.
+Let $R(\gamma)$ be the largest $d_x$ among the landings of block $\gamma$.
+Its flight time is at least $2R(\gamma)$.
+Fix a landing occurrence $z(\gamma)$ attaining this largest value.
+We will eventually select one landing for each block, with weight no greater than $R(\gamma)$.
+
+
+\paragraph{2. Arrange the block counts by connected classes.}
+
+Two planes \emph{share} a city if both land there.
+A class is a connected component under this sharing relation.
+For each passenger, keep its route from its last departure from ${C_I}$ to its next arrival at ${C_G}$, and assign it to the plane of that departure.
+This route stays within one class: at a change of plane in city $y$, both planes have landed in $y$.
+
+For a class $K$, write $q_K$, $\sigma_K$ and $t_K$ for its numbers of planes, segments and assigned passengers.
+The passenger routes use $t_K$ distinct departures from ${C_I}$ and $t_K$ distinct arrivals at ${C_G}$.
+A plane with $\sigma_k$ hub-to-hub segments has $\sigma_k+1$ such departures and arrivals in total.
+Consequently,
+\[
+ 2t_K\le\sigma_K+q_K.
+\]
+
+If $\sigma_K+q_K$ is odd, some plane has at least two segments, since otherwise this sum would be $2q_K$.
+Merge two of that plane's segments into one block.
+Let $m_k$ be its resulting block count, and put $m_K=\sum_{k\in K}m_k$.
+The merge removes a block only when $\sigma_K+q_K\ge2t_K+1$.
+Hence
+\[
+ m_K+q_K\ge2t_K,
+ \qquad m_K+q_K\equiv0\pmod2.
+\]
+In particular, each class contains an even number of planes whose $m_k$ is even.
+Summing over classes also gives $\sum_km_k+p\ge2t$.
+
+
+\paragraph{3. Mark landings with the required parities.}
+
+Let $\mathcal O$ be the planes with an even block count.
+Pair them within each class.
+Join each pair by a path of planes sharing cities, choosing one landing from each plane at every shared city.
+Keep only landing occurrences chosen an odd number of times, obtaining a set $J$.
+
+Along a path, an endpoint plane contributes one landing and an interior plane contributes two.
+Each shared city also contributes two.
+Thus $J$ contains an odd number of landings on each plane of $\mathcal O$, an even number on every other plane, and an even number at each city.
+
+Initially, each landing in $J$ marks its own block.
+A mark records a city and the landing occurrence that \emph{pays} for it.
+Re-pairing may move the mark to another block, but its paying occurrence remains the same.
+No occurrence pays for more than one mark.
+We maintain four invariants:
+\begin{enumerate}
+ \item[(i)] A mark of block $\gamma$ has city weight at most $R(\gamma)$.
+ \item[(ii)] Every city has an even number of marks.
+ \item[(iii)] A plane has an odd number of marks exactly when its block count is even.
+ \item[(iv)] The distinguished occurrence $z(\gamma)$ never pays for a mark of another block.
+\end{enumerate}
+Initially, (i) and (iv) hold because each mark belongs to its paying landing's block.
+The parities of $J$ give (ii) and (iii).
+
+
+\paragraph{4. Leave at most one mark on each block.}
+
+Suppose block $\gamma$ has at least two marks.
+Choose their paying occurrences $e_1,e_2$ so that
+\[
+ e_1\ne z(\gamma),\qquad d(e_1)\le d(e_2),
+\]
+where $d(e)$ is the weight of the city of occurrence $e$.
+If one mark is paid by $z(\gamma)$, take it as $e_2$.
+Invariant (i) gives the required inequality.
+
+By (ii), another mark $e_3$ has the same city as $e_2$.
+Let $\gamma_3$ be its block.
+If $\gamma_3=\gamma$, delete the marks $e_2,e_3$.
+Otherwise delete these two marks and move the mark paid by $e_1$ from $\gamma$ to $\gamma_3$, keeping its city and paying occurrence.
+Figure~\href{mathematical-notes.html#general-fig-supp-block-repair}{1} shows this second case.
+
+\begin{figure}[htbp]
+
+\includegraphics{assets/general-block-repair.svg}
+\caption{Re-pairing marks when $\gamma_3\ne\gamma$. The two marks at $y$ disappear, and the mark paid by $e_1$ moves to $\gamma_3$.}
+\hypertarget{general-fig-supp-block-repair}{}
+\end{figure}
+
+The invariants survive each move:
+\begin{itemize}
+ \item For (i), the moved mark satisfies
+ \[
+ d(e_1)\le d(e_2)=d(e_3)\le R(\gamma_3).
+ \]
+ \item For (ii), the city of $e_2$ loses two marks, while the city of $e_1$ loses none.
+ \item For (iii), the plane of $\gamma$ loses two marks and the plane of $\gamma_3$ exchanges one mark for another. If they are the same plane, it loses two marks.
+ \item For (iv), if $e_1=z(\gamma')$, the old invariant forces $\gamma'=\gamma$, contrary to the choice of $e_1$.
+\end{itemize}
+The deletion case preserves the same invariants directly.
+Every move removes two marks, so this process ends with at most one mark on each block.
+
+
+\paragraph{5. Select distinct landings and recover a parity witness.}
+
+A marked block selects its mark's paying occurrence.
+An unmarked block selects $z(\gamma)$.
+These occurrences are distinct: each pays for at most one mark, distinct blocks have distinct distinguished occurrences, and (iv) prevents a distinguished occurrence from also paying for another block.
+
+Let $X_k$ contain the selected cities of plane $k$'s blocks.
+Then $|X_k|=m_k$, and (i) gives
+\[
+ 2\delta(X_k)\le2\sum_{\gamma\text{ of }k}R(\gamma)\le F_k.
+\]
+All selected occurrences belong to the original central-landing multiset $\mathcal L$.
+Thus $X\le\mathcal L$, and $c(X)\le c(\mathcal L)$ for every nonnegative landing cost.
+
+Let $\widetilde h_{k,y}$ count plane $k$'s marks at city $y$.
+Every marked block selects that city, so
+\[
+ \widetilde h_{k,y}\le X_k(y),\qquad
+ \sum_y\widetilde h_{k,y}\equiv |X_k|+1\pmod2,
+\]
+and $\sum_k\widetilde h_{k,y}$ is even for every $y$, by (ii) and (iii).
+Put $y\in\eta_k$ exactly when $\widetilde h_{k,y}$ is odd.
+These sets have the required row and city parities, so the assignment is admissible.
+
+
+\paragraph{6. Remove the excess landings.}
+
+The assignment has
+\[
+ |X|=\sum_km_k\ge2t-p\ge p.
+\]
+Its witness also gives $|X|\equiv p\pmod2$.
+Lemma~\href{mathematical-notes.html#lem-partition-size}{10} therefore removes landings until exactly $2t-p$ remain.
+The groups only shrink, preserving both $X\le\mathcal L$ and $2\delta(X_k)\le F_k$.
+Finally, the plane's nonoverlapping flights end by $M$, so $F_k\le M$.
+
+
+
+\subsection{The Converse under Hub Detours}
+
+
+\paragraph{Proposition 6 (Domination under (A1-NS))}
+\hypertarget{prop-detour-domination}{}
+Under (A1-NS), every feasible plan gives a valid scheduled configuration with $s$ landings taken from its central landings and $M_{\mathrm{tmpl}}(S)$ no larger than its makespan.
+
+
+
+\paragraph{Proof}
+Let $M$ be the original makespan and $\mathcal L$ its multiset of central landings.
+We first replace central flights by hub detours.
+We then rearrange the visits to obtain enough crossings and matched transfers, each with a timing bound.
+The last step removes surplus trips until exactly $t$ passengers remain.
+
+
+\paragraph{1. Replace central flights and identify passenger visits.}
+
+For each central flight $a\to b$, (A1-NS) gives a hub $h$ with
+\[
+ \delta(a,h)+\delta(h,b)\le D_{ab}.
+\]
+Replace the flight by $a\to h\to b$, leaving at the same time and waiting at $b$ if needed.
+Any passenger stays on board through $h$.
+The new plan is feasible, has the same central landings and finishes no later.
+
+Every plane route is now a sequence of two-flight visits through central cities.
+Call a forward crossing $A$, a backward crossing $\bar A$, a drop-off $B$ and a pick-up $\bar B$.
+For a visit $\gamma$ at city $x$, let $a(\gamma)$ be its arrival at $x$ and $e(\gamma)$ its departure from $x$.
+Then $a(\gamma)\le e(\gamma)$.
+
+For each passenger $\pi$, keep its last departure $\alpha_\pi$ from ${C_I}$ before its next arrival $\beta_\pi$ at ${C_G}$.
+No central flight or intermediate hub lies between them.
+They therefore have the form
+\[
+ \alpha_\pi:{C_I}\to x,\qquad \beta_\pi:x\to{C_G},
+\]
+and $\beta_\pi$ leaves no earlier than $\alpha_\pi$ arrives.
+
+
+\paragraph{2. Put the visits of each remaining hand-off in order.}
+
+We need a hand-off's source visit to finish at its city before its target visit arrives there.
+The original passenger timings alone do not guarantee this order.
+We obtain it by rearranging which flights follow one another, without changing the flights themselves.
+
+Alongside the plane routes, keep a set of \emph{loops}, initially empty.
+A loop is a closed sequence of visits whose flights all depart and arrive at one time $\tau$.
+Passenger $\pi$ is \emph{carried through} if $\alpha_\pi$ and $\beta_\pi$ are the two flights of one visit, in a route or a loop.
+Otherwise it makes a \emph{hand-off} from the visit $\gamma$ containing $\alpha_\pi$ to the visit $\gamma'$ containing $\beta_\pi$.
+Both visits are at the same city $x$.
+Apply the following moves while possible.
+
+\emph{Exchange two route tails.}
+Suppose $\gamma$ is on plane $u$'s route, $\gamma'$ is on a different plane $v$'s route, and $a(\gamma')\le e(\gamma)$.
+Give $u$ the flights of $v$ from $\beta_\pi$ onward, and $v$ the flights of $u$ after $\alpha_\pi$.
+Both joins are feasible: the passenger inequality permits $\alpha_\pi$ followed by $\beta_\pi$, and the assumed inequality permits the other two flights to follow one another.
+
+\emph{Cut a zero-time loop.}
+Suppose $\gamma'$ occurs before $\gamma$ on the same route.
+Route order and passenger order give, respectively,
+\[
+ e(\gamma')\le a(\gamma),\qquad a(\gamma)\le e(\gamma').
+\]
+Every flight from $\beta_\pi$ to $\alpha_\pi$ therefore starts and ends at $\tau=e(\gamma')$.
+These flights form a closed walk at $x$.
+Remove them from the route, joining the first flight of $\gamma'$ to the second flight of $\gamma$.
+This new visit is feasible because $a(\gamma')\le\tau\le e(\gamma)$.
+The removed walk becomes a loop, with visit $(\alpha_\pi,\beta_\pi)$ and the visits formerly between $\gamma'$ and $\gamma$.
+
+\emph{Splice a loop into a route.}
+Suppose one of $\gamma,\gamma'$ is a loop visit $F$ at time $\tau$, the other is a route visit $\theta$, and $e(\gamma)>a(\gamma')$.
+Then
+\[
+ a(\theta)\le\tau\le e(\theta).
+\]
+If $F=\gamma$, the left inequality is the strict inequality just assumed, and the right follows from the passenger timing.
+If $F=\gamma'$, the passenger timing gives the left inequality and the strict inequality gives the right.
+Insert the loop at $\theta$ in this order: the first flight of $\theta$, the second flight of $F$, the loop around to $F$, the first flight of $F$, and the second flight of $\theta$.
+The route stays feasible and $\pi$ is now carried through.
+
+Every move preserves the multiset of flights, hence $\mathcal L$ and the cost.
+It either keeps each route's last flight or exchanges two last flights, so the makespan remains at most $M$.
+It also carries one more passenger through and never destroys an existing through passage: only $\gamma,\gamma'$ are broken, and neither can carry another passenger through, since both its flights would already carry that passenger.
+The moves therefore terminate.
+
+At termination, each hand-off between distinct visits satisfies
+\[
+ e(\gamma)\le a(\gamma').
+\]
+For different routes this follows because exchange is unavailable.
+On one route, the target is later because cut is unavailable.
+For a route and a loop it follows because splice is unavailable.
+For two loops it is just the passenger timing between their fixed times.
+
+
+\paragraph{3. Extract disjoint transfer links.}
+
+Draw one arrow $\gamma\to\gamma'$ for each passenger, from the visit of $\alpha_\pi$ to that of $\beta_\pi$.
+A carried-through passenger gives a self-arrow.
+Capacity one implies at most one incoming and one outgoing arrow at each visit.
+An arrow starts at a visit entered from ${C_I}$ and ends at a visit left towards ${C_G}$.
+For distinct visits, Step~2 gives $e(\gamma)\le a(\gamma')$.
+
+We claim that there is a set $\Lambda$ of disjoint links between drop-off visits $B$ and pick-up visits $\bar B$, at the same city, such that
+\[
+ a(B)\le e(\bar B),\qquad t\le |\Lambda|+\#A,
+\]
+where $\#A$ is the number of forward-crossing visits.
+
+Induct on $\#A$.
+If $\#A=0$, every arrow goes from a $B$ to a $\bar B$.
+Its visits are distinct, and
+\[
+ a(B)\le e(B)\le a(\bar B)\le e(\bar B).
+\]
+The arrows themselves are the required links.
+
+Otherwise remove one forward-crossing visit $w$.
+If it has two arrows $\mu\to w\to\nu$, replace them by $\mu\to\nu$.
+For $\mu\ne\nu$, the new arrow retains the order
+\[
+ e(\mu)\le a(w)\le e(w)\le a(\nu).
+\]
+A self-arrow at $w$, or its only incident arrow, is simply removed.
+Thus at most one arrow is lost while $\#A$ decreases by one.
+The induction hypothesis proves the claim.
+
+
+\paragraph{4. Form a scheduled configuration.}
+
+Attach each loop to any plane, possible since $p\ge1$.
+For each plane, order its visits as follows: drop-off visits of its loops, its route, then the remaining visits of its loops.
+Keep its linked $B$ visits as drop-offs, its linked $\bar B$ visits as pick-ups, and all its $A,\bar A$ visits as crossings.
+Use their inherited orders and the matches in $\Lambda$.
+
+A route starts in ${C_I}$ and ends in ${C_G}$, while a loop returns to its starting hub.
+If $a_k$ counts plane $k$'s backward crossings, it has $a_k+1$ forward crossings.
+Its crossing count is therefore $2a_k+1$, as required.
+The links balance the drop-offs and pick-ups, so this is a valid role and scheduled configuration.
+
+Every retained visit has a distinct first flight landing at its city.
+Its central landings therefore form a submultiset of $\mathcal L$, and its cost is at most $c(\mathcal L)$ for every nonnegative landing cost.
+
+
+\paragraph{5. Bound every term of the template makespan.}
+
+A retained visit's flight time equals its role weight.
+Loops have zero flight time, and the route's total flight time is at most $M$.
+Hence $\lambda_k\le M$ for every plane.
+
+Consider a link at $x$ from drop-off $\gamma$ in slot $(u,j)$ to pick-up $\gamma'$ in slot $(v,l)$.
+We need bounds on the time before the drop-off and after the pick-up:
+\[
+ \mathrm{Pre}_u(j)+d_x\le a(\gamma),\qquad
+ e(\gamma')+{\bar d}_x+\mathrm{Suf}_v(l)\le M.
+\]
+If $\gamma$ is on the route, the first inequality counts flights already made.
+If it is in a loop, both $\mathrm{Pre}_u(j)$ and $d_x$ are zero.
+For a route visit $\gamma'$, the second inequality counts the flight to ${C_G}$ and the later pick-ups.
+For a loop visit at $\tau$, both ${\bar d}_x$ and its suffix weight are zero and $e(\gamma')=\tau\le M$.
+
+The link satisfies $a(\gamma)\le e(\gamma')$.
+Combining the two displayed bounds gives
+\[
+ \mathrm{Pre}_u(j)+d_x+{\bar d}_x+\mathrm{Suf}_v(l)\le M.
+\]
+Every role load and link term is at most $M$, so $M_{\mathrm{tmpl}}\le M$.
+
+
+\paragraph{6. Remove surplus passengers and their trips.}
+
+With all links and crossings, the configuration delivers
+\[
+ |\Lambda|+\sum_k(a_k+1)=|\Lambda|+\#A\ge t
+\]
+passengers.
+Let $D=|\Lambda|+\#A-t$ be the excess.
+
+If $D\le|\Lambda|$, delete $D$ links and their two visits each, retaining every crossing.
+Otherwise delete every link.
+It remains to remove $\#A-t$ forward/backward crossing pairs.
+Choose integers $0\le b_k\le a_k$ with
+\[
+ \sum_kb_k=\#A-t.
+\]
+This is possible because $t\ge p$ gives $\#A-t\le\#A-p=\sum_ka_k$.
+Retain any $2(a_k-b_k)+1$ crossings on plane $k$.
+
+In either case, the result has exactly $t$ passengers and $2t-p$ landings.
+Its crossing counts stay odd and its remaining transfer links stay matched.
+Deleting visits cannot increase a role load, a prefix, a suffix or a link term.
+Thus its landings remain a submultiset of $\mathcal L$ and its template makespan remains at most $M$.
+Proposition~A.5 supplies the corresponding feasible plan.
+
+
+
+\subsection{The Converse under Alignment}
+
+
+\paragraph{Proposition 7 (Domination under alignment)}
+\hypertarget{prop-general-aligned-domination}{}
+Under (T) and alignment, every feasible plan gives a valid scheduled configuration with $s$ landings taken from its central landings and $M_{\mathrm{tmpl}}(S)$ no larger than its makespan.
+
+
+
+\paragraph{Proof}
+Let $M$ and $\mathcal L$ be the original makespan and central-landing multiset.
+We keep the flights, but rearrange which flights follow one another.
+This lets us pair hub departures with hub arrivals to form crossings and transfers.
+Two properties must hold throughout: the new trips fit the original time intervals, and each uses a distinct original landing.
+
+The proof first normalizes passenger hand-offs, then builds these trip pairs, and finally assembles them into a scheduled configuration.
+Flight occurrences retain their original plane and position as identifiers, so two equal flights remain distinct.
+Write $\mathrm{dep}(\ell)$ and $\mathrm{arr}(\ell)$ for a flight's departure and arrival times.
+
+We use one elementary fact about a partial injection on a finite set.
+Starting from an element without predecessor and following successors gives a nonrepeating \emph{track}, ending at an element without successor.
+These tracks are disjoint.
+The remaining elements form cycles.
+
+
+\paragraph{1. Normalize stops where passengers change plane.}
+
+We record the flights in a \emph{flight system} with two partial injections.
+The first, $\mathrm{succ}$, records which flights follow one another on plane routes.
+It satisfies:
+\begin{itemize}
+ \item $\mathrm{succ}(\ell)$ leaves where $\ell$ arrives, no earlier than that arrival;
+ \item a flight without successor arrives at ${C_G}$;
+ \item the flights without predecessor are $p$ flights leaving ${C_I}$.
+\end{itemize}
+The second, $\mathrm{next}$, records passenger chains through central cities.
+If defined, $\mathrm{next}(\ell)$ leaves the central city where $\ell$ lands, no earlier.
+Each passenger $\pi$ has a first flight $\alpha_\pi$ leaving ${C_I}$, distinct from the first flights of other passengers.
+A flight that is some $\alpha_\pi$ or some $\mathrm{next}(\ell)$, and has no next flight, must arrive at ${C_G}$.
+
+The passenger's chain is the track of $\mathrm{next}$ from $\alpha_\pi$.
+It ends in a flight $\beta_\pi$ arriving at ${C_G}$, visits only central cities in between, and shares no flight with another passenger chain.
+The original plan gives such a system: use the next flight of each plane for $\mathrm{succ}$, and each passenger's route from its last departure from ${C_I}$ to its next arrival at ${C_G}$ for its chain.
+Capacity one makes $\mathrm{next}$ injective.
+
+A flight $i$ is a \emph{hand-off} if $\mathrm{next}(i)$ exists and differs from $\mathrm{succ}(i)$.
+At a stop with $\mathrm{succ}(i)=j$, say that the stop \emph{brings} a passenger if $\mathrm{next}(i)=k\ne j$.
+It \emph{takes} a passenger if $\mathrm{next}(l)=j$ for some $l\ne i$.
+We call a system \emph{normal} when no stop both brings and takes.
+This property will prevent two selected trips from using the same landing.
+
+Suppose the stop of $i$ does both.
+The flights $i,l$ arrive at one city $x$, while $j,k$ leave $x$.
+There are two cases.
+
+\emph{If $\mathrm{arr}(l)\le\mathrm{dep}(k)$, exchange the passenger continuations:}
+\[
+ \mathrm{next}(i)=j,\qquad \mathrm{next}(l)=k.
+\]
+Both joins respect time, the first by the succession order and the second by the case assumption.
+
+\emph{Otherwise, exchange the plane continuations.}
+Let $q$ be the predecessor of $k$ under $\mathrm{succ}$.
+It exists because $k$ leaves a central city.
+Set
+\[
+ \mathrm{succ}(i)=k,\qquad \mathrm{succ}(q)=j.
+\]
+The passenger chain gives $\mathrm{arr}(i)\le\mathrm{dep}(k)$, and
+\[
+ \mathrm{arr}(q)\le\mathrm{dep}(k)
+ <\mathrm{arr}(l)\le\mathrm{dep}(j).
+\]
+These joins also respect time.
+
+Both moves preserve the domains and images of the two injections and keep all first flights.
+They therefore preserve the conditions of the flight system.
+Flight $i$ ceases to be a hand-off, and no new hand-off appears.
+In the first case, $l$ was already a hand-off because $\mathrm{succ}(i)=j$ prevents $\mathrm{succ}(l)=j$.
+In the second, if $q$ has a next flight, it differs from $k=\mathrm{next}(i)$ by injectivity, so $q$ was already a hand-off.
+Induction on the number of hand-offs gives a normal system on the same flights.
+Fix one.
+
+
+\paragraph{2. Bound travel between hub times.}
+
+Consider consecutive flights through central cities, from a hub $h$ at time $\sigma$ to a hub $h'$ at time $\varphi$.
+For every city $x$ visited along them,
+\hypertarget{general-eq-aligned-hub-times}{}
+\begin{equation}
+
+ \sigma+\delta(h,x)+\delta(x,h')\le\varphi.
+\tag{2}\end{equation}
+Indeed, the inequalities of (T) for $h$, applied along the flights, give arrival at $x$ no earlier than $\sigma+\delta(h,x)$.
+Those for $h'$ give departure from $x$ no later than $\varphi-\delta(x,h')$.
+Combining the two proves the bound.
+
+A \emph{segment} follows $\mathrm{succ}$ from a flight $o$ leaving a hub to the first flight $\omega=\mathrm{seg}(o)$ arriving in a hub.
+Call $o$ its start and $\omega$ its end.
+The map $\mathrm{seg}$ is a bijection from starts to ends, and different segments share no flight.
+Write $\sigma(o)=\mathrm{dep}(o)$ and $\varphi(\omega)=\mathrm{arr}(\omega)$.
+We will use~(\href{mathematical-notes.html#general-eq-aligned-hub-times}{2}) in two forms:
+\begin{enumerate}
+ \item[(a)] A segment from $h$ to $h'$ gives
+ \[
+ \sigma(o)+\delta(h,x)+\delta(x,h')\le\varphi(\mathrm{seg}(o))
+ \]
+ for every city $x$ it visits.
+ \item[(b)] A passenger chain gives
+ \[
+ \sigma(\alpha_\pi)+d_x+{\bar d}_x\le\varphi(\beta_\pi)
+ \]
+ for every city $x$ it visits.
+\end{enumerate}
+These bounds will supply the time budget of each new trip.
+
+
+\paragraph{3. Find paths that can supply matched transfers.}
+
+For each passenger $\pi$, draw an arrow from the segment starting with $\alpha_\pi$ to the segment ending with $\beta_\pi$.
+Distinct passengers have distinct first and last flights, so these arrows form a partial injection of segments.
+An outgoing arrow requires the segment to start at ${C_I}$.
+An incoming arrow requires it to end at ${C_G}$.
+
+A \emph{full path} is a track of arrows
+\[
+ \gamma_0\longrightarrow\gamma_1\longrightarrow\cdots
+ \longrightarrow\gamma_{m+1},\qquad m\ge0,
+\]
+whose first segment goes from ${C_I}$ back to ${C_I}$, and whose last starts at ${C_G}$.
+The intermediate segments go from ${C_I}$ to ${C_G}$, and the last goes from ${C_G}$ back to ${C_G}$.
+This path will supply one drop-off/pick-up link and $m$ crossings.
+
+Write $o_i,\omega_i,\sigma_i,\varphi_i$ for segment $\gamma_i$'s start, end and hub times.
+Let $\pi_i$ be the passenger on the arrow $\gamma_i\to\gamma_{i+1}$.
+Thus $\alpha_{\pi_i}=o_i$ and $\beta_{\pi_i}=\omega_{i+1}$.
+
+A chain follows $\mathrm{succ}$ until its first hand-off.
+If it ends outside its starting segment, this first hand-off lies in that starting segment.
+Its last hand-off $(b,b')$ enters the segment where it ends, with $b'$ not the segment's start.
+Apply this to $\pi_0$ and $\pi_m$.
+Let $u$ be the first hand-off city of $\pi_0$, and $v$ the last hand-off city of $\pi_m$.
+Then $\gamma_0$ and the chain of $\pi_0$ visit $u$.
+Likewise, $\gamma_{m+1}$ and the chain of $\pi_m$ visit $v$.
+
+
+\paragraph{4. Re-pair hub departures and arrivals.}
+
+We now pair each start with an end, possibly from another segment of its full path.
+The goal is to obtain one matched drop-off and pick-up at a common city, while keeping every trip within its pair's time interval.
+Alignment provides the choice between the following two constructions.
+
+\emph{Case (R): ${\bar d}_u\le{\bar d}_v$.}
+Choose $j'\in\{1,\ldots,m+1\}$ with largest $\varphi_{j'}$.
+Use the pairs
+\[
+ \begin{array}{ll}
+ (o_i,\omega_i),&i<j',\\
+ (o_i,\omega_{i+1}),&j'\le i\le m,\\
+ (o_{m+1},\omega_{j'}).&
+ \end{array}
+\]
+The first pair $(o_0,\omega_0)$ is a drop-off at $u$.
+The final pair $(o_{m+1},\omega_{j'})$ is its pick-up, also at $u$.
+Their time bounds follow from (a):
+\begin{align*}
+ \sigma_0+2d_u&\le\varphi_0,\\
+ \sigma_{m+1}+2{\bar d}_u
+ &\le\sigma_{m+1}+2{\bar d}_v\\
+ &\le\varphi_{m+1}\le\varphi_{j'}.
+\end{align*}
+The passenger bound (b) for $\pi_0$ gives their \emph{link inequality},
+\[
+ \sigma_0+d_u+{\bar d}_u\le\varphi_1\le\varphi_{j'}.
+\]
+For $1\le i\le m$, assign the pair starting at $o_i$ the city $y_i$ where $o_i$ lands.
+The weight $d_{y_i}+{\bar d}_{y_i}$ fits either possible end: (a) bounds it by $\varphi_i-\sigma_i$, and (b) for $\pi_i$ bounds it by $\varphi_{i+1}-\sigma_i$.
+These are the $m$ crossings.
+
+\emph{Case (F): ${\bar d}_u>{\bar d}_v$.}
+Alignment then gives $d_v\le d_u$.
+Choose $j\in\{0,\ldots,m\}$ with least $\sigma_j$.
+Use the pairs
+\[
+ \begin{array}{ll}
+ (o_i,\omega_{i+1}),&i<j,\\
+ (o_j,\omega_0),&\\
+ (o_i,\omega_i),&j<i\le m+1.
+ \end{array}
+\]
+The drop-off $(o_j,\omega_0)$ and pick-up $(o_{m+1},\omega_{m+1})$ are both at $v$.
+Their time bounds are
+\begin{align*}
+ \sigma_j+2d_v&\le\sigma_0+2d_u\le\varphi_0,\\
+ \sigma_{m+1}+2{\bar d}_v&\le\varphi_{m+1}.
+\end{align*}
+Their link inequality follows from (b) for $\pi_m$:
+\[
+ \sigma_j+d_v+{\bar d}_v\le\sigma_m+d_v+{\bar d}_v\le\varphi_{m+1}.
+\]
+For each $1\le i\le m$, assign the pair ending at $\omega_i$ the city $z_i$ from which $\omega_i$ leaves.
+If the pair starts at $o_{i-1}$, (b) for $\pi_{i-1}$ bounds its weight.
+If it starts at $o_i$, (a) bounds it.
+These are again $m$ crossings.
+
+Each construction permutes the starts cyclically before applying $\mathrm{seg}$, so it uses every start and end of the path once.
+Full paths are disjoint.
+Off these paths, keep the original pair $(o,\mathrm{seg}(o))$.
+A segment between the two hubs uses a city chosen in Step~5 and satisfies (a).
+A same-hub segment is \emph{idle}, without a city and with weight zero.
+
+We have thus paired all starts and ends bijectively.
+A pair $P$ from $h$ to $h'$ has times $\sigma(P)\le\varphi(P)$.
+If it uses city $x$, its weight satisfies
+\[
+ w(P)=\delta(h,x)+\delta(x,h')\le\varphi(P)-\sigma(P).
+\]
+Only the linked drop-offs and pick-ups use a city in a same-hub pair.
+Their weights are $2d_x$ and $2{\bar d}_x$.
+A crossing weighs $d_x+{\bar d}_x$.
+For a link from $P$ to $Q$ at $x$, both cases also give
+\[
+ \sigma(P)+d_x+{\bar d}_x\le\varphi(Q).
+\]
+Figure~\href{mathematical-notes.html#general-fig-supp-linked-times}{2} shows the meaning of this last inequality.
+
+\begin{figure}[htbp]
+
+\includegraphics{assets/general-linked-times.svg}
+\caption{Time bounds for a linked drop-off $P$ and pick-up $Q$ at $x$. The drawing is schematic, without a common time scale.}
+\hypertarget{general-fig-supp-linked-times}{}
+\end{figure}
+
+
+\paragraph{5. Use each original landing at most once.}
+
+Each pair with a city must be assigned an original flight landing in that city.
+We call that flight its \emph{paying flight}.
+Distinct paying flights ensure that the new landings form a submultiset of $\mathcal L$.
+
+For a full path, take the hand-off $(b,b')$ chosen for its link: the first hand-off of $\pi_0$ in case (R), or the last of $\pi_m$ in case (F).
+Pay for the drop-off with $b$, its bringing stop.
+Pay for the pick-up with the predecessor of $b'$ under $\mathrm{succ}$, its taking stop.
+Both flights land at the link's city.
+For the remaining pairs, use:
+\begin{itemize}
+ \item in case (R), $o_i$ for the pair starting at $o_i$, $1\le i\le m$;
+ \item in case (F), the predecessor of $\omega_i$ for the pair ending at $\omega_i$, $1\le i\le m$;
+ \item off the full paths, the start of a segment $\rho$ between the two hubs, unless it already pays for an (R) link's pick-up.
+\end{itemize}
+In that exceptional case, the link's passenger $\pi_0$ rides $\rho$ from $b'$ onward.
+It leaves $\rho$ before its end because $\rho\ne\gamma_1$.
+Use the arriving flight $i'$ of its later hand-off $(i',k')$ to pay for $\rho$ instead.
+
+We check that these choices are distinct.
+
+\emph{Link payments do not collide.}
+A bringing stop and a taking stop are different by normality.
+A bringing stop lies on its link passenger's chain, which determines the full path.
+A taking stop determines $b'$ and therefore $b$.
+Thus distinct links also have distinct bringing stops and distinct taking stops.
+
+\emph{Payments inside a full path avoid all link payments.}
+In case (R), $o_i$ has a next flight, so it takes no passenger: if it brings, normality excludes taking, and otherwise $\mathrm{next}(o_i)=\mathrm{succ}(o_i)$ has no other predecessor under $\mathrm{next}$.
+It lies only on the chain of $\pi_i$, which is not a chosen link passenger of any path.
+It is therefore neither a taking nor a bringing stop of a link.
+
+In case (F), let $q$ precede $\omega_i$.
+The flight $\omega_i$ also follows a flight of the chain of $\pi_{i-1}$.
+If that flight is $q$, then $q$ brings nothing.
+Otherwise $q$ takes a passenger, so normality again prevents it from bringing.
+It can be a taking stop only for $\pi_{i-1}$, which is not a chosen link passenger.
+Thus it too avoids link payments.
+
+\emph{Payments outside the full paths avoid all link payments.}
+If the start of $\rho$ pays, it is not an (R) taking stop by its selection rule.
+It is not an (F) taking stop either, since those lie in a last segment $\gamma_{m+1}$.
+A bringing stop that leaves a hub is its passenger's first flight, hence $o_0$ or $o_m$ on a full path, so this start is not a bringing stop of a link.
+
+The replacement flight $i'$ brings and therefore takes nothing.
+It is not an (R) link's bringing stop, since those lie in first segments $\gamma_0$.
+Nor is it an (F) link's bringing stop: it lies on the first passenger's chain of an (R) path, not the last passenger's chain of an (F) path.
+
+\emph{The remaining payments do not collide with one another.}
+Each lies in its pair's own segment: $o_i$ and the predecessor of $\omega_i$ lie in $\gamma_i$, and the payer of $\rho$ lies in $\rho$.
+Distinct such pairs have distinct segments, and a flight lies in at most one segment.
+All paying flights are therefore distinct.
+
+
+\paragraph{6. Account for all passengers.}
+
+We assign each original passenger to a forward crossing or a transfer link, without assigning two passengers to the same object.
+On an (R) path, give $\pi_0$ the link and $\pi_i$ the pair starting at $o_i$, for $1\le i\le m$.
+On an (F) path, give $\pi_m$ the link and $\pi_{i-1}$ the pair ending at $\omega_i$, for $1\le i\le m$.
+
+For a passenger off the full paths, let $\rho$ be its starting segment and $\rho'$ its ending segment.
+If the arrows from $\rho$ lead to a segment starting at ${C_G}$, give it $\rho$.
+This is a forward crossing: otherwise $\rho$ would end at ${C_I}$, have no incoming arrow and start a full path.
+If the arrows do not lead to such a segment, give it $\rho'$.
+This too is a forward crossing: otherwise $\rho'$ would start at ${C_G}$ and end the arrow track.
+
+The full paths use disjoint pairs, separate from all other segments.
+Off them, distinct first flights distinguish passengers of the first kind, and distinct last flights distinguish those of the second kind.
+If one passenger of each kind received the same segment, both would lie on an arrow track leading to a segment starting at ${C_G}$, contrary to the second passenger's case.
+Thus every passenger receives a distinct crossing or link.
+
+
+\paragraph{7. Assemble the pairs into plane routes.}
+
+Let $\mathrm{nxt}$ send a pair $(o,\omega)$ to the pair starting with $\mathrm{succ}(\omega)$, when this exists.
+It leaves the hub where the first pair arrives, no earlier.
+It is a partial injection with $p$ pairs without predecessor, one for each initial flight of $\mathrm{succ}$.
+A pair without successor arrives at ${C_G}$.
+
+The $p$ tracks of $\mathrm{nxt}$ give plane routes through the hubs.
+For their pairs $P_1,\ldots,P_r$,
+\[
+ \begin{gathered}
+ \sigma(P_1)\ge0,\qquad \varphi(P_r)\le M,\\
+ \sigma(P_i)\le\varphi(P_i)\le\sigma(P_{i+1}).
+ \end{gathered}
+\]
+Every arrival is at most $M$.
+On a cycle, these inequalities force every time to be equal to some $\tau\le M$.
+All its non-idle pairs therefore have weight zero.
+A cycle also returns to its starting hub, so its forward and backward crossing counts agree.
+
+Attach each cycle to any plane, using $p\ge1$.
+For plane $k$, put its cycle drop-offs before its track drop-offs, and its cycle pick-ups after its track pick-ups.
+Keep the track order within each group.
+Its crossings are all its pairs between different hubs, from both track and cycles.
+Match each pick-up with the drop-off of its link.
+
+If $a_k$ counts this plane's backward crossings, it has $a_k+1$ forward crossings, hence $2a_k+1$ crossings in total.
+The role configuration and the matching are therefore valid.
+
+
+\paragraph{8. Bound the scheduled makespan.}
+
+The track inequalities telescope.
+Pairs before $P$ have total weight at most $\sigma(P)$, pairs after $Q$ have total weight at most $M-\varphi(Q)$, and the whole track weighs at most $M$.
+Cycles weigh zero.
+It follows that $\lambda_k\le M$ for every plane.
+
+For a link at $x$ with drop-off $P$ in slot $(u,j)$ and pick-up $Q$ in slot $(v,l)$, the visit order gives
+\[
+ \mathrm{Pre}_u(j)\le\sigma(P),\qquad
+ \mathrm{Suf}_v(l)\le M-\varphi(Q).
+\]
+These bounds also hold for cycle pairs, because cycle drop-offs come first and cycle pick-ups come last.
+The link inequality from Step~4 now gives
+\begin{align*}
+ h_\ell
+ &=\mathrm{Pre}_u(j)+d_x+{\bar d}_x+\mathrm{Suf}_v(l)\\
+ &\le\sigma(P)+d_x+{\bar d}_x+M-\varphi(Q)\le M.
+\end{align*}
+Every term defining $M_{\mathrm{tmpl}}$ is thus at most $M$.
+
+
+\paragraph{9. Retain exactly the required passengers.}
+
+Let $\Lambda$ be the links and $\#A=\sum_k(a_k+1)$ the forward crossings.
+Step~6 gives $|\Lambda|+\#A\ge t$.
+The shrinking step of Proposition~\href{mathematical-notes.html#prop-detour-domination}{6}, which uses $p\le t$, removes surplus links and crossing pairs.
+It yields a valid configuration $S$ with exactly $2t-p$ landings and $M_{\mathrm{tmpl}}(S)\le M$.
+
+Every remaining landing is still paid by its distinct original flight from Step~5.
+The landing multiset of $S$ is therefore a submultiset of $\mathcal L$.
+Proposition~A.5 supplies its feasible plan, completing the proof.
+
+
+
+\subsection{Symmetric Enumeration under the Original Assumptions}
+The definitions of $E(T)$ and the forest recurrence are those of the algorithm appendix.
+Their bounds and recurrence proofs do not require positivity or the full triangle inequality.
+The original front statements are as follows.
+
+
+\paragraph{Proposition 8 (Front from breakpoints)}
+\hypertarget{prop-general-breakpoints}{}
+Under (S), (H) and $1\le p\le t$, a pair $(C,M)$ lies on the front if and only if $M=2T$, $E(T)=C<\infty$ and $E(T')>C$ for every $T'<T$.
+
+
+
+\paragraph{Proof}
+The structural reduction lets us compare assignments instead of plans.
+We prove the two directions separately.
+
+
+\paragraph{1. A front point is a breakpoint.}
+
+By Theorem~A.4, a front point comes from an admissible assignment.
+Let $T$ be its largest load.
+If its cost exceeds $E(T)$, an assignment attaining $E(T)$ improves its cost without increasing its makespan.
+If $E(T')\le E(T)$ for some $T'<T$, an attaining assignment improves its makespan without increasing its cost.
+Both contradict nondominance.
+
+
+\paragraph{2. A breakpoint gives a front point.}
+
+Suppose $E(T)$ is a strict new finite minimum.
+An assignment attaining it must have largest load exactly $T$, since otherwise the same cost would be attainable at an earlier level.
+Any improving assignment would either cost less at level $T$ or fit at an earlier level with cost at most $E(T)$.
+The first possibility contradicts the definition of $E(T)$, and the second contradicts the breakpoint condition.
+The structural reduction therefore gives a front point $(E(T),2T)$.
+
+
+
+
+\paragraph{Theorem 9 (Symmetric front enumeration)}
+\hypertarget{thm-general-symmetric-solver}{}
+Under (S), (H) and $1\le p\le t$, evaluating $E$ by the forest recurrence and keeping its breakpoints returns the complete front.
+Each returned point is attainable, the points are mutually nondominated, and every feasible point is weakly dominated by a returned point.
+
+
+
+\paragraph{Proof}
+The argument separates evaluation of the cost function from extraction of the front.
+
+
+\paragraph{1. Each evaluated level is exact.}
+
+The bounds satisfy $L(T)\le E(T)\le U_2(T)$, so equality of the bounds determines $E(T)$.
+At every other evaluated level, Theorem~B.1 computes that same value.
+
+
+\paragraph{2. No breakpoint is skipped.}
+
+Monotonicity makes $E$ constant on any interval whose endpoint values agree.
+Splitting every other interval therefore finds all its breakpoints.
+Proposition~\href{mathematical-notes.html#prop-general-breakpoints}{8} identifies them with the complete front.
+Each finite value is attained by an assignment, and Proposition~\href{mathematical-notes.html#prop-general-symmetric-construction}{11} constructs its plan.
+
+
+
+
+\section{Accelerating symmetric front enumeration}
+
+The forest recurrence can be avoided at levels where cheaper bounds already agree.
+We obtain a lower bound by allowing more assignments, and an upper bound by constructing a restricted class of admissible forests.
+
+\paragraph{Lower bound: drop the transfer constraint.}
+Allow arbitrary nonempty groups instead of requiring admissibility.
+Let $R_q(j)$ be the least cost of dividing $j$ landings among $q$ such groups, each with load at most $T$.
+Set $R_0(0)=0$ and $R_0(j)=\infty$ for $j>0$.
+Choosing the last group's size gives
+\[
+ R_q(j)=\min_{1\le m\le j}\{R_{q-1}(j-m)+G[m,T]\}.
+\]
+Every admissible assignment has nonempty groups, so this relaxation gives
+\[
+ L(T)=R_p(s)\le E(T).
+\]
+
+\paragraph{Upper bound: use only isolated planes and pairs.}
+Restrict each forest component to one or two planes.
+A single plane with $j$ odd landings costs $G[j,T]$.
+For two linked planes, reserve a copy of their transfer city $b$ on each plane and fill their remaining capacity with positive odd groups.
+The least cost for a total of $j$ landings is
+\begin{align*}
+ B_T(j)=\min_{b,r,r'}\{&2c_b+G[r,T-d_b]\\
+                     &+G[r',T-d_b]\},
+\end{align*}
+where $b$ is a representative, $d_b\le T$, $r,r'\ge1$ are odd and $r+r'+2=j$.
+The implementation tries only $r\le r'$ because the two planes are interchangeable.
+
+Let $U_q(j)$ be the least cost obtained by combining these components on $q$ planes with $j$ landings.
+Set $U_0(0)=0$ and $U_0(j)=\infty$ for $j>0$.
+The last component is either a single plane or a linked pair, so $U_q(j)$ is the smaller of
+\begin{align*}
+ &\min_{\substack{1\le m\le j\\m\text{ odd}}}
+     \{U_{q-1}(j-m)+G[m,T]\},\\
+ &\min_{0\le m\le j}\{U_{q-2}(j-m)+B_T(m)\},
+\end{align*}
+omitting the second minimum when $q<2$.
+Set $U_2(T)=U_p(s)$, where the subscript 2 refers to the maximum component size, not the row index.
+Every finite value reconstructs an admissible assignment, giving
+\[
+ E(T)\le U_2(T).
+\]
+Only this upper-bound property is needed; the restricted recurrence need not find the best unrestricted assignment.
+
+\paragraph{Resolving levels and extracting the front.}
+If $L(T)=U_2(T)$, their common value is $E(T)$.
+Otherwise evaluate $E(T)$ by the full forest recurrence.
+Since $E$ is non-increasing, equal values at two interval endpoints imply equality throughout that interval.
+Recursively split intervals with unequal endpoint values and retain the first finite value and each subsequent strict decrease.
+This enumerates exactly the front of Theorem~B.1.
+
+
+\section{Symmetric construction and endpoint adjustments}
+
+
+\paragraph{Lemma 10 (Removing landings and adding planes)}
+\hypertarget{lem-partition-size}{}
+An admissible assignment with at least $s$ landings, where $p\le s$ and $s\equiv p\pmod2$, contains an admissible subassignment with exactly $s$ landings.
+An admissible assignment on $q$ planes with $2t-q$ landings can be replaced by one on $q+1$ planes with $2t-q-1$ landings when $q<t$, without increasing the largest load or any city multiplicity.
+
+
+
+\paragraph{Proof}
+Fix a parity witness.
+In group $X_k$, call the copies beyond one copy of each city in $\eta_k$ \emph{free}.
+Their number is positive and odd.
+We first give an operation that removes two landings, then use it for both assertions.
+
+
+\paragraph{Remove two landings while preserving admissibility.}
+
+If a group has at least three free copies, remove two of them.
+Its witness is unchanged and its free count stays positive and odd.
+Otherwise every group has one free copy.
+When the total size exceeds the number of planes, a witness row is nonempty.
+City parity then gives a city in at least two rows.
+Remove one copy of that city and its witness entry from each of two such rows.
+Both operations preserve the witness conditions and reduce the total size by two.
+Since $s\ge p$ and has the same parity as the initial size, iteration reaches exactly $s$.
+
+
+\paragraph{Add a plane with one of the removed landings.}
+
+For the second assertion, $q<t$ implies $2t-q>q$, so one removal operation is available.
+Give one of its two removed copies to the new plane as a singleton group, with empty witness row.
+The new total size is
+\[
+ (2t-q)-2+1=2t-(q+1).
+\]
+Every old group shrinks, and the singleton load is no larger than that of its former group.
+No city's total multiplicity increases.
+
+
+
+\subsection{Constructing a Plan}
+
+
+\paragraph{Proposition 11 (Symmetric construction)}
+\hypertarget{prop-general-symmetric-construction}{}
+For nonnegative symmetric durations and any central table, every admissible assignment with $|X|=2t-p$ has a feasible plan with exactly those landings, cost $c(X)$ and makespan $2\max_k\delta(X_k)$.
+
+
+
+\paragraph{Proof}
+We use the forest to decide which passengers change plane, then order the visits so that waiting cannot extend the largest plane load.
+
+
+\paragraph{1. Turn the forest into trips.}
+
+Root each tree of Lemma~A.2.
+A parent drops a passenger at the city labelling each child edge, and the child later picks that passenger up.
+Each plane performs its visits in this order:
+\begin{enumerate}
+ \item its drop-offs for its children;
+ \item its free crossings;
+ \item its pick-up from its parent, if it has one.
+\end{enumerate}
+A drop-off returns to ${C_I}$, whereas a pick-up returns to ${C_G}$.
+The free crossings alternate forward and backward.
+Their number is odd, so they start and end with a forward crossing.
+Forward crossings carry new passengers, and backward crossings are empty.
+Every flight starts on arrival, except that a pick-up waits when its passenger has not yet arrived.
+Supplement, Figure~A.2 shows the order at a transfer edge.
+
+
+\paragraph{2. Bound the waiting at a transfer.}
+
+By symmetry, each visit to $i$ takes $2d_i$ flight time.
+Write $L_k=2\delta(X_k)$ for plane $k$'s total flight time.
+All its drop-offs occur before it can wait for its own parent.
+For an edge from parent $u$ to child $v$ at city $i$, the passenger is therefore available by $L_u-d_i$.
+The child reaches $i$ for its final pick-up at $L_v-d_i$.
+After any wait, its last flight takes $d_i$, so it finishes by
+\[
+ \max\{L_u-d_i,L_v-d_i\}+d_i=\max\{L_u,L_v\}.
+\]
+Thus every plane finishes by $\max_kL_k$.
+A plane with the largest flight load cannot finish earlier, so this is the makespan.
+
+
+\paragraph{3. Count the delivered passengers.}
+
+If the forest has $N$ edges, the transfers use $2N$ landings.
+The remaining $s-2N$ landings are free crossings.
+An odd group of $r$ crossings has $(r+1)/2$ forward crossings, giving
+\[
+ Q=\frac{s-2N+p}{2}=t-N
+\]
+forward crossings in total.
+These deliver $Q$ passengers, and the $N$ transfers deliver the others.
+The plan therefore delivers exactly $t$ passengers, using exactly the prescribed landings.
+
+
+
+
+\section{Computing the Earliest Timetable}
+
+Once the routes and blocks are fixed, only their departure times remain to be chosen.
+Their inequalities form a directed weighted graph.
+An arc $u\to v$ of weight $w$ means
+\[
+ x(u)+w\le x(v).
+\]
+The graph has a source $u_0$, a sink $u_1$, and one vertex for each return-flight occurrence.
+Set $x(u_0)=0$ and $x(f)=a(f)$.
+The sink value $x(u_1)$ bounds the final arrival of every plane.
+
+For consecutive return flights, Equation~(A.4) gives the backward arc
+\[
+ e^k_{i+1}\longrightarrow e^k_i
+ \quad\text{of weight }-\ell(e^k_i).
+\]
+For a nonempty plane block $(f_1,\ldots,f_j)$, add the following arcs:
+\begin{itemize}
+ \item $u_0\to f_1$, with weight $h_{z_1}({C_I},o(f_1))$;
+ \item $f_i\to f_{i+1}$, with weight
+ $\ell(f_i)+h_{z_{i+1}}(v(f_i),o(f_{i+1}))$;
+ \item $f_j\to u_1$, with weight
+ $\ell(f_j)+h_{z_{j+1}}(v(f_j),{C_G})$.
+\end{itemize}
+An empty block gives an arc $u_0\to u_1$ of weight $d_{z_1}+{\bar d}_{z_1}$.
+These arcs express exactly the plane and return-route inequalities.
+
+Let $A$ be the arc list.
+Start with $D_0(u_0)=0$ and $D_0(v)=-\infty$ at every other vertex, then compute
+\[
+ D_{k+1}(v)=\max\left(D_k(v),
+ \max_{(u,v,w)\in A}\{D_k(u)+w\}\right).
+\]
+The entry $D_k(v)$ will be the greatest weight of a walk reaching $v$ from $u_0$ with at most $k$ arcs.
+Call a table $D$ \emph{closed} when $D(u)+w\le D(v)$ for every arc.
+
+
+\paragraph{Theorem 12 (Timetable and makespan)}
+\hypertarget{thm-thread-timing-recurrence}{}
+A valid configuration has a timetable if and only if its graph has no positive-weight closed walk, equivalently if $D_{|A|}$ is closed.
+In that case its makespan is $D_{|A|}(u_1)$, the largest weight of a walk from $u_0$ to $u_1$.
+
+
+
+\paragraph{Proof}
+
+\paragraph{1. A timetable excludes a positive closed walk.}
+
+The graph inequalities are exactly the timetable and final-arrival inequalities.
+Summing along a walk bounds its weight by the difference between its endpoint values.
+For a closed walk that difference is zero.
+A timetable therefore excludes a positive-weight closed walk.
+
+
+\paragraph{2. The recurrence finds all necessary lower bounds.}
+
+Induction on $k$ gives the stated meaning of $D_k(v)$, with $-\infty$ when no such walk exists.
+Assume that no closed walk has positive weight.
+Any walk with more than $|A|$ arcs contains a closed subwalk.
+Deleting that subwalk cannot lower its weight.
+Repeated deletion leaves a walk with at most $|A|$ arcs.
+Thus $D_{|A|}$ bounds every walk weight and is closed.
+
+
+\paragraph{3. The closed table is an earliest timetable.}
+
+Every flight vertex is reachable from $u_0$ along its plane block, using nonnegative weights.
+Its entry is therefore finite and nonnegative.
+The source entry remains zero, and $p\ge1$ makes the sink reachable too.
+The closed table satisfies all inequalities, so it gives a timetable finishing at $D_{|A|}(u_1)$.
+Conversely, any timetable bounds every source-to-sink walk weight from below.
+No timetable can finish earlier.
+
+
+

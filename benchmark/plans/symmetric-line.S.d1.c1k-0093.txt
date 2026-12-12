@@ -1,0 +1,16 @@
+825 32
+4565 20
+
+# cost 825, makespan 32
+plane 1: CI->c1[0,16]p1 c1->CG[16,32]p1
+plane 2: CI->c1[0,16]p2 c1->CG[16,32]p2
+plane 3: CI->c1[0,16]p3 c1->CG[16,32]p3
+plane 4: CI->c1[0,16]p4 c1->CG[16,32]p4
+plane 5: CI->c1[0,16]p5 c1->CG[16,32]p5
+
+# cost 4565, makespan 20
+plane 1: CI->c3[0,10]p1 c3->CG[10,20]p1
+plane 2: CI->c3[0,10]p2 c3->CG[10,20]p2
+plane 3: CI->c3[0,10]p3 c3->CG[10,20]p3
+plane 4: CI->c3[0,10]p4 c3->CG[10,20]p4
+plane 5: CI->c3[0,10]p5 c3->CG[10,20]p5

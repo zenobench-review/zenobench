@@ -1,0 +1,4 @@
+certificate accepted, assuming T
+central: the plans fly 1 listed central flight with the listed durations (checked), and no entry contradicts a listed assumption (checked); the points are the front for the central tables that agree with the listed flights and satisfy the assumptions; the Lean checker is proved sound for such tables (CentralCert.check_sound_listed)
+T: the fastest makespan is the work bound ceil((2t - p) min(d + dbar) / p) (checked), which no plan beats when the central flights satisfy the hub triangles (T) (Proposition 3.7); the Lean checker is proved sound for such tables (Cert2.check_sound_work)
+T: the price bounds (Proposition 3.8) are verified on the least central table that the hub triangles (T) allow (checked), so they hold when the central flights satisfy (T); the Lean checker is proved sound for such tables (Cert2.check_sound_price)

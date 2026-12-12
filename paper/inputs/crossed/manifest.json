@@ -1,0 +1,32 @@
+{
+  "purpose": "worked example, not a performance experiment",
+  "reproducer_commit": "solver@example-crossed",
+  "claim_pin": "solver@example-crossed",
+  "source": "Example 5.10 of the pinned ledger (slug prop-6-7); front.cert is the solver's accepted test certificate lean/test/certificates/accepted/v2-central-ex510.cert at the reproducer commit, without that file's three comment lines",
+  "threads": 1,
+  "machine": "Apple M4 Max, macOS 15.7.1, arm64",
+  "limits": "No external time limit for this tiny example",
+  "commands": [
+    "zeno front -n 2 -t 3 -p 2 -d instance.dat --plans --threads 1 --certificate front.cert --stats-json stats.json",
+    "zeno check front.cert",
+    "zeno-check front.cert"
+  ],
+  "checks": {
+    "cpp": {
+      "exit_code": 0,
+      "binary_sha256": "b76c00abdad3890c4e2f458be79901e0f4dfbccd93a7b1bd6417d1a231e3afb1"
+    },
+    "lean": {
+      "exit_code": 0,
+      "binary_sha256": "7670c49147b94fa85ce1c3cc1c4cb80f851932a7933df64eceed01cd5ca6334c"
+    }
+  },
+  "sha256": {
+    "instance.dat": "036d03e22478a5d12c34ce28995867de7c92f428787f402740905f89edef81b6",
+    "instance.json": "0db8369f42303b6c84711490890d6fb583122311b111edf57f26ee1c2e728f63",
+    "front.cert": "8e5fcf0167a2a8c133329e2ad7a0d5652fb4a3a25cf3d1cd11d1a8b0779612d6",
+    "stats.json": "4a3e86931ea9d04d15b9a68fad70c84a9d404f7b033aa9afd845b2481940344a",
+    "cpp-check.txt": "7e82ee17fd02fa8f77da6a9948a6a918f2d66b3211f28cfcf94667ba8968a6e4",
+    "lean-check.txt": "9a2436c99a23d9281a967894f7cf4e277bd40494fbf6abae3a246dd5703abc7c"
+  }
+}

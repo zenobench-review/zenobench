@@ -1,0 +1,74 @@
+# anon.invalid placeholders are replaced by anon_post.py.
+project:
+  render:
+    - index.qmd
+    - problem.qmd
+    - theory.qmd
+    - instances/evaluate.qmd
+    - instances/model.qmd
+    - suite/index.qmd
+    - suite/v1/index.qmd
+    - suite/v1/selection.qmd
+    - suite/v1/results.qmd
+    - solver/install.qmd
+    - solver/cli.qmd
+    - solver/certificates.qmd
+    - solver/lean.qmd
+    - solver/algorithm.qmd
+    - review/proofs.qmd
+
+zs-nodes: _nodes-anon.json
+zs-repo: "https://source.invalid/repo/blob/master/"
+zs-home: "https://anon.invalid/repo"
+zs-blueprint: review/proofs.html
+
+website:
+  site-url: https://anon.invalid/site/
+  page-footer:
+    left: "ZenoBench: anonymous copy for review."
+    right: "Text and data [CC BY 4.0](https://source.invalid/repo/blob/master/LICENSES/CC-BY-4.0.txt), code [Apache 2.0](https://source.invalid/repo/blob/master/LICENSE); exceptions in [NOTICE](https://source.invalid/repo/blob/master/NOTICE)."
+  navbar:
+    left:
+      - text: "Benchmark"
+        href: suite/v1/index.qmd
+      - text: "Solver"
+        href: solver/install.qmd
+      - text: "Theory"
+        href: theory.qmd
+    right:
+      - icon: github
+        href: https://anon.invalid/repo
+        aria-label: "Repository"
+  sidebar:
+    - id: benchmark
+      title: "Benchmark"
+      style: docked
+      contents:
+        - text: "ZenoBench v1"
+          href: suite/v1/index.qmd
+        - problem.qmd
+        - text: "Instance selection"
+          href: suite/v1/selection.qmd
+        - text: "Evaluate a planner"
+          href: instances/evaluate.qmd
+        - text: "Planner results"
+          href: suite/v1/results.qmd
+        - text: "All versions"
+          href: suite/index.qmd
+    - id: solver
+      title: "Solver"
+      style: docked
+      contents:
+        - solver/install.qmd
+        - instances/model.qmd
+        - solver/cli.qmd
+        - solver/certificates.qmd
+        - solver/lean.qmd
+    - id: theory
+      title: "Theory"
+      style: docked
+      contents:
+        - theory.qmd
+        - solver/algorithm.qmd
+        - text: "Proofs"
+          href: review/proofs.qmd

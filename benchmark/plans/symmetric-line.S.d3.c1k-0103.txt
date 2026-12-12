@@ -1,0 +1,24 @@
+155 5056
+240 2390
+4710 2176
+
+# cost 155, makespan 5056
+plane 1: CI->c3[0,2528]p1 c3->CG[2528,5056]p1
+plane 2: CI->c3[0,2528]p2 c3->CG[2528,5056]p2
+plane 3: CI->c3[0,2528]p3 c3->CG[2528,5056]p3
+plane 4: CI->c3[0,2528]p4 c3->CG[2528,5056]p4
+plane 5: CI->c3[0,2528]p5 c3->CG[2528,5056]p5
+
+# cost 240, makespan 2390
+plane 1: CI->c4[0,1195]p1 c4->CG[1195,2390]p1
+plane 2: CI->c4[0,1195]p2 c4->CG[1195,2390]p2
+plane 3: CI->c4[0,1195]p3 c4->CG[1195,2390]p3
+plane 4: CI->c4[0,1195]p4 c4->CG[1195,2390]p4
+plane 5: CI->c4[0,1195]p5 c4->CG[1195,2390]p5
+
+# cost 4710, makespan 2176
+plane 1: CI->c6[0,1088]p1 c6->CG[1088,2176]p1
+plane 2: CI->c6[0,1088]p2 c6->CG[1088,2176]p2
+plane 3: CI->c6[0,1088]p3 c6->CG[1088,2176]p3
+plane 4: CI->c6[0,1088]p4 c6->CG[1088,2176]p4
+plane 5: CI->c6[0,1088]p5 c6->CG[1088,2176]p5

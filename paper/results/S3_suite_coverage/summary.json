@@ -1,0 +1,447 @@
+{
+  "experiment": "S3_suite_coverage",
+  "description": "ZenoBench v1.0's coverage (instances per family, band and part; front sizes and shapes), the cost of its certificates (size; both checkers' time and memory, measured again), and the candidate pool's certification rates (solver@suite-build; the crossed brackets again with solver@suite-checkers).",
+  "command": "python3 suite/coverage_numbers.py --out claims/results/S3_suite_coverage --zeno ZENO --check ZENO_CHECK",
+  "inputs": "suite/v1, suite/pool/index.tsv, descriptors.tsv, crossed-2nd/descriptors.tsv; ZENO and ZENO_CHECK of suite/pool/second-pass.json",
+  "metrics": {
+    "suite": {
+      "instances": {
+        "line": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "clusters": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "beyond": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "offcentre": {
+          "small": 15,
+          "medium": 15,
+          "large": 15,
+          "all": 45
+        },
+        "between": {
+          "small": 15,
+          "medium": 15,
+          "large": 12,
+          "all": 42
+        },
+        "all": {
+          "small": 75,
+          "medium": 75,
+          "large": 72,
+          "all": 222
+        }
+      },
+      "parts": {
+        "core": 222
+      },
+      "points": {
+        "line": {
+          "min": 1,
+          "median": 4.00,
+          "max": 130,
+          "total": 544
+        },
+        "clusters": {
+          "min": 1,
+          "median": 5.00,
+          "max": 79,
+          "total": 477
+        },
+        "beyond": {
+          "min": 1,
+          "median": 5.00,
+          "max": 116,
+          "total": 471
+        },
+        "offcentre": {
+          "min": 1,
+          "median": 4.00,
+          "max": 64,
+          "total": 441
+        },
+        "between": {
+          "min": 1,
+          "median": 4.00,
+          "max": 108,
+          "total": 525
+        },
+        "all": {
+          "min": 1,
+          "median": 4.00,
+          "max": 130,
+          "total": 2458
+        },
+        "classes": {
+          "p1": 24,
+          "p2": 21,
+          "p3_5": 83,
+          "p6_10": 43,
+          "over10": 51
+        }
+      },
+      "shapes": {
+        "concave": 42,
+        "convex": 45,
+        "linear": 45,
+        "mixed": 45,
+        "pair": 21,
+        "single": 24
+      },
+      "certificates": {
+        "median_kb": 2.08,
+        "max_kb": 129.74,
+        "total_kb": 1782.06
+      },
+      "check": {
+        "cpp": {
+          "median_s": 0.02,
+          "max_s": 0.31,
+          "total_s": 5.32,
+          "max_mib": 54.02
+        },
+        "lean": {
+          "median_s": 0.05,
+          "max_s": 31.62,
+          "total_s": 182.58,
+          "max_mib": 223.70
+        }
+      },
+      "solve": {
+        "median_s": 0.03,
+        "max_s": 19.51
+      },
+      "shapes_by_family": {
+        "line": {
+          "linear": 9,
+          "convex": 9,
+          "concave": 9,
+          "mixed": 9,
+          "at_most_two": 9
+        },
+        "clusters": {
+          "linear": 9,
+          "convex": 9,
+          "concave": 9,
+          "mixed": 9,
+          "at_most_two": 9
+        },
+        "beyond": {
+          "linear": 9,
+          "convex": 9,
+          "concave": 9,
+          "mixed": 9,
+          "at_most_two": 9
+        },
+        "offcentre": {
+          "linear": 9,
+          "convex": 9,
+          "concave": 9,
+          "mixed": 9,
+          "at_most_two": 9
+        },
+        "between": {
+          "linear": 9,
+          "convex": 9,
+          "concave": 6,
+          "mixed": 9,
+          "at_most_two": 9
+        },
+        "all": {
+          "linear": 45,
+          "convex": 45,
+          "concave": 42,
+          "mixed": 45,
+          "at_most_two": 45
+        }
+      },
+      "ranges": {
+        "small": {
+          "cities": {
+            "min": 2,
+            "max": 12
+          },
+          "passengers": {
+            "min": 2,
+            "max": 6
+          },
+          "planes": {
+            "min": 1,
+            "max": 5
+          },
+          "landings": {
+            "min": 2,
+            "max": 7
+          },
+          "points": {
+            "min": 1,
+            "max": 64
+          }
+        },
+        "medium": {
+          "cities": {
+            "min": 2,
+            "max": 19
+          },
+          "passengers": {
+            "min": 5,
+            "max": 16
+          },
+          "planes": {
+            "min": 1,
+            "max": 16
+          },
+          "landings": {
+            "min": 8,
+            "max": 18
+          },
+          "points": {
+            "min": 1,
+            "max": 102
+          }
+        },
+        "large": {
+          "cities": {
+            "min": 2,
+            "max": 39
+          },
+          "passengers": {
+            "min": 10,
+            "max": 67
+          },
+          "planes": {
+            "min": 1,
+            "max": 32
+          },
+          "landings": {
+            "min": 19,
+            "max": 129
+          },
+          "points": {
+            "min": 1,
+            "max": 130
+          }
+        },
+        "all": {
+          "cities": {
+            "min": 2,
+            "max": 39
+          },
+          "passengers": {
+            "min": 2,
+            "max": 67
+          },
+          "planes": {
+            "min": 1,
+            "max": 32
+          },
+          "landings": {
+            "min": 2,
+            "max": 129
+          },
+          "points": {
+            "min": 1,
+            "max": 130
+          }
+        }
+      }
+    },
+    "pool": {
+      "line": {
+        "core": {
+          "drawn": 3628,
+          "certified": 3620,
+          "certified_share": 0.9978,
+          "small": {
+            "drawn": 745,
+            "certified": 745,
+            "certified_share": 1.0000
+          },
+          "medium": {
+            "drawn": 1341,
+            "certified": 1341,
+            "certified_share": 1.0000
+          },
+          "large": {
+            "drawn": 1542,
+            "certified": 1534,
+            "certified_share": 0.9948
+          }
+        }
+      },
+      "clusters": {
+        "core": {
+          "drawn": 3628,
+          "certified": 3609,
+          "certified_share": 0.9948,
+          "small": {
+            "drawn": 713,
+            "certified": 713,
+            "certified_share": 1.0000
+          },
+          "medium": {
+            "drawn": 1417,
+            "certified": 1417,
+            "certified_share": 1.0000
+          },
+          "large": {
+            "drawn": 1498,
+            "certified": 1479,
+            "certified_share": 0.9873
+          }
+        }
+      },
+      "beyond": {
+        "core": {
+          "drawn": 3320,
+          "certified": 3102,
+          "certified_share": 0.9343,
+          "small": {
+            "drawn": 851,
+            "certified": 851,
+            "certified_share": 1.0000
+          },
+          "medium": {
+            "drawn": 1602,
+            "certified": 1567,
+            "certified_share": 0.9782
+          },
+          "large": {
+            "drawn": 867,
+            "certified": 684,
+            "certified_share": 0.7889
+          }
+        },
+        "trap": {
+          "drawn": 6000,
+          "certified": 5995,
+          "certified_share": 0.9992,
+          "medium": {
+            "drawn": 3988,
+            "certified": 3987,
+            "certified_share": 0.9997
+          },
+          "large": {
+            "drawn": 2012,
+            "certified": 2008,
+            "certified_share": 0.9980
+          }
+        }
+      },
+      "offcentre": {
+        "core": {
+          "drawn": 3320,
+          "certified": 3116,
+          "certified_share": 0.9386,
+          "small": {
+            "drawn": 851,
+            "certified": 851,
+            "certified_share": 1.0000
+          },
+          "medium": {
+            "drawn": 1596,
+            "certified": 1556,
+            "certified_share": 0.9749
+          },
+          "large": {
+            "drawn": 873,
+            "certified": 709,
+            "certified_share": 0.8121
+          }
+        },
+        "trap": {
+          "drawn": 6000,
+          "certified": 6000,
+          "certified_share": 1.0000,
+          "medium": {
+            "drawn": 4004,
+            "certified": 4004,
+            "certified_share": 1.0000
+          },
+          "large": {
+            "drawn": 1996,
+            "certified": 1996,
+            "certified_share": 1.0000
+          }
+        }
+      },
+      "between": {
+        "open": {
+          "drawn": 440,
+          "certified": 144,
+          "certified_share": 0.3273,
+          "small": {
+            "drawn": 157,
+            "certified": 89,
+            "certified_share": 0.5669
+          },
+          "medium": {
+            "drawn": 213,
+            "certified": 46,
+            "certified_share": 0.2160
+          },
+          "large": {
+            "drawn": 70,
+            "certified": 9,
+            "certified_share": 0.1286
+          }
+        },
+        "recheck": {
+          "brackets": 296,
+          "brackets_certified": 187,
+          "certified": 331,
+          "certified_share": 0.7523,
+          "small": {
+            "certified": 156,
+            "certified_share": 0.9936
+          },
+          "medium": {
+            "certified": 140,
+            "certified_share": 0.6573
+          },
+          "large": {
+            "certified": 35,
+            "certified_share": 0.5000
+          }
+        }
+      }
+    }
+  },
+  "derivations": {
+    "suite/shapes_by_family": {
+      "command": "python3 construction/coverage_numbers.py --refresh-counts --out paper/results/S3_suite_coverage",
+      "sources_sha256": {
+        "benchmark/index.tsv": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd",
+        "benchmark/descriptors.tsv": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a",
+        "construction/coverage_numbers.py": "9db652b09f6408749aa2ff47fe94c387f7db98e48d4408811f2cb7ec03e9e0fe"
+      },
+      "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
+      "created_at": "2026-12-12T16:04:14+00:00",
+      "git_sha": "release",
+      "git_dirty": false
+    },
+    "suite/ranges": {
+      "command": "python3 construction/coverage_numbers.py --refresh-counts --out paper/results/S3_suite_coverage",
+      "sources_sha256": {
+        "benchmark/index.tsv": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd",
+        "benchmark/descriptors.tsv": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a",
+        "construction/coverage_numbers.py": "9db652b09f6408749aa2ff47fe94c387f7db98e48d4408811f2cb7ec03e9e0fe"
+      },
+      "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
+      "created_at": "2026-12-12T16:04:14+00:00",
+      "git_sha": "release",
+      "git_dirty": false
+    }
+  }
+}

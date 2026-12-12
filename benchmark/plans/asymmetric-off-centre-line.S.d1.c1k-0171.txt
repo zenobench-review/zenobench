@@ -1,0 +1,15 @@
+760 89
+968 78
+1384 70
+
+# cost 760, makespan 89
+plane 1: CI->c2[0,17]p1 c2->CI[17,34] CI->c2[34,51]p2 c2->CG[51,75]p2
+plane 2: CI->c2[0,17]p3 c2->CG[17,41]p3 CG->c2[41,65] c2->CG[65,89]p1
+
+# cost 968, makespan 78
+plane 1: CI->c2[0,17]p1 c2->CI[17,34] CI->c2[34,51]p2 c2->CG[51,75]p2
+plane 2: CI->c1[0,10]p3 c1->CG[10,30]p3 CG->c2[30,54] c2->CG[54,78]p1
+
+# cost 1384, makespan 70
+plane 1: CI->c1[0,10]p1 c1->CI[10,20] CI->c2[20,37]p2 c2->CG[37,61]p2
+plane 2: CI->c1[0,10]p3 c1->CG[10,30]p3 CG->c1[30,50] c1->CG[50,70]p1

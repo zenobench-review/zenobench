@@ -1,0 +1,177 @@
+(define (problem MULTIZENO-A)
+  (:domain  multi-zeno-travel)
+  (:objects plane1 plane2 plane3 plane4 - aircraft
+            person1 person2 person3 person4 - person
+            city0 city1 city2 city3 city4 city5 city6 city7 - city)
+  (:init (= (total-cost) 0)
+         (= (citythreat city0) 0)
+         (= (citythreat city1) 651)
+         (= (citythreat city2) 225)
+         (= (citythreat city3) 800)
+         (= (citythreat city4) 960)
+         (= (citythreat city5) 868)
+         (= (citythreat city6) 208)
+         (= (citythreat city7) 0)
+         
+; city1
+         (= (timeTerre city0 city1) 37)
+         (route city0 city1)
+         (= (timeTerre city1 city0) 37)
+         (route city1 city0)
+         (= (timeTerre city7 city1) 18)
+         (route city7 city1)
+         (= (timeTerre city1 city7) 18)
+         (route city1 city7)
+         (= (timeTerre city1 city2) 2)
+         (route city1 city2)
+         (= (timeTerre city1 city3) 1)
+         (route city1 city3)
+         (= (timeTerre city1 city4) 6)
+         (route city1 city4)
+         (= (timeTerre city1 city5) 11)
+         (route city1 city5)
+         (= (timeTerre city1 city6) 2)
+         (route city1 city6)
+         
+; city2
+         (= (timeTerre city0 city2) 39)
+         (route city0 city2)
+         (= (timeTerre city2 city0) 39)
+         (route city2 city0)
+         (= (timeTerre city7 city2) 20)
+         (route city7 city2)
+         (= (timeTerre city2 city7) 20)
+         (route city2 city7)
+         (= (timeTerre city2 city1) 2)
+         (route city2 city1)
+         (= (timeTerre city2 city3) 2)
+         (route city2 city3)
+         (= (timeTerre city2 city4) 6)
+         (route city2 city4)
+         (= (timeTerre city2 city5) 11)
+         (route city2 city5)
+         (= (timeTerre city2 city6) 2)
+         (route city2 city6)
+         
+; city3
+         (= (timeTerre city0 city3) 37)
+         (route city0 city3)
+         (= (timeTerre city3 city0) 37)
+         (route city3 city0)
+         (= (timeTerre city7 city3) 18)
+         (route city7 city3)
+         (= (timeTerre city3 city7) 18)
+         (route city3 city7)
+         (= (timeTerre city3 city1) 1)
+         (route city3 city1)
+         (= (timeTerre city3 city2) 2)
+         (route city3 city2)
+         (= (timeTerre city3 city4) 5)
+         (route city3 city4)
+         (= (timeTerre city3 city5) 10)
+         (route city3 city5)
+         (= (timeTerre city3 city6) 1)
+         (route city3 city6)
+         
+; city4
+         (= (timeTerre city0 city4) 39)
+         (route city0 city4)
+         (= (timeTerre city4 city0) 39)
+         (route city4 city0)
+         (= (timeTerre city7 city4) 19)
+         (route city7 city4)
+         (= (timeTerre city4 city7) 19)
+         (route city4 city7)
+         (= (timeTerre city4 city1) 6)
+         (route city4 city1)
+         (= (timeTerre city4 city2) 6)
+         (route city4 city2)
+         (= (timeTerre city4 city3) 5)
+         (route city4 city3)
+         (= (timeTerre city4 city5) 6)
+         (route city4 city5)
+         (= (timeTerre city4 city6) 4)
+         (route city4 city6)
+         
+; city5
+         (= (timeTerre city0 city5) 36)
+         (route city0 city5)
+         (= (timeTerre city5 city0) 36)
+         (route city5 city0)
+         (= (timeTerre city7 city5) 17)
+         (route city7 city5)
+         (= (timeTerre city5 city7) 17)
+         (route city5 city7)
+         (= (timeTerre city5 city1) 11)
+         (route city5 city1)
+         (= (timeTerre city5 city2) 11)
+         (route city5 city2)
+         (= (timeTerre city5 city3) 10)
+         (route city5 city3)
+         (= (timeTerre city5 city4) 6)
+         (route city5 city4)
+         (= (timeTerre city5 city6) 9)
+         (route city5 city6)
+         
+; city6
+         (= (timeTerre city0 city6) 38)
+         (route city0 city6)
+         (= (timeTerre city6 city0) 38)
+         (route city6 city0)
+         (= (timeTerre city7 city6) 18)
+         (route city7 city6)
+         (= (timeTerre city6 city7) 18)
+         (route city6 city7)
+         (= (timeTerre city6 city1) 2)
+         (route city6 city1)
+         (= (timeTerre city6 city2) 2)
+         (route city6 city2)
+         (= (timeTerre city6 city3) 1)
+         (route city6 city3)
+         (= (timeTerre city6 city4) 4)
+         (route city6 city4)
+         (= (timeTerre city6 city5) 9)
+         (route city6 city5)
+         
+; plane init
+         (at plane1 city0)
+         (at plane2 city0)
+         (at plane3 city0)
+         (at plane4 city0)
+         (libre plane1)
+         (libre plane2)
+         (libre plane3)
+         (libre plane4)
+         
+; person init
+         (at person1 city0)
+         (at person2 city0)
+         (at person3 city0)
+         (at person4 city0)
+         
+)
+(:goal (and 
+         (at person1 city7)
+         (at person2 city7)
+         (at person3 city7)
+         (at person4 city7)
+         (at plane1 city7)
+         (at plane2 city7)
+         (at plane3 city7)
+         (at plane4 city7)
+         ))
+  (:metric (and (minimize (total-time)) (minimize (total-cost)))))
+
+; Durations (C_I side) : 
+; 37 39 37 39 36 38 
+; Durations (C_G side) : 
+; 18 20 18 19 17 18 
+; Costs : 
+; 651 225 800 960 868 208 
+; Central flights : 
+; 0 2 1 6 11 2 
+; 2 0 2 6 11 2 
+; 1 2 0 5 10 1 
+; 6 6 5 0 6 4 
+; 11 11 10 6 0 9 
+; 2 2 1 4 9 0 

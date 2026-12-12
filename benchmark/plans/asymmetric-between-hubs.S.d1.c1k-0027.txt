@@ -1,0 +1,16 @@
+639 102
+1305 98
+1971 94
+2637 90
+
+# cost 639, makespan 102
+plane 1: CI->c3[0,17]p1 c3->CG[17,34]p1 CG->c3[34,51] c3->CI[51,68] CI->c3[68,85]p2 c3->CG[85,102]p2
+
+# cost 1305, makespan 98
+plane 1: CI->c2[0,10]p1 c2->CG[10,30]p1 CG->c3[30,47] c3->CI[47,64] CI->c3[64,81]p2 c3->CG[81,98]p2
+
+# cost 1971, makespan 94
+plane 1: CI->c2[0,10]p1 c2->CG[10,30]p1 CG->c2[30,50] c2->CI[50,60] CI->c3[60,77]p2 c3->CG[77,94]p2
+
+# cost 2637, makespan 90
+plane 1: CI->c2[0,10]p1 c2->CG[10,30]p1 CG->c2[30,50] c2->CI[50,60] CI->c2[60,70]p2 c2->CG[70,90]p2

@@ -1,0 +1,178 @@
+---
+title: "The problem"
+description: "MultiZenoTravel: fly every passenger from the start hub to the goal hub, trading the total landing cost against the makespan. A small example, and three reasons the front is hard to find."
+css: [styles/problem.css, suite/v1/explorer.css]
+bibliography: problem.bib
+toc: false
+link-citations: true
+---
+
+<!-- The example instance, its front and its plans come from zeno: site/gen_problem.py writes
+     site/problem/plans.json. The figure below is drawn for the same instance, site/problem/example.dat
+     (durations 2 3 5, costs 9 6 1). Change both together. The three difficulties are drawn by
+     suite/v1/explorer.js from the suite's data. -->
+
+[MultiZenoTravel]{.smallcaps} [@khouadjia2013multi] is a two-objective version of
+[ZenoTravel]{.smallcaps} [@long2003competition]: planes carry passengers between cities, without
+fuel, one passenger at a time, all at the same speed.
+
+**An instance** has
+
+- a start hub $C_I$ and a goal hub $C_G$, with no flight between them
+- $n$ *central* cities $C_1, \dots, C_n$, joined to both hubs and to each other
+- for each central city $C_i$, a flight time $d_i$ to $C_I$, a flight time $\bar d_i$ to $C_G$
+  and a landing cost $c_i$ (landing at a hub is free)
+- $p$ planes and $t \ge p$ passengers, all starting at $C_I$
+
+**A plan** brings every plane and every passenger to $C_G$. Planes fly at the same time and carry
+one passenger each. Passengers may wait in a city and change planes. Every landing at $C_i$ costs
+$c_i$, whether the plane is empty or not.
+
+**Two objectives**, both minimised:
+
+- **cost**, the sum of the landing costs
+- **makespan**, the time at which everyone is at $C_G$
+
+The **Pareto front** is the set of (cost, makespan) pairs that no plan improves on one objective
+without worsening the other.
+
+## An example {#example}
+
+Three central cities, $t = 3$ passengers and $p = 2$ planes, symmetric: city 1 is 2 from each hub
+and costs 9 to land in, city 2 is 3 away and costs 6, city 3 is 5 away and costs 1. Every trip
+between the hubs lands once and planes fly back for the next passengers, so every plan lands at
+least $2t - p = 4$ times. Four landings in the far city 3 cost 4 and end at 20. Four in the near
+city 1 cost 36 and end at 8. The front has six points.
+
+Pick a point on the chart or in the row above it. The map plays its plan, the table adds up its
+cost and the timeline shows one row per plane. In the plan of cost 20, shown first, passenger 1
+changes plane in city 1.
+
+```{=html}
+<div class="column-page-right zs-ex">
+<div data-part="picker" data-for="zs-plan" class="zs-plan-picker"></div>
+<div class="zs-ex-row">
+<div id="zs-plan" class="zs-plan" data-zs-plans="problem/plans.json" data-featured="20" data-map-vertical-below="300">
+<div class="zs-plan-stage">
+  <div data-part="map" class="zs-plan-map"></div>
+  <div data-part="controls" class="zs-plan-controls"></div>
+  <p data-part="story" class="zs-plan-story" aria-live="polite"></p>
+</div>
+<noscript><p>The plan viewer needs JavaScript. The plans are in <a href="problem/plans.json">problem/plans.json</a>.</p></noscript>
+</div>
+<div data-part="front" data-for="zs-plan" class="zs-plan-front"></div>
+</div>
+<div class="zs-ex-row">
+<div>
+<p class="zs-plan-label">Timeline: one row per plane, one bar per flight, coloured by the passenger on board. Click to move the time.</p>
+<div data-part="gantt" data-for="zs-plan" class="zs-plan-gantt"></div>
+</div>
+<div data-part="account" data-for="zs-plan" class="zs-plan-account"></div>
+</div>
+</div>
+```
+
+## Why it is hard {#hard}
+
+Three things make the front hard to find:
+
+- [some best plans need a hand-over](#hand-over), where a passenger changes plane on the way
+- [a greedy scheduler misses front points](#greedy)
+- [a plane may have to wait](#waiting) for its passenger, so flying time alone is not the makespan
+
+Each has a small example below. On the maps, S is the start hub and G the goal hub. Dashed lines
+are flights between cities that no plan here uses.
+
+::::::: {#mz-suite}
+:::::: {#mz-ex}
+
+::::: {#ex-ho .ex}
+:::: {}
+### Needs a hand-over {#hand-over}
+
+::: {.lead}
+Some best plans need a passenger to change plane.
+:::
+
+<div class="fig dia" id="d-ho"></div>
+
+::: {.exbody}
+At cost 6, passenger 1 changes plane in city 3 and the plan ends at 766. Without a hand-over, the
+best plan at cost 6 ends at 980.
+:::
+::::
+:::: {.exfigs}
+#### Best plan at cost 6, with a hand-over: ends at 766
+<div class="fig gantt" id="g-ho1"></div>
+
+#### Best plan at cost 6 without hand-over: ends at 980
+<div class="fig gantt" id="g-ho2"></div>
+
+#### The whole front moves
+<div class="fig fr" id="f-ho"></div>
+<div class="legend"><span><span class="dot" style="background:var(--mz-acc)"></span>exact front</span><span><span style="display:inline-block;width:20px;border-top:2px dashed var(--mz-ink2);vertical-align:middle;margin-right:6px"></span>best plans without hand-over</span></div>
+
+::::
+:::::
+
+::::: {#ex-greedy .ex}
+:::: {}
+### Greedy misses points {#greedy}
+
+::: {.lead}
+Give each landing, longest first, to the least busy plane. It is fast but misses front points.
+:::
+
+<div class="fig dia" id="d-greedy"></div>
+
+::: {.exbody}
+Here it misses (120, 144). Its best plan by makespan 144 costs 130.
+:::
+::::
+:::: {.exfigs}
+#### Exact front and the greedy's points
+<div class="fig fr" id="f-gr"></div>
+<div class="legend"><span><span class="dot" style="background:var(--mz-acc)"></span>exact front</span><span><span class="dot" style="background:var(--mz-bg);border:2px solid var(--mz-c3)"></span>found by the greedy</span></div>
+
+#### The missed plan: cost 120, ends at 144
+<div class="fig gantt" id="g-gr"></div>
+::::
+:::::
+
+::::: {#ex-wait .ex}
+:::: {}
+### Waiting matters {#waiting}
+
+::: {.lead}
+A plane may have to wait for its passenger.
+:::
+
+<div class="fig dia" id="d-wait"></div>
+
+::: {.exbody}
+At cost 5 every plane flies 14, but plane 5 reaches city 1 before its passenger and waits. The
+plan ends at 15. No plan finishing by 14 costs less than 6.
+:::
+::::
+:::: {.exfigs}
+#### The plan of cost 5: every plane flies 14, it ends at 15
+<div class="fig gantt" id="g-wa"></div>
+
+#### The front near that point
+<div class="fig fr" id="f-wa"></div>
+::::
+:::::
+
+::::::
+:::::::
+
+## References
+
+::: {#refs}
+:::
+
+```{=html}
+<script src="js/fronts.js"></script>
+<script src="js/plan-viewer.js"></script>
+<script src="suite/v1/explorer.js"></script>
+```

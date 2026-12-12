@@ -1,0 +1,572 @@
+{
+  "id": "symmetric-line.M.d2.c10-0095",
+  "regime": "symmetric-line",
+  "index": 95,
+  "seed": 10695101004938616,
+  "path": "instances/symmetric-line.M.d2.c10/symmetric-line.M.d2.c10-0095.dat",
+  "sha256": "f2cad6fcfdde928d898ec6843287248bb5cb47ab7cc3ec09c884a4e322cff641",
+  "zeno_args": [
+    "-n",
+    "18",
+    "-t",
+    "10",
+    "-p",
+    "3",
+    "-d",
+    "instances/symmetric-line.M.d2.c10/symmetric-line.M.d2.c10-0095.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-line.M.d2.c10/symmetric-line.M.d2.c10-0095.coords",
+    "sha256": "c210fbcd40b85605f49ca73b0a6ce5e23daa8f8f6352aac70e2bc26bfab7796a",
+    "scale": 1,
+    "C_I": [
+      -100,
+      0
+    ],
+    "C_G": [
+      100,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        -52
+      ],
+      [
+        0,
+        342
+      ],
+      [
+        0,
+        18
+      ],
+      [
+        0,
+        283
+      ],
+      [
+        0,
+        -387
+      ],
+      [
+        0,
+        288
+      ],
+      [
+        0,
+        -327
+      ],
+      [
+        0,
+        -184
+      ],
+      [
+        0,
+        -173
+      ],
+      [
+        0,
+        10
+      ],
+      [
+        0,
+        234
+      ],
+      [
+        0,
+        361
+      ],
+      [
+        0,
+        17
+      ],
+      [
+        0,
+        132
+      ],
+      [
+        0,
+        -370
+      ],
+      [
+        0,
+        287
+      ],
+      [
+        0,
+        35
+      ],
+      [
+        0,
+        -218
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.027656417005346157,
+  "cpu_seconds": 0.024196,
+  "peak_rss_mib": 2.140625,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 600,
+    "highest_level": 2400,
+    "scale": 1,
+    "levels": 1801,
+    "cities": 8,
+    "max_tree": 3,
+    "settled_bracket": 1801,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 64,
+    "relaxations": 29110,
+    "seconds": {
+      "table": 7.1292e-05,
+      "bracket": 0.000421125,
+      "chains": 9.17e-07,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 600..2400 (x1, 1801 levels), cities 8, max tree 3",
+    "settled: bracket 1801, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 64 states, 29110 relaxations",
+    "seconds: table 7.1292e-05, bracket 0.000421125, chains 9.17e-07, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.028615666000405326,
+    "path": "certificates/symmetric-line.M.d2.c10-0095.cert",
+    "sha256": "820c15e6b1fbaf89dad60cbec4a4759fcda858ccb315349e0963e1e7258d9cb2",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 65 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 18,
+      "t": 10,
+      "p": 3,
+      "s": 17,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": -0.928840728025648,
+      "kendall": {
+        "pairs": 153,
+        "concordant": 0,
+        "discordant": 132,
+        "tied_cost": 21,
+        "tied_duration": 0,
+        "numerator": -132,
+        "denominator_squared": 20196
+      },
+      "spearman_rho": -0.9780881078661707,
+      "crossed_pairs": 0,
+      "dominated_cities": 10,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 65,
+      "ideal": {
+        "cost": 0,
+        "makespan": 1200
+      },
+      "nadir": {
+        "cost": 169,
+        "makespan": 4800
+      },
+      "range": {
+        "cost": 169,
+        "makespan": 3600
+      },
+      "supported": {
+        "extreme": 4,
+        "non_extreme": 12,
+        "supported": 16,
+        "unsupported": 49,
+        "unsupported_share": "49/65",
+        "unsupported_share_float": 0.7538461538461538
+      },
+      "points": [
+        [
+          0,
+          4800
+        ],
+        [
+          4,
+          4766
+        ],
+        [
+          6,
+          4684
+        ],
+        [
+          10,
+          4650
+        ],
+        [
+          12,
+          4568
+        ],
+        [
+          16,
+          4480
+        ],
+        [
+          18,
+          4400
+        ],
+        [
+          20,
+          4200
+        ],
+        [
+          24,
+          4166
+        ],
+        [
+          26,
+          4084
+        ],
+        [
+          28,
+          4080
+        ],
+        [
+          29,
+          4000
+        ],
+        [
+          34,
+          3966
+        ],
+        [
+          36,
+          3884
+        ],
+        [
+          40,
+          3850
+        ],
+        [
+          42,
+          3800
+        ],
+        [
+          44,
+          3768
+        ],
+        [
+          48,
+          3680
+        ],
+        [
+          49,
+          3600
+        ],
+        [
+          54,
+          3566
+        ],
+        [
+          56,
+          3484
+        ],
+        [
+          58,
+          3480
+        ],
+        [
+          59,
+          3400
+        ],
+        [
+          64,
+          3366
+        ],
+        [
+          66,
+          3284
+        ],
+        [
+          68,
+          3280
+        ],
+        [
+          69,
+          3200
+        ],
+        [
+          74,
+          3166
+        ],
+        [
+          76,
+          3084
+        ],
+        [
+          78,
+          3080
+        ],
+        [
+          79,
+          3000
+        ],
+        [
+          84,
+          2966
+        ],
+        [
+          86,
+          2884
+        ],
+        [
+          88,
+          2880
+        ],
+        [
+          89,
+          2800
+        ],
+        [
+          94,
+          2766
+        ],
+        [
+          96,
+          2684
+        ],
+        [
+          98,
+          2680
+        ],
+        [
+          99,
+          2600
+        ],
+        [
+          104,
+          2566
+        ],
+        [
+          106,
+          2484
+        ],
+        [
+          108,
+          2480
+        ],
+        [
+          109,
+          2400
+        ],
+        [
+          114,
+          2366
+        ],
+        [
+          116,
+          2284
+        ],
+        [
+          118,
+          2280
+        ],
+        [
+          119,
+          2200
+        ],
+        [
+          124,
+          2166
+        ],
+        [
+          126,
+          2084
+        ],
+        [
+          128,
+          2080
+        ],
+        [
+          129,
+          2000
+        ],
+        [
+          134,
+          1966
+        ],
+        [
+          136,
+          1884
+        ],
+        [
+          138,
+          1880
+        ],
+        [
+          139,
+          1800
+        ],
+        [
+          144,
+          1766
+        ],
+        [
+          146,
+          1684
+        ],
+        [
+          148,
+          1680
+        ],
+        [
+          149,
+          1600
+        ],
+        [
+          154,
+          1566
+        ],
+        [
+          156,
+          1484
+        ],
+        [
+          158,
+          1480
+        ],
+        [
+          159,
+          1400
+        ],
+        [
+          168,
+          1280
+        ],
+        [
+          169,
+          1200
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "unsupported",
+        "unsupported",
+        "non_extreme",
+        "unsupported",
+        "extreme"
+      ],
+      "shape_class": "mixed",
+      "gapped": true
+    },
+    "shape": {
+      "hypervolume": "3853/7605",
+      "hypervolume_float": 0.5066403681788297,
+      "convexity_index": "9/650",
+      "convexity_index_float": 0.013846153846153847,
+      "hull_convexity_index": "161/6084",
+      "hull_convexity_index_float": 0.02646285338593031,
+      "knee_strength": "77/1521",
+      "knee_strength_float": 0.05062458908612755,
+      "knee_point": [
+        29,
+        4000
+      ],
+      "largest_gap_squared": "101461/25704900",
+      "largest_gap_float": 0.06282631824277064,
+      "largest_gap_at": [
+        [
+          159,
+          1400
+        ],
+        [
+          168,
+          1280
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 0.04419417382415922,
+      "large_gaps": 2
+    }
+  }
+}

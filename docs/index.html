@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="ZenoBench, a multi-objective planning benchmark of MultiZenoTravel instances with exact Pareto fronts of cost against makespan, certified by a checker proved sound in Lean 4.">
+
+<title>ZenoBench</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-2fef5ea3f8957b3e4ecc936fc74692ca.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-06d22339cf1bae60befde528b0c36036.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-43892f0d1bbc24a88ab374e546af6597.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-06d22339cf1bae60befde528b0c36036.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/provenance.css">
+<link rel="stylesheet" href="styles/site.css">
+<link rel="stylesheet" href="styles/problem.css">
+<link rel="stylesheet" href="styles/home.css">
+</head>
+
+<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">ZenoBench</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./suite/v1/index.html"> 
+<span class="menu-text">Benchmark</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./solver/install.html"> 
+<span class="menu-text">Solver</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./theory.html"> 
+<span class="menu-text">Theory</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/zenobench-review/zenobench"> <i class="bi bi-github" role="img" aria-label="Repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-layout-custom page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+<!-- main -->
+
+
+
+
+
+<!-- Homepage. Every figure below is copied from a generated or checked source; update them together.
+  - The example in the hero (n = 3, t = 3, p = 2, site/problem/example.dat), its front and the
+    plans the player shows: site/problem/plans.json, written by gen_problem.py from
+      build/release/zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans
+    The front SVG is drawn by hand from the same points.
+  The build regenerates the other files too; the numbers quoted here do not follow by themselves. -->
+<div class="zs-home">
+
+<section class="home-hero" aria-labelledby="home-title">
+  <h1 class="home-title" id="home-title">ZenoBench: a multi-objective planning benchmark with exact Pareto fronts.</h1>
+  <div class="home-copy">
+    <p class="home-lede">ZenoBench is a benchmark of 222 MultiZenoTravel instances <a class="home-cite" href="#ref-KSV13">[Khouadjia et al. 2013]</a>, a two-objective version of ZenoTravel <a class="home-cite" href="#ref-LF03">[Long and Fox 2003]</a>, each with its certified exact Pareto front.</p>
+    <p class="home-lede">Planes fly passengers from C<sub>I</sub> to C<sub>G</sub> through cities. A plan has a <strong>cost</strong> (landing fees) and a <strong>makespan</strong> (when the last plane lands). The instances vary in size, map family and front shape, and each is labelled with its structural properties.</p>
+  </div>
+</section>
+
+<section aria-labelledby="home-routes">
+  <h2 class="home-section" id="home-routes">Contents</h2>
+  <ul class="home-routes">
+    <li><a class="route" href="suite/v1/index.html">
+      <span class="route-name">ZenoBench v1<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">222 instances with certified exact fronts, by size, map family and front shape, each labelled with its structural properties.</span>
+      <span class="route-fact">222 instances · 5 map families</span>
+    </a></li>
+    <li><a class="route" href="instances/evaluate.html">
+      <span class="route-name">Evaluate a planner<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">Run it on the PDDL problems, check its plans, and score them against the exact front.</span>
+      <span class="route-fact">PDDL · plan checking · indicators</span>
+    </a></li>
+    <li><a class="route" href="solver/install.html">
+      <span class="route-name">Solver and checker<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text"><code>zeno</code> computes the exact front and a certificate. The checker, proved in Lean, confirms that each point is reached by a plan and that no plan does better, whatever produced them.</span>
+      <span class="route-fact">C++23 · Lean 4</span>
+    </a></li>
+    <li><a class="route" href="instances/model.html">
+      <span class="route-name">Your own instances<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">Generate instances from formulas or random maps, or read them from a file, and write them as PDDL problems.</span>
+      <span class="route-fact">generator · maps · PDDL</span>
+    </a></li>
+  </ul>
+</section>
+
+<section aria-labelledby="home-examples">
+  <h2 class="home-section" id="home-examples">Examples</h2>
+  <div class="home-pickbar">
+    <label class="home-pick-label" for="home-pick">Front shape</label>
+    <select class="home-pick" id="home-pick"></select>
+    <p class="home-pick-text" id="home-pick-text"></p>
+  </div>
+  <div class="home-demo" id="home-demo" data-featured="20">
+    <figure class="home-map figure">
+      <p class="home-figlabel" id="home-maplabel">One instance · 3 cities · 3 passengers · 2 planes</p>
+      <div class="zs-plan-stage">
+        <div data-part="map" class="zs-plan-map"></div>
+        <div data-part="controls" class="zs-plan-controls"></div>
+        <div data-part="gantt" class="zs-plan-gantt"></div>
+      </div>
+      <noscript><p>The plan player needs JavaScript. The plans are in <a href="problem/plans.json">problem/plans.json</a>.</p></noscript>
+    </figure>
+
+    <figure class="home-front figure" id="home-front">
+      <p class="home-figlabel">Its Pareto front · cost against makespan</p>
+      <p class="front-cta"><span aria-hidden="true">▶</span> Click a point to play its plan on the map</p>
+      <svg viewbox="0 0 440 300" role="img" aria-label="The Pareto front of the instance"></svg>
+      <div class="front-tip" hidden=""><b class="tip-c"></b> <span>cost</span><br><b class="tip-m"></b> <span>makespan</span></div>
+      <figcaption>
+        Each point is a plan; no plan is both cheaper and faster. Dashed: the line through the points that some weighting of cost and makespan picks; hollow points lie above it. <a href="problem.html">The problem</a>
+        <ul class="front-points" aria-label="The six points of the front, as (cost, makespan)">
+          <li>(4, 20)</li><li>(14, 16)</li><li>(20, 14)</li><li>(24, 12)</li><li>(30, 10)</li><li>(36, 8)</li>
+        </ul>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<section aria-labelledby="home-refs">
+  <h2 class="home-section" id="home-refs">References</h2>
+  <ol class="home-refs">
+    <li id="ref-KSV13">Mostepha Redouane Khouadjia, Marc Schoenauer, Vincent Vidal, Johann Dréo, and Pierre Savéant. Multi-objective AI planning: Evaluating DaE<sub>YAHSP</sub> on a tunable benchmark. In <em>Evolutionary Multi-Criterion Optimization (EMO 2013)</em>, LNCS 7811, pages 36–50. Springer, 2013.</li>
+    <li id="ref-LF03">Derek Long and Maria Fox. The 3rd International Planning Competition: Results and analysis. <em>Journal of Artificial Intelligence Research</em>, 20:1–59, 2003.</li>
+  </ol>
+</section>
+
+</div>
+
+<script src="js/plan-viewer.js?v=4"></script>
+<script>
+(function () {
+  var fig = document.getElementById('home-front');
+  var demo = document.getElementById('home-demo');
+  var picker = document.getElementById('home-pick');
+  if (!fig || !demo || !picker || !window.ZenoPlanViewer) return;
+  var svg = fig.querySelector('svg');
+  var tip = fig.querySelector('.front-tip');
+  var vc = tip.querySelector('.tip-c'), vm = tip.querySelector('.tip-m');
+  var list = fig.querySelector('.front-points');
+  var note = document.getElementById('home-pick-text');
+  var mapLabel = document.getElementById('home-maplabel');
+  var NS = 'http://www.w3.org/2000/svg';
+  var W = 440, H = 300, PL = 40, PR = 426, PT = 22, PB = 260;
+  var demos = [], cur = null, viewer = null, on = null, pts = [], first = true;
+
+  function mk(name, attrs, parent, text) {
+    var e = document.createElementNS(NS, name);
+    for (var k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  function nice(lo, hi, n) {
+    var span = Math.max(hi - lo, 1), raw = span / n, p = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * p; }).find(function (s) { return span / s <= n; });
+    var a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, t = [];
+    for (var v = a; v <= b + 1e-9; v += step) t.push(Math.round(v * 1000) / 1000);
+    return t;
+  }
+
+  // The front of the current instance, drawn in the style of the original hand-drawn figure:
+  // a washed region of dominated points above a staircase, one button per plan.
+  function drawFront(d) {
+    var front = d.data.front, extra = d.data.plans.filter(function (p) { return p.offFront; });
+    var all = front.concat(extra.map(function (p) { return [p.cost, p.makespan]; }), d.phantom ? [d.phantom] : []);
+    var cs = all.map(function (p) { return p[0]; }), ms = all.map(function (p) { return p[1]; });
+    var clo = Math.min.apply(null, cs), chi = Math.max.apply(null, cs), cpad = Math.max(1, (chi - clo) * 0.06);
+    var xt = nice(clo - cpad, chi + cpad, 4);
+    var mlo = Math.min.apply(null, ms), mhi = Math.max.apply(null, ms), pad = Math.max(1, (mhi - mlo) * 0.12);
+    var yt = nice(mlo - pad, mhi + pad, 4);
+    var x0 = xt[0], x1 = xt[xt.length - 1], y0 = yt[0], y1 = yt[yt.length - 1];
+    var X = function (c) { return PL + (c - x0) / (x1 - x0) * (PR - PL); };
+    var Y = function (m) { return PB - (m - y0) / (y1 - y0) * (PB - PT); };
+    svg.textContent = '';
+    mk('title', {}, svg, 'The Pareto front of the instance');
+    var defs = mk('defs', {}, svg);
+    var cp = mk('clipPath', { id: 'hf-plot' }, defs); mk('rect', { x: PL, y: PT, width: PR - PL, height: PB - PT }, cp);
+    var f = mk('filter', { id: 'hf-wash', x: '-10%', y: '-10%', width: '120%', height: '120%' }, defs);
+    mk('feTurbulence', { type: 'fractalNoise', baseFrequency: '0.028', numOctaves: '3', seed: '9' }, f);
+    mk('feDisplacementMap', { 'in': 'SourceGraphic', scale: '16', xChannelSelector: 'R', yChannelSelector: 'G' }, f);
+    mk('feGaussianBlur', { stdDeviation: '1.1' }, f);
+    var g = mk('g', { 'class': 'grid', 'aria-hidden': 'true' }, svg);
+    yt.slice(1).forEach(function (v) { mk('line', { x1: PL, x2: PR, y1: Y(v), y2: Y(v) }, g); });
+    xt.slice(1).forEach(function (v) { mk('line', { x1: X(v), x2: X(v), y1: PT, y2: PB }, g); });
+    var stairs = [], wash = [];
+    front.forEach(function (p, i) {
+      if (i === 0) { stairs.push([X(p[0]), PT]); wash.push([X(p[0]), 0]); }
+      stairs.push([X(p[0]), Y(p[1])]); wash.push([X(p[0]), Y(p[1])]);
+      var nx = i + 1 < front.length ? X(front[i + 1][0]) : PR;
+      stairs.push([nx, Y(p[1])]); wash.push([i + 1 < front.length ? nx : W + 20, Y(p[1])]);
+    });
+    wash.push([W + 20, 0]);
+    var str = function (a) { return a.map(function (q) { return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' '); };
+    var gw = mk('g', { 'clip-path': 'url(#hf-plot)', 'aria-hidden': 'true' }, svg);
+    mk('polygon', { 'class': 'wash', filter: 'url(#hf-wash)', points: str(wash) }, gw);
+    var ga = mk('g', { 'aria-hidden': 'true' }, svg);
+    mk('line', { 'class': 'axis-line', x1: PL, x2: PL, y1: PT, y2: PB }, ga);
+    mk('line', { 'class': 'axis-line', x1: PL, x2: PR, y1: PB, y2: PB }, ga);
+    yt.forEach(function (v) { if (v > y0) mk('text', { x: PL - 8, y: Y(v) + 4, 'text-anchor': 'end' }, ga, String(v)); });
+    xt.forEach(function (v) { mk('text', { x: X(v), y: PB + 18, 'text-anchor': 'middle' }, ga, String(v)); });
+    mk('text', { 'class': 'axis-title', x: PL, y: 12 }, ga, 'makespan');
+    mk('text', { 'class': 'axis-title', x: PR, y: H - 3, 'text-anchor': 'end' }, ga, 'cost');
+    mk('text', { 'class': 'region', x: PR - 54, y: PT + 64, 'text-anchor': 'middle' }, ga, 'dominated');
+    mk('text', { 'class': 'region', x: PL + 16, y: PB - 22 }, ga, 'unattainable');
+    mk('polyline', { 'class': 'stairs', 'aria-hidden': 'true', points: str(stairs) }, svg);
+    var a = front[0], z = front[front.length - 1];
+    mk('text', { 'class': 'end-label', x: X(a[0]) + 10, y: Y(a[1]) - 9, 'aria-hidden': 'true' }, svg, '(' + a[0] + ', ' + a[1] + ') cheapest');
+    if (front.length > 1) mk('text', { 'class': 'end-label', x: X(z[0]) - 8, y: Y(z[1]) + 20, 'text-anchor': 'end', 'aria-hidden': 'true' }, svg, 'fastest (' + z[0] + ', ' + z[1] + ')');
+    // The lower convex hull of the front: its points are the supported ones, the best plan for some
+    // weighting of cost and makespan; the others lie above it (unsupported).
+    var hull = [];
+    front.forEach(function (q) {
+      while (hull.length >= 2) {
+        var a = hull[hull.length - 2], b = hull[hull.length - 1];
+        if ((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) <= 0) hull.pop(); else break;
+      }
+      hull.push(q);
+    });
+    var onHull = function (q) {
+      for (var k = 0; k + 1 < hull.length; k++) {
+        var a = hull[k], b = hull[k + 1];
+        if (q[0] >= a[0] && q[0] <= b[0] && (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) === 0) return true;
+      }
+      return hull.length === 1;
+    };
+    if (hull.length > 1) mk('polyline', { 'class': 'hull', 'aria-hidden': 'true', fill: 'none', stroke: 'currentColor', 'stroke-dasharray': '4 4', points: str(hull.map(function (q) { return [X(q[0]), Y(q[1])]; })) }, svg);
+    pts = d.data.plans.map(function (p) {
+      var x = X(p.cost), y = Y(p.makespan);
+      var label = (p.offFront ? 'Play the plan of cost ' + p.cost + ' and makespan ' + p.makespan + ', which must wait (not on the front)'
+                               : 'Play the plan of cost ' + p.cost + ' and makespan ' + p.makespan);
+      var gpt = mk('g', { 'class': 'pt' + (p.offFront ? ' off' : '') + (onHull([p.cost, p.makespan]) ? '' : ' unsup'), tabindex: '0', role: 'button', 'aria-pressed': 'false', 'aria-label': label,
+                          'data-x': x, 'data-y': y, 'data-cost': p.cost, 'data-makespan': p.makespan }, svg);
+      mk('circle', { 'class': 'hit', cx: x, cy: y, r: 15 }, gpt);
+      mk('circle', { 'class': 'halo', cx: x, cy: y, r: 10 }, gpt);
+      mk('circle', { 'class': 'ring', cx: x, cy: y, r: 9 }, gpt);
+      mk('circle', { 'class': 'dot', cx: x, cy: y, r: 4.5 }, gpt);
+      if (p.offFront) mk('text', { 'class': 'off-label', x: x + 6, y: y - 16 }, svg, 'must wait: ends at ' + p.makespan);
+      gpt.addEventListener('pointerenter', function () { show(gpt); });
+      gpt.addEventListener('pointerleave', hide);
+      gpt.addEventListener('focus', function () { show(gpt); });
+      gpt.addEventListener('blur', hide);
+      gpt.addEventListener('click', function () { pick(gpt); });
+      gpt.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(gpt); } });
+      return gpt;
+    });
+    list.textContent = '';
+    front.forEach(function (p) { var li = document.createElement('li'); li.textContent = '(' + p[0] + ', ' + p[1] + ')'; list.appendChild(li); });
+  }
+
+  // Hover and focus: a tooltip with the point's cost and makespan.
+  function show(pt) {
+    if (on) on.classList.remove('is-on');
+    on = pt; pt.classList.add('is-on');
+    vc.textContent = pt.getAttribute('data-cost');
+    vm.textContent = pt.getAttribute('data-makespan');
+    tip.hidden = false;
+    var s = svg.getBoundingClientRect(), f = fig.getBoundingClientRect(), k = s.width / W;
+    var x = s.left - f.left + parseFloat(pt.getAttribute('data-x')) * k;
+    var y = s.top - f.top + parseFloat(pt.getAttribute('data-y')) * k;
+    var w = tip.offsetWidth, h = tip.offsetHeight;
+    var left = Math.min(Math.max(x - w / 2, 0), f.width - w), top = y - h - 14;
+    if (top < 0) top = y + 14;
+    tip.style.transform = 'translate(' + left + 'px, ' + top + 'px)';
+  }
+  function hide() { if (on) on.classList.remove('is-on'); on = null; tip.hidden = true; }
+
+  // A point of the front is a plan: picking it plays that plan on the map.
+  function pick(pt) {
+    if (!viewer) return;
+    fig.classList.add('was-picked');
+    var c = Number(pt.getAttribute('data-cost')), m = Number(pt.getAttribute('data-makespan'));
+    var i = viewer.data.plans.findIndex(function (p) { return p.cost === c && p.makespan === m; });
+    if (i < 0) return;
+    viewer.select(i);
+    viewer.play();
+  }
+  demo.addEventListener('zs-plan-select', function (e) {
+    pts.forEach(function (pt, j) {
+      var sel = j === e.detail.index;
+      pt.classList.toggle('is-sel', sel);
+      pt.setAttribute('aria-pressed', String(sel));
+    });
+  });
+
+  function choose(k) {
+    var d = demos[k];
+    if (!d || d === cur) return;
+    cur = d;
+    picker.value = String(k);
+    note.textContent = d.text + ' ';
+    if (d.id) {
+      var a = document.createElement('a');
+      a.href = 'suite/v1/index.html#i=' + d.id; a.textContent = 'Open it in ZenoBench v1.';
+      note.appendChild(a);
+    }
+    var x = d.data.instance;
+    mapLabel.textContent = 'One instance · ' + x.n + (x.n === 1 ? ' city · ' : ' cities · ') + x.t + ' passengers · ' + x.p + ' planes';
+    if (viewer) viewer.destroy();
+    demo.setAttribute('data-featured', String(d.featured));
+    drawFront(d);
+    viewer = ZenoPlanViewer.mount(demo, d.data);
+    var fi = d.data.plans.findIndex(function (p) { return p.cost === d.featured; });
+    if (fi >= 0 && fi !== viewer.index) viewer.select(fi);
+    if (first) { first = false; autoplay(viewer); } else viewer.play();
+  }
+
+  // Play the featured plan once, when the player first comes into view. Nothing moves on its
+  // own for a reader who asked for reduced motion; the controls still play it.
+  function autoplay(v) {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof IntersectionObserver === 'undefined') return;
+    var io = new IntersectionObserver(function (entries) {
+      if (!entries.some(function (en) { return en.isIntersecting; })) return;
+      io.disconnect();
+      if (viewer === v && !v.playing && v.tau === 0) v.play();
+    }, { threshold: 0.6 });
+    io.observe(demo.querySelector('.home-map'));
+  }
+
+  fetch('problem/demos.json').then(function (r) { return r.json(); }).then(function (j) {
+    demos = j.demos;
+    demos.forEach(function (d, k) {
+      var o = document.createElement('option');
+      o.value = String(k); o.textContent = d.label;
+      picker.appendChild(o);
+    });
+    picker.addEventListener('change', function () { choose(Number(picker.value)); });
+    var def = demos.findIndex(function (d) { return d.default; });
+    choose(def >= 0 ? def : 0);
+  });
+})();
+</script>
+
+
+
+
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/zenobench-review\.github\.io\/zenobench\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>ZenoBench: anonymous copy for review.</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+<p>Text and data <a href="https://github.com/zenobench-review/zenobench/blob/main/LICENSES/CC-BY-4.0.txt">CC BY 4.0</a>, code <a href="https://github.com/zenobench-review/zenobench/blob/main/LICENSE">Apache 2.0</a>; exceptions in <a href="https://github.com/zenobench-review/zenobench/blob/main/NOTICE">NOTICE</a>.</p>
+</div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

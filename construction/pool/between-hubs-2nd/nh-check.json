@@ -1,0 +1,31 @@
+{
+ "zeno": "solver/build/release/zeno",
+ "front": "between-hubs-2nd/.bin/zeno-front",
+ "old_zeno": null,
+ "instances": 0,
+ "status": {},
+ "lean_sample": 0,
+ "lean": {},
+ "identity_sample": 0,
+ "identity": {},
+ "parts": [
+  {
+   "only": [
+    "asymmetric-between-hubs"
+   ],
+   "zeno": "zeno",
+   "front": ".bin/zeno-front",
+   "old_zeno": null,
+   "instances": 331,
+   "status": {
+    "ok": 331
+   },
+   "lean_sample": 331,
+   "lean": {
+    "match": 331
+   },
+   "identity_sample": 0,
+   "identity": {}
+  }
+ ]
+}

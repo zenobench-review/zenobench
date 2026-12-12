@@ -1,0 +1,555 @@
+{
+ "Definition 1.1": {
+  "anchor": "res-1-1",
+  "text": "Definition 1.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 1.1"
+ },
+ "Definition 1.2": {
+  "anchor": "res-1-2",
+  "text": "Definition 1.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 1.2"
+ },
+ "Lemma 1.3": {
+  "anchor": "res-1-3",
+  "text": "Lemma 1.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 1.3"
+ },
+ "Definition 1.4": {
+  "anchor": "res-1-4",
+  "text": "Definition 1.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 1.4"
+ },
+ "Lemma 1.5": {
+  "anchor": "res-1-5",
+  "text": "Lemma 1.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 1.5"
+ },
+ "Definition 1.6": {
+  "anchor": "res-1-6",
+  "text": "Definition 1.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 1.6"
+ },
+ "Lemma 1.7": {
+  "anchor": "res-1-7",
+  "text": "Lemma 1.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 1.7"
+ },
+ "Definition 1.8": {
+  "anchor": "res-1-8",
+  "text": "Definition 1.8",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 1.8"
+ },
+ "Lemma 1.9": {
+  "anchor": "res-1-9",
+  "text": "Lemma 1.9",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 1.9"
+ },
+ "Definition 2.1": {
+  "anchor": "res-2-1",
+  "text": "Definition 2.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 2.1"
+ },
+ "Lemma 2.2": {
+  "anchor": "res-2-2",
+  "text": "Lemma 2.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 2.2"
+ },
+ "Lemma 2.4": {
+  "anchor": "res-2-3",
+  "text": "Lemma 2.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 2.3"
+ },
+ "Definition 2.5": {
+  "anchor": "res-2-4",
+  "text": "Definition 2.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 2.4"
+ },
+ "Lemma 2.6": {
+  "anchor": "res-2-5",
+  "text": "Lemma 2.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 2.5"
+ },
+ "Lemma 2.7": {
+  "anchor": "res-2-6",
+  "text": "Lemma 2.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 2.6"
+ },
+ "Lemma 3.1": {
+  "anchor": "res-3-1",
+  "text": "Lemma 3.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 3.1"
+ },
+ "Lemma 3.2": {
+  "anchor": "res-3-2",
+  "text": "Lemma 3.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 3.2"
+ },
+ "Lemma 3.3": {
+  "anchor": "res-3-3",
+  "text": "Lemma 3.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 3.3"
+ },
+ "Lemma 3.4": {
+  "anchor": "res-3-4",
+  "text": "Lemma 3.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 3.4"
+ },
+ "Lemma 3.5": {
+  "anchor": "res-3-5",
+  "text": "Lemma 3.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 3.5"
+ },
+ "Proposition 3.6": {
+  "anchor": "res-3-6",
+  "text": "Proposition 3.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 3.6"
+ },
+ "Proposition 3.7": {
+  "anchor": "res-3-7",
+  "text": "Proposition 3.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 3.7"
+ },
+ "Proposition 3.8": {
+  "anchor": "res-3-8",
+  "text": "Proposition 3.8",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 3.8"
+ },
+ "Theorem 4.1": {
+  "anchor": "res-4-1",
+  "text": "Theorem 4.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 4.1"
+ },
+ "Lemma 4.2": {
+  "anchor": "res-4-2",
+  "text": "Lemma 4.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 4.2"
+ },
+ "Lemma 4.3": {
+  "anchor": "res-4-3",
+  "text": "Lemma 4.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 4.3"
+ },
+ "Theorem 4.4": {
+  "anchor": "res-4-4",
+  "text": "Theorem 4.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 4.4"
+ },
+ "Theorem 4.5": {
+  "anchor": "res-4-5",
+  "text": "Theorem 4.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 4.5"
+ },
+ "Corollary 4.9": {
+  "anchor": "res-4-6",
+  "text": "Corollary 4.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 4.6"
+ },
+ "Definition 5.1": {
+  "anchor": "res-5-1",
+  "text": "Definition 5.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 5.1"
+ },
+ "Definition 5.2": {
+  "anchor": "res-5-2",
+  "text": "Definition 5.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 5.2"
+ },
+ "Theorem 5.3": {
+  "anchor": "res-5-3",
+  "text": "Theorem 5.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 5.3"
+ },
+ "Corollary 5.4": {
+  "anchor": "res-5-4",
+  "text": "Corollary 5.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 5.4"
+ },
+ "Lemma 5.5": {
+  "anchor": "res-5-5",
+  "text": "Lemma 5.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 5.5"
+ },
+ "Corollary 5.6": {
+  "anchor": "res-5-6",
+  "text": "Corollary 5.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 5.6"
+ },
+ "Example 5.10": {
+  "anchor": "res-5-7",
+  "text": "Example 5.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Example 5.7"
+ },
+ "Corollary 5.11": {
+  "anchor": "res-5-8",
+  "text": "Corollary 5.8",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 5.8"
+ },
+ "Theorem 5.12": {
+  "anchor": "res-5-9",
+  "text": "Theorem 5.9",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 5.9"
+ },
+ "Corollary 5.13": {
+  "anchor": "res-5-10",
+  "text": "Corollary 5.10",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 5.10"
+ },
+ "Definition 5.14": {
+  "anchor": "res-6-1",
+  "text": "Definition 6.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 6.1"
+ },
+ "Lemma 5.15": {
+  "anchor": "res-6-2",
+  "text": "Lemma 6.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 6.2"
+ },
+ "Theorem 5.16": {
+  "anchor": "res-6-3",
+  "text": "Theorem 6.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 6.3"
+ },
+ "Theorem 5.17": {
+  "anchor": "res-6-4",
+  "text": "Theorem 6.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 6.4"
+ },
+ "Corollary 5.18": {
+  "anchor": "res-6-5",
+  "text": "Corollary 6.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 6.5"
+ },
+ "Corollary 5.19": {
+  "anchor": "res-6-6",
+  "text": "Corollary 6.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 6.6"
+ },
+ "Example 5.20": {
+  "anchor": "res-6-7",
+  "text": "Example 6.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Example 6.7"
+ },
+ "Definition 5.23": {
+  "anchor": "res-7-1",
+  "text": "Definition 7.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 7.1"
+ },
+ "Theorem 5.24": {
+  "anchor": "res-7-2",
+  "text": "Theorem 7.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 7.2"
+ },
+ "Corollary 5.25": {
+  "anchor": "res-7-3",
+  "text": "Corollary 7.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Corollary 7.3"
+ },
+ "Definition 5.26": {
+  "anchor": "res-7-4",
+  "text": "Definition 7.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Definition 7.4"
+ },
+ "Theorem 5.27": {
+  "anchor": "res-7-5",
+  "text": "Theorem 7.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 7.5"
+ },
+ "Theorem 5.28": {
+  "anchor": "res-7-6",
+  "text": "Theorem 7.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 7.6"
+ },
+ "Lemma 6.1": {
+  "anchor": "res-8-1",
+  "text": "Lemma 8.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 8.1"
+ },
+ "Lemma 6.2": {
+  "anchor": "res-8-2",
+  "text": "Lemma 8.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Lemma 8.2"
+ },
+ "Proposition 6.3": {
+  "anchor": "res-8-3",
+  "text": "Proposition 8.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 8.3"
+ },
+ "Proposition 6.4": {
+  "anchor": "res-8-4",
+  "text": "Proposition 8.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 8.4"
+ },
+ "Proposition 6.5": {
+  "anchor": "res-8-5",
+  "text": "Proposition 8.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 8.5"
+ },
+ "Proposition 6.6": {
+  "anchor": "res-8-6",
+  "text": "Proposition 8.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 8.6"
+ },
+ "Theorem 6.7": {
+  "anchor": "res-8-7",
+  "text": "Theorem 8.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 8.7"
+ },
+ "Theorem 6.8": {
+  "anchor": "res-8-8",
+  "text": "Theorem 8.8",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 8.8"
+ },
+ "Theorem 6.9": {
+  "anchor": "res-8-9",
+  "text": "Theorem 8.9",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 8.9"
+ },
+ "Proposition 6.10": {
+  "anchor": "res-8-10",
+  "text": "Proposition 8.10",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 8.10"
+ },
+ "Theorem 6.11": {
+  "anchor": "res-8-11",
+  "text": "Theorem 8.11",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 8.11"
+ },
+ "Theorem 7.3": {
+  "anchor": "res-8-12",
+  "text": "Theorem 8.12",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 8.12"
+ },
+ "Theorem 8.1": {
+  "anchor": "res-9-1",
+  "text": "Theorem 9.1",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.1"
+ },
+ "Theorem 8.2": {
+  "anchor": "res-9-2",
+  "text": "Theorem 9.2",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.2"
+ },
+ "Proposition 8.3": {
+  "anchor": "res-9-3",
+  "text": "Proposition 9.3",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 9.3"
+ },
+ "Proposition 8.4": {
+  "anchor": "res-9-4",
+  "text": "Proposition 9.4",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 9.4"
+ },
+ "Proposition 8.5": {
+  "anchor": "res-9-5",
+  "text": "Proposition 9.5",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 9.5"
+ },
+ "Proposition 8.6": {
+  "anchor": "res-9-6",
+  "text": "Proposition 9.6",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 9.6"
+ },
+ "Theorem 8.7": {
+  "anchor": "res-9-7",
+  "text": "Theorem 9.7",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.7"
+ },
+ "Theorem 8.8": {
+  "anchor": "res-9-8",
+  "text": "Theorem 9.8",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.8"
+ },
+ "Theorem 8.9": {
+  "anchor": "res-9-9",
+  "text": "Theorem 9.9",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.9"
+ },
+ "Theorem 8.10": {
+  "anchor": "res-9-10",
+  "text": "Theorem 9.10",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.10"
+ },
+ "Theorem 8.11": {
+  "anchor": "res-9-11",
+  "text": "Theorem 9.11",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.11"
+ },
+ "Theorem 8.12": {
+  "anchor": "res-9-12",
+  "text": "Theorem 9.12",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.12"
+ },
+ "Theorem 8.13": {
+  "anchor": "res-9-13",
+  "text": "Theorem 9.13",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.13"
+ },
+ "Proposition 8.14": {
+  "anchor": "res-9-14",
+  "text": "Proposition 9.14",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Proposition 9.14"
+ },
+ "Theorem 8.15": {
+  "anchor": "res-9-15",
+  "text": "Theorem 9.15",
+  "lean": "Lean",
+  "class": "ok",
+  "where": "Proofs, Theorem 9.15"
+ }
+}

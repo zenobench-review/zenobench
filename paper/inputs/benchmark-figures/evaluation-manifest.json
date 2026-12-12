@@ -1,0 +1,28 @@
+{
+  "experiment": "S1_suite_eval",
+  "git_sha": "paper@BF-input",
+  "git_dirty": false,
+  "cpus": 4,
+  "platform": "cloud CPU instances, 4 vCPU and 8 GB each, AMD EPYC 4565P and AMD EPYC 9575F (Zen 5), Linux x86-64",
+  "runtime_s": 1681079,
+  "runtime_note": "runtime_s: the wall seconds of the planner runs, summed; cpus: per pod",
+  "seed": [
+    1,
+    2,
+    3
+  ],
+  "created_at": "2026-12-08T17:37:43+00:00",
+  "versions": {
+    "suite": "ZenoBench v1.0",
+    "solver_first_build": "solver@suite-build",
+    "solver_second_pass": "solver@suite-checkers",
+    "lpg_td": "1.4",
+    "optic": "770a60c",
+    "kairos": "1.0.7",
+    "panino": "team-3 67c8c08, clock encoding",
+    "mo_dae_yahsp": "descarwin cf58125e, guarded against an empty population, archive printed on running out of memory",
+    "val": "3c7a1f33",
+    "score_front": "solver solver@scorer",
+    "python": "3.15.2"
+  }
+}

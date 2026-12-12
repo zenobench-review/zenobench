@@ -1,0 +1,221 @@
+{
+  "source": "Lean declarations under lean/; proof labels of the supplement and the companion; paper/scripts/gen_examples.py checks both",
+  "rows": [
+    {
+      "group": "structure",
+      "title": "Symmetric front",
+      "claim": "cor-4-8",
+      "conditions_tex": "(S), (H)",
+      "proof_label": "prop:general-symmetric-domination",
+      "declaration": "ZenoFront.minimal_achievable_iff_admissiblePoints_hub",
+      "theory_note_label": "Theorem 4.5"
+    },
+    {
+      "group": "structure",
+      "title": "Hub-detour front",
+      "claim": "cor-6-10",
+      "conditions_tex": "(A1-NS)",
+      "proof_label": "prop:detour-domination",
+      "declaration": "ZenoFront.minimal_achievable_iff_schedPoints",
+      "theory_note_label": "Corollary 5.6"
+    },
+    {
+      "group": "structure",
+      "title": "Aligned front",
+      "claim": "cor-aligned-front",
+      "conditions_tex": "(T), alignment",
+      "proof_label": "prop:general-aligned-domination",
+      "declaration": "ZenoFront.minimal_achievable_iff_schedPoints_aligned",
+      "theory_note_label": "Corollary 5.13"
+    },
+    {
+      "group": "structure",
+      "title": "Crossed front",
+      "claim": "cor-thread-front",
+      "conditions_tex": "Full triangles, positive flight durations",
+      "proof_label": "thm:thread-correspondence",
+      "declaration": "ZenoFront.isParetoFront_achievable_iff_threadPoints",
+      "theory_note_label": "Corollary 5.25"
+    },
+    {
+      "group": "structure",
+      "title": "Thread timing",
+      "claim": "thm-thread-longest-walk",
+      "conditions_tex": "Valid thread configuration",
+      "proof_label": "thm:thread-timing",
+      "declaration": "ZenoFront.ThreadConfig.Valid.makespan_eq_makespanLP",
+      "theory_note_label": "Theorem 5.27"
+    },
+    {
+      "group": "structure",
+      "title": "Finite enumeration",
+      "claim": "thm-thread-finite",
+      "conditions_tex": "Full triangles, positive flight durations",
+      "proof_label": "thm:thread-enumeration",
+      "declaration": "ZenoFront.isParetoFront_achievable_threadFront",
+      "theory_note_label": "Theorem 5.28"
+    },
+    {
+      "group": "structure",
+      "title": "Front without transfers",
+      "claim": "thm-no-handover-front",
+      "conditions_tex": "(H)",
+      "proof_label": "prop:general-no-transfer-front",
+      "declaration": "ZenoFront.minimal_achievableNH_iff_oddPoints_hub",
+      "theory_note_label": "Theorem 5.17"
+    },
+    {
+      "group": "structure",
+      "title": "Two-plane scheduling",
+      "claim": "cor-two-planes",
+      "conditions_tex": "$p\\le2$",
+      "proof_label": "prop:two-plane-scheduling",
+      "declaration": "ZenoFront.RoleConfig.exists_sched_tmpl_eq_maxRoleLoad",
+      "theory_note_label": "Corollary 5.19"
+    },
+    {
+      "group": "structure",
+      "title": "Symmetric solver",
+      "claim": "thm-verified-solver",
+      "conditions_tex": "(S), (H)",
+      "proof_label": "thm:general-symmetric-solver",
+      "declaration": "ZenoFront.solveFront_isParetoFront_hub",
+      "theory_note_label": "Theorem 6.9"
+    },
+    {
+      "group": "structure",
+      "title": "Counted step bound",
+      "claim": "cor-8-3",
+      "conditions_tex": "(S), (H)",
+      "proof_label": "thm:symmetric-steps",
+      "declaration": "ZenoFront.scanSteps_le",
+      "theory_note_label": "Theorem 7.3"
+    },
+    {
+      "group": "structure",
+      "title": "Plan relaxation",
+      "claim": "lem-3-4",
+      "conditions_tex": "No central-table restriction",
+      "proof_label": "lem:plan-relaxation",
+      "declaration": "ZenoFront.Feasible.exists_relaxation_emin",
+      "theory_note_label": "Lemma 3.5"
+    },
+    {
+      "group": "structure",
+      "title": "Work bound",
+      "claim": "prop-work-bound",
+      "conditions_tex": "Valid integer potential",
+      "proof_label": "prop:general-work-bound",
+      "declaration": "ZenoFront.Feasible.work_bound_ceil",
+      "theory_note_label": "Proposition 3.7"
+    },
+    {
+      "group": "structure",
+      "title": "Price bound",
+      "claim": "prop-price-bound",
+      "conditions_tex": "Validated walk and route bounds",
+      "proof_label": "prop:price-bound",
+      "declaration": "ZenoFront.Feasible.price_bound",
+      "theory_note_label": "Proposition 3.8"
+    },
+    {
+      "group": "structure",
+      "title": "Charged price bound",
+      "claim": "prop-price-bound-landings",
+      "conditions_tex": "Valid bounds and landing-count box",
+      "proof_label": "prop:charged-price-bound",
+      "declaration": "ZenoFront.Feasible.price_bound_landings_of_mem",
+      "theory_note_label": "Proposition 8.14"
+    },
+    {
+      "group": "checker",
+      "title": "Completeness obligations",
+      "claim": "thm-9-1",
+      "conditions_tex": "Feasible witnesses and four obligations",
+      "proof_label": "thm:certificate-completeness",
+      "declaration": "ZenoFront.isParetoFront_of_obligations",
+      "theory_note_label": "Theorem 8.1"
+    },
+    {
+      "group": "checker",
+      "title": "Format 1",
+      "claim": "thm-checker-v1",
+      "conditions_tex": "(S), (H)",
+      "proof_label": "app:certificate-formats",
+      "declaration": "ZenoFront.Cert.check_sound_hub",
+      "theory_note_label": "Theorem 8.2"
+    },
+    {
+      "group": "checker",
+      "title": "Format 2, structural",
+      "claim": "thm-checker-v2",
+      "conditions_tex": "Listed A1-NS/T assumptions; no \\texttt{T+AL}",
+      "proof_label": "app:certificate-formats",
+      "declaration": "ZenoFront.Cert2.check_sound",
+      "theory_note_label": "Theorem 8.7"
+    },
+    {
+      "group": "checker",
+      "title": "Format 2, aligned",
+      "claim": "thm-checker-v2-aligned",
+      "conditions_tex": "(T), alignment",
+      "proof_label": "app:certificate-formats",
+      "declaration": "ZenoFront.Cert2.check_sound_aligned",
+      "theory_note_label": "Theorem 8.8"
+    },
+    {
+      "group": "checker",
+      "title": "Format 2, work",
+      "claim": "thm-checker-v2-work",
+      "conditions_tex": "(T); no \\texttt{A1-NS} or \\texttt{T+AL} token",
+      "proof_label": "prop:general-work-bound",
+      "declaration": "ZenoFront.Cert2.check_sound_work",
+      "theory_note_label": "Theorem 8.9"
+    },
+    {
+      "group": "checker",
+      "title": "Format 2, price",
+      "claim": "thm-checker-v2-price",
+      "conditions_tex": "(T), and (A1-NS) if listed",
+      "proof_label": "prop:price-bound",
+      "declaration": "ZenoFront.Cert2.check_sound_price",
+      "theory_note_label": "Theorem 8.10"
+    },
+    {
+      "group": "checker",
+      "title": "Format 2, one plane",
+      "claim": "thm-checker-v2-one-plane",
+      "conditions_tex": "$p=1$, (H)",
+      "proof_label": "app:certificate-formats",
+      "declaration": "ZenoFront.Cert2.checkOdd_sound",
+      "theory_note_label": "Theorem 8.11"
+    },
+    {
+      "group": "checker",
+      "title": "Listed central flights",
+      "claim": "thm-checker-v2-central",
+      "conditions_tex": "Stated assumptions and matching entries",
+      "proof_label": "app:certificate-formats",
+      "declaration": "ZenoFront.CentralCert.check_sound_listed",
+      "theory_note_label": "Theorem 8.12"
+    },
+    {
+      "group": "checker",
+      "title": "Listed-flight prices",
+      "claim": "thm-checker-v2-price-central",
+      "conditions_tex": "Stated assumptions and matching entries",
+      "proof_label": "app:price-central",
+      "declaration": "ZenoFront.CentralCert.checkPrice_sound_listed",
+      "theory_note_label": "Theorem 8.13"
+    },
+    {
+      "group": "checker",
+      "title": "Split bounds",
+      "claim": "thm-checker-v2-split",
+      "conditions_tex": "Stated assumptions and matching entries",
+      "proof_label": "app:split-certificates",
+      "declaration": "ZenoFront.CentralCert.checkSplit_sound_listed",
+      "theory_note_label": "Theorem 8.15"
+    }
+  ]
+}

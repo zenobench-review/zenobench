@@ -1,0 +1,16 @@
+review_commit = "solver@export"
+
+# source path -> path in the copy; other files are unlinked
+[copy_paths]
+"src/" = "solver/src/"
+"include/" = "solver/include/"
+"cmake/" = "solver/cmake/"
+"pddl/" = "solver/pddl/"
+"CMakeLists.txt" = "solver/CMakeLists.txt"
+"CMakePresets.json" = "solver/CMakePresets.json"
+"lean/" = "lean/"
+"suite/v1/" = "benchmark/"
+"LICENSES/" = "LICENSES/"
+"LICENSE" = "LICENSE"
+"NOTICE" = "NOTICE"
+"site/" = "website/"

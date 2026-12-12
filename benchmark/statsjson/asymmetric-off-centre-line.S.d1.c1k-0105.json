@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 3, "t": 4, "p": 4, "s": 4, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 46, "highest": 136, "count": 91, "gcd": 1, "makespan_per_level": 1},
+  "cities": 3,
+  "q_max": 1,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 19},
+  "work": {"states": 0, "relaxations": 576},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 6.1083e-05, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 2, "lagrangian": 0, "balanced": 0, "search": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": true, "crossed_pairs": 0, "route": "T+AL"},
+  "front": [
+    {"cost": 3720, "makespan": 52},
+    {"cost": 3292, "makespan": 61},
+    {"cost": 1772, "makespan": 68}
+  ],
+  "certified": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 52,
+    "lower_bound": 52,
+    "kind": "roles",
+    "certified": true,
+    "bracket_bound": 52,
+    "lemma_r": 46,
+    "work_bound": {"phi": 52, "hub_phi": 52, "bound": 52, "hub_bound": 52, "certifies": true, "needed": false},
+    "price": null
+  },
+  "price_search": {"searched": true, "gaps_tried": 0, "gaps_certified": 0, "gaps_skipped": 0, "fastest_tried": false, "fastest_certified": false, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 0, "seconds": 4.59e-07},
+  "gaps": [
+    {
+      "makespan_interval": [52, 61],
+      "cost_to_beat": 3720,
+      "level": 60,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 3720,
+      "bounds": {"relaxed": 3292, "roles": 3720, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [61, 68],
+      "cost_to_beat": 3292,
+      "level": 67,
+      "kind": "roles",
+      "certified": true,
+      "lower_bound": 3292,
+      "bounds": {"relaxed": 1772, "roles": 3292, "lagrangian": null, "balanced": null, "search": null},
+      "balanced_below_front": false,
+      "price": null,
+      "open_reason": null
+    }
+  ]
+}

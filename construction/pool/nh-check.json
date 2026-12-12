@@ -1,0 +1,15 @@
+{
+ "zeno": "solver/build/release/zeno",
+ "front": "solver/lean/.lake/build/bin/zeno-front",
+ "old_zeno": null,
+ "instances": 16326,
+ "status": {
+  "ok": 16326
+ },
+ "lean_sample": 300,
+ "lean": {
+  "match": 300
+ },
+ "identity_sample": 0,
+ "identity": {}
+}

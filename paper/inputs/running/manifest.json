@@ -1,0 +1,32 @@
+{
+  "purpose": "worked example, not a performance experiment",
+  "reproducer_commit": "solver@example-running",
+  "claim_pin": "solver@ledger",
+  "source": "author-selected symmetric instance",
+  "threads": 1,
+  "machine": "Apple M4 Max, macOS 15.7.1, arm64",
+  "limits": "No external time limit for these two tiny examples",
+  "commands": [
+    "zeno front -n 2 -t 3 -p 2 -d instance.dat --plans --threads 1 --certificate front.cert --stats-json stats.json",
+    "zeno check front.cert",
+    "zeno-check front.cert"
+  ],
+  "checks": {
+    "cpp": {
+      "exit_code": 0,
+      "binary_sha256": "475efbd315c6462dddb9d70dcef4b66b79b7c11540af088d699cc322a6dc0ea3"
+    },
+    "lean": {
+      "exit_code": 0,
+      "binary_sha256": "2beecbc27f301fd49281c32a17785370ce3698c520595b7979a423960b9b8997"
+    }
+  },
+  "sha256": {
+    "instance.dat": "27fc0dd2ff69cf40b1470d1c208d832c7228fd9aa9be38f932caf11bd0bd8d70",
+    "instance.json": "f5e631fcac28f95b7e94d6617568302b981a38ede34afd629bee22c0edf705cb",
+    "front.cert": "ff8127b0d7d42c05a344bbbead03f1844bf79b2835ed951dbbdd232aedc8d158",
+    "stats.json": "9ed2180a037810cb83fd982dc4174094c380f23f7a75818bfb6801ecda43533d",
+    "cpp-check.txt": "fb2ddc1b855904cde76cf8792450f83cef68558906d2d75ad0d0a308db4c43d9",
+    "lean-check.txt": "e9421f342d30bf7b5e2b11cca2f60a84acbfe05b36293df457fe09e04c5b8e43"
+  }
+}

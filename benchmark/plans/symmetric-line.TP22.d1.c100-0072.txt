@@ -1,0 +1,75 @@
+1254 60
+2112 58
+2156 20
+
+# cost 1254, makespan 60
+plane 1: CI->c2[0,30]p1 c2->CG[30,60]p1
+plane 2: CI->c2[0,30]p2 c2->CG[30,60]p2
+plane 3: CI->c2[0,30]p3 c2->CG[30,60]p3
+plane 4: CI->c2[0,30]p4 c2->CG[30,60]p4
+plane 5: CI->c2[0,30]p5 c2->CG[30,60]p5
+plane 6: CI->c2[0,30]p6 c2->CG[30,60]p6
+plane 7: CI->c2[0,30]p7 c2->CG[30,60]p7
+plane 8: CI->c2[0,30]p8 c2->CG[30,60]p8
+plane 9: CI->c2[0,30]p9 c2->CG[30,60]p9
+plane 10: CI->c2[0,30]p10 c2->CG[30,60]p10
+plane 11: CI->c2[0,30]p11 c2->CG[30,60]p11
+plane 12: CI->c2[0,30]p12 c2->CG[30,60]p12
+plane 13: CI->c2[0,30]p13 c2->CG[30,60]p13
+plane 14: CI->c2[0,30]p14 c2->CG[30,60]p14
+plane 15: CI->c2[0,30]p15 c2->CG[30,60]p15
+plane 16: CI->c2[0,30]p16 c2->CG[30,60]p16
+plane 17: CI->c2[0,30]p17 c2->CG[30,60]p17
+plane 18: CI->c2[0,30]p18 c2->CG[30,60]p18
+plane 19: CI->c2[0,30]p19 c2->CG[30,60]p19
+plane 20: CI->c2[0,30]p20 c2->CG[30,60]p20
+plane 21: CI->c2[0,30]p21 c2->CG[30,60]p21
+plane 22: CI->c2[0,30]p22 c2->CG[30,60]p22
+
+# cost 2112, makespan 58
+plane 1: CI->c1[0,29]p1 c1->CG[29,58]p1
+plane 2: CI->c1[0,29]p2 c1->CG[29,58]p2
+plane 3: CI->c1[0,29]p3 c1->CG[29,58]p3
+plane 4: CI->c1[0,29]p4 c1->CG[29,58]p4
+plane 5: CI->c1[0,29]p5 c1->CG[29,58]p5
+plane 6: CI->c1[0,29]p6 c1->CG[29,58]p6
+plane 7: CI->c1[0,29]p7 c1->CG[29,58]p7
+plane 8: CI->c1[0,29]p8 c1->CG[29,58]p8
+plane 9: CI->c1[0,29]p9 c1->CG[29,58]p9
+plane 10: CI->c1[0,29]p10 c1->CG[29,58]p10
+plane 11: CI->c1[0,29]p11 c1->CG[29,58]p11
+plane 12: CI->c1[0,29]p12 c1->CG[29,58]p12
+plane 13: CI->c1[0,29]p13 c1->CG[29,58]p13
+plane 14: CI->c1[0,29]p14 c1->CG[29,58]p14
+plane 15: CI->c1[0,29]p15 c1->CG[29,58]p15
+plane 16: CI->c1[0,29]p16 c1->CG[29,58]p16
+plane 17: CI->c1[0,29]p17 c1->CG[29,58]p17
+plane 18: CI->c1[0,29]p18 c1->CG[29,58]p18
+plane 19: CI->c1[0,29]p19 c1->CG[29,58]p19
+plane 20: CI->c1[0,29]p20 c1->CG[29,58]p20
+plane 21: CI->c1[0,29]p21 c1->CG[29,58]p21
+plane 22: CI->c1[0,29]p22 c1->CG[29,58]p22
+
+# cost 2156, makespan 20
+plane 1: CI->c3[0,10]p1 c3->CG[10,20]p1
+plane 2: CI->c3[0,10]p2 c3->CG[10,20]p2
+plane 3: CI->c3[0,10]p3 c3->CG[10,20]p3
+plane 4: CI->c3[0,10]p4 c3->CG[10,20]p4
+plane 5: CI->c3[0,10]p5 c3->CG[10,20]p5
+plane 6: CI->c3[0,10]p6 c3->CG[10,20]p6
+plane 7: CI->c3[0,10]p7 c3->CG[10,20]p7
+plane 8: CI->c3[0,10]p8 c3->CG[10,20]p8
+plane 9: CI->c3[0,10]p9 c3->CG[10,20]p9
+plane 10: CI->c3[0,10]p10 c3->CG[10,20]p10
+plane 11: CI->c3[0,10]p11 c3->CG[10,20]p11
+plane 12: CI->c3[0,10]p12 c3->CG[10,20]p12
+plane 13: CI->c3[0,10]p13 c3->CG[10,20]p13
+plane 14: CI->c3[0,10]p14 c3->CG[10,20]p14
+plane 15: CI->c3[0,10]p15 c3->CG[10,20]p15
+plane 16: CI->c3[0,10]p16 c3->CG[10,20]p16
+plane 17: CI->c3[0,10]p17 c3->CG[10,20]p17
+plane 18: CI->c3[0,10]p18 c3->CG[10,20]p18
+plane 19: CI->c3[0,10]p19 c3->CG[10,20]p19
+plane 20: CI->c3[0,10]p20 c3->CG[10,20]p20
+plane 21: CI->c3[0,10]p21 c3->CG[10,20]p21
+plane 22: CI->c3[0,10]p22 c3->CG[10,20]p22

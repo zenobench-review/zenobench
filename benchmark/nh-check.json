@@ -1,0 +1,35 @@
+{
+ "zeno": "zeno",
+ "front": ".bin/zeno-front",
+ "old_zeno": null,
+ "instances": 180,
+ "status": {
+  "ok": 180
+ },
+ "lean_sample": 180,
+ "lean": {
+  "match": 180
+ },
+ "identity_sample": 0,
+ "identity": {},
+ "parts": [
+  {
+   "only": [
+    "asymmetric-between-hubs"
+   ],
+   "zeno": "zeno",
+   "front": ".bin/zeno-front-handover",
+   "old_zeno": null,
+   "instances": 42,
+   "status": {
+    "ok": 42
+   },
+   "lean_sample": 42,
+   "lean": {
+    "match": 42
+   },
+   "identity_sample": 0,
+   "identity": {}
+  }
+ ]
+}

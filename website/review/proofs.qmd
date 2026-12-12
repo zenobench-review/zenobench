@@ -1,0 +1,14 @@
+---
+title: "Proofs"
+subtitle: "Every result the paper uses, with its proof and its Lean declarations"
+toc: true
+toc-depth: 3
+zs-renumber: false
+---
+
+This page is the document [`lean/proofs/proofs.pdf`](https://source.invalid/repo/blob/review/lean/proofs/proofs.pdf),
+with the same numbers. Each result links to the Lean declarations that prove it. Lean checks every
+statement with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. Proofs are folded
+under their statements.
+
+{{< include _proofs.md >}}

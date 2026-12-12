@@ -1,0 +1,412 @@
+\section{Thread configurations: the front for \texorpdfstring{$t = p + r$}{t = p + r} under (A\texorpdfstring{$\Delta$}{Delta})}
+\label{sec:threads}
+
+This section describes the front of all plans under (A$\Delta$), crossed pairs of cities included, by a
+finite family of plan skeletons indexed by $r = t - p$. Throughout, $\mathrm{dur}(a,b)$ is the duration of
+the flight $a \to b$ (Definition~\ref{note:Definition1.1}), $w_z = d_z + \dbar_z$ is the crossing weight
+(Definition~\ref{note:Definition5.14}), and $\mathcal A$, $\mathcal F$ are as in Definitions~\ref{note:Definition1.2} and~\ref{note:Definition1.6}.
+
+\begin{definition}[thread configurations]
+\label{note:Definition5.23}
+Let $p, r \ge 0$. A \emph{thread configuration} for $p$ planes and $r$ \emph{return routes} consists of
+\begin{itemize}
+  \item for every route $k < r$, a list of central cities $y^k_1, \dots, y^k_{m_k-1}$; the route is
+    $\CG = y^k_0 \to y^k_1 \to \dots \to y^k_{m_k-1} \to y^k_{m_k} = \CI$, and its \emph{flights} are
+    $e^k_i = (y^k_{i-1} \to y^k_i)$, $1 \le i \le m_k$, of durations $\ell^k_i = \mathrm{dur}(y^k_{i-1},
+    y^k_i)$;
+  \item for every plane, its \emph{block}: a list of flights, those it flies, in order;
+  \item for every plane and every $j \ge 0$, a central city $z$, used when the way of the plane to its
+    $(j+1)$-th flight (to $\CG$, after its last one) goes from $\CI$ to $\CG$.
+\end{itemize}
+It is \emph{valid} if every route has at least one city, the cities of a route are distinct, and every
+flight of every route is in exactly one block, once (flights of different routes are different flights,
+even with the same endpoints). The \emph{way} from $a$ to $b$ through $z$ lasts $h_z(a,b)$: $0$ if $a =
+b$; $\mathrm{dur}(a,b)$ if $a \ne b$ and the flight $a \to b$ exists; $w_z$ otherwise. A \emph{timetable}
+gives every flight $f$ a departure $\mathrm{dep}(f) \in \mathbb N$ such that, for every block $(f_1,
+\dots, f_j)$, with $o(f)$, $v(f)$ the origin and destination of $f$, $\ell(f)$ its duration and $z_i$ the
+city of the plane for its $i$-th way,
+\[
+  h_{z_1}(\CI, o(f_1)) \le \mathrm{dep}(f_1), \qquad
+  \mathrm{dep}(f_i) + \ell(f_i) + h_{z_{i+1}}(v(f_i), o(f_{i+1})) \le \mathrm{dep}(f_{i+1}),
+\]
+and, for every route, $\mathrm{dep}(e^k_{i+1}) \le \mathrm{dep}(e^k_i) + \ell^k_i$ for $1 \le i < m_k$.
+The plane of the block arrives in $\CG$ at $\mathrm{dep}(f_j) + \ell(f_j) + h_{z_{j+1}}(v(f_j), \CG)$, and
+a plane with an empty block at $w_{z_1}$. The \emph{latest arrival} of a timetable is the latest of these
+($0$ if $p = 0$); the \emph{makespan} of the configuration is the least latest arrival over its timetables
+($\infty$ if it has none), attained when finite. The \emph{landings} of the configuration are the cities
+$y^k_i$, $1 \le i < m_k$, of its routes, the city $b$ of every way from $a \ne b$ to a central city $b$,
+and the city $z$ of every way from $\CI$ to $\CG$; its \emph{cost} is the sum of their landing costs.
+$\mathcal T$ is the set of the points (cost, latest arrival) of the valid thread configurations with a
+timetable.
+\end{definition}
+\lean{ZenoFront.ThreadConfig, ZenoFront.ThreadConfig.Valid, ZenoFront.Network.hop,
+ZenoFront.ThreadConfig.IsTimetable, ZenoFront.ThreadConfig.arrival, ZenoFront.ThreadConfig.makespan,
+ZenoFront.ThreadConfig.landings, ZenoFront.ThreadConfig.cost, ZenoFront.threadPoints;
+partial: ZenoFront.ThreadConfig.BlockOK, ZenoFront.ThreadConfig.IsTimetable.makespan\_le,
+ZenoFront.ThreadConfig.exists\_isTimetable\_of\_makespan\_eq}
+
+A flight of a route never leaves $\CI$ and never arrives in $\CG$. Hence a way goes from $a \ne \CG$ to
+$b \ne \CI$, and among such pairs with $a \ne b$ the only one without a flight is $(\CI, \CG)$. Latest
+arrivals are natural numbers, so the makespan is attained when finite.
+
+\begin{theorem}[thread configurations and plans]
+\label{note:Theorem5.24}
+Let $p, r \ge 0$ and $t = p + r$.
+\begin{enumerate}[label=(\alph*)]
+  \item For all durations and every central table, a valid thread configuration with a timetable is flown
+    by a feasible plan with $p$ planes and $t$ passengers whose central landings are the landings of the
+    configuration, so that its cost is that of the configuration, and whose makespan is the latest
+    arrival of the timetable. So $\mathcal T \subseteq \mathcal A$.
+  \item Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. Every
+    feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid thread configuration
+    with a timetable of latest arrival at most $M$ whose landings form a sub-multiset of the central
+    landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
+\end{enumerate}
+\end{theorem}
+\lean{ZenoFront.ThreadConfig.exists\_plan, ZenoFront.threadPoints\_subset\_achievable,
+ZenoFront.Feasible.exists\_threadConfig, ZenoFront.achievable\_dominated\_threadPoints;
+steps: ZenoFront.Feasible.dropLoops, ZenoFront.Feasible.exists\_threadSys, ZenoFront.ThreadSys.OK.shortcut,
+ZenoFront.ThreadSys.OK.loop, ZenoFront.ThreadSys.OK.delay, ZenoFront.ThreadSys.OK.exists\_normal,
+ZenoFront.ThreadSys.OK.flown\_spec, ZenoFront.Network.ATri.hop\_add\_le\_endTime,
+ZenoFront.ThreadSys.OK.exists\_threadConfig}
+
+\begin{proof}
+\emph{Conventions.} For a leg $x$, $\mathrm{src}(x)$, $\mathrm{dst}(x)$, $\mathrm{dep}(x)$,
+$\mathrm{arr}(x)$ are its origin, destination, departure and arrival. The \emph{end} of a route from $a$
+at $\tau$ is the destination and arrival of its last leg, or $(a, \tau)$ if it has no leg. A
+\emph{partial injection} on a finite set is an injective map $f$ defined on part of it; a \emph{source} is
+an element that is not a value of $f$, a \emph{sink} an element where $f$ is undefined, and the
+\emph{track} of a source $u$ is $u, f(u), f(f(u)), \dots$ It has no repetition: if $f^{i+1}(u) = f^j(u)$
+with $j \le i$ were the first repetition, then $j \ge 1$ ($u$ is a source) and injectivity would give
+$f^i(u) = f^{j-1}(u)$, an earlier one; so it is finite and ends at a sink. Tracks of sources $u \ne u'$
+are disjoint: at a common element $f^i(u) = f^j(u')$ with $i + j$ least, injectivity forces $i = 0$ or
+$j = 0$, and then $u$ or $u'$ is a value of $f$.
+
+\medskip\noindent\emph{Part (a).} Let $K$ be a valid configuration and $\mathrm{dep}$ a timetable.
+
+\emph{A1 (the legs of a plane).} Let $(f_1, \dots, f_j)$ be the block of a plane. Its way $i$, $1 \le i
+\le j+1$, goes from $a_i$ to $b_i$ through $z_i$ and starts at $\sigma_i$, where $a_1 = \CI$, $\sigma_1 =
+0$, $a_i = v(f_{i-1})$ and $\sigma_i = \mathrm{dep}(f_{i-1}) + \ell(f_{i-1})$ for $i \ge 2$, $b_i =
+o(f_i)$ for $i \le j$ and $b_{j+1} = \CG$. The legs of a way from $a$ to $b$ through $z$ started at
+$\sigma$ are: none if $a = b$; the leg $a \to b$ leaving at $\sigma$ if $a \ne b$ and this flight exists;
+otherwise $(a,b) = (\CI,\CG)$ and the legs $\CI \to z$ at $\sigma$ and $z \to \CG$ at $\sigma + d_z$. In
+each case they form a route of flights from $a$ at $\sigma$ ending in $b$ at $\sigma + h_z(a,b)$. Every
+$f_i$ is a flight of the instance: it is some $e^k_{i'}$, which is not $\CG \to \CI$ because route $k$ has
+a city. The plane flies way 1, then $f_1$ from $\mathrm{dep}(f_1)$, then way 2, and so on. The block
+inequalities say $\sigma_i + h_{z_i}(a_i, b_i) \le \mathrm{dep}(f_i)$, so these legs form a route from
+$\CI$ at time 0 ending in $\CG$ at the arrival of Definition~\ref{note:Definition5.23}; its central
+landings are the city $b$ of each way to a city $b \ne a$, the city $z$ of each way $\CI \to \CG$, and the
+central destinations $y^k_i$ ($i < m_k$) of the flights.
+
+\emph{A2 (the next way of a passenger).} Flight legs carry nobody. Way $i$ of a plane is \emph{due} at
+$\mathrm{dep}(f_i)$ if $i \le j$ and at its end if $i = j+1$; it is over when due. Define a partial map
+$\nu$ on the ways of all planes: if the flight flown right after way $W$ is $e^k_{i+1}$ with $i \ge 1$,
+then $\nu(W)$ is the way right after $e^k_i$ in the block containing it. By validity every flight has
+exactly one place in one block, so $\nu$ is well defined and injective. If $\nu(W) = W'$, then $W$ ends at
+$o(e^k_{i+1}) = v(e^k_i)$, where $W'$ begins, and $W$ is due at $\mathrm{dep}(e^k_{i+1}) \le
+\mathrm{dep}(e^k_i) + \ell^k_i$, the time at which $W'$ starts: this is the route inequality, and its only
+use. A sink of $\nu$ ends in $\CG$: it is the last way of a plane, or the flight after it is some $e^k_1$,
+which leaves $\CG$. The first way of each plane and, for each route $k$, the way after $e^k_{m_k}$ are
+$p + r$ distinct sources of $\nu$ (distinct, as a first way follows no flight and each flight has one
+place; sources, as a way is a value of $\nu$ only if it follows some $e^k_i$ with $i < m_k$), and each
+begins in $\CI$.
+
+\emph{A3 (the passengers).} Give each of the $p+r$ sources of A2 its own passenger, and let it ride the
+legs of the ways on its track; the other ways carry nobody. Tracks are disjoint, so each leg carries at
+most one passenger. Along a track, each way is a route from where it begins that is over when it is due,
+and the next way begins where it ends, no earlier than it is due; so the legs form a route from $\CI$ at
+time $\ge 0$ ending at a sink, in $\CG$. With A1 the plan is feasible, its central landings are those of
+$K$, and its makespan is the latest arrival of the timetable (passenger legs are plane legs).
+
+\medskip\noindent\emph{Part (b).} Let $P$ be a feasible plan with $p$ planes and $p + r$ passengers.
+
+\emph{B0 (no leg from a location to itself).} Delete every leg $x$ with $\mathrm{src}(x) = \mathrm{dst}(x)$
+from every plane. The legs after it leave its origin no earlier than $\mathrm{arr}(x) \ge \mathrm{dep}(x)$,
+so plane and passenger routes stay routes with the same end location and no later end. The plan stays
+feasible, its makespan does not increase, and its landings form a sub-multiset of the old ones. So assume
+$P$ has no such leg; let $M$ be its makespan and $\Lambda$ its multiset of central landings. Every leg now
+joins two different locations, so $\mathrm{dep} < \mathrm{arr}$ (durations at least 1).
+
+\emph{B1 (thread systems).} A \emph{system} consists of a finite family of legs, some of them \emph{live};
+a partial injection $\nu$ on the family (the \emph{next leg}); $p$ \emph{first legs} $s_1, \dots, s_p$; and
+$r$ lists of legs, the \emph{threads}. A \emph{stop} is a leg that has a next leg. A \emph{step} from a stop
+$x$ with next leg $o$ to a stop $y$ is a \emph{flight step} if $y = o$, and a \emph{wait back} if
+$\mathrm{dst}(y) = \mathrm{src}(o)$ and $\mathrm{arr}(y) \le \mathrm{dep}(o)$. The system is \emph{sound
+for $M$} if
+\begin{itemize}
+  \item[(P1)] every live leg is a flight with $\mathrm{dep} < \mathrm{arr} \le M$;
+  \item[(P2)] $\nu$ is defined on live legs only, with live values; a live leg without next leg arrives in
+    $\CG$; the live sources of $\nu$ are exactly $s_1, \dots, s_p$, which are distinct, live, and leave
+    $\CI$;
+  \item[(Th)] every element of a thread is a stop; consecutive elements are joined by a step; the first
+    element of every thread arrives in $\CG$ and the next leg of its last element leaves $\CI$; no leg
+    occurs twice in the $r$ threads together;
+  \item[(L)] for every leg $x$ with next leg $o$: $\mathrm{dst}(x) = \mathrm{src}(o)$ and $\mathrm{arr}(x)
+    \le \mathrm{dep}(o)$.
+\end{itemize}
+In a sound system $\mathrm{arr}(x) \le \mathrm{dep}(o) < \mathrm{arr}(o)$ along $\nu$. Following
+predecessors from a live leg strictly decreases arrivals and stays among live legs, so it reaches a live
+source: every live leg lies on the track of exactly one $s_k$. That track is a route of flights from $\CI$
+at time 0 ending in $\CG$ by $M$, the \emph{route of plane $k$}. The \emph{landings} of the system are the
+central destinations of its live legs, the sum of those of the plane routes. The \emph{flown legs} of a
+thread are its elements that are the next leg of the element before them.
+
+\emph{B2 (the threads of a plan).} Take the legs of $P$ (with their plane and position), all live, with
+$\nu(x)$ the leg after $x$ in its plane and $s_k$ the first leg of plane $k$ (every plane has a leg, as it
+ends in $\CG$). (P1), (P2) and (L) hold by
+B0 and Definition~\ref{note:Definition1.2}, and the landings are $\Lambda$. By
+Lemma~\ref{note:Lemma3.2}(a) every passenger $\pi$ has a \emph{chain} of legs carrying it, the first
+leaving $\CI$, the last, $z_\pi$, arriving in $\CG$, and every other leg $y$ followed by a leg $o$ with
+$\mathrm{dst}(y) = \mathrm{src}(o)$ central and $\mathrm{arr}(y) \le \mathrm{dep}(o)$; it has no repetition
+since arrivals increase strictly along it. Capacity one makes chains of different passengers disjoint.
+For a leg $x$ with next leg $o$ put $\psi(x) = o$ if $o$ is in no chain, $\psi(x) =$ the leg before $o$ in
+its chain if $o$ is in a chain and not its first leg, and leave $\psi(x)$ undefined otherwise (and when $x$
+has no next leg). Then:
+$\psi$ is a partial injection ($\psi(x)$ determines $o$, which determines $x$);
+if $\psi(x) = y$ there is a step from $x$ to $y$ (a flight step or, by the chain property, a wait back);
+each $z_\pi$ is a source of $\psi$ (it is the last leg of its chain);
+and if $\psi$ is undefined at a leg with next leg $o$, then $o$ is the first leg of a chain and leaves
+$\CI$. The $p + r$ tracks of the sources $z_\pi$ are disjoint and end at distinct sinks; at most $p$ sinks
+have no next leg (the last legs of the planes), so at least $r$ tracks end at a leg whose next leg leaves
+$\CI$. Take $r$ of them as the threads: (Th) holds (an element where $\psi$ is defined has a next leg, and
+so has the chosen end), and the system is sound for $M$ with landings
+$\Lambda$. This is the only use of the number of passengers.
+
+\emph{B3 (three moves).} Each move below turns a system sound for $M$ into one sound for $M$, with $r$
+threads and landings a sub-multiset of the old ones. Write a thread $A, x, Q, y, B$ when it passes the
+stop $x$, then the list $Q$, then the stop $y$.
+
+(i) \emph{Shortcut back.} If $o = \nu(x)$, $\mathrm{dst}(y) = \mathrm{src}(o)$ and $\mathrm{arr}(y) \le
+\mathrm{dep}(o)$, replace the thread by $A, x, y, B$. The new step is a wait back; legs, live legs and
+$\nu$ are unchanged.
+
+(ii) \emph{Contraction and forward loop.} For consecutive $x, y$ in a thread $A, x, y, B$, with $o =
+\nu(x)$ and $o' = \nu(y)$, the \emph{contraction} sets $\nu(x) = o'$; if $y = o$, $y$ becomes not live and
+gets no next leg; otherwise $\nu(y) = o$. The thread becomes $A, x, B$. This keeps (P1), (P2), (Th): the new
+map is injective ($x, y$ exchange next legs, or $y$ gives its own to $x$); the only leg that can lose its
+predecessor is $y$ in the case $y = o$, where it is no longer live and was not a first leg (it had the
+predecessor $x$); whether there
+is a step from $u$ to $v$ depends on $\nu(u)$ and $v$ only, so all steps from stops other than $x, y$ are
+unchanged, and the new step from $x$ to the head of $B$ is the old step from $y$; if $y$ was last, $x$ is
+last with next leg $o'$, which leaves $\CI$. (L) is kept at every leg other than $x$: the only new case is
+$\nu(y) = o$ when $y \ne o$, where the wait back gives (L).
+Now let a thread be $A, x, Q, y, B$ with $o' = \nu(y)$, and contract successively the step from $x$ to the
+head of $Q$, then to the next element, \dots, finally to $y$. By induction on $|Q|$ the result satisfies
+(P1), (P2), (Th) and (L) except possibly at $x$; the thread is $A, x, B$; and $\nu(x) = o'$, as the earlier
+contractions do not change $\nu(y)$. \emph{Forward loop:} if moreover $\mathrm{dst}(y) = \mathrm{dst}(x)$
+and $\mathrm{arr}(x) \le \mathrm{dep}(o')$, then (L) holds at $x$, since $\mathrm{src}(o') = \mathrm{dst}(y)
+= \mathrm{dst}(x)$: the system is sound, and its live legs are among the old ones.
+
+(iii) \emph{Delay.} If a thread is $A, a, b, c, B$ with $b = \nu(a)$, $c = \nu(b)$ and $\mathrm{arr}(b) <
+\mathrm{dep}(c)$, replace $b$ by the same flight arriving at $\mathrm{dep}(c)$. It arrives before $c$ does,
+hence by $M$; it leaves later, so (L) holds at $a$, and with equality at $b$. A wait back from $u$ to $v$
+requires $\mathrm{arr}(v) \le \mathrm{dep}(\nu(u))$: no departure decreased, and the only changed arrival
+is that of $b$, which in the threads is entered only by the flight step from $a$. Locations, hence
+landings, are unchanged.
+
+\emph{B4 (normal systems).} A system is \emph{normal} if, for every thread $A, x, Q, y, B$ with $o =
+\nu(x)$, $o' = \nu(y)$, (N1) if $Q \ne \emptyset$ and $\mathrm{dst}(y) = \mathrm{src}(o)$, then
+$\mathrm{dep}(o) < \mathrm{arr}(y)$; (N2) if $\mathrm{dst}(y) = \mathrm{dst}(x)$, then $\mathrm{dep}(o') <
+\mathrm{arr}(x)$; and (N3) for every thread $A, a, b, c, B$ with $b = \nu(a)$ and $c = \nu(b)$,
+$\mathrm{dep}(c) \le \mathrm{arr}(b)$.
+Every sound system leads by moves to a normal sound one. Order systems by the triple (number of live
+legs, total length of the threads, $\sum_{x \text{ live}} (M - \mathrm{dep}(x))$) lexicographically. If
+(N1) fails, a shortcut with $Q \ne \emptyset$ applies and the second entry decreases with the first
+unchanged; if (N2) fails, the forward loop applies, the first entry does not increase and the second
+decreases (the thread loses $y$); if (N3) fails, the delay applies, the first two entries are unchanged and
+the third decreases, since $\mathrm{dep}(b)$ increases and stays below $M$. Induction on the triple.
+
+\emph{B5 (flown legs of a normal system).} Let the system be sound and normal.
+\emph{Two stops at one location:} if a thread is $A, x, Q, y, B$ with $\mathrm{dst}(y) = \mathrm{dst}(x)$,
+$o = \nu(x)$, $o' = \nu(y)$, then $Q = \emptyset$, the step $x \to y$ is a wait back and not a flight step,
+and $\mathrm{dep}(o') < \mathrm{arr}(x)$. Indeed (N2) gives the inequality. If $Q \ne \emptyset$, (N1)
+applies since $\mathrm{src}(o) = \mathrm{dst}(x) = \mathrm{dst}(y)$, and with (L) at $y$ and $x$,
+\[
+  \mathrm{arr}(y) \le \mathrm{dep}(o') < \mathrm{arr}(x) \le \mathrm{dep}(o) < \mathrm{arr}(y).
+\]
+If $y = o$, then $\mathrm{arr}(x) \le \mathrm{dep}(y) < \mathrm{arr}(y) \le \mathrm{dep}(o') <
+\mathrm{arr}(x)$ by (L) at $x$, (P1), (L) at $y$.
+A wait back keeps the location: $\mathrm{dst}(y) = \mathrm{src}(o) = \mathrm{dst}(x)$ by (L). Let $f_1,
+\dots, f_q$ be the flown legs of a thread, in order. Then:
+\begin{enumerate}[label=(F\arabic*)]
+  \item $q \ge 1$, $f_1$ leaves $\CG$ and $f_q$ arrives in $\CI$. The elements before $f_1$ are joined by
+    waits back to the first element, which arrives in $\CG$, and $f_1$ leaves where its predecessor
+    arrives, by (L). The last element arrives where its next leg leaves, in $\CI$; the steps after $f_q$
+    are waits back, so $f_q$ arrives in $\CI$; and with $q = 0$ the last element would arrive in $\CG$.
+  \item $\mathrm{dst}(f_i) = \mathrm{src}(f_{i+1})$ and $\mathrm{dep}(f_{i+1}) \le \mathrm{arr}(f_i)$. Let
+    $u$ be the element before $f_{i+1}$. The elements from $f_i$ to $u$ are joined by waits back, so they
+    arrive at one location, and by the fact above $u = f_i$ or $u$ follows $f_i$ directly. If $u = f_i$,
+    (N3) and (L) give the claims. Otherwise the fact applied to $f_i, u$ gives $\mathrm{dep}(f_{i+1}) <
+    \mathrm{arr}(f_i)$, and $\mathrm{src}(f_{i+1}) = \mathrm{dst}(u) = \mathrm{dst}(f_i)$.
+  \item $\CG, \mathrm{dst}(f_1), \dots, \mathrm{dst}(f_q)$ are distinct: of two elements arriving at one
+    location the second follows the first by a step that is not a flight step, so it is not flown; the
+    first element of the thread, which arrives in $\CG$, is not flown either.
+  \item Flown legs are live (stops are live), and no leg is flown twice in all threads.
+\end{enumerate}
+
+\emph{B6 (a way is a shortest route).} This is the only use of (A$\Delta$). Let $G$ be a route of flights
+from $a$ at $\tau$ ending in $b$ at $\tau_1$, with $a \ne \CG$, $b \ne \CI$. If $(a,b) = (\CI,\CG)$, let $z$ be
+the destination of the first leg of $G$ (it exists and is central, no flight joining the hubs); otherwise
+let $z$ be any city. Then $\tau + h_z(a,b) \le \tau_1$, and the landings of the way from $a$ to $b$ through $z$
+are landings of legs of $G$ (one leg at most). For a central $y$ let $\theta_y(x) = \mathrm{dur}(x,y)$ and
+$\theta'_y(x) = \mathrm{dur}(y,x)$ for $x \ne y$, both $0$ at $x = y$. For every flight $x \to x'$ of
+duration $\ell$,
+\[
+  \theta_y(x) \le \ell + \theta_y(x'), \qquad \theta'_y(x') \le \theta'_y(x) + \ell,
+\]
+trivially if $y \in \{x, x'\}$, and by (A$\Delta$) on $x \to x' \to y$, respectively $y \to x \to x'$,
+otherwise. So along a route (legs may wait) time plus $\theta_y$ and time minus $\theta'_y$ do not
+decrease. If $a = b$: $\tau \le \tau_1$. If $b$ is a city $\ne a$: $\tau + \mathrm{dur}(a,b) = \tau +
+\theta_b(a) \le \tau_1$, and the last leg of $G$ lands in $b$. If $a$ is a city and $b = \CG$: $\tau +
+\mathrm{dur}(a, \CG) = \tau + \theta'_a(\CG) \le \tau_1$. If $(a,b) = (\CI,\CG)$: the first leg reaches $z$
+at $\tau_z \ge \tau + d_z$ and the previous case on the rest gives $\tau_z + \dbar_z \le \tau_1$, so $\tau +
+w_z \le \tau_1$, with landing $z$.
+
+\emph{B7 (the configuration).} Let the system be sound and normal, with landings $\Lambda'$, and let
+$f^k_1, \dots, f^k_{q_k}$ be the flown legs of thread $k$. Only (F1)--(F4) are used.
+\emph{Routes.} By (F1)--(F3) the destinations of the $f^k_i$ are distinct, not $\CG$, and the last is
+$\CI$: they are distinct cities $y^k_1, \dots, y^k_{q_k-1}$ followed by $\CI$, and $f^k_i$ goes from
+$y^k_{i-1}$ to $y^k_i$ ($y^k_0 = \CG$). Route $k$ is $\CG \to y^k_1 \to \dots \to \CI$, $m_k = q_k$; it has
+a city, since there is no flight $\CG \to \CI$. Set $\mathrm{dep}(e^k_i) = \mathrm{dep}(f^k_i)$; by (P1)
+$\mathrm{arr}(f^k_i) = \mathrm{dep}(e^k_i) + \ell^k_i$, and the route inequality is (F2).
+\emph{Blocks.} The block of plane $k$ lists the flights of the flown legs on the route of plane $k$, in
+route order. By (F4) and B1 each flown leg is on exactly one plane route, once, and flown legs of
+different threads are distinct: the configuration is valid.
+\emph{Timetable.} On a plane route, let $g_1, \dots, g_j$ be its flown legs. They cut the route into routes
+of flights $G_1, \dots, G_{j+1}$: $G_i$ goes from $a_i$ at $\sigma_i$ (as in A1) to $b_i$, ending by
+$\mathrm{dep}(g_i)$ for $i \le j$ and by $M$ for $i = j+1$. Origins of flown legs are $\CG$ or cities and
+destinations are cities or $\CI$, so $a_i \ne \CG$, $b_i \ne \CI$. Choose $z_i$ as in B6 (the first landing
+of $G_i$ when $(a_i,b_i) = (\CI, \CG)$, otherwise any city; one exists, as the first leg of the plane
+lands in one). B6 gives the block inequalities and $\sigma_{j+1} +
+h_{z_{j+1}}(a_{j+1}, \CG) \le M$: $\mathrm{dep}$ is a timetable of latest arrival at most $M$.
+\emph{Landings.} The landings of a plane in the configuration are those of its ways, each a landing of a
+leg of $G_i$ (B6), and the central destinations of the $g_i$. These are distinct legs of the plane route,
+so summing over planes the landings form a sub-multiset of $\Lambda'$.
+
+\emph{Conclusion.} B0, then B2, B4 and B7 give a valid configuration with a timetable of latest arrival at
+most $M$ and landings a sub-multiset of $\Lambda$. Costs are nonnegative, so its cost is at most that of
+$P$.
+\end{proof}
+
+\begin{corollary}[the front for $t = p + r$]
+\label{note:Corollary5.25}
+Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. For $p$
+planes and $t = p + r$ passengers, $\mathcal F = \mathrm{Min}\,\mathcal T$; a list of points is the Pareto
+front of $\mathcal A$ iff it is the Pareto front of $\mathcal T$; and $\mathcal F$ is also the set of the
+minimal points (cost, makespan) of the valid thread configurations with a finite makespan. For every $C$
+and $M$, some feasible plan has cost at most $C$ and makespan at most $M$ iff some valid thread
+configuration has cost at most $C$ and a timetable of latest arrival at most $M$.
+\end{corollary}
+\lean{ZenoFront.minimal\_achievable\_iff\_threadPoints, ZenoFront.isParetoFront\_achievable\_iff\_threadPoints,
+ZenoFront.minimal\_achievable\_iff\_threadMakespanPoints, ZenoFront.achievable\_le\_iff\_threadPoints}
+
+\begin{proof}
+By Theorem~\ref{note:Theorem5.24}, $\mathcal T \subseteq \mathcal A$ and every point of $\mathcal A$ is
+weakly dominated by a point of $\mathcal T$; Lemma~\ref{note:Lemma1.7}(a) gives $\mathrm{Min}\,\mathcal A
+= \mathrm{Min}\,\mathcal T$. The same two facts give the statement on Pareto fronts (each condition of the
+definition transfers) and the last statement (a point of $\mathcal T$ below $(C,M)$ is in $\mathcal A$; a
+point of $\mathcal A$ below $(C,M)$ is above a point of $\mathcal T$). Let $\mathcal T'$ be the set of the
+points (cost, makespan) of the valid configurations with finite makespan. The makespan is attained, so
+$\mathcal T' \subseteq \mathcal T$, and the point of a configuration with a timetable is weakly dominated by
+its point with the makespan; Lemma~\ref{note:Lemma1.7}(a) gives $\mathrm{Min}\,\mathcal T' =
+\mathrm{Min}\,\mathcal T$.
+\end{proof}
+
+\begin{definition}[the precedence graph]
+\label{note:Definition5.26}
+Let a thread configuration and durations be given. Its \emph{precedence graph} has a source $\bot$, a sink
+$\top$ and the flights as vertices, and the arcs
+\begin{itemize}
+  \item $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
+  \item for every plane with block $(f_1, \dots, f_j)$, $j \ge 1$: $\bot \to f_1$ of weight $h_{z_1}(\CI,
+    o(f_1))$, $f_i \to f_{i+1}$ of weight $\ell(f_i) + h_{z_{i+1}}(v(f_i), o(f_{i+1}))$, and $f_j \to \top$
+    of weight $\ell(f_j) + h_{z_{j+1}}(v(f_j), \CG)$;
+  \item for every plane with an empty block: $\bot \to \top$ of weight $w_{z_1}$.
+\end{itemize}
+Parallel arcs are allowed. A \emph{walk} from $u$ to $v$ is a list of arcs, each leaving the vertex where
+the previous one arrives, the first leaving $u$ and the last arriving at $v$ (empty if $u = v$); its
+\emph{weight} is the sum of the arc weights. For a list $A$ of arcs on any vertex set and a vertex $\bot$, the
+\emph{table} is $D_0(\bot) = 0$, $D_0(v) = -\infty$ for $v \ne \bot$, and $D_{k+1}(v) = \max\bigl(D_k(v),
+\max\{D_k(u) + w : (u,v,w) \in A\}\bigr)$ (Bellman--Ford). A table $D$ is \emph{closed} if $D(u) + w \le
+D(v)$ for every arc $(u,v,w)$.
+\end{definition}
+\lean{ZenoFront.LongestPath.Feasible, ZenoFront.LongestPath.IsWalk, ZenoFront.LongestPath.weight,
+ZenoFront.LongestPath.NoPosCycle, ZenoFront.LongestPath.dist, ZenoFront.LongestPath.Closed, ZenoFront.PNode,
+ZenoFront.ThreadConfig.arcs, ZenoFront.ThreadConfig.makespanLP}
+
+\begin{theorem}[the makespan is a longest walk]
+\label{note:Theorem5.27}
+Let $A$ be the list of the arcs of the precedence graph of a thread configuration, for given durations,
+and $D = D_{|A|}$ its table from $\bot$.
+\begin{enumerate}[label=(\alph*)]
+  \item Departures $\mathrm{dep}$ are a timetable with every plane in $\CG$ by $M$ iff $x(\bot) = 0$, $x(f) =
+    \mathrm{dep}(f)$, $x(\top) = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u,v,w)$.
+\end{enumerate}
+Let the configuration be valid.
+\begin{enumerate}[label=(\alph*),resume]
+  \item It has a timetable iff no closed walk has positive weight, iff $D$ is closed.
+  \item Its makespan is $D(\top)$ if $D$ is closed ($0$ if moreover $p = 0$, where $D(\top) = -\infty$), and
+    $\infty$ otherwise; so it is computed by $|A|$ rounds of the iteration.
+  \item If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $\bot$ to $\top$.
+\end{enumerate}
+\end{theorem}
+\lean{ZenoFront.ThreadConfig.feasible\_pot\_iff, ZenoFront.ThreadConfig.Valid.exists\_isTimetable\_iff\_noPosCycle,
+ZenoFront.ThreadConfig.Valid.exists\_isTimetable\_iff\_closed, ZenoFront.ThreadConfig.Valid.makespan\_eq\_makespanLP,
+ZenoFront.ThreadConfig.Valid.isGreatest\_weight\_of\_makespan\_eq}
+
+\begin{proof}
+(a) The route arcs are the route inequalities, and the arcs of a block are its inequalities, the last
+saying that the plane is in $\CG$ by $x(\top)$ (for an empty block, $w_{z_1} \le x(\top)$).
+
+\emph{Difference constraints.} For any list $A$ of arcs, call $x$ a \emph{solution} if $x(u) + w \le x(v)$
+for every arc. Along a walk from $u$ to $v$ a solution rises by at least the weight, so no closed walk has
+positive weight. By induction on $k$, $D_k(v)$ is the largest weight of a walk from $\bot$ to $v$ with at most
+$k$ arcs ($-\infty$ if none). Suppose no closed walk is positive. A walk with more than $|A|$ arcs uses
+some arc twice; the part between the two arrivals of that arc is a closed walk, and removing it leaves a
+shorter walk with the same ends and no smaller weight. So $D(v)$ is the largest weight of any walk from
+$\bot$ to $v$, and $D$ is closed (a walk to $u$ followed by $(u,v,w)$ is a walk to $v$). A closed table that is
+finite at the origin of every arc is a solution.
+
+(b)--(d) A timetable gives a solution by (a), so no closed walk is positive and $D$ is closed. Conversely
+let $D$ be closed. No arc enters $\bot$, so $D(\bot) = 0$. Along every block the arcs from $\bot$ have nonnegative
+weights, so $D$ is finite and nonnegative at every flight (every flight is in a block, by validity), and
+finite at $\top$ if $p \ge 1$; by (a) it is a timetable with every plane in $\CG$ by $D(\top)$. For any
+timetable with latest arrival $M$, (a) gives a solution with $x(\bot) = 0$, $x(\top) = M$, which bounds the
+weight of every walk from $\bot$ to $\top$, so $D(\top) \le M$. Hence the makespan is $D(\top)$ when $p \ge 1$,
+the largest weight of a walk from $\bot$ to $\top$; for $p = 0$ no arc enters $\top$ and the latest arrival is $0$.
+\end{proof}
+
+\begin{theorem}[the thread configurations form a finite family]
+\label{note:Theorem5.28}
+For $n$ cities, $p$ planes and $r$ routes let $\mathcal L$ be the list of the configurations obtained from:
+a list of $r$ nonempty lists of distinct cities; an order of all their flights; a cut of this order into
+$p$ consecutive blocks, in the order of the planes; and, for every plane with a block of $j$ flights, $j +
+1$ cities for its ways (without city, the only configuration is the empty one, for $p = r = 0$).
+\begin{enumerate}[label=(\alph*)]
+  \item Every configuration of $\mathcal L$ is valid, and every valid configuration has the routes, the
+    blocks and, for every plane with a block of $j$ flights, the first $j+1$ cities of a configuration of
+    $\mathcal L$. Two such configurations have the same timetables, latest arrivals, makespan, landings
+    and cost.
+  \item For all durations and every central table, $\mathcal T$ is the set of the points of the
+    configurations of $\mathcal L$, and the list $\mathcal F_{\mathcal L}$ of the minimal points among the
+    points (cost, makespan) of the configurations of $\mathcal L$ that have a timetable, the makespan
+    computed by Theorem~\ref{note:Theorem5.27}(c), is the Pareto front of $\mathcal T$.
+  \item Under the hypotheses of Theorem~\ref{note:Theorem5.24}(b), $\mathcal F_{\mathcal L}$ is the Pareto
+    front of $\mathcal A$ for $p$ planes and $t = p + r$ passengers.
+\end{enumerate}
+\end{theorem}
+\lean{ZenoFront.ThreadConfig.enum, ZenoFront.ThreadConfig.valid\_of\_mem\_enum,
+ZenoFront.ThreadConfig.Valid.exists\_mem\_enum, ZenoFront.threadPoints\_eq\_enum, ZenoFront.threadFront,
+ZenoFront.isParetoFront\_threadPoints\_threadFront, ZenoFront.isParetoFront\_achievable\_threadFront}
+
+\begin{proof}
+(a) $\mathcal L$ is finite: a list of distinct cities has at most $n$ of them, and the other choices range
+over finite sets. Its configurations are valid by construction. The blocks of a valid configuration, one
+after the other, are an order of all the flights, and their lengths give a cut into $p$ pieces. The
+timetables, arrivals and landings of a plane read the city of its $i$-th way only for $i \le j + 1$.
+(b) By (a), $\mathcal T$ is the set of the points of the configurations of $\mathcal L$. Theorem~\ref{note:Theorem5.27}(c) computes their makespans, which are attained, so the point of a configuration with a
+timetable is weakly dominated by its makespan point, itself in $\mathcal T$; a Pareto front of the finite
+set of makespan points is therefore one of $\mathcal T$. The minimal points of a finite list are obtained
+by inserting its points one by one into a list of pairwise incomparable points, dropping the dominated
+ones. (c) By (b) and Corollary~\ref{note:Corollary5.25}.
+\end{proof}

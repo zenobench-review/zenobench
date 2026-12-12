@@ -1,0 +1,10 @@
+270 3676
+1774 3542
+
+# cost 270, makespan 3676
+plane 1: CI->c1[0,2504]p1 c1->CG[2504,3676]p1
+plane 2: CI->c1[0,2504]p2 c1->CG[2504,3676]p2
+
+# cost 1774, makespan 3542
+plane 1: CI->c2[0,1153]p1 c2->CG[1153,3542]p1
+plane 2: CI->c2[0,1153]p2 c2->CG[1153,3542]p2

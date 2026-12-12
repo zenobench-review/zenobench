@@ -1,0 +1,137 @@
+---
+title: "Lean tools"
+subtitle: "zeno-check, the verified certificate checker, and zeno-front, the verified solver"
+---
+
+The Lean 4 project in `lean/` (library `ZenoFront`) [formalizes the theory note]{.content-visible unless-profile="anon"}[proves every result the paper uses]{.content-visible when-profile="anon"} and ships two
+executables. Each is a compiled Lean program whose central function carries a kernel-checked
+theorem. [Getting started](install.qmd#check-it) says how to build them. The
+[[blueprint](../proofs.qmd) maps every statement of the note]{.content-visible unless-profile="anon"}[[proofs](../review/proofs.qmd) give every result with its proof and]{.content-visible when-profile="anon"} to its Lean declarations.
+
+## `zeno-check`: the verified checker {#zeno-check}
+
+```sh
+lake exe zeno-check FILE     # or lean/.lake/build/bin/zeno-check FILE
+```
+
+It reads a certificate of either [version](certificates.qmd) and prints one of two verdicts
+(exit code 64 for a usage error):
+
+- `accepted: …` (exit code 0): the checking function returned `true`. The message names the
+  theorem that backs it and the scope of the claim, for example:
+
+  ```text
+  accepted: the 6 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound)
+  accepted: the 9 points are the Pareto front of all feasible plans (version 2, fastest relaxed, 0 roles, 0 lagrangian, 6 balanced and 2 search gap(s), the others relaxed: for every central flight table satisfying A1-NS; ZenoFront.Cert2.check_sound)
+  ```
+
+  [(the second is the instance of {{< node "Proposition 5.7" >}});]{.content-visible unless-profile="anon"}[;]{.content-visible when-profile="anon"}
+- `rejected: <reason>` (exit code 1): the file is malformed or an obligation fails.
+
+Only `accepted` is backed by the theorem. The reasons are diagnostics, recomputed outside the
+verified function. What it verifies:
+
+| Version | Gap kinds | Fastest point | Soundness theorem |
+|---|---|---|---|
+| 1 (symmetric) | `relaxed`, `forest` | closed form $2 d_{\min} \lceil s/p \rceil$ | [`Cert.check_sound`](../proofs.qmd#node-theorem-8-2): if `check` accepts, the listed points are exactly the Pareto front of every feasible plan, for every table of central flights satisfying (A1), or every table if all gaps are `relaxed`; [`Cert.check_sound_ATri` gives the same under (AΔ). `Cert.check_sound_rat` extends it to plans with rational times, `Cert.check_sound_anywhere` to planes ending anywhere (PDDL without plane goals).]{.content-visible unless-profile="anon"} |
+| 2 (non-symmetric) | `relaxed`, `roles`, `lagrangian`, `balanced`, `search`, `price`, `price-central`, `split`, `odd` | `closed`, `relaxed`, `roles`, `balanced`, `search`, `work`, `price`, `price-central`, `odd` | [`Cert2.check_sound`](../proofs.qmd#node-theorem-8-7): the same for every feasible plan; under (A1-NS) when a kind other than `relaxed` is used. For a certificate that lists `T+AL` instead, [`Cert2.check_sound_aligned`](../proofs.qmd#node-theorem-8-8): under the hub triangles (T), the checker having tested that the durations are aligned. `search` rests on `schedulableDomination_all`, the Lean form of [Theorem 5.3](../proofs.qmd#node-theorem-5-3) for every plan. `work` and `price` under `T`: [`Cert2.check_sound_work`](../proofs.qmd#node-theorem-8-9) and [`Cert2.check_sound_price`](../proofs.qmd#node-theorem-8-10). `odd`, one plane under `H`: [`Cert2.checkOdd_sound`](../proofs.qmd#node-theorem-8-11). A certificate that lists central flights: [`CentralCert.check_sound_listed`](../proofs.qmd#node-theorem-8-12), for the central tables that agree with them; with `price-central` bounds, verified on those flights, [`CentralCert.checkPrice_sound_listed`](../proofs.qmd#node-theorem-8-13), for the same tables. With `split` gaps, trees of case splits on the landings, [`CentralCert.checkSplit_sound_listed`](../proofs.qmd#node-theorem-8-15), for the same tables, under `T` or `T+AL`. |
+
+For `forest` gaps the Lean checker computes $E$ with the σ-DP over the non-dominated cities, or
+with the tree DP when it estimates that one cheaper (`useTreeDP`). It proves only the lower-bound
+direction, which is all soundness needs. The C++ checker uses the link-forest DP. Both are exact
+and agree on every sample.
+
+## `zeno-front`: the verified solver {#zeno-front}
+
+```sh
+lake exe zeno-front FILE     # or lean/.lake/build/bin/zeno-front FILE
+```
+
+It reads an instance from the header of `FILE`: the lines `instance n t p`, `d …`, `dbar …` and
+`c …` of a certificate, after an optional `zeno-certificate` line; anything after `c` is ignored.
+It prints the Pareto front as `cost makespan` lines by increasing cost, as `zeno front` does. It
+needs symmetric durations and $1 \le p \le t$, and otherwise stops with an error (exit code 1).
+Any certificate written by `zeno` is a valid input:
+
+```sh
+zeno -n 10 -t 8 -p 3 --certificate inst.cert > /dev/null
+lake exe zeno-front inst.cert
+```
+
+The front is `ZenoFront.solveFront d c t p`. By
+[`solveFront_isParetoFront_hub`](../proofs.qmd#node-theorem-6-9), under (S) and the hub triangles
+(H), so under (A1) and under (AΔ), with $1 \le p \le t$, it is exactly the Pareto front of the
+feasible plans. The solver finds the levels where $E$ drops by splitting intervals between
+$d_{\min}\lceil s/p\rceil$ and $(2t-p)\,d_{\max}$. At each level it takes $L(T)$ when the bracket
+$L(T) \le E(T) \le U_2(T)$ closes, and otherwise runs the link-forest DP or the σ-DP, whichever is
+estimated cheaper. Both are proved equal to $E(T)$
+([Theorem 6.7](../proofs.qmd#node-theorem-6-7), [Theorem 6.8](../proofs.qmd#node-theorem-6-8)).
+
+With `--no-handover`, `lake exe zeno-front --no-handover FILE` prints instead the front of the
+plans without hand-over, `ZenoFront.solveFrontNH (d + d̄) c t p`, for any durations, symmetric or
+not. By [`solveFrontNH_isParetoFront_hub`](../proofs.qmd#node-theorem-6-11), with $p \le t$ it is
+exactly the Pareto front of the feasible plans in which no passenger changes plane, for every
+central table satisfying the hub triangles through $C_I$ (H), whatever $\bar d$; by
+`solveFrontNH_isParetoFront_A1NS`, under (A1-NS); and it is the same list for planes ending
+anywhere. With one plane it is the whole front (`solveFrontNH_isParetoFront_one_hub`). It is the
+set of breakpoints of $E_{\rm odd}$, computed by a dynamic program over groups of odd sizes on the
+one-plane table for the weights $d + \bar d$ ([Proposition 6.10](../proofs.qmd#node-proposition-6-10)).
+
+::: {.content-visible unless-profile="anon"}
+CI requires it to print the front of `zeno front --no-handover` on the golden, quick and regime
+instances and on 200 random ones (`lean/test/front-nh.sh`).
+
+It is slower than `zeno`, but it needs neither a certificate nor trust in the C++ code. On the 66
+instances of the [test and timing suites](../instances/suites.qmd#bench) it finishes every one
+within 60 s with the same front as `zeno front` ([results](../results.qmd)).
+:::
+
+::: {.content-visible when-profile="anon"}
+It is slower than `zeno`, but it needs neither a certificate nor trust in the C++ code.
+:::
+
+## Trust base {#trust}
+
+What a verdict of `zeno-check`, or a front of `zeno-front`, relies on:
+
+1. **The Lean kernel and three axioms.** Every theorem of `ZenoFront` is checked by the kernel and
+   depends only on `propext`, `Classical.choice` and `Quot.sound`. The axiom audit
+   (`lake env lean scripts/CheckAxioms.lean`) enforces this over every declaration of the
+   library, and rejects `sorryAx` and `Lean.ofReduceBool` (`native_decide`). CI runs it on every
+   change.[ The blueprint badges come from the same check (`collectAxioms`) on the listed
+   declarations.]{.content-visible unless-profile="anon"}
+2. **The definitions.** A theorem is only as good as the match between its definitions and the
+   intended mathematics. For the checker these are `Feasible`, `planCost`, `planMakespan`,
+   `achievable` and `IsParetoFront` ([§1.2](../proofs.qmd#node-definition-1-2),
+   [§1.5](../proofs.qmd#node-definition-1-6)). Plans may fly central-to-central legs of any
+   duration `dc`, wait anywhere and hand passengers over anywhere; planes must end in $C_G$ in `Cert.check_sound`
+   [(`Cert.check_sound_anywhere` lifts this for version 1)]{.content-visible unless-profile="anon"}; `forest` gaps assume (A1) or (AΔ) on
+   `dc`, and the version 2 kinds other than `relaxed` assume (A1-NS), or the hub triangles (T) when
+   the certificate lists `T+AL`. Alignment is not assumed: `Cert2.check` tests it on the durations
+   (`Cert2.aligned`, `Cert2.aligned_iff`).
+3. **The parser.** `parseAnyCert` and the `main` of `ZenoCheck.lean` / `ZenoFrontMain.lean` are
+   outside the verified statement. The theorems are about the parsed values, so a parser bug could
+   make the checker verify a different front than the file's. The parser only translates numbers
+   and 1-based indices; it mirrors `readCertificate` in `src/zeno/certificate.cpp`.
+4. **The compiler.** `lake exe zeno-check` runs the checking function as compiled code, so its
+   verdict also trusts the Lean compiler and runtime, not only the kernel. To avoid that, a
+   certificate can be checked by the kernel with `decide +kernel`[, as
+   `lean/ZenoFront/Examples/Examples.lean` does for two small certificates
+   ({{< node "Proposition 4.8" >}})]{.content-visible unless-profile="anon"}. That is practical for small certificates only.
+
+The listed plans of a certificate are re-simulated by the checker, so a solver bug in building
+plans can only cause a rejection. [Theorem 4.1](../proofs.qmd#node-theorem-4-1), the
+achievability construction, is not needed for soundness. Its Lean form, `Admissible.exists_plan`
+(a plan of cost $c(X)$ and makespan $\max_k \ell(X_k)$), is machine-checked anyway, and it is what
+makes `zeno-front`'s points achievable.
+
+## Timings
+
+Apple M4 Max, compiled checker (`bench/baselines/lean/apple-m4-max/`):
+
+{{< include ../_results-checker.md >}}
+
+::: {.content-visible unless-profile="anon"}
+For the certificates that `zeno` writes for the 66 instances of the test and timing suites, see
+the [results page](../results.qmd).
+:::

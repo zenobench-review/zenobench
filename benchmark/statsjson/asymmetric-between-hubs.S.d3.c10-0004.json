@@ -1,0 +1,111 @@
+{
+  "version": 1,
+  "solver": {"commit": "anonymised", "dirty": false},
+  "instance": {"n": 2, "t": 8, "p": 3, "s": 13, "symmetric": false, "central_table": true},
+  "levels": {"lowest": 12100, "highest": 18012, "count": 5913, "gcd": 1, "makespan_per_level": 1},
+  "cities": 2,
+  "q_max": 3,
+  "settled": {"bracket": 0, "pairs": 0, "chains": 0, "monotone": 0, "exact": 43},
+  "work": {"states": 587, "relaxations": 13769},
+  "seconds": {"table": 0, "bracket": 0, "chains": 0, "exact": 0.167522208, "plans": 0},
+  "gap_proofs": {"open": 0, "relaxed": 0, "roles": 0, "lagrangian": 1, "balanced": 1, "search": 0, "odd": 0},
+  "flights": {"central_table": true, "a1_ns": false, "hub_triangles": true, "aligned": false, "crossed_pairs": 1, "route": "none"},
+  "front": [
+    {"cost": 33, "makespan": 13742},
+    {"cost": 23, "makespan": 14272},
+    {"cost": 13, "makespan": 14802}
+  ],
+  "certified": true,
+  "closed_by_bounds": true,
+  "uncertified_gaps": [],
+  "fastest": {
+    "makespan": 13742,
+    "lower_bound": 13009,
+    "kind": "price",
+    "certified": true,
+    "bracket_bound": 12100,
+    "lemma_r": 12100,
+    "work_bound": {"phi": 3002, "hub_phi": 3002, "bound": 13009, "hub_bound": 13009, "certifies": false, "needed": false},
+    "price": {"level": 13741, "denominator": 8, "prices": 5, "bound": null, "central": false}
+  },
+  "price_search": {"searched": true, "gaps_tried": 2, "gaps_certified": 2, "gaps_skipped": 0, "fastest_tried": true, "fastest_certified": true, "fastest_skipped": false, "out_of_time": 0, "iterations": 0, "evaluations": 3, "program_searches": 3, "program_certified": 3, "program_without_prices": 0, "program_unfinished": 0, "pivots": 20, "seconds": 0.005255791},
+  "price_central": {
+    "searched": false,
+    "gaps_tried": 0,
+    "gaps_certified": 0,
+    "fastest_tried": false,
+    "fastest_certified": false,
+    "pivots": 0,
+    "evaluations": 0,
+    "list_evaluations": 0,
+    "pairs": 0,
+    "listed_for_bounds": 0,
+    "flights": [],
+    "seconds": 0
+  },
+  "run_configurations": {
+    "applied": false,
+    "timetables": 0,
+    "complete": true,
+    "route_cities": 0,
+    "rejected": 0,
+    "points": [],
+    "central_points": []
+  },
+  "thread_configurations": {
+    "applied": true,
+    "searched": false,
+    "fastest_searched": false,
+    "gaps_searched": 0,
+    "route_sets": 0,
+    "timetables": 0,
+    "work": 0,
+    "complete": true,
+    "route_cities": 0,
+    "sets_cut": 0,
+    "work_cut": false,
+    "rejected": 0,
+    "points": [],
+    "seconds": 2.91e-07
+  },
+  "gaps": [
+    {
+      "makespan_interval": [13742, 14272],
+      "cost_to_beat": 33,
+      "level": 14271,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 33,
+      "bounds": {
+        "relaxed": 18,
+        "roles": 23,
+        "lagrangian": {"target": 33, "value": 33},
+        "balanced": null,
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 14271, "denominator": 1, "prices": 5, "bound": 33, "central": false},
+      "split": null,
+      "open_reason": null
+    },
+    {
+      "makespan_interval": [14272, 14802],
+      "cost_to_beat": 23,
+      "level": 14801,
+      "kind": "price",
+      "certified": true,
+      "lower_bound": 23,
+      "bounds": {
+        "relaxed": 13,
+        "roles": 18,
+        "lagrangian": {"target": 23, "value": 22},
+        "balanced": {"target": 23, "complete": true, "exact": false, "value": 23, "schedule_makespan": null},
+        "search": null
+      },
+      "balanced_below_front": false,
+      "price": {"level": 14801, "denominator": 1, "prices": 5, "bound": 23, "central": false},
+      "split": null,
+      "open_reason": null
+    }
+  ]
+}

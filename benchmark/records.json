@@ -1,0 +1,114 @@
+{
+ "instances": 222,
+ "fatal": [],
+ "open_differences": {},
+ "second_pass": {
+  "asymmetric-between-hubs.M.d2.c10-0004": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 2,
+   "points_second_pass": 2,
+   "new_points": [],
+   "open_gaps_first_build": 2,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.M.d2.c1k-0003": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 14,
+   "points_second_pass": 14,
+   "new_points": [],
+   "open_gaps_first_build": 13,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.M.d2.c1k-0000": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 47,
+   "points_second_pass": 47,
+   "new_points": [],
+   "open_gaps_first_build": 46,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.M.d2.c1k-0014": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 3,
+   "points_second_pass": 3,
+   "new_points": [],
+   "open_gaps_first_build": 3,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.S.d3.c10-0004": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 3,
+   "points_second_pass": 3,
+   "new_points": [],
+   "open_gaps_first_build": 3,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.M.d1.c1k-0023": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 8,
+   "points_second_pass": 10,
+   "new_points": [
+    [
+     3264,
+     63
+    ],
+    [
+     3322,
+     61
+    ]
+   ],
+   "open_gaps_first_build": 1,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.S.d3.c1k-0039": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 1,
+   "points_second_pass": 2,
+   "new_points": [
+    [
+     2470,
+     5966
+    ]
+   ],
+   "open_gaps_first_build": 1,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.S.d1.c10-0021": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 7,
+   "points_second_pass": 7,
+   "new_points": [],
+   "open_gaps_first_build": 4,
+   "open_gaps_second_pass": 0
+  },
+  "asymmetric-between-hubs.S.d3.c1k-0009": {
+   "first_build": "bracket",
+   "second_pass": "exact",
+   "points_first_build": 1,
+   "points_second_pass": 2,
+   "new_points": [
+    [
+     2130,
+     5842
+    ]
+   ],
+   "open_gaps_first_build": 1,
+   "open_gaps_second_pass": 0
+  }
+ },
+ "between_hubs_cells": {
+  "instances": 42,
+  "fatal": [],
+  "open_differences": {},
+  "open_points_from_plans": [],
+  "nh_lean_rechecked": {}
+ }
+}

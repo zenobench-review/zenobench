@@ -1,0 +1,219 @@
+\section{Symmetric front}
+\label{sec:symmetric}
+
+\begin{theorem}[achievability]
+\label{note:Theorem4.1}
+Assume (S) and $p \le t$. For every central table, every admissible partition $X_1, \dots, X_p$ with $|X| =
+2t - p$ is flown by a feasible plan whose planes land exactly at the groups (up to relabelling the planes),
+of cost $c(X)$ and makespan $2\max_k \delta(X_k)$.
+\end{theorem}
+\lean{ZenoFront.Admissible.exists\_plan, ZenoFront.admissiblePoints\_subset\_achievable}
+\begin{proof}
+Take a link forest (Lemma~\ref{note:Lemma2.6}) and label the planes by its trees. A link at $i$ from a parent
+$u$ to a child $v$ carries a passenger: $u$ drops it in $i$ (a visit $B$) and $v$ picks it up (a visit $\bar
+B$). Every plane $k$ flies, from time 0:
+\begin{enumerate}
+\item its drop-offs, one per child link: $\CI \to b \to \CI$, carrying a new passenger from $\CI$ and
+  leaving it in $b$;
+\item its free landings, an odd number by (F2), as crossings $A, \bar A, \dots, A$: each $A$ carries a new
+  passenger from $\CI$ to $\CG$, each $\bar A$ flies empty;
+\item if it has a parent link at $i$: $\CG \to i \to \CG$, leaving $i$ once the passenger dropped there by
+  its parent has arrived, and carrying it to $\CG$.
+\end{enumerate}
+Every leg departs as soon as the plane arrives, except the last leg of a pick-up. Under (S) every visit at
+$x$ lasts $2d_x$ (Lemma~\ref{note:Lemma3.4}(c)), so plane $k$ flies exactly $2\delta(X_k)$, and ends no
+earlier. Plane $u$'s drop-off at $i$ reaches $i$ by $2\delta(X_u) - d_i$, since it comes before $u$'s
+crossings and pick-up. Its child $v$ reaches $\CG$ after its drop-offs and crossings at $2\delta(X_v) - 2d_i$,
+and $i$ at $2\delta(X_v) - d_i$; it leaves $i$ at the later of that time and the drop-off's arrival, and is
+back by $\max(2\delta(X_v), 2\delta(X_u))$. So every plane ends by $2\max_k \delta(X_k)$, and the plane of
+largest load ends exactly then.
+
+\emph{Passengers.} Let the forest have $N$ links. Each link uses one landing in each of its two groups, so
+the free landings number $s - 2N$, and each plane makes one more $A$ than $\bar A$, so there are $(s - 2N +
+p)/2 = t - N$ crossings $A$. These and the $N$ drop-offs carry $t$ distinct passengers out of $\CI$, each
+delivered to $\CG$ by its $A$ or by the pick-up linked to its drop-off, which leaves no earlier than the
+drop-off arrives. The plan flies no central flight, every route ends in $\CG$, and the central landings of
+plane $k$ are its group, so the cost is $c(X)$.
+\end{proof}
+
+\begin{lemma}[adding a plane]
+\label{note:Lemma4.2}
+An admissible partition of $q$ planes with $2t - q$ landings, $t \ge q + 1$, gives an admissible partition of
+$q + 1$ planes with $2t - q - 1$ landings, taken among the old ones (a sub-multiset, so of no larger cost for
+every cost function), and loads bounded by every bound on the old loads. Repeating, it gives one of $p$
+planes for every $q \le p \le t$.
+\end{lemma}
+\lean{ZenoFront.Admissible.addPlane\_of\_size, ZenoFront.Admissible.addPlanes\_le, ZenoFront.Admissible.addPlane, ZenoFront.Admissible.addPlanes}
+\begin{proof}
+Here $|X| = 2t - q \ge q + 2$. Fix a parity matrix. By Lemma~\ref{note:Lemma2.4} and (h2), $f_k := |X_k| -
+|\eta_k|$ is odd and at least 1. Call \emph{free} the $f_k$ copies in $X_k$ beyond one copy of each city of
+$\eta_k$.
+
+\emph{Some $f_k \ge 3$.} Remove two free landings $y, y'$ from $X_k$ and give the new plane the group $\{y\}$
+with $\eta = \emptyset$. (h1)--(h3) still hold, $d_y \le \delta(X_k)$, and the multiset loses $y'$.
+
+\emph{Every $f_k = 1$.} Then $\sum_k |\eta_k| = |X| - q \ge 2$, so by (h3) some city $i$ lies in $\eta_u$ and
+$\eta_v$ for planes $u \ne v$. Remove one copy of $i$ from $X_u$ and from $X_v$, remove $i$ from $\eta_u$ and
+$\eta_v$, and give the new plane $\{i\}$ with $\eta = \emptyset$. The rows and the sizes of $u$ and $v$ drop by
+one and the column of $i$ by two, so (h1)--(h3) hold; $d_i \le \delta(X_u)$, and the multiset loses one copy
+of $i$.
+
+In both cases the old groups shrink and the new plane's load is at most an old load. Each repetition goes
+from $q' < p \le t$ planes, so $t \ge q' + 1$.
+\end{proof}
+
+\begin{lemma}[shrinking]
+\label{note:Lemma4.3}
+If $X$ is admissible with at least $s$ landings, $p \le s$ and $s \equiv p \pmod 2$, some admissible $Y$ with
+$Y_k \le X_k$ for every $k$ has exactly $s$ landings. In particular two landings can be removed when $|X| \ge
+p + 2$.
+\end{lemma}
+\lean{ZenoFront.Admissible.exists\_shrink, ZenoFront.Admissible.exists\_remove\_two, ZenoFront.IsParityWitness.exists\_shrink\_step}
+\begin{proof}
+By Lemma~\ref{note:Lemma2.4}, $|X| \equiv p \equiv s$. While $|X| > s$, so $|X| \ge p + 2$, remove two
+landings as in the two cases of the proof of Lemma~\ref{note:Lemma4.2}, without creating a plane: two free
+landings of a plane with $f_k \ge 3$, or (then $\sum_k|\eta_k| = |X| - p \ge 2$) one copy of a city $i$ from
+two planes whose sets $\eta$ contain it. Both keep a parity matrix.
+\end{proof}
+
+\begin{theorem}[converse under (S) and (H)]
+\label{note:Theorem4.4}
+Assume (S), (H) and $p \le t$. If every plane flies a route from $\CI$ at time 0 to $\CG$ (items 1 and 2 of
+Definition~\ref{note:Definition1.2}) and every passenger rides a chain (Lemma~\ref{note:Lemma3.2}(a)) of legs
+of the plan, then some admissible partition $X_1, \dots, X_p$ has $|X| = 2t - p$, $c(X)$ at most the plan's
+cost and $2\delta(X_k) \le F_k$ for every plane. Moreover $X \le \mathcal L$, where $\mathcal L$ is the
+multiset of the plan's \emph{central landings}, with one copy of city $i$ for every leg that lands in $i$. So
+$X$ does not depend on the costs, and $c(X) \le c(\mathcal L)$, the plan's cost, for every cost function $c$.
+In particular every feasible plan of makespan $M$ gives such a partition, with $2\delta(X_k) \le F_k \le M$.
+\end{theorem}
+\lean{ZenoFront.exists\_admissible\_of\_chains, ZenoFront.Feasible.exists\_admissible\_hub, ZenoFront.exists\_admissible\_of\_blocks, ZenoFront.planLandings, ZenoFront.planCost\_eq\_cost\_planLandings}
+\begin{proof}
+By Lemma~\ref{note:Lemma3.4}(b), the route of plane $k$ is the concatenation of its $\sigma_k \ge 1$ segments,
+each landing at least once and flying at least $2d_x$ for each central city $x$ it lands in. A \emph{block}
+is a segment, or two segments of one plane merged; $R(\gamma)$ is the largest $d_x$ over the landings $x$ of
+block $\gamma$, so $\gamma$ flies at least $2R(\gamma)$. Fix in every block a landing $z(\gamma)$ in a city of
+duration $R(\gamma)$.
+
+\emph{Step 1: classes and merges.} Two planes \emph{share} if they land in a common central city; the
+\emph{classes} are those of the equivalence relation this generates. Assign every passenger to the plane of
+the first leg of its chain. The chain stays in the class of that plane: two consecutive legs of the chain
+meet in a central city $y$, the plane of the first lands in $y$, and the plane of the second leaves $y$, so
+its route, which starts in $\CI$, has landed in $y$ before. Let a class $K$ have $q_K$ planes, $\sigma_K$
+segments and $t_K$ passengers. The first legs of their chains are distinct departures from $\CI$ of planes of
+$K$, and their last legs distinct arrivals in $\CG$; by the identity of the proof of
+Lemma~\ref{note:Lemma3.3} a plane has $\sigma_k + 1$ of these in all, so $2t_K \le \sigma_K + q_K$. In every
+class with $\sigma_K + q_K$ odd, some plane has $\sigma_k \ge 2$ (otherwise $\sigma_K + q_K = 2q_K$): merge two
+of its segments into one block. Let $m_k \ge 1$ be the number of blocks of plane $k$. In every class $m_K +
+q_K$ is now even, and so is the number of planes of $K$ with $m_k$ even, which has the parity of $\sum_{k \in
+K} (m_k + 1)$. A class loses a block only if $\sigma_K + q_K \ge 2t_K + 1$, so $\sum_k m_k + p \ge 2t$.
+
+\emph{Step 2: ends from a $\mathcal T$-join.} Let $\mathcal T$ be the set of planes with an even number of
+blocks; every class contains an even number of them. Pair them up within each class and join each pair by a
+path: a sequence of planes from one to the other, consecutive ones landing in a common city, with one landing
+of each taken at that city. Add up these paths over $\mathbb Z/2$: the landings taken an odd number of times
+form a set $J$ in which every plane of $\mathcal T$ has an odd number of landings, every other plane an even
+number, and every city an even number. (A path takes one landing at each of its two end planes, two at
+each inner occurrence of a plane, and two at the city of each step; a plane of $\mathcal T$ ends exactly one
+path, and a plane may lie on several paths, the counts adding up mod 2.) Each landing of $J$ \emph{pays an
+end} of its own block, at its city. As $J$ is a set, a landing pays at most one end; Step 3 keeps this, as
+it only deletes ends or moves an end paid by $e_1$ to another block. The ends satisfy:
+\begin{itemize}
+\item (i) every end of a block $\gamma$ is at a city of duration at most $R(\gamma)$;
+\item (ii) every city has an even number of ends;
+\item (iii) a plane has an odd number of ends iff it has an even number of blocks;
+\item (iv) no landing $z(\gamma)$ pays an end of a block other than $\gamma$.
+\end{itemize}
+They hold for $J$: (i) and (iv) as every landing pays an end of its own block, (ii) and (iii) by the parities
+of $J$.
+
+\emph{Step 3: re-pairing.} While some block $\gamma$ has two ends, choose two of them, $e_1$ and $e_2$, with
+$e_1 \ne z(\gamma)$ and $d(e_1) \le d(e_2)$ (if one is $z(\gamma)$, it is $e_2$, and (i) gives the
+inequality). By (ii) the city of $e_2$ has another end $e_3$, of a block $\gamma_3$. If $\gamma_3 = \gamma$,
+delete $e_2$ and $e_3$. Otherwise delete $e_2$ and $e_3$, and let $e_1$ pay an end of $\gamma_3$ instead of
+$\gamma$, at its own city. (i) holds, as $d(e_1) \le d(e_2) = d(e_3) \le R(\gamma_3)$. (ii) holds: the city of
+$e_2$ loses two ends, the city of $e_1$ none. (iii) holds: the plane of $\gamma$ loses two ends and the plane of
+$\gamma_3$ trades $e_3$ for $e_1$ (or, if it is the same plane, loses two). (iv) holds: if $e_1 =
+z(\gamma')$, then $\gamma' = \gamma$ by (iv), which the choice of $e_1$ excludes. Each step removes two ends,
+so eventually every block has at most one end.
+
+\emph{Step 4: selection.} A block with an end takes the city of its end and the end's landing; a block
+without one takes the city of $z(\gamma)$ and $z(\gamma)$ itself. These landings are distinct: a landing pays
+at most one end, different blocks have different landings, and by (iv) a $z(\gamma)$ taken by $\gamma$ pays no
+end of another block. Plane $k$'s group $X_k$ consists of the cities taken by its blocks, so $|X_k| = m_k$. By
+(i), $\delta(X_k) \le \sum_\gamma R(\gamma)$ over the blocks of $k$, hence $2\delta(X_k) \le F_k$. The taken
+landings are distinct central landings of the plan, each in the city its block takes, so $X \le \mathcal L$
+and $c(X) \le c(\mathcal L)$ for every $c$. Let $\tilde h_{k,y}$ be the number of ends of plane $k$ at city
+$y$. Each is the end of a block of $k$ that takes $y$, so $\tilde h_{k,y} \le X_k(y)$; $\sum_y \tilde h_{k,y}
+\equiv |X_k| + 1$ by (iii); and $\sum_k \tilde h_{k,y}$ is even by (ii). By Lemma~\ref{note:Lemma2.2} the
+partition is admissible.
+
+\emph{Step 5: size.} $|X| = \sum_k m_k \ge 2t - p \ge p$, and $|X| \equiv p$ by Lemma~\ref{note:Lemma2.4}.
+Lemma~\ref{note:Lemma4.3} removes landings down to exactly $2t - p$; the groups shrink, so $X \le \mathcal L$
+and the load bounds remain. In a feasible plan, the legs of plane $k$ follow one another from time 0 and end
+by $M$, so $F_k \le M$.
+\end{proof}
+
+By Lemma~\ref{note:Lemma1.5} the converse holds under (A1) and under (A$\Delta$).
+
+\begin{theorem}[symmetric front]
+\label{note:Theorem4.5}
+Assume (S), (H) and $p \le t$. Let $\mathcal P$ be the set of the points $(c(X),\allowbreak 2\max_k \delta(X_k))$ of
+the admissible partitions $X$ with $|X| = 2t - p$. For a multiset $X$, let $M(X)$ be the least $2\max_k
+\delta(X_k)$ over the admissible partitions of $X$ into $p$ groups (0 if there is none), and let $\mathcal X$
+be the set of the points $(c(X), M(X))$ of the multisets of $2t - p$ landings that have an admissible
+partition. Then
+\[
+\mathcal F = \mathrm{Min}\,\mathcal A' = \mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X.
+\]
+\end{theorem}
+\lean{ZenoFront.minimal\_achievable\_iff\_anywhere\_hub, ZenoFront.minimal\_achievable\_iff\_admissiblePoints\_hub, ZenoFront.minimal\_achievable\_iff\_multisetPoints\_hub, ZenoFront.minimal\_admissiblePoints\_iff\_multisetPoints, ZenoFront.FeasibleAnywhere.exists\_admissible\_hub, ZenoFront.FeasibleAnywhere.exists\_feasible\_le\_hub}
+\begin{proof}
+\emph{$\mathcal F = \mathrm{Min}\,\mathcal P$.} $\mathcal P \subseteq \mathcal A$ by
+Theorem~\ref{note:Theorem4.1}, and every point of $\mathcal A$ is weakly dominated by a point of $\mathcal P$
+by Theorem~\ref{note:Theorem4.4}. Lemma~\ref{note:Lemma1.7}(a) applies.
+
+\emph{$\mathrm{Min}\,\mathcal A' = \mathcal F$.} A feasible plan is a plan of the variant with the same point,
+so $\mathcal A \subseteq \mathcal A'$. Take a plan of the variant, with cost $C$ and makespan $M'$, and a chain
+for every passenger (Lemma~\ref{note:Lemma3.2}(a)). Cut every route after its last leg that belongs to a
+chain; that leg arrives in $\CG$ or lands in a central city $b$, at time $a$ say; in the latter case append
+an empty leg $b \to \CG$ leaving at $a$. By Lemma~\ref{note:Lemma3.4}(b) the chain through that leg ends at
+least $d_b$ after $a$, by $M'$, so the new leg, which lasts $\dbar_b = d_b$, arrives by $M'$. A route with no
+chain leg becomes empty. The chains are kept, the cost does not grow ($\CG$ is free), and the $q \le p \le t$
+planes with a non-empty route now fly routes from $\CI$ at time 0 to $\CG$, with flight times at most $M'$.
+Theorem~\ref{note:Theorem4.4} on these planes gives an admissible partition over them with $2t - q$ landings,
+cost at most $C$ and every $2\delta(X_k) \le M'$, and Lemma~\ref{note:Lemma4.2} adds the $p - q$ other planes.
+Theorem~\ref{note:Theorem4.1} flies the result with cost at most $C$ and makespan at most $M'$. So every point
+of $\mathcal A'$ is weakly dominated by a point of $\mathcal A$, and Lemma~\ref{note:Lemma1.7}(a) applies.
+
+\emph{$\mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X$.} A multiset has finitely many partitions, so the
+point of a multiset of $\mathcal X$ is the point of a partition that attains $M(X)$: $\mathcal X \subseteq
+\mathcal P$. The point of a partition is weakly dominated by the point of its multiset.
+Lemma~\ref{note:Lemma1.7}(a) applies.
+\end{proof}
+
+\begin{corollary}[family of objectives]
+\label{note:Corollary4.9}
+Assume (S), (H) and $p \le t$. Let a feasible plan have makespan $M$, flight times $F_k$ and central landings
+$\mathcal L$ (Theorem~\ref{note:Theorem4.4}). Then one admissible partition $X_1, \dots, X_p$ with $|X| = 2t -
+p$ and $2\delta(X_k) \le F_k \le M$ for every plane satisfies all of the following.
+\begin{enumerate}
+\item \emph{Additive costs.} $c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
+\item \emph{Quotas.} $X(i) \le \mathcal L(i)$ for every city $i$.
+\item \emph{Max-type objectives.} Every city of $X$ is a city the plan lands in, so $\max_{i \in X} w_i \le
+  \max_{i \in \mathcal L} w_i$ for every weight $w$ on the cities with values in $\mathbb N$ (a maximum over no
+  city is 0).
+\end{enumerate}
+For multisets $Y$ and $Z$ of central cities, $Y \le Z$ iff $c(Y) \le c(Z)$ for every cost function $c$; so
+(1), for one $X$ and every $c$, says exactly that $X \le \mathcal L$. The same holds for a plan whose planes
+end anywhere, of makespan $M'$, with $2\delta(X_k) \le M'$ in place of $2\delta(X_k) \le F_k \le M$.
+\end{corollary}
+\lean{ZenoFront.Feasible.exists\_admissible\_hub\_family, ZenoFront.FeasibleAnywhere.exists\_admissible\_hub\_family, ZenoFront.le\_iff\_forall\_cost\_le, ZenoFront.le\_planLandings\_iff\_forall\_cost\_le, ZenoFront.cost\_le\_planCost\_of\_le\_planLandings, ZenoFront.count\_le\_of\_le\_planLandings, ZenoFront.mem\_planLandings\_of\_le, ZenoFront.sup\_le\_of\_le\_planLandings}
+\begin{proof}
+Take the partition of Theorem~\ref{note:Theorem4.4}, so $X \le \mathcal L$. For multisets $Y \le Z$: $Z = Y +
+W$ for some $W$ and costs are natural numbers, so $c(Y) \le c(Z)$; $Y(i) \le Z(i)$; and a city of $Y$ is a
+city of $Z$, so a maximum over the cities of $Y$ is one over some cities of $Z$. Conversely, if $c(Y) \le
+c(Z)$ for every $c$, the indicator of a city $i$ gives $Y(i) \le Z(i)$, for every $i$. For a plan of the
+variant, the proof of Theorem~\ref{note:Theorem4.5} cuts every route after a leg and may append a leg to
+$\CG$, which adds no central landing; Theorem~\ref{note:Theorem4.4} gives a partition of landings of the cut
+plan, and Lemma~\ref{note:Lemma4.2} adds the other planes without adding a landing.
+\end{proof}

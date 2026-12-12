@@ -1,0 +1,210 @@
+{
+  "id": "symmetric-clusters.S.d3.c1k-0058",
+  "regime": "symmetric-clusters",
+  "index": 58,
+  "seed": 14245630449666905880,
+  "path": "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0058.dat",
+  "sha256": "e9d79737dc5e1fae9682ded570fc9f33eace4b5ac9190c088126ba71d7f07a70",
+  "zeno_args": [
+    "-n",
+    "5",
+    "-t",
+    "3",
+    "-p",
+    "3",
+    "-d",
+    "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0058.dat",
+    "--refine-seconds",
+    "30.0",
+    "--threads",
+    "1"
+  ],
+  "coordinates": {
+    "path": "instances/symmetric-clusters.S.d3.c1k/symmetric-clusters.S.d3.c1k-0058.coords",
+    "sha256": "225941e3804ccc77099d7c902787bd45d77a793f266f5f83c0180daabe8d5302",
+    "scale": 1,
+    "C_I": [
+      -1000,
+      0
+    ],
+    "C_G": [
+      1000,
+      0
+    ],
+    "cities": [
+      [
+        0,
+        -506
+      ],
+      [
+        0,
+        420
+      ],
+      [
+        0,
+        1754
+      ],
+      [
+        0,
+        -450
+      ],
+      [
+        0,
+        338
+      ]
+    ]
+  },
+  "status": "ok",
+  "seconds": 0.027621500004897825,
+  "cpu_seconds": 0.023433,
+  "peak_rss_mib": 1.859375,
+  "verdict": "exact",
+  "assumptions": "A\u0394, not A1",
+  "regime_confirmed": true,
+  "regime_report": "zeno: A\u0394, not A1",
+  "stats": {
+    "lowest_level": 1056,
+    "highest_level": 1121,
+    "scale": 1,
+    "levels": 66,
+    "cities": 3,
+    "max_tree": 1,
+    "settled_bracket": 66,
+    "settled_pairs": 0,
+    "settled_chains": 0,
+    "settled_monotone": 0,
+    "exact_calls": 0,
+    "states": 0,
+    "relaxations": 36,
+    "seconds": {
+      "table": 1.2458e-05,
+      "bracket": 3.3333e-05,
+      "chains": 0.0,
+      "exact": 0.0,
+      "plans": 0.0
+    }
+  },
+  "report": [
+    "central flights satisfy (A\u0394), not (A1): the front is exact (Theorems 4.4 and 4.5)",
+    "levels 1056..1121 (x1, 66 levels), cities 3, max tree 1",
+    "settled: bracket 66, pairs 0, chains 0, monotone 0, exact 0",
+    "work: 0 states, 36 relaxations",
+    "seconds: table 1.2458e-05, bracket 3.3333e-05, chains 0, exact 0, plans 0"
+  ],
+  "certificate": {
+    "status": "ok",
+    "seconds": 0.02695512500940822,
+    "path": "certificates/symmetric-clusters.S.d3.c1k-0058.cert",
+    "sha256": "f15760139ae1f1400d6e81bca2ecbf5cd9884c451cadc425e7ccff97ad4666e1",
+    "cpp_check": {
+      "verdict": "accepted",
+      "output": "certificate accepted, assuming S"
+    },
+    "lean_check": {
+      "verdict": "accepted",
+      "output": "accepted: the 3 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound_hub)"
+    }
+  },
+  "descriptors": {
+    "version": 1,
+    "source": {
+      "front": "zeno",
+      "verdict": "exact"
+    },
+    "instance": {
+      "n": 5,
+      "t": 3,
+      "p": 3,
+      "s": 3,
+      "symmetric": true,
+      "central_table": true,
+      "kendall_tau_b": 0.0,
+      "kendall": {
+        "pairs": 10,
+        "concordant": 5,
+        "discordant": 5,
+        "tied_cost": 0,
+        "tied_duration": 0,
+        "numerator": 0,
+        "denominator_squared": 100
+      },
+      "spearman_rho": 0.1,
+      "crossed_pairs": 0,
+      "dominated_cities": 2,
+      "duplicate_cities": 0
+    },
+    "front": {
+      "cardinality": 3,
+      "ideal": {
+        "cost": 414,
+        "makespan": 2112
+      },
+      "nadir": {
+        "cost": 729,
+        "makespan": 2242
+      },
+      "range": {
+        "cost": 315,
+        "makespan": 130
+      },
+      "supported": {
+        "extreme": 3,
+        "non_extreme": 0,
+        "supported": 3,
+        "unsupported": 0,
+        "unsupported_share": "0",
+        "unsupported_share_float": 0.0
+      },
+      "points": [
+        [
+          414,
+          2242
+        ],
+        [
+          522,
+          2194
+        ],
+        [
+          729,
+          2112
+        ]
+      ],
+      "classes": [
+        "extreme",
+        "extreme",
+        "extreme"
+      ],
+      "shape_class": "convex",
+      "gapped": false
+    },
+    "shape": {
+      "hypervolume": "552/2275",
+      "hypervolume_float": 0.24263736263736263,
+      "convexity_index": "6/455",
+      "convexity_index_float": 0.013186813186813187,
+      "hull_convexity_index": "6/455",
+      "hull_convexity_index_float": 0.013186813186813187,
+      "knee_strength": "12/455",
+      "knee_strength_float": 0.026373626373626374,
+      "knee_point": [
+        522,
+        2194
+      ],
+      "largest_gap_squared": "34354/41405",
+      "largest_gap_float": 0.9108822960070553,
+      "largest_gap_at": [
+        [
+          522,
+          2194
+        ],
+        [
+          729,
+          2112
+        ]
+      ],
+      "gap_factor": "2",
+      "gap_threshold_float": 1.4142135623730951,
+      "large_gaps": 0
+    }
+  }
+}

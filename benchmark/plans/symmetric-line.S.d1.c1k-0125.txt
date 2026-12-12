@@ -1,0 +1,40 @@
+118 58
+450 56
+758 54
+1026 50
+1356 48
+1702 40
+1868 32
+1982 22
+
+# cost 118, makespan 58
+plane 1: CI->c1[0,29]p1 c1->CG[29,58]p1
+plane 2: CI->c1[0,29]p2 c1->CG[29,58]p2
+
+# cost 450, makespan 56
+plane 1: CI->c8[0,28]p1 c8->CG[28,56]p1
+plane 2: CI->c8[0,28]p2 c8->CG[28,56]p2
+
+# cost 758, makespan 54
+plane 1: CI->c3[0,27]p1 c3->CG[27,54]p1
+plane 2: CI->c3[0,27]p2 c3->CG[27,54]p2
+
+# cost 1026, makespan 50
+plane 1: CI->c5[0,25]p1 c5->CG[25,50]p1
+plane 2: CI->c5[0,25]p2 c5->CG[25,50]p2
+
+# cost 1356, makespan 48
+plane 1: CI->c4[0,24]p1 c4->CG[24,48]p1
+plane 2: CI->c4[0,24]p2 c4->CG[24,48]p2
+
+# cost 1702, makespan 40
+plane 1: CI->c6[0,20]p1 c6->CG[20,40]p1
+plane 2: CI->c6[0,20]p2 c6->CG[20,40]p2
+
+# cost 1868, makespan 32
+plane 1: CI->c2[0,16]p1 c2->CG[16,32]p1
+plane 2: CI->c2[0,16]p2 c2->CG[16,32]p2
+
+# cost 1982, makespan 22
+plane 1: CI->c7[0,11]p1 c7->CG[11,22]p1
+plane 2: CI->c7[0,11]p2 c7->CG[11,22]p2

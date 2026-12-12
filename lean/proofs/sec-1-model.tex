@@ -1,0 +1,158 @@
+\section{Model}
+\label{sec:model}
+
+\subsection{Instances and plans}
+
+\begin{definition}[instance]
+\label{note:Definition1.1}
+An \emph{instance} has two \emph{hubs}, $\CI$ (initial) and $\CG$ (goal), and central cities $1, \dots, n$.
+Durations are natural numbers. The flight between $\CI$ and $i$ lasts $d_i$ in either direction, the flight
+between $i$ and $\CG$ lasts $\dbar_i$, and for every ordered pair $(i, j)$ of central cities, $i = j$
+included, the central flight from $i$ to $j$ lasts $d_c(i, j)$; the \emph{central table} $d_c$ is complete
+and directed. No flight joins the two hubs. $\mathrm{dur}(a, b)$ is the duration of the flight from $a$ to
+$b$. Landing in central city $i$ costs $c_i \in \mathbb N$; landing in a hub is free. There are $p$ planes
+and $t$ passengers, all in $\CI$ at time~0. A plane carries at most one passenger. Results assume
+$1 \le p \le t$ where they use it.
+\end{definition}
+\lean{ZenoFront.Network, ZenoFront.Network.duration}
+
+\begin{definition}[plan]
+\label{note:Definition1.2}
+A \emph{leg} is a tuple (origin, destination, departure, arrival, passenger or none) with natural-number
+times. A \emph{plan} gives each plane a list of legs. A list of legs is a \emph{route from $x$ at time
+$\tau$} if its first leg leaves $x$ no earlier than $\tau$ and each later leg leaves where the previous one
+arrived, no earlier than that arrival. The plan is \emph{feasible} if
+\begin{enumerate}
+\item every leg is a flight: its origin and destination are joined by a flight, and its arrival is its
+  departure plus the flight's duration;
+\item the legs of each plane form a route from $\CI$ at time 0 whose last leg arrives in $\CG$;
+\item for every passenger, the legs that carry it form, in some order, a route from $\CI$ at time 0 whose
+  last leg arrives in $\CG$.
+\end{enumerate}
+The \emph{cost} $C$ of a plan is the sum of the landing costs of its legs that land in a central city. Its
+\emph{makespan} $M$ is the latest arrival of a leg. The \emph{flight time} $F_k$ of plane $k$ is the sum of
+the durations of its legs. $\mathcal A$ is the set of the points $(C, M)$ of the feasible plans.
+
+\emph{Planes ending anywhere.} In this variant, item~2 only asks for a route from $\CI$ at time 0, possibly
+empty; item~3 is unchanged. The makespan is the latest arrival of a leg (0 if there is none). $\mathcal A'$
+is the set of the points of the plans of the variant.
+\end{definition}
+\lean{ZenoFront.Leg, ZenoFront.Plan, ZenoFront.Flies, ZenoFront.IsRoute, ZenoFront.PlaneFeasible, ZenoFront.Feasible, ZenoFront.planCost, ZenoFront.planMakespan, ZenoFront.durSum, ZenoFront.achievable, ZenoFront.PlaneFeasibleAnywhere, ZenoFront.FeasibleAnywhere, ZenoFront.achievableAnywhere}
+
+Waiting is implicit, for planes and passengers; a leg names at most one passenger (capacity one);
+boarding and debarking take no time, and a passenger may change planes in any city.
+
+\begin{lemma}[rounding times]
+\label{note:Lemma1.3}
+Let $\mathbb K$ be an ordered ring with a floor function, such as $\mathbb Q$ or $\mathbb R$, and let a plan
+have departures and arrivals in $\mathbb K$ (and the instance's integer durations) and satisfy items 1--3
+of Definition~\ref{note:Definition1.2}. Rounding every time down gives a feasible plan with natural-number
+times, the same cost and a makespan at most the original one. Conversely, a feasible plan with
+natural-number times, read in $\mathbb K$, satisfies items 1--3 with the same cost and makespan.
+\end{lemma}
+\lean{ZenoFront.QFeasible, ZenoFront.QFeasible.floor, ZenoFront.qPlanCost\_eq, ZenoFront.planMakespan\_floor\_le, ZenoFront.Feasible.toRat}
+\begin{proof}
+A leg with arrival $a = e + \tau$, $\tau \in \mathbb N$, has $\lfloor a\rfloor = \lfloor e\rfloor + \tau$, so
+it stays a flight. Rounding down is monotone, so every inequality $a \le e'$ between an arrival and the next
+departure survives, for planes and passengers, in the same orders, and so does $0 \le e$. Locations and
+passengers do not change, hence neither does the cost, and $\lfloor x\rfloor \le x$ bounds the new makespan.
+The converse holds because $\mathbb N \to \mathbb K$ preserves sums and order.
+\end{proof}
+
+\subsection{Assumptions}
+
+\begin{definition}[assumptions]
+\label{note:Definition1.4}
+Each is used only where a result states it.
+\begin{itemize}
+\item (S) symmetry: $\dbar_i = d_i$ for all $i$.
+\item (A1) $d_i + d_j \le d_c(i, j)$ for all central $i, j$.
+\item (A1-NS) $\min(d_i + d_j,\ \dbar_i + \dbar_j) \le d_c(i, j)$ for all central $i, j$.
+\item (A$\Delta$) $\mathrm{dur}(a, b) \le \mathrm{dur}(a, x) + \mathrm{dur}(x, b)$ whenever $a \ne b$ and the
+  three flights exist.
+\item (H) the hub triangles: $d_j \le d_i + d_c(i, j)$ and $d_i \le d_c(i, j) + d_j$ for all central $i, j$.
+\end{itemize}
+\end{definition}
+\lean{ZenoFront.Network.A1, ZenoFront.Network.A1NS, ZenoFront.Network.ATri, ZenoFront.Network.ATriHub}
+
+(H) is (A$\Delta$) on the triangles through $\CI$; (S) is the hypothesis \texttt{N.dbar = N.d} in Lean.
+
+\begin{lemma}[hub triangles]
+\label{note:Lemma1.5}
+(A1) implies (H), and (A$\Delta$) implies (H).
+\end{lemma}
+\lean{ZenoFront.Network.A1.hub, ZenoFront.Network.ATri.hub}
+\begin{proof}
+Under (A1), $d_j \le d_i + d_j \le d_i + d_c(i, j)$ and $d_i \le d_i + d_j \le d_c(i, j) + d_j$. Under
+(A$\Delta$), take $(a, x, b) = (\CI, i, j)$ and $(a, x, b) = (i, j, \CI)$; in both $a \ne b$ and the three
+flights exist.
+\end{proof}
+
+\subsection{Fronts}
+
+\begin{definition}[fronts]
+\label{note:Definition1.6}
+Points (cost, makespan) of $\mathbb N^2$ are ordered componentwise, and $y$ \emph{weakly dominates} $z$ if
+$y \le z$. For $\mathcal S \subseteq \mathbb N^2$, $\mathrm{Min}\,\mathcal S$ is the set of the $z \in
+\mathcal S$ such that every $y \in \mathcal S$ with $y \le z$ is $z$. The \emph{front} is $\mathcal F =
+\mathrm{Min}\,\mathcal A$. A list is the \emph{Pareto front} of $\mathcal S$ if its points lie in
+$\mathcal S$, every point of $\mathcal S$ is weakly dominated by a listed point, and the listed points are
+pairwise incomparable.
+\end{definition}
+\lean{ZenoFront.achievable, ZenoFront.achievableAnywhere, ZenoFront.IsParetoFront}
+
+\begin{lemma}[dominating sets]
+\label{note:Lemma1.7}
+(a) If every point of $\mathcal A$ is weakly dominated by a point of $\mathcal B$ and every point of
+$\mathcal B$ by a point of $\mathcal A$, then $\mathrm{Min}\,\mathcal A = \mathrm{Min}\,\mathcal B$; in
+particular when $\mathcal B \subseteq \mathcal A$ and every point of $\mathcal A$ is weakly dominated by a
+point of $\mathcal B$. (b) A list that is the Pareto front of $\mathcal S$ lists exactly the points of
+$\mathrm{Min}\,\mathcal S$.
+\end{lemma}
+\lean{ZenoFront.minimal\_iff\_of\_dominated, ZenoFront.minimal\_iff\_of\_subset\_of\_dominated, ZenoFront.IsParetoFront.mem\_iff\_minimal}
+\begin{proof}
+(a) Let $z \in \mathrm{Min}\,\mathcal A$. Some $b \in \mathcal B$ has $b \le z$ and some $a \in \mathcal A$
+has $a \le b$; then $a = z$, so $b = z \in \mathcal B$. If $y \in \mathcal B$ and $y \le z$, some $a' \in
+\mathcal A$ has $a' \le y \le z$, so $a' = z = y$. Hence $z \in \mathrm{Min}\,\mathcal B$; the other
+inclusion is symmetric. If $\mathcal B \subseteq \mathcal A$, each point of $\mathcal B$ dominates itself.
+(b) A listed $x$ lies in $\mathcal S$; if $y \in \mathcal S$ and $y \le x$, a listed $x' \le y \le x$
+exists, so $x' = x$ by incomparability and $y = x$. Conversely, for $z \in \mathrm{Min}\,\mathcal S$ some
+listed $x \le z$ lies in $\mathcal S$, so $x = z$.
+\end{proof}
+
+\paragraph{Notation.} $s = 2t - p$. For multisets of central cities: $Y(i)$ is the multiplicity of $i$,
+$|Y|$ the size, $\mathrm{supp}\,Y$ the support, $Y + Z$ the sum and $Z \le Y$ inclusion; $c(Y) = \sum_{w \in
+Y} c_w$, $\delta(Y) = \sum_{w\in Y} d_w$, $\bar\delta(Y) = \sum_{w \in Y} \dbar_w$, and with $e_i = \min(d_i,
+\dbar_i)$, $e(Y) = \sum_{w \in Y} e_w$. A \emph{partition} of $X$ over the $p$ planes is a family $X_1,
+\dots, X_p$ of groups, possibly empty, with $\sum_k X_k = X$; its \emph{loads} are the $\delta(X_k)$. For
+a weight $w$ on the cities, $G_w[m][T]$ is the least $c(Y)$ over the multisets $Y$ with $|Y| = m$ and $w(Y)
+\le T$ ($\infty$ if there is none), and $G = G_d$. $d_{\min}$, $d_{\max}$ and $c_{\min}$ are the least and
+largest durations $d_i$ and the least cost.
+
+\subsection{Aligned instances}
+
+\begin{definition}[the hub triangles (T), aligned instances]
+\label{note:Definition1.8}
+(T) is the conjunction, for all central cities $i, j$, of
+\[
+d_j \le d_i + d_c(i, j),\qquad d_i \le d_c(i, j) + d_j,\qquad \dbar_j \le \dbar_i + d_c(i, j),\qquad
+\dbar_i \le d_c(i, j) + \dbar_j,
+\]
+that is, (H) for the durations to $\CI$ and for the durations to $\CG$. Central cities $x, y$ are
+\emph{crossed} if $d_x < d_y$ and $\dbar_y < \dbar_x$. An instance is \emph{aligned} if $\dbar_x \le
+\dbar_y$ or $d_y \le d_x$ for all central cities $x, y$.
+\end{definition}
+\lean{ZenoFront.Network.ATriHub2, ZenoFront.Network.Aligned}
+
+\begin{lemma}[aligned instances and (T)]
+\label{note:Lemma1.9}
+(a) (A$\Delta$) implies (T). (b) Under (S), (H) implies (T), and every instance is aligned. (c) An
+instance is aligned iff no pair of central cities is crossed.
+\end{lemma}
+\lean{ZenoFront.Network.ATri.hub2, ZenoFront.Network.ATriHub.hub2, ZenoFront.Network.aligned\_of\_sym, ZenoFront.Network.aligned\_iff\_no\_crossed}
+\begin{proof}
+(a) The first two inequalities are (H), by Lemma~\ref{note:Lemma1.5}; the last two are (A$\Delta$) for
+$(a, x, b) = (\CG, i, j)$ and $(i, j, \CG)$. (b) Under (S) the last two inequalities are the first two, and
+$d_x \le d_y$ or $d_y \le d_x$. (c) ``$\dbar_x \le \dbar_y$ or $d_y \le d_x$'' is the negation of ``$d_x <
+d_y$ and $\dbar_y < \dbar_x$''.
+\end{proof}

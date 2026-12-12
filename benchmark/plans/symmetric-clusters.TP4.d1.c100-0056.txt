@@ -1,0 +1,21 @@
+172 64
+236 44
+280 24
+
+# cost 172, makespan 64
+plane 1: CI->c3[0,32]p1 c3->CG[32,64]p1
+plane 2: CI->c3[0,32]p2 c3->CG[32,64]p2
+plane 3: CI->c3[0,32]p3 c3->CG[32,64]p3
+plane 4: CI->c3[0,32]p4 c3->CG[32,64]p4
+
+# cost 236, makespan 44
+plane 1: CI->c2[0,22]p1 c2->CG[22,44]p1
+plane 2: CI->c2[0,22]p2 c2->CG[22,44]p2
+plane 3: CI->c2[0,22]p3 c2->CG[22,44]p3
+plane 4: CI->c2[0,22]p4 c2->CG[22,44]p4
+
+# cost 280, makespan 24
+plane 1: CI->c1[0,12]p1 c1->CG[12,24]p1
+plane 2: CI->c1[0,12]p2 c1->CG[12,24]p2
+plane 3: CI->c1[0,12]p3 c1->CG[12,24]p3
+plane 4: CI->c1[0,12]p4 c1->CG[12,24]p4
