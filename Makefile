@@ -11,7 +11,7 @@ CHECK = lean/.lake/build/bin/zeno-check
 SITE_URL ?= https://zenobench-review.github.io/zenobench/
 REPO_URL ?= https://github.com/zenobench-review/zenobench
 
-.PHONY: help all build lean certificates paper examples numbers binding planners coverage selection e14 website companion
+.PHONY: help all build lean certificates paper examples numbers binding planners coverage selection website
 
 help:
 	@echo "make build          solver (zeno) and the Lean checker (zeno-check, zeno-front)"
@@ -21,8 +21,7 @@ help:
 	@echo "make planners       rescore the raw planner outputs and recompute S1"
 	@echo "make coverage       recompute S3 (counts and check times) in $(OUT)/S3"
 	@echo "make selection      rerun the selection rule and compare with construction/selection (about 30 min)"
-	@echo "make e14            small rerun of the price-bound experiment (ZS_E14_INSTANCES, default 20)"
-	@echo "make website        build the website and the companion into docs/"
+	@echo "make website        build the website into docs/"
 	@echo "make all            build lean certificates paper planners coverage"
 	@echo "make examples       regenerate paper/generated, paper/results and paper/inputs in place"
 
@@ -42,7 +41,6 @@ paper:
 	$(PYTHON) paper/scripts/gen_seed_variation.py --check
 	$(FIGURE_PYTHON) paper/scripts/gen_examples.py --check --lean $(LEAN)
 	$(FIGURE_PYTHON) paper/scripts/gen_transfer_figure.py --check
-	$(FIGURE_PYTHON) paper/scripts/gen_front_recovery.py --check
 	$(FIGURE_PYTHON) paper/scripts/gen_between_hubs.py --check
 	$(FIGURE_PYTHON) paper/scripts/gen_map_families.py --check
 	$(FIGURE_PYTHON) paper/scripts/gen_benchmark_figures.py --check
@@ -53,7 +51,6 @@ examples:
 	$(PYTHON) paper/scripts/gen_seed_variation.py
 	$(FIGURE_PYTHON) paper/scripts/gen_examples.py --lean $(LEAN)
 	$(FIGURE_PYTHON) paper/scripts/gen_transfer_figure.py
-	$(FIGURE_PYTHON) paper/scripts/gen_front_recovery.py
 	$(FIGURE_PYTHON) paper/scripts/gen_between_hubs.py
 	$(FIGURE_PYTHON) paper/scripts/gen_map_families.py
 	$(FIGURE_PYTHON) paper/scripts/gen_benchmark_figures.py
@@ -82,12 +79,5 @@ selection:
 	    --work ../$(OUT)/selection --zeno ../$(ZENO) --check ../$(CHECK) --greedy ../$(OUT)/greedy --jobs $(JOBS) --verify
 	cd construction && $(PYTHON) select_cells.py pool/between-hubs-2nd pool/grid.json selection/between-hubs --verify
 
-e14:
-	ZS_E14_INSTANCES=$${ZS_E14_INSTANCES:-20} $(PYTHON) paper/experiments/E14_price_bound/run.py
-
 website:
 	ANON_SITE_URL=$(SITE_URL) ANON_REPO_URL=$(REPO_URL) ANON_COPY_ROOT=$(CURDIR) bash website/build-anon.sh docs
-	$(PYTHON) website/companion/build.py
-
-companion:
-	$(PYTHON) website/companion/build.py

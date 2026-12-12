@@ -1,0 +1,790 @@
+{
+  "claim": "exp-e14-price-bound",
+  "criterion": "on 6 non-symmetric instances whose central tables satisfy (T), half aligned and half with a crossed pair: no price bound that zeno reports, and no price bound that its search finds at the least cost plus one, exceeds the least cost of a plan within the level (flow model of flowplan.py, CP-SAT); no fastest point is certified by prices, and no infeasibility proof is found, at a level where a plan exists; no model is left unsolved; every certificate that uses `price` lists T or T+AL and both checkers accept it; on Example 5.10 the fastest point stays uncertified (a plan of makespan 8 exists) and the search reaches 15 at level 9 but not 16; on Proposition 5.7 the front is exact without the price search and the search never exceeds the least cost",
+  "experiment": "E14_price_bound",
+  "explanation": "6 instances resolved: 0 with a violation. Gaps certified 4 -> 5 of 5 (0 -> 1 of 1 crossed); fastest points 6 -> 6; exact fronts 5 -> 6. Open after: 0 gaps on the upper side, 0 on the lower side; fastest points 0 upper, 0 lower. Evidence on tiny instances; Proposition 3.8 and Theorem 8.10 are proved in Lean.",
+  "figures": [],
+  "hypothesis": "Proposition 3.8 and Theorem 8.10: prices verified on the least table that (T) allows bound the cost of every plan within the level, for every central table under (T); zeno's price search certifies the gaps and fastest points it reaches, and only those.",
+  "metrics": {
+    "bad_certificate_list": [],
+    "by_family": {
+      "aligned": {
+        "exact_after": 3,
+        "exact_before": 3,
+        "exact_now_not_before": {
+          "count": 0,
+          "of": 3,
+          "share": 0.0,
+          "wilson95": [
+            0.0,
+            0.5615
+          ]
+        },
+        "fastest_certified_after": 3,
+        "fastest_certified_before": 3,
+        "fastest_certified_now_not_before": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "fastest_open_after": 0,
+        "fastest_open_lower_side": 0,
+        "fastest_open_upper_side": 0,
+        "fastest_probe_proves_infeasible_where_true": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "gaps": 4,
+        "gaps_certified_after": 4,
+        "gaps_certified_before": 4,
+        "gaps_certified_now_not_before": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "gaps_lower_side_reached_with_5000_iterations": 0,
+        "gaps_open_after": 0,
+        "gaps_open_lower_side": 0,
+        "gaps_open_upper_side": 0,
+        "instances": 3,
+        "probe_reaches_least_cost": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "all": {
+        "exact_after": 6,
+        "exact_before": 5,
+        "exact_now_not_before": {
+          "count": 1,
+          "of": 6,
+          "share": 0.1667,
+          "wilson95": [
+            0.0301,
+            0.5635
+          ]
+        },
+        "fastest_certified_after": 6,
+        "fastest_certified_before": 6,
+        "fastest_certified_now_not_before": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "fastest_open_after": 0,
+        "fastest_open_lower_side": 0,
+        "fastest_open_upper_side": 0,
+        "fastest_probe_proves_infeasible_where_true": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "gaps": 5,
+        "gaps_certified_after": 5,
+        "gaps_certified_before": 4,
+        "gaps_certified_now_not_before": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "gaps_lower_side_reached_with_5000_iterations": 0,
+        "gaps_open_after": 0,
+        "gaps_open_lower_side": 0,
+        "gaps_open_upper_side": 0,
+        "instances": 6,
+        "probe_reaches_least_cost": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        }
+      },
+      "crossed": {
+        "exact_after": 3,
+        "exact_before": 2,
+        "exact_now_not_before": {
+          "count": 1,
+          "of": 3,
+          "share": 0.3333,
+          "wilson95": [
+            0.0615,
+            0.7923
+          ]
+        },
+        "fastest_certified_after": 3,
+        "fastest_certified_before": 3,
+        "fastest_certified_now_not_before": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "fastest_open_after": 0,
+        "fastest_open_lower_side": 0,
+        "fastest_open_upper_side": 0,
+        "fastest_probe_proves_infeasible_where_true": {
+          "count": 0,
+          "of": 0,
+          "share": null,
+          "wilson95": [
+            0.0,
+            1.0
+          ]
+        },
+        "gaps": 1,
+        "gaps_certified_after": 1,
+        "gaps_certified_before": 0,
+        "gaps_certified_now_not_before": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        },
+        "gaps_lower_side_reached_with_5000_iterations": 0,
+        "gaps_open_after": 0,
+        "gaps_open_lower_side": 0,
+        "gaps_open_upper_side": 0,
+        "instances": 3,
+        "probe_reaches_least_cost": {
+          "count": 1,
+          "of": 1,
+          "share": 1.0,
+          "wilson95": [
+            0.2065,
+            1.0
+          ]
+        }
+      }
+    },
+    "fastest_levels_checked": 0,
+    "fixed_cases": {
+      "example_5_10": {
+        "fastest_certified": false,
+        "front": [
+          [
+            4,
+            10
+          ]
+        ],
+        "ok": true,
+        "plan_within_9": 15,
+        "price_search": {
+          "evaluations": 0,
+          "fastest_certified": false,
+          "fastest_skipped": false,
+          "fastest_tried": true,
+          "gaps_certified": 0,
+          "gaps_skipped": 0,
+          "gaps_tried": 0,
+          "iterations": 0,
+          "out_of_time": 0,
+          "pivots": 5,
+          "program_certified": 0,
+          "program_searches": 1,
+          "program_unfinished": 0,
+          "program_without_prices": 1,
+          "searched": true,
+          "seconds": 8.875e-06
+        },
+        "probe_reaches_15_at_9": true,
+        "probe_reaches_16_at_9": false
+      },
+      "proposition_5_7": {
+        "exact": true,
+        "front": [
+          [
+            50,
+            18
+          ],
+          [
+            42,
+            30
+          ],
+          [
+            38,
+            36
+          ],
+          [
+            34,
+            42
+          ],
+          [
+            26,
+            52
+          ],
+          [
+            22,
+            66
+          ],
+          [
+            18,
+            68
+          ],
+          [
+            14,
+            74
+          ],
+          [
+            10,
+            90
+          ]
+        ],
+        "harmful_waiting_gap": [
+          {
+            "certified": true,
+            "cost": 18,
+            "kind": "search",
+            "level": 73,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 18
+          }
+        ],
+        "kinds": [
+          "balanced",
+          "balanced",
+          "balanced",
+          "search",
+          "balanced",
+          "balanced",
+          "search",
+          "balanced"
+        ],
+        "levels": [
+          {
+            "certified": true,
+            "cost": 50,
+            "kind": "balanced",
+            "level": 29,
+            "probe_above_truth": false,
+            "probe_reaches_cost": true,
+            "probe_reaches_truth": true,
+            "truth": 50
+          },
+          {
+            "certified": true,
+            "cost": 42,
+            "kind": "balanced",
+            "level": 35,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 42
+          },
+          {
+            "certified": true,
+            "cost": 38,
+            "kind": "balanced",
+            "level": 41,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 38
+          },
+          {
+            "certified": true,
+            "cost": 34,
+            "kind": "search",
+            "level": 51,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 34
+          },
+          {
+            "certified": true,
+            "cost": 26,
+            "kind": "balanced",
+            "level": 65,
+            "probe_above_truth": false,
+            "probe_reaches_cost": true,
+            "probe_reaches_truth": true,
+            "truth": 26
+          },
+          {
+            "certified": true,
+            "cost": 22,
+            "kind": "balanced",
+            "level": 67,
+            "probe_above_truth": false,
+            "probe_reaches_cost": true,
+            "probe_reaches_truth": true,
+            "truth": 22
+          },
+          {
+            "certified": true,
+            "cost": 18,
+            "kind": "search",
+            "level": 73,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 18
+          },
+          {
+            "certified": true,
+            "cost": 14,
+            "kind": "balanced",
+            "level": 89,
+            "probe_above_truth": false,
+            "probe_reaches_cost": false,
+            "probe_reaches_truth": false,
+            "truth": 14
+          }
+        ],
+        "ok": true,
+        "price_search": {
+          "evaluations": 0,
+          "fastest_certified": false,
+          "fastest_skipped": false,
+          "fastest_tried": false,
+          "gaps_certified": 0,
+          "gaps_skipped": 0,
+          "gaps_tried": 0,
+          "iterations": 0,
+          "out_of_time": 0,
+          "pivots": 0,
+          "program_certified": 0,
+          "program_searches": 0,
+          "program_unfinished": 0,
+          "program_without_prices": 0,
+          "searched": true,
+          "seconds": 1.417e-06
+        }
+      }
+    },
+    "gap_levels_checked": 1,
+    "instances": [
+      {
+        "D": [
+          [
+            0,
+            3,
+            4
+          ],
+          [
+            3,
+            0,
+            1
+          ],
+          [
+            4,
+            1,
+            0
+          ]
+        ],
+        "c": [
+          3,
+          8,
+          2
+        ],
+        "d": [
+          5,
+          8,
+          9
+        ],
+        "db": [
+          5,
+          7,
+          8
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": true,
+        "family": "aligned",
+        "fastest_checked": null,
+        "gaps_checked": [],
+        "listed": null,
+        "p": 2,
+        "price_certificate": false,
+        "seconds": 0.0,
+        "seconds_after": 0.002560042019467801,
+        "seconds_before": 0.0032492089667357504,
+        "status": "ok",
+        "t": 2,
+        "tight": true
+      },
+      {
+        "D": [
+          [
+            0,
+            6,
+            6
+          ],
+          [
+            6,
+            0,
+            6
+          ],
+          [
+            6,
+            6,
+            0
+          ]
+        ],
+        "c": [
+          5,
+          6,
+          5
+        ],
+        "d": [
+          5,
+          9,
+          3
+        ],
+        "db": [
+          5,
+          2,
+          2
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": true,
+        "family": "crossed",
+        "fastest_checked": null,
+        "gaps_checked": [],
+        "listed": null,
+        "p": 1,
+        "price_certificate": false,
+        "seconds": 0.0,
+        "seconds_after": 0.0029284999473020434,
+        "seconds_before": 0.0025770419742912054,
+        "status": "ok",
+        "t": 1,
+        "tight": false
+      },
+      {
+        "D": [
+          [
+            0,
+            1,
+            4,
+            8
+          ],
+          [
+            1,
+            0,
+            4,
+            8
+          ],
+          [
+            4,
+            4,
+            0,
+            4
+          ],
+          [
+            8,
+            8,
+            4,
+            0
+          ]
+        ],
+        "c": [
+          6,
+          0,
+          9,
+          7
+        ],
+        "d": [
+          8,
+          8,
+          9,
+          9
+        ],
+        "db": [
+          1,
+          1,
+          5,
+          9
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": true,
+        "family": "aligned",
+        "fastest_checked": null,
+        "gaps_checked": [],
+        "listed": null,
+        "p": 3,
+        "price_certificate": false,
+        "seconds": 0.0,
+        "seconds_after": 0.0019938750192523003,
+        "seconds_before": 0.002192292013205588,
+        "status": "ok",
+        "t": 4,
+        "tight": true
+      },
+      {
+        "D": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            2,
+            0,
+            6
+          ],
+          [
+            5,
+            6,
+            0
+          ]
+        ],
+        "c": [
+          1,
+          5,
+          8
+        ],
+        "d": [
+          2,
+          4,
+          4
+        ],
+        "db": [
+          4,
+          3,
+          9
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": true,
+        "family": "crossed",
+        "fastest_checked": null,
+        "gaps_checked": [],
+        "listed": null,
+        "p": 1,
+        "price_certificate": false,
+        "seconds": 0.0,
+        "seconds_after": 0.002309290983248502,
+        "seconds_before": 0.0028317910037003458,
+        "status": "ok",
+        "t": 2,
+        "tight": true
+      },
+      {
+        "D": [
+          [
+            0,
+            3,
+            7
+          ],
+          [
+            3,
+            0,
+            4
+          ],
+          [
+            7,
+            4,
+            0
+          ]
+        ],
+        "c": [
+          9,
+          8,
+          9
+        ],
+        "d": [
+          2,
+          5,
+          9
+        ],
+        "db": [
+          6,
+          9,
+          9
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": true,
+        "family": "aligned",
+        "fastest_checked": null,
+        "gaps_checked": [],
+        "listed": null,
+        "p": 1,
+        "price_certificate": false,
+        "seconds": 0.0,
+        "seconds_after": 0.0025182089884765446,
+        "seconds_before": 0.002532958984375,
+        "status": "ok",
+        "t": 2,
+        "tight": true
+      },
+      {
+        "D": [
+          [
+            0,
+            2,
+            5
+          ],
+          [
+            2,
+            0,
+            5
+          ],
+          [
+            5,
+            5,
+            0
+          ]
+        ],
+        "c": [
+          1,
+          1,
+          2
+        ],
+        "d": [
+          7,
+          6,
+          4
+        ],
+        "db": [
+          5,
+          3,
+          4
+        ],
+        "error": null,
+        "exact_after": true,
+        "exact_before": false,
+        "family": "crossed",
+        "fastest_checked": null,
+        "gaps_checked": [
+          {
+            "certified_after": true,
+            "cost": 4,
+            "index": 0,
+            "kind_after": "price",
+            "level": 8,
+            "price_bound": 4,
+            "probe_bound": 4,
+            "probe_reaches_truth": true,
+            "truth": 4
+          }
+        ],
+        "listed": [
+          "T"
+        ],
+        "p": 2,
+        "price_certificate": true,
+        "seconds": 0.04,
+        "seconds_after": 0.002108333050273359,
+        "seconds_before": 0.002093666000291705,
+        "status": "ok",
+        "t": 2,
+        "tight": false
+      }
+    ],
+    "instances_drawn": 6,
+    "instances_with_violation": 0,
+    "price_certificates": {
+      "accepted_by_both_checkers": 1,
+      "listing_T": 1,
+      "listing_T+AL": 0,
+      "written": 1
+    },
+    "resolved": 6,
+    "timing": {
+      "aligned": {
+        "max_after_s": 0.0026,
+        "max_before_s": 0.0032,
+        "median_after_s": 0.0025,
+        "median_before_s": 0.0025,
+        "median_ratio_after_over_before": 0.9095,
+        "p90_after_s": 0.0026,
+        "p90_before_s": 0.0032,
+        "p90_ratio": 0.9942,
+        "price_phase_max_s": 0.0,
+        "price_phase_total_s": 0.0,
+        "total_after_s": 0.007,
+        "total_before_s": 0.008
+      },
+      "all": {
+        "max_after_s": 0.0029,
+        "max_before_s": 0.0032,
+        "median_after_s": 0.0025,
+        "median_before_s": 0.0026,
+        "median_ratio_after_over_before": 0.9942,
+        "p90_after_s": 0.0029,
+        "p90_before_s": 0.0032,
+        "p90_ratio": 1.1364,
+        "price_phase_max_s": 0.0,
+        "price_phase_total_s": 0.0,
+        "total_after_s": 0.014,
+        "total_before_s": 0.015
+      },
+      "crossed": {
+        "max_after_s": 0.0029,
+        "max_before_s": 0.0028,
+        "median_after_s": 0.0023,
+        "median_before_s": 0.0026,
+        "median_ratio_after_over_before": 1.007,
+        "p90_after_s": 0.0029,
+        "p90_before_s": 0.0028,
+        "p90_ratio": 1.1364,
+        "price_phase_max_s": 0.0,
+        "price_phase_total_s": 0.0,
+        "total_after_s": 0.007,
+        "total_before_s": 0.008
+      }
+    },
+    "unresolved": 0,
+    "unresolved_list": [],
+    "violation_list": []
+  },
+  "passed": true,
+  "refutes": [],
+  "seed": 0,
+  "sizes": {
+    "fixed_cases": "Example 5.10; Proposition 5.7 with a central flight of 16",
+    "instances": "6 random non-symmetric instances, alternately aligned (d and dbar sorted alike) and with a crossed pair; n in 2..4, p in 1..3, t in 1..2 for one plane and p..min(p+3, 5) otherwise, d and dbar in [1,9], c in [0,9]; central flights max(1, the least that (T) allows), plus 0 (tight, half) or 0..3",
+    "probe": "zeno::searchPrices (1000 iterations, 5000 for the gaps that stay open on the lower side), without the work budget",
+    "reference": "flow model of flowplan.py with central flights, least cost within the level, CP-SAT on 1 thread, time limit 600 s per model, plans re-simulated by flowplan.simulate",
+    "timing": "zeno wall time, median of 3 runs with price-bound off and on, interleaved, in sequence"
+  },
+  "tests": [
+    "prop-price-bound",
+    "thm-checker-v2-price"
+  ]
+}

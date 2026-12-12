@@ -26,7 +26,7 @@
   "runtime_note": "No new planner runs for this illustration.",
   "created_at": "2026-12-09T15:40:40.852012+00:00",
   "evaluation_manifest": "paper/results/S1_suite_eval/manifest.json",
-  "evaluation_manifest_sha256": "0dc32dd086148ce700824bf3a7149c573fc3791b72793da003d0c1488fb032ce",
+  "evaluation_manifest_sha256": "06f8643e150c880d62ecd2f68bf0fb2ebff7e506d1abc3aa6a627e808084af07",
   "platform": "cloud CPU instances, 4 vCPU and 8 GB each, AMD EPYC 4565P and AMD EPYC 9575F (Zen 5), Linux x86-64",
   "versions": {
     "suite": "ZenoBench v1.0",

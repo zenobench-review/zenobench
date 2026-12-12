@@ -13,7 +13,7 @@ every number, table and figure of the paper.
 | `construction/` | the candidate pool and the selection rule that produced the benchmark |
 | `planners/` | raw planner outputs, scored results and their rescoring; `provenance/` holds the code that ran the planners |
 | `paper/` | result records, inputs, generators and the generated figures, tables and numbers |
-| `website/`, `docs/` | website and companion sources, and the built site |
+| `website/`, `docs/` | website sources and the built site |
 
 Records keep the paths of the trees they were made in; `PATHS.md` maps them to this layout.
 
@@ -21,10 +21,9 @@ Records keep the paths of the trees they were made in; `PATHS.md` maps them to t
 
 - CMake 3.21 or later and a C++23 compiler.
 - Lean through `elan`; the toolchain is in `lean/lean-toolchain`.
-- Python 3.12 or later with `pip install -r requirements.txt`. The price-bound experiment needs Python 3.12 or
-  3.13 (OR-Tools).
+- Python 3.12 or later with `pip install -r requirements.txt`.
 - For `make paper` and `make examples`: the FriBiDi library, so that Pillow has Raqm (`brew install fribidi` or
-  `apt install libfribidi0`). `make examples` also needs Node.js with `sharp`. For `make website`: Quarto and Pandoc.
+  `apt install libfribidi0`). For `make website`: Quarto.
 
 ## Reproduce
 
@@ -38,8 +37,7 @@ Run `make build` first. Each other target is independent.
 | Planner results (S1) | `make planners` | every result reproduced from the pack; `S1: identical` |
 | Benchmark coverage (S3) | `make coverage` | same counts as `paper/results/S3_suite_coverage`; times depend on the machine |
 | Selection | `make selection` | 205 and 42 rows reproduced (about 30 min) |
-| Price-bound experiment (E14) | `make e14` | `[PASS]` on a small sample; the recorded run used 300 instances |
-| Website and companion | `make website` | `docs/` rebuilt |
+| Website | `make website` | `docs/` rebuilt |
 
 `make all` runs build, lean, certificates, paper, planners and coverage.
 

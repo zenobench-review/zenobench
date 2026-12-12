@@ -203,12 +203,6 @@ def metrics() -> dict[str, Any]:
             for band in (*BANDS, "all")}
     out["needs_handover"]["yes"]["paired"] = {
         "instances": by_band(paired, len), "points": paired_points}
-    example_id = "asymmetric-beyond-goal.S.d3.c10-0228"
-    example, = [r for r in per_seed[1] if r["id"] == example_id and r["planner"] == "lpg"]
-    out["front_recovery_example"] = {
-        "id": example_id, "seed": MAIN_SEED, "points": int(example["k"]),
-        "reached": int(example["reached"]), "missing": int(example["k"]) - int(example["reached"]),
-        "hv": Decimal(example["hv"])}
     out["fronts"] = fronts()
     return out
 

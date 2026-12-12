@@ -1,6 +1,6 @@
 {
   "experiment": "SV_seed_variation",
-  "description": "Mean and sample standard deviation of three seed-level suite summaries.",
+  "description": "Variation in planner scores and complete-front recovery across three seeds.",
   "command": "python3 paper/scripts/gen_seed_variation.py",
   "metrics": {
     "seed_count": 3,
@@ -131,11 +131,13 @@
     "main": {
       "lpg": {
         "mean": 68.0,
-        "sd": 1.0
+        "sd": 1.0,
+        "complete_on_some_seeds_only": 13
       },
       "dae": {
         "mean": 27.7,
-        "sd": 0.6
+        "sd": 0.6,
+        "complete_on_some_seeds_only": 5
       }
     }
   }

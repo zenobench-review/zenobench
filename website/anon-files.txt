@@ -12,6 +12,7 @@ site/index.qmd
 site/problem.qmd
 site/problem.bib
 site/theory.qmd
+site/reproduce.qmd
 site/review/
 site/algorithm/
 site/gen_alg_figures.py
@@ -34,4 +35,5 @@ site/solver/algorithm.qmd
 site/solver/_certificate-format.md
 site/solver/_certificate-format-anon.md
 site/solver/_zeno-help.md
+site/solver/_certificate-reference.md
 site/suite/

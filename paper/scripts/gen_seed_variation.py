@@ -10,6 +10,7 @@ import argparse
 import csv
 import hashlib
 import json
+from collections import Counter
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
@@ -104,8 +105,13 @@ def build():
             if band == 'all':
                 metrics['main'][planner] = stats(values['full'], 1)
 
+        completions = Counter(r['id'] for rows in rows_by_seed.values() for r in rows
+                              if r['planner'] == planner and int(r['solved']))
+        metrics['main'][planner]['complete_on_some_seeds_only'] = sum(
+            count < len(SEEDS) for count in completions.values())
+
     summary = {'experiment': 'SV_seed_variation',
-               'description': 'Mean and sample standard deviation of three seed-level suite summaries.',
+               'description': 'Variation in planner scores and complete-front recovery across three seeds.',
                'command': COMMAND, 'metrics': metrics}
     manifest = {key: base[key] for key in ('git_sha', 'cpus', 'platform', 'runtime_s',
                                          'created_at', 'versions')}

@@ -19,7 +19,6 @@ OUT = ROOT / "paper" / "generated" / "numbers.tex"
 
 # Short name in the paper -> result folder under claims/results.
 EXPERIMENTS = {
-    "E14": "E14_price_bound",
     "S1": "S1_suite_eval",
     "S3": "S3_suite_coverage",
     "BH": "BH_between_hubs_example",
@@ -27,7 +26,6 @@ EXPERIMENTS = {
     "SV": "SV_seed_variation",
 }
 SOURCES = {
-    "E14": "copied from the solver's experiments/results/E14_price_bound/",
     "S1": "written by planners/paper_numbers.py",
     "S3": "written by suite/coverage_numbers.py",
     "BH": "written by paper/scripts/gen_between_hubs.py from the saved validated points",

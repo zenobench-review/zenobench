@@ -228,4 +228,6 @@ leave, and take the least bound. The kind needs `T` or `T+AL`
 
 ::: {.content-visible when-profile="anon"}
 {{< include _certificate-format-anon.md >}}
+
+{{< include _certificate-reference.md >}}
 :::

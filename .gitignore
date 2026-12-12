@@ -4,5 +4,4 @@ __pycache__/
 .venv/
 planners/runs/
 .DS_Store
-paper/experiments/results/
 out/

@@ -1,0 +1,26 @@
+{
+  "binaries": {
+    "lean/.lake/build/bin/zeno-check": "1c5988dd0abb8b92e7046b517d749da183d8d75eb0e7c15255bba208c09a811f",
+    "solver/build/experiments/bin/price_probe": "7789605ea34095983f624f6fd19ecedc7de6ea4d23329ada38185151a7586d46",
+    "solver/build/release/zeno": "78020132349a65f1871b8701cf7b9c157672ca166d2a11caf7c3f6d92b386f0d"
+  },
+  "claim": "exp-e14-price-bound",
+  "cpus": 16,
+  "created_at": "2026-12-12T16:05:09+00:00",
+  "experiment": "E14_price_bound",
+  "figures": [],
+  "git_dirty": false,
+  "git_sha": "release",
+  "host": "anonymised",
+  "passed": true,
+  "platform": "macOS-15.7.1-arm64-arm-64bit-Mach-O",
+  "runtime_s": 2.3,
+  "seed": 0,
+  "versions": {
+    "cxx": "Apple clang version 17.0.0 (clang-1700.3.19.1)",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "ortools": "9.15.6755",
+    "python": "3.13.11"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "source": "Lean declarations under lean/; proof labels of the supplement and the companion; paper/scripts/gen_examples.py checks both",
+  "source": "Lean declarations under lean/; paper/scripts/gen_examples.py checks that each one is declared there",
   "rows": [
     {
       "group": "structure",

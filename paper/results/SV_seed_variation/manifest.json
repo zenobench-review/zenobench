@@ -3,7 +3,7 @@
   "cpus": 4,
   "platform": "cloud CPU instances, 4 vCPU and 8 GB each, AMD EPYC 4565P and AMD EPYC 9575F (Zen 5), Linux x86-64",
   "runtime_s": 1681079,
-  "created_at": "2026-12-12T15:54:55+00:00",
+  "created_at": "2026-12-12T17:53:53+00:00",
   "versions": {
     "suite": "ZenoBench v1.0",
     "solver_first_build": "solver@suite-build",
@@ -29,11 +29,11 @@
     "lpg_shared_parameter_grid": true
   },
   "sources_sha256": {
-    "paper/results/S1_suite_eval/manifest.json": "0dc32dd086148ce700824bf3a7149c573fc3791b72793da003d0c1488fb032ce",
-    "paper/results/S1_suite_eval/summary.json": "a192f1c18d77298e201ea2d38eb9f11fc11cee5fc6808c512c79e38dd0f9ef42",
+    "paper/results/S1_suite_eval/manifest.json": "06f8643e150c880d62ecd2f68bf0fb2ebff7e506d1abc3aa6a627e808084af07",
+    "paper/results/S1_suite_eval/summary.json": "6dd85272d010e8468294c6eb579b5efb245e17def386e18c4b7f60fd691168db",
     "planners/results/seeds/s1/instances.tsv": "8e08111ad5eb1ad548f13e42e04414d7f800db8d92c34cd5f9f55ede3651f43e",
     "planners/results/seeds/s2/instances.tsv": "e5135b1df189678526c7040f339a4ffc3c0d33d85e4fa6d0b1cecb67a03d165f",
     "planners/results/seeds/s3/instances.tsv": "80b2dccd1d603b6956ad6894e9efb2a7290a4cf94051453908d9685bbc166c56"
   },
-  "generator_sha256": "09c13bd3ff73d50eb9e7ee445e9fae9868a37e5b2f6e44ce7d813010ce06481c"
+  "generator_sha256": "223700b1ea4aa2391ed6aab83e69359a0ac2619e87dfc660c0de699f290a023c"
 }

@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
-"""Regenerate the five approved benchmark figures and their BF result record.
+"""Regenerate the three approved benchmark figures of the paper and their BF result record.
 
-Three figures are included by the paper and go to paper/generated (PDF and SVG). The other
-two are shown by the companion and go to website/companion/assets (SVG).
+The figures go to paper/generated (PDF and SVG).
 
     python paper/scripts/gen_benchmark_figures.py
     python paper/scripts/gen_benchmark_figures.py --check
@@ -29,8 +28,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 INPUTS = ROOT / "paper/inputs/benchmark-figures"
-FIGURES = ("union", "complement", "positions", "classes", "coordination")
-PAPER_FIGURES = ("union", "complement", "coordination")
+FIGURES = ("union", "complement", "coordination")
 BANDS = ("small", "medium", "large")
 PLANNERS = ("lpg", "optic", "kairos", "dae", "panino")
 RESULT = Path("paper/results/BF_benchmark_figures")
@@ -98,11 +96,8 @@ def materialize_inputs(destination: Path) -> None:
 def metrics(directory: Path) -> dict:
     union = read_tsv(directory / "union.tsv")
     complement = read_tsv(directory / "complement.tsv")
-    positions = read_tsv(directory / "positions.tsv")
-    classes = read_tsv(directory / "classes.tsv")
     coordination = read_tsv(directory / "coordination.tsv")
-    result = {"seed": 1, "bins": 5, "instances": len(union), "union": {},
-              "union_seed1": {}, "complement": {}, "positions": {}, "classes": {},
+    result = {"seed": 1, "instances": len(union), "union": {}, "union_seed1": {}, "complement": {},
               "coordination": {"instances": len(coordination)}}
     for band in (*BANDS, "all"):
         selected = [r for r in union if band == "all" or r["band"] == band]
@@ -122,31 +117,11 @@ def metrics(directory: Path) -> dict:
         result["complement"][planner] = {"unique_points": int(row["points"]),
                                           "unique_instances": int(row["instances"])}
     for band in BANDS:
-        pos = sorted((r for r in positions if r["band"] == band and r["planner"] == "any"),
-                     key=lambda r: int(r["bin"]))
-        if len(pos) != 5 or len({r["fronts"] for r in pos}) != 1:
-            raise ValueError(f"Inconsistent position bins: {band}")
-        shares = [float(r["mean_share"]) for r in pos]
-        result["positions"][band] = {"fronts": int(pos[0]["fronts"]), "mean_shares": shares,
-                                      "cheap_share": shares[0], "middle_share": shares[2],
-                                      "fast_share": shares[4]}
-        result["classes"][band] = {}
-        for label in ("supported", "unsupported", "transfer"):
-            row = next(r for r in classes if r["band"] == band and r["planner"] == "any"
-                       and r["class"] == label)
-            reached, total = int(row["reached"]), int(row["total"])
-            share = fraction(reached, total)
-            result["classes"][band].update({f"{label}_reached": reached, f"{label}_total": total,
-                                              f"{label}_share": share, f"{label}_percent": percent(share)})
         selected = [r for r in coordination if r["band"] == band]
         median = statistics.median(float(r["max_reduction_same_cost_limit"]) for r in selected)
         result["coordination"][band] = {"instances": len(selected),
                                          "median_reduction_share": round(median, 4),
                                          "median_reduction_percent": percent(median)}
-    result["positions"]["fronts"] = sum(result["positions"][b]["fronts"] for b in BANDS)
-    result["positions"]["planners"] = {
-        p: {b: [float(r["mean_share"]) for r in positions if r["planner"] == p and r["band"] == b]
-            for b in BANDS} for p in PLANNERS}
     result["coordination"]["min_cost_without_transfers"] = sum(
         int(r["min_cost_without_transfers"]) for r in coordination)
     result["coordination"]["cheapest_point_needs_transfer"] = sum(
@@ -181,12 +156,9 @@ def build() -> dict[Path, bytes]:
         original.OUT = temp / "figures"
         original.register_fonts()
         with contextlib.redirect_stdout(io.StringIO()):
-            rows, _ = original.union_rows(scorer)
+            rows, pooled_fronts = original.union_rows(scorer)
             original.union(rows)
             original.complement()
-            points = original.point_records()
-            original.positions(points)
-            original.classes(points)
             original.coordination()
         for name in FIGURES:
             actual = (original.OUT / f"{name}.tsv").read_bytes()
@@ -195,16 +167,23 @@ def build() -> dict[Path, bytes]:
             svg = (original.OUT / f"{name}.svg").read_bytes()
             if digest(svg) != provenance["original_assets_sha256"][f"{name}.svg"]:
                 raise ValueError(f"Regenerated {name} SVG differs from the approved source")
-            if name in PAPER_FIGURES:
-                for extension in ("pdf", "svg"):
-                    output[Path(f"paper/generated/benchmark-{name}.{extension}")] = (
-                        original.OUT / f"{name}.{extension}").read_bytes()
-            else:
-                output[Path(f"website/companion/assets/benchmark-{name}.svg")] = svg
+            for extension in ("pdf", "svg"):
+                output[Path(f"paper/generated/benchmark-{name}.{extension}")] = (
+                    original.OUT / f"{name}.{extension}").read_bytes()
         result_metrics = metrics(original.OUT)
+        # Panel (b) of the frozen coordination figure, at the cost of its fastest plan.
+        instance_id = "asymmetric-between-hubs.M.d1.c1k-0023"
+        exact, returned = pooled_fronts[instance_id]
+        restricted = original.front(original.SUITE / "nh" / f"{instance_id}.front")
+        cost_limit, optimum = exact[-1]
+        result_metrics["coordination"]["example"] = {
+            "instance": instance_id, "cost_limit": cost_limit, "with_transfers": optimum,
+            "without_transfers": min(t for c, t in restricted if c <= cost_limit),
+            "best_planner": min(t for c, t in returned if c <= cost_limit),
+        }
     evaluation = json.loads((INPUTS / "evaluation-manifest.json").read_text())
     summary = {"experiment": "BF_benchmark_figures",
-               "description": "Five benchmark figures regenerated from the frozen audited evaluation records.",
+               "description": "Three benchmark figures regenerated from the frozen audited evaluation records.",
                "command": COMMAND, "metrics": result_metrics}
     sources = {str((INPUTS / name).relative_to(ROOT)): value
                for name, value in provenance["inputs_sha256"].items()}
@@ -217,16 +196,17 @@ def build() -> dict[Path, bytes]:
                                 "hash is pinned. git_dirty preserves that evaluation provenance.",
                 "seed": 1,
                 "seed_note": "Seed 1 for planner comparisons; union pools every recorded seed; "
-                             "coordination uses exact fronts only.",
+                             "coordination compares exact fronts; the example also pools planner results over all recorded seeds.",
                 "created_at": provenance["source_commit_date"], "sources_sha256": sources,
                 "outputs_sha256": {str(p): digest(b) for p, b in output.items()},
-                "source_assets_sha256": provenance["original_assets_sha256"],
+                "source_assets_sha256": {name: value for name, value in provenance["original_assets_sha256"].items()
+                                         if name.split(".")[0] in FIGURES},
                 "scorer_commit": provenance["scorer_commit"], "reportlab": reportlab.Version,
                 "cpus": evaluation.get("cpus", 1), "platform": evaluation.get("platform", "See evaluation snapshot"),
                 "versions": evaluation.get("versions", {}), "runtime_s": 0,
                 "runtime_note": "No new planner runs. Only aggregation and vector rendering.",
                 "limits": "Frozen original evaluation protocol; union pools all planners and recorded seeds. "
-                          "Complement, positions and classes use seed 1. Coordination uses exact fronts only.",
+                          "Complement uses seed 1. Coordination compares exact fronts; its example also uses the pooled planner front.",
                 "figures": list(FIGURES), "svg_identity": "Byte-identical to the approved source SVG files.",
                 "pdf_identity": "Same drawing and embedded fonts; deterministic PDF timestamps and identifiers.",
                 "assertions": "Input hashes, approved TSV byte equality, approved SVG byte equality, fixed cohorts."}

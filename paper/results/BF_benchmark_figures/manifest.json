@@ -7,23 +7,19 @@
   "figures": [
     "union",
     "complement",
-    "positions",
-    "classes",
     "coordination"
   ],
   "git_dirty": false,
   "git_sha": "paper@BF",
   "git_sha_note": "Plotting code and scientific input data match the source commit. Evaluation metadata were generated in the source working tree; their snapshot hash is pinned. git_dirty preserves that evaluation provenance.",
-  "limits": "Frozen original evaluation protocol; union pools all planners and recorded seeds. Complement, positions and classes use seed 1. Coordination uses exact fronts only.",
+  "limits": "Frozen original evaluation protocol; union pools all planners and recorded seeds. Complement uses seed 1. Coordination compares exact fronts; its example also uses the pooled planner front.",
   "outputs_sha256": {
     "paper/generated/benchmark-complement.pdf": "9744d90d2ce8686aa2f7378e2863783de306f931e090a230d96496834569d9b7",
     "paper/generated/benchmark-complement.svg": "2e08e59c2ddbc9e3c528774fd842a620503fd03962016e621862c979cd3ef0d0",
     "paper/generated/benchmark-coordination.pdf": "0de26aa44e2e996c52b9643672edc6ce07e5f96a868b9322681199ca601dac54",
     "paper/generated/benchmark-coordination.svg": "555d3bdcbb56a5760a86487fade428fc77e8e3b3bb7437881943840a63bb381e",
     "paper/generated/benchmark-union.pdf": "5a793b844d17d860a6118630192a19056fe4e4100ad6342236d7153a7e04e415",
-    "paper/generated/benchmark-union.svg": "9b1c2d80521d1a417f5711aaed34dce5657c335e2e4fc4c72bce385653cd95ab",
-    "website/companion/assets/benchmark-classes.svg": "6168cc4cde9f46762ed58d26ba7ba0b7d5a713f5f5984e5a3a1e3474f8d49697",
-    "website/companion/assets/benchmark-positions.svg": "431ee171bf8e4bd02d6ec9cbe7ad2d488666a7c05a01c62893b57d7f8d73ce71"
+    "paper/generated/benchmark-union.svg": "9b1c2d80521d1a417f5711aaed34dce5657c335e2e4fc4c72bce385653cd95ab"
   },
   "pdf_identity": "Same drawing and embedded fonts; deterministic PDF timestamps and identifiers.",
   "platform": "cloud CPU instances, 4 vCPU and 8 GB each, AMD EPYC 4565P and AMD EPYC 9575F (Zen 5), Linux x86-64",
@@ -32,16 +28,12 @@
   "runtime_s": 0,
   "scorer_commit": "solver@scorer",
   "seed": 1,
-  "seed_note": "Seed 1 for planner comparisons; union pools every recorded seed; coordination uses exact fronts only.",
+  "seed_note": "Seed 1 for planner comparisons; union pools every recorded seed; coordination compares exact fronts; the example also pools planner results over all recorded seeds.",
   "source_assets_sha256": {
-    "classes.pdf": "df0ffcd9ce089e0f095a57e08becb25e2d06463e9185b91ee5039ea728186321",
-    "classes.svg": "6168cc4cde9f46762ed58d26ba7ba0b7d5a713f5f5984e5a3a1e3474f8d49697",
     "complement.pdf": "d6aaea84b8812dfb35e168becf3496d2be99676a2bca841b60419ff80defc379",
     "complement.svg": "2e08e59c2ddbc9e3c528774fd842a620503fd03962016e621862c979cd3ef0d0",
     "coordination.pdf": "72c8d3a64f70cfd8c75f0ed8d3ae235f8de317e1db5d52b8f8d6d748232404f7",
     "coordination.svg": "555d3bdcbb56a5760a86487fade428fc77e8e3b3bb7437881943840a63bb381e",
-    "positions.pdf": "91e5e41daa5c84179fc9ec3d2b86dfadd466abd5ce7efcdd280778fffa7785ef",
-    "positions.svg": "431ee171bf8e4bd02d6ec9cbe7ad2d488666a7c05a01c62893b57d7f8d73ce71",
     "union.pdf": "9dcf2a8edbc5b7bb241633c074bd84cd0c37aecacfee51d7279cdc959891c759",
     "union.svg": "9b1c2d80521d1a417f5711aaed34dce5657c335e2e4fc4c72bce385653cd95ab"
   },
@@ -62,7 +54,7 @@
     "paper/inputs/benchmark-figures/points.tsv": "ea5b4b2ad57f0d161ca05243ccf8ee3e72d9456b1a031489cc866a71df5ac33c",
     "paper/inputs/benchmark-figures/provenance.json": "630a02f22b909782b1cb9608957c6c679e4c60da85be8886416134bbd733312a",
     "paper/inputs/benchmark-figures/score_front.py": "e38382809eb3a56cd4c94cbca70acf736cc2de8b5401fcc845dd7545a6148ed4",
-    "paper/scripts/gen_benchmark_figures.py": "0de1a7cbec31205c455504721e63f989b45698b5875e9296afd47bfb40717933"
+    "paper/scripts/gen_benchmark_figures.py": "a1ca58c17f0ae9cdeed778d097ceecc3f8e7c8973ba4400784d4533e686e665d"
   },
   "svg_identity": "Byte-identical to the approved source SVG files.",
   "versions": {

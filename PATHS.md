@@ -19,10 +19,6 @@ commits their labels give. This table maps those paths to this repository.
 | `solver:bench/tools/describe_front.py` | `tools/describe_front.py` |
 | `solver:bench/tools/score_front.py` | `tools/score_front.py` |
 | `solver:experiments/E10_greedy_density/greedy.cpp` | `tools/greedy.cpp` |
-| `solver:experiments/E14_price_bound/run.py` | `paper/experiments/E14_price_bound/run.py` |
-| `solver:experiments/E14_price_bound/price_probe.cpp` | `paper/experiments/E14_price_bound/price_probe.cpp` |
-| `solver:experiments/common.py` | `paper/experiments/common.py` |
-| `solver:doc/theory/checks/flowplan.py` | `paper/experiments/flowplan.py` |
 | `paper:suite/v1` | `benchmark` |
 | `paper:suite/v1-provenance.json` | `construction/benchmark-provenance.json` |
 | `paper:suite/check.py` | `tools/check_benchmark.py` |
@@ -60,7 +56,6 @@ commits their labels give. This table maps those paths to this repository.
 | `paper:suite/clock-encoding.md` | `planners/provenance/clock-encoding.md` |
 | `paper:claims/results/S1_suite_eval` | `paper/results/S1_suite_eval` |
 | `paper:claims/results/S3_suite_coverage` | `paper/results/S3_suite_coverage` |
-| `paper:claims/results/E14_price_bound` | `paper/results/E14_price_bound` |
 | `paper:claims/results/BF_benchmark_figures` | `paper/results/BF_benchmark_figures` |
 | `paper:claims/results/BH_between_hubs_example` | `paper/results/BH_between_hubs_example` |
 | `paper:claims/results/SV_seed_variation` | `paper/results/SV_seed_variation` |
@@ -68,7 +63,6 @@ commits their labels give. This table maps those paths to this repository.
 | `paper:scripts/gen_numbers.py` | `paper/scripts/gen_numbers.py` |
 | `paper:scripts/gen_examples.py` | `paper/scripts/gen_examples.py` |
 | `paper:scripts/gen_transfer_figure.py` | `paper/scripts/gen_transfer_figure.py` |
-| `paper:scripts/gen_front_recovery.py` | `paper/scripts/gen_front_recovery.py` |
 | `paper:scripts/gen_between_hubs.py` | `paper/scripts/gen_between_hubs.py` |
 | `paper:scripts/gen_map_families.py` | `paper/scripts/gen_map_families.py` |
 | `paper:scripts/gen_benchmark_figures.py` | `paper/scripts/gen_benchmark_figures.py` |
@@ -79,4 +73,3 @@ commits their labels give. This table maps those paths to this repository.
 | `paper:requirements-figures.txt` | `requirements.txt` |
 | `paper:Makefile` | `Makefile` |
 | `paper:paper/generated` | `paper/generated` |
-| `paper:docs/companion` | `website/companion` |

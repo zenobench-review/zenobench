@@ -1243,14 +1243,6 @@
         }
       }
     },
-    "front_recovery_example": {
-      "id": "asymmetric-beyond-goal.S.d3.c10-0228",
-      "seed": 1,
-      "points": 9,
-      "reached": 7,
-      "missing": 2,
-      "hv": 0.9994
-    },
     "fronts": {
       "union": {
         "pooled_seeds": {
