@@ -485,7 +485,7 @@
     "href": "suite/index.html",
     "title": "ZenoBench versions",
     "section": "",
-    "text": "ZenoBench is a set of bi-objective planning instances (cost and makespan) for comparing planners. Each instance is a map with its exact Pareto front. A fixed rule chose the instances from a seeded pool before any planner ran on them. Evaluate a planner shows how to run a planner and score its plans, and the release’s README lists the files.",
+    "text": "ZenoBench is a set of bi-objective planning instances (cost and makespan) for comparing planners. Each instance is a map with its exact Pareto front. A fixed rule chose the instances from a seeded pool, using no planner scores. Evaluate a planner shows how to run a planner and score its plans, and the release’s README lists the files.",
     "crumbs": [
       "Benchmark",
       "All versions"
@@ -507,7 +507,7 @@
     "href": "suite/v1/selection.html",
     "title": "Instance selection",
     "section": "",
-    "text": "A fixed rule picked the 222 instances of ZenoBench v1 from a pool of seeded draws. The rule uses only properties that are proved or computed exactly, and it was fixed before any method ran on an instance.",
+    "text": "A fixed rule picked the 222 instances of ZenoBench v1 from a pool of seeded draws. The rule uses only properties that are proved or computed exactly. The final suite was revised after the first planner runs, including a new between-hubs selection following improved certification. Selection used no planner scores, and new instances were evaluated with the same protocols and budgets.",
     "crumbs": [
       "Benchmark",
       "Instance selection"
@@ -518,7 +518,7 @@
     "href": "suite/v1/selection.html#rule",
     "title": "Instance selection",
     "section": "The rule, in five steps",
-    "text": "The rule, in five steps\n\nDraw a pool. Each family’s generator draws maps from fixed seeds, over many sizes, flight-time scales and cost patterns. The seeds rebuild every file byte for byte.\nKeep the instances whose front is certified. The solver must prove the front within 300 s, 1.5 GiB and one thread, and both checkers must accept its certificate.\nSort them into cells. A cell is a family, a size band and a front shape. The size is the number of landings in a plan, 2t − p: small up to 7, medium 8 to 18, large 19 to 144. The shapes are: one or two points, linear, convex, concave, mixed. That makes 15 cells per family. Asymmetric between the hubs has no concave large candidate, so it has 14.\nTake three per cell. First the candidate with the lowest seed, then twice the candidate farthest from those already taken (maximin). The distance is on exact descriptors of the instance and its front (such as its size, the number of front points, share of unsupported points, curvature, knee, largest gap), each scaled to 0–1 within the family. A candidate with the same numbers of passengers and planes as a pick, and the same cities or the same front, is skipped.\nFreeze the list. Its sha256 was recorded before any planner ran on it.",
+    "text": "The rule, in five steps\n\nDraw a pool. Each family’s generator draws maps from fixed seeds, over many sizes, flight-time scales and cost patterns. The seeds rebuild every file byte for byte.\nKeep the instances whose front is certified. The solver must prove the front within 300 s, 1.5 GiB and one thread, and both checkers must accept its certificate.\nSort them into cells. A cell is a family, a size band and a front shape. The size is the number of landings in a plan, 2t − p: small up to 7, medium 8 to 18, large 19 to 144. The shapes are: one or two points, linear, convex, concave, mixed. That makes 15 cells per family. Asymmetric between the hubs has no concave large candidate, so it has 14.\nTake three per cell. First the candidate with the lowest seed, then twice the candidate farthest from those already taken (maximin). The distance is on exact descriptors of the instance and its front (such as its size, the number of front points, share of unsupported points, curvature, knee, largest gap), each scaled to 0–1 within the family. A candidate with the same numbers of passengers and planes as a pick, and the same cities or the same front, is skipped.\nFreeze the list and record its sha256.",
     "crumbs": [
       "Benchmark",
       "Instance selection"

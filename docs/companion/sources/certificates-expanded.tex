@@ -1,4 +1,4 @@
-This reference preserves the full format and bound-kind descriptions, including a split-bound extension that is not used by the released benchmark. The paper's supplement gives the bounds and soundness arguments needed for the released certificates. Acceptance concerns the mathematical transport model, subject to the stated assumptions and correct matching of certificate data to the instance.
+The supplement explains how the bounds certify the released fronts. This reference describes the certificate formats and bound kinds, proves the state limit for the balanced dynamic program, and covers the optional split bound. Acceptance concerns the mathematical transport model, subject to the stated assumptions and correct matching of certificate data to the instance.
 
 
 \section{Reading the additional bound}
@@ -13,7 +13,7 @@ The assumptions (S), (H), (T) and (A1-NS) are defined in the \href{mathematical-
 \section{Retaining Central-Flight Durations}
 \hypertarget{app-price-central}{}
 
-The supplement's ``Bounds for All Instances'' subsection explains why a price bound checked on shorter flights also applies to the intended instance: follow the same routes and wait for the time saved.
+The supplement's ``Bounds on Makespan and Cost'' subsection shows that a plan can follow the same routes on shorter flights and wait for the time saved. A price bound checked on those flights therefore applies to the intended instance.
 The hub inequalities give the lower central table
 \[
  D^{\min}_{ij}=\max\{|d_i-d_j|,|{\bar d}_i-{\bar d}_j|\}\le D_{ij}.
@@ -159,6 +159,17 @@ The work and price bounds use the hypotheses described above.
 Any division of integer weights by their gcd is also applied to the deadline by rounding down.
 A zero fastest makespan needs no lower-bound calculation.
 Otherwise the selected kind must rule out every plan below it, while each gap kind must establish the preceding point's cost.
+
+\paragraph{State limit for the balanced dynamic program.}
+The \texttt{balanced} check processes one plane at a time. At each city it records the number of drop-offs minus pick-ups on the planes processed so far.
+Take a balanced configuration whose plane loads meet the deadline. On each plane, pair as many drop-offs and pick-ups at the same city as possible. Replace each pair by two crossings there. This preserves cost, load, landing count and the odd parity of the plane's crossing count.
+Let $N$ be the number of remaining drop-offs. There are also $N$ pick-ups and at least one crossing per plane, so $2N+p\le s=2t-p$ and $N\le t-p$.
+
+After any number of planes, let $\Delta$ be their imbalance vector and let $a$ count their drop-offs and pick-ups together.
+Each of those $a$ landings changes one coordinate by one, so $\|\Delta\|_1\le a$.
+The remaining $2N-a$ drop-offs and pick-ups have imbalance $-\Delta$, giving $\|\Delta\|_1\le 2N-a$ as well.
+Thus $\|\Delta\|_1\le\min(a,2N-a)\le N\le t-p$.
+Every prefix of the configuration therefore survives this state limit. Starting at zero cost, the program can take each plane's roles in turn and keep the least cost at each state. Its value at $s$ landings and zero imbalance is at most the configuration's cost. Under the domination conditions in Table~\href{certificates.html#tab-certificate-kinds}{1}, this also bounds the cost of every plan meeting the deadline.
 
 \paragraph{The one-plane check.}
 The suite includes 15 certificates with \texttt{fastest odd}.

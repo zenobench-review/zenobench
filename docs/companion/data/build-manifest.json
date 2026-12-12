@@ -12,7 +12,7 @@
     "paper/generated/numbers.tex": "c93957ea8bb64d09b49b4ef065220c84261138471fce7fa74a3d2b8d5f759706",
     "paper/generated/protocol.tex": "17d5205f786b8a98d2fba8d7d153d62efbf0ff1880ba6c8a414923fd346ae945",
     "paper/inputs/companion-refs/main.labels": "9f0c9c5f69184401cc9cb009b3888a63b0b7879c8a9affb73cc271b636269046",
-    "paper/inputs/companion-refs/supplement.labels": "3337e07b2c0618e23f33eefc206e19483b6e53776b6fbe21d52789c4e748a4a3",
+    "paper/inputs/companion-refs/supplement.labels": "1788d4c50150fc837dfa91f733a7a29b71d74b2846822696302ab3eabf677f75",
     "website/companion/assets/benchmark-classes.svg": "6168cc4cde9f46762ed58d26ba7ba0b7d5a713f5f5984e5a3a1e3474f8d49697",
     "website/companion/assets/benchmark-positions.svg": "431ee171bf8e4bd02d6ec9cbe7ad2d488666a7c05a01c62893b57d7f8d73ce71",
     "website/companion/assets/front-recovery.png": "5d9063ba4461caeca2097edeb9fbe63afb2504a200759f99dc9175af1ccbcbd9",
@@ -20,7 +20,7 @@
     "website/companion/assets/general-block-repair.svg": "38dca7449ed63433be5060985a19a072bef05827f3170b195312da846d4f14d0",
     "website/companion/assets/general-linked-times.svg": "dacae4d99b135e31232374709ac79d70652cfc7df02a50ef451a068ac0178fec",
     "website/companion/assets/general-work-potential.svg": "990bc378b1d2907e31540dfa448ce8903d0cf17ee5a488fc9c5812349d52d12f",
-    "website/companion/source/certificate-extras.tex": "e4615c8542dfd1104add56b689e0b13a063bec2d2967f779c1fa265dc067dd1f",
+    "website/companion/source/certificate-extras.tex": "92998a11301b5fdb515ee01a4744367d3600afe1ad5b7c2968222da0d97ecab6",
     "website/companion/source/experimental-extras.tex": "6015f5856e6098631920a0d167d7db47b814ee6beaf2c9976109038ff17fb214",
     "website/companion/source/formal-status.tex": "9d9785f037ca61ca72a20d8f5c49f84974b00f43e25f542e74f9b69a4b9d2f96",
     "website/companion/source/index.md": "325ece6a96b58f9f5c2185e033d0aefb14635acccd84dbfdb1b7697a26094b95",
@@ -32,7 +32,7 @@
   "validation": {
     "certificates": {
       "images": 1,
-      "math_expressions": 114,
+      "math_expressions": 127,
       "table_cells": 36
     },
     "extended-results": {

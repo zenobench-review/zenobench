@@ -5,7 +5,8 @@ link-citations: true
 ---
 
 A fixed rule picked the 222 instances of [ZenoBench v1](index.qmd) from a pool of seeded draws. The rule uses only
-properties that are proved or computed exactly, and it was fixed before any method ran on an instance.
+properties that are proved or computed exactly.
+The final suite was revised after the first planner runs, including a new between-hubs selection following improved certification. Selection used no planner scores, and new instances were evaluated with the same protocols and budgets.
 
 ## The rule, in five steps {#rule}
 
@@ -22,7 +23,7 @@ properties that are proved or computed exactly, and it was fixed before any meth
    the number of front points, share of unsupported points, curvature, knee, largest gap), each scaled to 0–1
    within the family. A candidate with the same numbers of passengers and planes as a pick, and the same cities or
    the same front, is skipped.
-5. **Freeze the list.** Its sha256 was recorded before any planner ran on it.
+5. **Freeze the list** and record its sha256.
 
 ## Why this way {#why}
 

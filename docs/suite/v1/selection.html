@@ -292,6 +292,10 @@ div.csl-indent {
     <a class="nav-link" href="../../theory.html"> 
 <span class="menu-text">Theory</span></a>
   </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../companion/index.html"> 
+<span class="menu-text">Companion</span></a>
+  </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
@@ -398,7 +402,7 @@ div.csl-indent {
 </header>
 
 
-<p>A fixed rule picked the 222 instances of <a href="../../suite/v1/index.html">ZenoBench v1</a> from a pool of seeded draws. The rule uses only properties that are proved or computed exactly, and it was fixed before any method ran on an instance.</p>
+<p>A fixed rule picked the 222 instances of <a href="../../suite/v1/index.html">ZenoBench v1</a> from a pool of seeded draws. The rule uses only properties that are proved or computed exactly. The final suite was revised after the first planner runs, including a new between-hubs selection following improved certification. Selection used no planner scores, and new instances were evaluated with the same protocols and budgets.</p>
 <section id="rule" class="level2">
 <h2 class="anchored" data-anchor-id="rule">The rule, in five steps</h2>
 <ol type="1">
@@ -406,7 +410,7 @@ div.csl-indent {
 <li><strong>Keep the instances whose front is certified.</strong> The solver must prove the front within 300 s, 1.5 GiB and one thread, and both checkers must accept its certificate.</li>
 <li><strong>Sort them into cells.</strong> A cell is a family, a size band and a front shape. The size is the number of landings in a plan, 2t − p: small up to 7, medium 8 to 18, large 19 to 144. The shapes are: one or two points, linear, convex, concave, mixed. That makes 15 cells per family. Asymmetric between the hubs has no concave large candidate, so it has 14.</li>
 <li><strong>Take three per cell.</strong> First the candidate with the lowest seed, then twice the candidate farthest from those already taken (maximin). The distance is on exact descriptors of the instance and its front (such as its size, the number of front points, share of unsupported points, curvature, knee, largest gap), each scaled to 0–1 within the family. A candidate with the same numbers of passengers and planes as a pick, and the same cities or the same front, is skipped.</li>
-<li><strong>Freeze the list.</strong> Its sha256 was recorded before any planner ran on it.</li>
+<li><strong>Freeze the list</strong> and record its sha256.</li>
 </ol>
 </section>
 <section id="why" class="level2">

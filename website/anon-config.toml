@@ -1,4 +1,5 @@
 review_commit = "solver@export"
+built_after = ["companion"]
 
 # source path -> path in the copy; other files are unlinked
 [copy_paths]

@@ -35,6 +35,8 @@ website:
         href: solver/install.qmd
       - text: "Theory"
         href: theory.qmd
+      - text: "Companion"
+        href: companion/index.html
     right:
       - icon: github
         href: https://anon.invalid/repo

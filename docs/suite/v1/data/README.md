@@ -27,10 +27,10 @@ medium 140 of 213, large 35 of 70), so its medium and large cells hold instances
 | `statsjson/ID.json` | the solver's statistics: each gap of the front with the bound that closes it |
 | `certificates/ID.cert` | the certificate of the front: the instance, the front, one plan per point |
 | `plans/ID.txt` | the front, then one plan per point, readable: one line per plane, legs as `from->to[depart,arrive]` with the passenger carried |
-| `nh/ID.front` | the front of the plans without hand-over (no passenger changes plane), for the 180 instances of the four families whose front a theorem certifies; not established for asymmetric-between-hubs |
+| `nh/ID.front` | the front of the plans without hand-over (no passenger changes plane), for all 222 instances: the four families of the first build, and asymmetric-between-hubs' 42 added on 8 Dec (build.json `handover_asymmetric-between-hubs`; Theorem 5.17(b) needs p ≤ t and (H), checked on each instance, not alignment) |
 | `pddl/ID.pddl` | the PDDL problem for the domain `multi-zeno-travel.pddl`, without the front |
 | `descriptors.tsv`, `extra.tsv`, `extra/ID.json`, `nh.tsv` | the descriptors, one row per instance; `extra.tsv`'s `lean_theorem`, `assumption` and `covered_by` say how each front is established |
-| `nh-check.json` | the fronts without hand-over compared with the verified front program: 180 of 180 equal |
+| `nh-check.json` | the fronts without hand-over compared with the verified front program: 180 of 180 equal, and 42 of 42 under `parts` (8 Dec) |
 | `records.json` | each instance's run compared with the record the selection read: no difference |
 | `limits.json`, `build.json` | limits per run (300 s, 1.5 GiB, 30 s of refinement, one thread); the sha256 of the solver's binaries and of the tools, the machine, the date |
 | `MANIFEST.sha256` | the sha256 of every file above |

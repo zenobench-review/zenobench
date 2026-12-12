@@ -34,12 +34,12 @@ General Potentials</a></li>
 </ul></nav></aside>
 <main id="content">
 <h1>Certificate reference</h1>
-<p>This reference preserves the full format and bound-kind descriptions,
-including a split-bound extension that is not used by the released
-benchmark. The paper’s supplement gives the bounds and soundness
-arguments needed for the released certificates. Acceptance concerns the
-mathematical transport model, subject to the stated assumptions and
-correct matching of certificate data to the instance.</p>
+<p>The supplement explains how the bounds certify the released fronts.
+This reference describes the certificate formats and bound kinds, proves
+the state limit for the balanced dynamic program, and covers the
+optional split bound. Acceptance concerns the mathematical transport
+model, subject to the stated assumptions and correct matching of
+certificate data to the instance.</p>
 <section id="reading-the-additional-bound" class="level2">
 <h2>Reading the additional bound</h2>
 <p>The notation and hypotheses are those of the supplement’s certificate
@@ -72,10 +72,10 @@ notes</a>.</p>
 <div id="app-price-central">
 
 </div>
-<p>The supplement’s “Bounds for All Instances” subsection explains why a
-price bound checked on shorter flights also applies to the intended
-instance: follow the same routes and wait for the time saved. The hub
-inequalities give the lower central table
+<p>The supplement’s “Bounds on Makespan and Cost” subsection shows that
+a plan can follow the same routes on shorter flights and wait for the
+time saved. A price bound checked on those flights therefore applies to
+the intended instance. The hub inequalities give the lower central table
 <math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow><mi mathvariant="normal">min</mi></msubsup><mo>=</mo><mrow><mi mathvariant="normal">max</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">{</mo><mo stretchy="false" form="prefix">|</mo><msub><mi>d</mi><mi>i</mi></msub><mo>−</mo><msub><mi>d</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mo stretchy="false" form="prefix">|</mo><msub><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>i</mi></msub><mo>−</mo><msub><mover><mi>d</mi><mo accent="true">‾</mo></mover><mi>j</mi></msub><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">}</mo><mo>≤</mo><msub><mi>D</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">D^{\min}_{ij}=\max\{|d_i-d_j|,|{\bar d}_i-{\bar d}_j|\}\le D_{ij}.</annotation></semantics></math>
 The ordinary price certificate uses this table.</p>
 <p>Longer central flights may support a stronger bound. A certificate
@@ -358,6 +358,48 @@ applied to the deadline by rounding down. A zero fastest makespan needs
 no lower-bound calculation. Otherwise the selected kind must rule out
 every plan below it, while each gap kind must establish the preceding
 point’s cost.</p>
+</section>
+<section id="state-limit-for-the-balanced-dynamic-program."
+class="level5">
+<h5>State limit for the balanced dynamic program.</h5>
+<p>The <code>balanced</code> check processes one plane at a time. At
+each city it records the number of drop-offs minus pick-ups on the
+planes processed so far. Take a balanced configuration whose plane loads
+meet the deadline. On each plane, pair as many drop-offs and pick-ups at
+the same city as possible. Replace each pair by two crossings there.
+This preserves cost, load, landing count and the odd parity of the
+plane’s crossing count. Let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+be the number of remaining drop-offs. There are also
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math>
+pick-ups and at least one crossing per plane, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi><mo>+</mo><mi>p</mi><mo>≤</mo><mi>s</mi><mo>=</mo><mn>2</mn><mi>t</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">2N+p\le s=2t-p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>≤</mo><mi>t</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">N\le t-p</annotation></semantics></math>.</p>
+<p>After any number of planes, let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="normal">Δ</mi><annotation encoding="application/x-tex">\Delta</annotation></semantics></math>
+be their imbalance vector and let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+count their drop-offs and pick-ups together. Each of those
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math>
+landings changes one coordinate by one, so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="normal">Δ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">\|\Delta\|_1\le a</annotation></semantics></math>.
+The remaining
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">2N-a</annotation></semantics></math>
+drop-offs and pick-ups have imbalance
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>−</mi><mi mathvariant="normal">Δ</mi></mrow><annotation encoding="application/x-tex">-\Delta</annotation></semantics></math>,
+giving
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="normal">Δ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≤</mo><mn>2</mn><mi>N</mi><mo>−</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">\|\Delta\|_1\le 2N-a</annotation></semantics></math>
+as well. Thus
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="postfix">∥</mo><mi mathvariant="normal">Δ</mi><msub><mo stretchy="false" form="postfix">∥</mo><mn>1</mn></msub><mo>≤</mo><mrow><mi mathvariant="normal">min</mi><mo>&#8289;</mo></mrow><mo stretchy="false" form="prefix">(</mo><mi>a</mi><mo>,</mo><mn>2</mn><mi>N</mi><mo>−</mo><mi>a</mi><mo stretchy="false" form="postfix">)</mo><mo>≤</mo><mi>N</mi><mo>≤</mo><mi>t</mi><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">\|\Delta\|_1\le\min(a,2N-a)\le N\le t-p</annotation></semantics></math>.
+Every prefix of the configuration therefore survives this state limit.
+Starting at zero cost, the program can take each plane’s roles in turn
+and keep the least cost at each state. Its value at
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+landings and zero imbalance is at most the configuration’s cost. Under
+the domination conditions in Table <a
+href="certificates.html#tab-certificate-kinds">1</a>, this also bounds
+the cost of every plan meeting the deadline.</p>
 </section>
 <section id="the-one-plane-check." class="level5">
 <h5>The one-plane check.</h5>

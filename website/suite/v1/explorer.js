@@ -38,7 +38,7 @@ const PARTN = Object.fromEntries(PARTS.map(([k, l]) => [k, l]));
 const partsOf = i => D.part[i].split("+");
 const SHORT = {ho: "Hand-over", parity: "Relaxation gap", greedy: "Greedy misses", wait: "Waiting"};
 const TRAPS = [
-  ["ho", "Needs a hand-over", "Some best plans need a passenger to change plane. Not computed for the asymmetric between-the-hubs family."],
+  ["ho", "Needs a hand-over", "Some best plans need a passenger to change plane."],
   ["parity", "Relaxation gap", "Between two front points, the simple relaxation underestimates the cost."],
   ["greedy", "Greedy misses points", "A simple greedy scheduler misses points of the front (tested on the symmetric families only)."],
   ["wait", "Waiting matters", "A plane has to wait for a passenger, and that changes the front."]];
@@ -367,7 +367,7 @@ function runFiles(i, x, P) {
   document.getElementById("runcmd").textContent = cmd.join("\n");
 }
 function detail(i, k, on) {
-  if (k === "ho") return D.needs_ho[i] == null ? "not established for this family" : on ? `yes: ${nf(D.ho_points[i])} front points need one` : "no";
+  if (k === "ho") return on ? `yes: ${nf(D.ho_points[i])} front points need one` : "no";
   if (k === "parity") return D.parity_gaps[i] == null ? "not tested" : on ? `yes: ${nf(D.parity_gaps[i])} gaps` : "no";
   if (k === "greedy") return D.greedy[i] !== "ok" ? "not tested" : on ? `yes: misses ${nf(D.greedy_missed[i])} points` : "no";
   return D.waiting_gaps[i] == null ? (D.family[i].startsWith("symmetric") ? "never on symmetric instances" : "not tested") : on ? `yes: ${nf(D.waiting_gaps[i])} gaps` : "no";

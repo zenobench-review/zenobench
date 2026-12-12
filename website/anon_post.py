@@ -73,6 +73,8 @@ def rewrite_html(text: str, page: Path, out: Path, srcs: list[str], repo: str, c
         if re.match(r"^(?:[a-z]+:|#|//)", href) or not href.split("#")[0]:
             return False
         p = (page.parent / unquote(href.split("#")[0].split("?")[0])).resolve()
+        if any(p.is_relative_to(out.resolve() / d) for d in CONFIG.get("built_after", [])):
+            return False
         return not (p / "index.html" if p.is_dir() else p).exists()
 
     def card(m: re.Match[str]) -> str:

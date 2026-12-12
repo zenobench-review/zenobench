@@ -74,7 +74,7 @@ This preserves the front when planes may end anywhere.
 For a multiset $Y$, write $\delta(Y)=\sum_{i\in Y}d_i$ and $\bar\delta(Y)=\sum_{i\in Y}{\bar d}_i$.
 A role configuration gives plane $k$ drop-off, pick-up and crossing multisets $\mathrm{Dr}_k,\mathrm{Pk}_k,\mathrm{Cr}_k$, with odd crossing counts and balanced drop-offs and pick-ups at each city.
 Its role load is $\lambda_k=2\delta(\mathrm{Dr}_k)+2\bar\delta(\mathrm{Pk}_k)+\delta(\mathrm{Cr}_k)+\bar\delta(\mathrm{Cr}_k)$.
-The scheduled-construction result and its link terms are given in Supplement, Proposition~A.5 and Equation~(A.2).
+The scheduled-construction result and its link terms are given in Supplement, Proposition~A.6 and Equation~(A.2).
 
 
 
@@ -367,7 +367,7 @@ Its minimal points are therefore exactly the Pareto front.
 
 \paragraph{Proof}
 The symmetric converse below gives the assignment, and Proposition~\href{mathematical-notes.html#prop-general-symmetric-construction}{11} constructs its plan.
-The two scheduled converses below give the other cases, and Proposition~A.5 constructs their plans.
+The two scheduled converses below give the other cases, and Proposition~A.6 constructs their plans.
 The converse selects a submultiset of the original landings, so nonnegative landing costs cannot increase.
 These two directions give the same minimal objective pairs.
 
@@ -727,7 +727,7 @@ In either case, the result has exactly $t$ passengers and $2t-p$ landings.
 Its crossing counts stay odd and its remaining transfer links stay matched.
 Deleting visits cannot increase a role load, a prefix, a suffix or a link term.
 Thus its landings remain a submultiset of $\mathcal L$ and its template makespan remains at most $M$.
-Proposition~A.5 supplies the corresponding feasible plan.
+Proposition~A.6 supplies the corresponding feasible plan.
 
 
 
@@ -1099,7 +1099,7 @@ It yields a valid configuration $S$ with exactly $2t-p$ landings and $M_{\mathrm
 
 Every remaining landing is still paid by its distinct original flight from Step~5.
 The landing multiset of $S$ is therefore a submultiset of $\mathcal L$.
-Proposition~A.5 supplies its feasible plan, completing the proof.
+Proposition~A.6 supplies its feasible plan, completing the proof.
 
 
 
@@ -1122,7 +1122,7 @@ We prove the two directions separately.
 
 \paragraph{1. A front point is a breakpoint.}
 
-By Theorem~A.4, a front point comes from an admissible assignment.
+By Theorem~A.5, a front point comes from an admissible assignment.
 Let $T$ be its largest load.
 If its cost exceeds $E(T)$, an assignment attaining $E(T)$ improves its cost without increasing its makespan.
 If $E(T')\le E(T)$ for some $T'<T$, an attaining assignment improves its makespan without increasing its cost.
