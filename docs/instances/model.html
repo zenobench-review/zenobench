@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Instances – ZenoBench</title>
+<title>Generate instances – ZenoBench</title>
 <style>
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
@@ -359,7 +359,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/model.html">Instances</a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../instances/model.html">Generate instances</a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
     </div>
@@ -380,7 +380,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../instances/model.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text">Instances</span></a>
+ <span class="menu-text">Generate instances</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -412,9 +412,9 @@ window.Quarto = {
    
   <ul>
   <li><a href="#generator" id="toc-generator" class="nav-link active" data-scroll-target="#generator">Generator options</a></li>
-  <li><a href="#data-files" id="toc-data-files" class="nav-link" data-scroll-target="#data-files">Data files</a></li>
   <li><a href="#maps" id="toc-maps" class="nav-link" data-scroll-target="#maps">Maps</a></li>
-  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">When the front is exact</a></li>
+  <li><a href="#data-files" id="toc-data-files" class="nav-link" data-scroll-target="#data-files">Read your own instance</a></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">Which instances get an exact front</a></li>
   </ul>
 </nav>
     </div>
@@ -424,8 +424,8 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Instances</h1>
-<p class="subtitle lead">Three ways to give zeno an instance: generator options, a data file, or a map</p>
+<h1 class="title">Generate instances</h1>
+<p class="subtitle lead">Use <code>zeno</code> to build instances from formulas or random maps, or to read your own from a file</p>
 </div>
 
 
@@ -442,12 +442,12 @@ window.Quarto = {
 </header>
 
 
-<p>An instance has a start hub <span class="math inline">\(C_I\)</span>, a goal hub <span class="math inline">\(C_G\)</span> and <span class="math inline">\(n\)</span> central cities. City <span class="math inline">\(i\)</span> has a flight time <span class="math inline">\(d_i\)</span> to <span class="math inline">\(C_I\)</span>, a flight time <span class="math inline">\(\bar d_i\)</span> to <span class="math inline">\(C_G\)</span> and a landing cost <span class="math inline">\(c_i\)</span>. There are <span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers. All values are non-negative integers. The <a href="../problem.html">problem page</a> describes plans and objectives.</p>
-<p>Every command of <code>zeno</code> except <code>check</code> takes the same instance options. <code>zeno generate</code> prints the instance they describe, which is the easiest way to see what an option does:</p>
+<p><code>zeno generate</code> prints an instance. Every command of <code>zeno</code> except <code>check</code> takes the same instance options, so this is the easiest way to see what an option does:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>20 17 14 10
 10 14 17 20</code></pre>
-<p>The first line is the flight times, the second the costs.</p>
+<p>The first line is the flight times, the second the costs. <code>-O FILE</code> writes the instance to a file, and <a href="../solver/cli.html#pddl"><code>zeno pddl</code></a> writes it as a PDDL problem.</p>
+<p>An instance has a start hub <span class="math inline">\(C_I\)</span>, a goal hub <span class="math inline">\(C_G\)</span> and <span class="math inline">\(n\)</span> central cities. City <span class="math inline">\(i\)</span> has a flight time <span class="math inline">\(d_i\)</span> to <span class="math inline">\(C_I\)</span>, a flight time <span class="math inline">\(\bar d_i\)</span> to <span class="math inline">\(C_G\)</span> and a landing cost <span class="math inline">\(c_i\)</span>. There are <span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers. All values are non-negative integers. The <a href="../problem.html">problem page</a> describes plans and objectives.</p>
 <section id="generator" class="level2">
 <h2 class="anchored" data-anchor-id="generator">Generator options</h2>
 <p>Without <code>-d</code> or <code>--metric</code>, <code>zeno</code> builds the instance from formulas.</p>
@@ -578,32 +578,12 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>A generated instance has no table of flights between cities, so those flights take the default time given under <a href="#data-files">data files</a> and never help a plan.</p>
-</section>
-<section id="data-files" class="level2">
-<h2 class="anchored" data-anchor-id="data-files">Data files</h2>
-<p><code>-d FILE</code> reads the instance from a file. <code>-n</code>, <code>-t</code> and <code>-p</code> are still given on the command line, and <code>-n</code> must match the file.</p>
-<p><strong>Two lines, symmetric.</strong> Flight times, then costs.</p>
-<pre class="text"><code>6 10
-40 20</code></pre>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> example.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>Three lines.</strong> Flight times to <span class="math inline">\(C_I\)</span>, flight times to <span class="math inline">\(C_G\)</span>, then costs. With equal first two lines the instance is symmetric.</p>
-<pre class="text"><code>3 19
-3 11
-5 1</code></pre>
-<p><strong>Flights between cities.</strong> Planes may also fly directly from one city to another. To give those flight times, add a line <code>central</code> after either layout, then <span class="math inline">\(n\)</span> lines of <span class="math inline">\(n\)</span> flight times <span class="math inline">\(d_{ij}\)</span>. The table must be symmetric with a zero diagonal. Without it, each such flight lasts <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, longer than going through a hub, so it never helps a plan.</p>
-<pre class="text"><code>15 17 29
-1 2 3
-central
-0 3 17
-3 0 19
-17 19 0</code></pre>
-<p>Values are whole numbers separated by spaces, one city per column. Blank lines are skipped. Decimals are truncated (<code>3.7</code> reads as 3), and negative values are rejected. <code>-r</code> applies to files too. The order of the cities does not change the front. <code>zeno generate</code> writes this format, so its output reads back as the same instance.</p>
+<p>An instance built from formulas has no table of flights between cities, so those flights take the default time given <a href="#data-files">below</a> and never help a plan.</p>
 </section>
 <section id="maps" class="level2">
 <h2 class="anchored" data-anchor-id="maps">Maps</h2>
 <p><code>--metric plane</code> puts the hub and the cities at random points of a 100 × 100 square. Every flight time is the rounded distance, and every flight between cities is in the table. <code>--metric sphere</code> does the same on the Earth, in kilometres.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">--metric</span> plane <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">--seed</span> 4 <span class="at">--random-costs</span> 1,20</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">--metric</span> plane <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">--seed</span> 4 <span class="at">--random-costs</span> 1,20</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>66 192
 74 150
 78 130
@@ -648,8 +628,28 @@ central
 </table>
 <p>The instances of <a href="../suite/v1/index.html">ZenoBench</a> are maps drawn this way.</p>
 </section>
+<section id="data-files" class="level2">
+<h2 class="anchored" data-anchor-id="data-files">Read your own instance</h2>
+<p><code>-d FILE</code> reads the instance from a file. <code>-n</code>, <code>-t</code> and <code>-p</code> are still given on the command line, and <code>-n</code> must match the file.</p>
+<p><strong>Two lines, symmetric.</strong> Flight times, then costs.</p>
+<pre class="text"><code>6 10
+40 20</code></pre>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> example.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Three lines.</strong> Flight times to <span class="math inline">\(C_I\)</span>, flight times to <span class="math inline">\(C_G\)</span>, then costs. With equal first two lines the instance is symmetric.</p>
+<pre class="text"><code>3 19
+3 11
+5 1</code></pre>
+<p><strong>Flights between cities.</strong> Planes may also fly directly from one city to another. To give those flight times, add a line <code>central</code> after either layout, then <span class="math inline">\(n\)</span> lines of <span class="math inline">\(n\)</span> flight times <span class="math inline">\(d_{ij}\)</span>. The table must be symmetric with a zero diagonal. Without it, each such flight lasts <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, longer than going through a hub, so it never helps a plan.</p>
+<pre class="text"><code>15 17 29
+1 2 3
+central
+0 3 17
+3 0 19
+17 19 0</code></pre>
+<p>Values are whole numbers separated by spaces, one city per column. Blank lines are skipped. Decimals are truncated (<code>3.7</code> reads as 3), and negative values are rejected. <code>-r</code> applies to files too. The order of the cities does not change the front. <code>zeno generate</code> writes this format, so its output reads back as the same instance.</p>
+</section>
 <section id="assumptions" class="level2">
-<h2 class="anchored" data-anchor-id="assumptions">When the front is exact</h2>
+<h2 class="anchored" data-anchor-id="assumptions">Which instances get an exact front</h2>
 <p><code>zeno</code> proves the front exact only when flights between cities cannot be used as shortcuts in certain ways. It checks the instance and says on standard error which condition holds.</p>
 <table class="caption-top table">
 <colgroup>

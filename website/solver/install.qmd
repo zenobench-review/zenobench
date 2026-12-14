@@ -34,7 +34,7 @@ zeno -n 2 -t 3 -p 2
 ```
 
 Each line is a point of the front, `cost makespan`, from the cheapest plan to the fastest.
-[Instances](../instances/model.qmd) shows the other ways to describe an instance: generator
+[Generate instances](../instances/model.qmd) shows the other ways to describe an instance: generator
 options, a data file, or a random map.
 
 ## Check it

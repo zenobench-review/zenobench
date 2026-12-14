@@ -44,8 +44,8 @@ css: [styles/problem.css, styles/home.css]
       <span class="route-fact">C++23 · Lean 4</span>
     </a></li>
     <li><a class="route" href="instances/model.html">
-      <span class="route-name">Your own instances<span class="arrow" aria-hidden="true">→</span></span>
-      <span class="route-text">Generate instances from formulas or random maps, or read them from a file, and write them as PDDL problems.</span>
+      <span class="route-name">Generate instances<span class="arrow" aria-hidden="true">→</span></span>
+      <span class="route-text">Use <code>zeno</code> to build instances from formulas or random maps, read your own from a file, and write them as PDDL problems.</span>
       <span class="route-fact">generator · maps · PDDL</span>
     </a></li>
   </ul>

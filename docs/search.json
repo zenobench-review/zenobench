@@ -169,7 +169,7 @@
     "href": "solver/cli.html",
     "title": "Command line",
     "section": "",
-    "text": "zeno [front] [instance options] [solver options]\nzeno check CERTIFICATE\nzeno pddl [instance options] [-O FILE] [--no-front]\nzeno generate [instance options] [-O FILE]\nWithout a command, zeno runs front. The instance options (-n, -t, -p, -d, --metric…) are on the Instances page. zeno --help prints every option.",
+    "text": "zeno [front] [instance options] [solver options]\nzeno check CERTIFICATE\nzeno pddl [instance options] [-O FILE] [--no-front]\nzeno generate [instance options] [-O FILE]\nWithout a command, zeno runs front. The instance options (-n, -t, -p, -d, --metric…) are on the Generate instances page. zeno --help prints every option.",
     "crumbs": [
       "Solver",
       "Command line"
@@ -180,7 +180,7 @@
     "href": "solver/cli.html#front",
     "title": "Command line",
     "section": "front: compute the front",
-    "text": "front: compute the front\nzeno -n 2 -t 3 -p 2\n4 8\n6 6\n8 4\nStandard output has one cost makespan line per point of the front, from the cheapest plan to the fastest. Standard error says how far the result is proved.\nSymmetric instances (each city as far from both hubs) get an exact front when the flights between cities satisfy (A1) or (AΔ). Generated instances and maps always do. With a table that satisfies neither, zeno warns that the front may not be exact.\nAsymmetric instances are harder. zeno finds plans, then tries to prove that no plan beats them. It prints a summary line:\nzeno -n 4 -t 3 -p 2 -E 3 -W 2 -r 10\nnon-symmetric instance: 12 achieved points; fastest makespan certified; 11 of 11 gaps certified; the front is exact, assuming A1-NS\nThe summary ends with one of three verdicts.\n\n\n\n\n\n\n\nVerdict\nMeaning\n\n\n\n\nthe front is exact, assuming X\nEvery point is proved. X is the condition on flights between cities the proof used (below).\n\n\nthe front is a bracket\nEvery point is a real plan, but a better plan may exist in some gaps. Each such gap gets an open gap or unproved gap line.\n\n\nthe bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact\nThe proof holds for this instance’s own flights between cities, but a certificate cannot carry it.\n\n\n\n\n\n\nX\nCondition (Instances)\n\n\n\n\nA1-NS\nno flight between cities is faster than through a hub\n\n\nT+AL\n(T), and the two hubs rank the cities in the same order\n\n\nT\n(T) alone\n\n\nH\none plane, and (H)\n\n\n\nThe lines after the summary name the bound that proved each gap. The algorithm page explains the bounds.\nPlans that fly between cities. When flights between cities are short, a best plan may fly directly from one city to another. zeno builds such plans too: all of them when \\(t = p + 1\\), and, when \\(t \\ge p + 2\\), a search inside the gaps not yet proved. Each plan is checked by simulation. These plans add points, not proofs.\n\nSolver options\n\n\n\nOption\nMeaning\n\n\n\n\n--plans\nAfter the front, print one plan per point (format below).\n\n\n--certificate FILE\nWrite a certificate of the front (format). It fails, saying why, when the front cannot be certified.\n\n\n--no-handover\nPrint the front of the plans in which no passenger changes plane.\n\n\n--threads N\nWorker threads. 0, the default, uses every core.\n\n\n--stats\nPrint solver statistics on standard error.\n\n\n--stats-json FILE\nWrite the statistics as JSON.\n\n\n--refine-seconds S\nAsymmetric instances: stop working on unproved gaps after S seconds (default 30).\n\n\n--splits FILE\nAsymmetric instances: read trees of case splits that prove gaps the other bounds cannot. zeno checks each tree but does not search for them (algorithm).\n\n\n--levels MODE\nsweep, search or auto (default). search is faster when durations are scaled by a large -r.\n\n\n--switches LIST\nTurn optimisations off to measure them, as name=off,.... The front does not change.\n\n\n\nWith --plans, each plan is a header and one line per plane:\n# cost 6, makespan 6\nplane 1: CI-&gt;c2[0,1]p1 c2-&gt;CI[1,2] CI-&gt;c1[2,4]p2 c1-&gt;CG[4,6]p2\nplane 2: CI-&gt;c1[0,2]p3 c1-&gt;CG[2,4]p3 CG-&gt;c2[4,5] c2-&gt;CG[5,6]p1\nA leg is from-&gt;to[departure,arrival], then pK if it carries passenger \\(K\\). Here plane 1 leaves passenger 1 in city 2, and plane 2 takes them to \\(C_G\\) on its last leg.",
+    "text": "front: compute the front\nzeno -n 2 -t 3 -p 2\n4 8\n6 6\n8 4\nStandard output has one cost makespan line per point of the front, from the cheapest plan to the fastest. Standard error says how far the result is proved.\nSymmetric instances (each city as far from both hubs) get an exact front when the flights between cities satisfy (A1) or (AΔ). Generated instances and maps always do. With a table that satisfies neither, zeno warns that the front may not be exact.\nAsymmetric instances are harder. zeno finds plans, then tries to prove that no plan beats them. It prints a summary line:\nzeno -n 4 -t 3 -p 2 -E 3 -W 2 -r 10\nnon-symmetric instance: 12 achieved points; fastest makespan certified; 11 of 11 gaps certified; the front is exact, assuming A1-NS\nThe summary ends with one of three verdicts.\n\n\n\n\n\n\n\nVerdict\nMeaning\n\n\n\n\nthe front is exact, assuming X\nEvery point is proved. X is the condition on flights between cities the proof used (below).\n\n\nthe front is a bracket\nEvery point is a real plan, but a better plan may exist in some gaps. Each such gap gets an open gap or unproved gap line.\n\n\nthe bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact\nThe proof holds for this instance’s own flights between cities, but a certificate cannot carry it.\n\n\n\n\n\n\nX\nCondition (Generate instances)\n\n\n\n\nA1-NS\nno flight between cities is faster than through a hub\n\n\nT+AL\n(T), and the two hubs rank the cities in the same order\n\n\nT\n(T) alone\n\n\nH\none plane, and (H)\n\n\n\nThe lines after the summary name the bound that proved each gap. The algorithm page explains the bounds.\nPlans that fly between cities. When flights between cities are short, a best plan may fly directly from one city to another. zeno builds such plans too: all of them when \\(t = p + 1\\), and, when \\(t \\ge p + 2\\), a search inside the gaps not yet proved. Each plan is checked by simulation. These plans add points, not proofs.\n\nSolver options\n\n\n\nOption\nMeaning\n\n\n\n\n--plans\nAfter the front, print one plan per point (format below).\n\n\n--certificate FILE\nWrite a certificate of the front (format). It fails, saying why, when the front cannot be certified.\n\n\n--no-handover\nPrint the front of the plans in which no passenger changes plane.\n\n\n--threads N\nWorker threads. 0, the default, uses every core.\n\n\n--stats\nPrint solver statistics on standard error.\n\n\n--stats-json FILE\nWrite the statistics as JSON.\n\n\n--refine-seconds S\nAsymmetric instances: stop working on unproved gaps after S seconds (default 30).\n\n\n--splits FILE\nAsymmetric instances: read trees of case splits that prove gaps the other bounds cannot. zeno checks each tree but does not search for them (algorithm).\n\n\n--levels MODE\nsweep, search or auto (default). search is faster when durations are scaled by a large -r.\n\n\n--switches LIST\nTurn optimisations off to measure them, as name=off,.... The front does not change.\n\n\n\nWith --plans, each plan is a header and one line per plane:\n# cost 6, makespan 6\nplane 1: CI-&gt;c2[0,1]p1 c2-&gt;CI[1,2] CI-&gt;c1[2,4]p2 c1-&gt;CG[4,6]p2\nplane 2: CI-&gt;c1[0,2]p3 c1-&gt;CG[2,4]p3 CG-&gt;c2[4,5] c2-&gt;CG[5,6]p1\nA leg is from-&gt;to[departure,arrival], then pK if it carries passenger \\(K\\). Here plane 1 leaves passenger 1 in city 2, and plane 2 takes them to \\(C_G\\) on its last leg.",
     "crumbs": [
       "Solver",
       "Command line"
@@ -277,56 +277,56 @@
   {
     "objectID": "instances/model.html",
     "href": "instances/model.html",
-    "title": "Instances",
+    "title": "Generate instances",
     "section": "",
-    "text": "An instance has a start hub \\(C_I\\), a goal hub \\(C_G\\) and \\(n\\) central cities. City \\(i\\) has a flight time \\(d_i\\) to \\(C_I\\), a flight time \\(\\bar d_i\\) to \\(C_G\\) and a landing cost \\(c_i\\). There are \\(p\\) planes and \\(t \\ge p\\) passengers. All values are non-negative integers. The problem page describes plans and objectives.\nEvery command of zeno except check takes the same instance options. zeno generate prints the instance they describe, which is the easiest way to see what an option does:\nThe first line is the flight times, the second the costs.",
+    "text": "zeno generate prints an instance. Every command of zeno except check takes the same instance options, so this is the easiest way to see what an option does:\nThe first line is the flight times, the second the costs. -O FILE writes the instance to a file, and zeno pddl writes it as a PDDL problem.\nAn instance has a start hub \\(C_I\\), a goal hub \\(C_G\\) and \\(n\\) central cities. City \\(i\\) has a flight time \\(d_i\\) to \\(C_I\\), a flight time \\(\\bar d_i\\) to \\(C_G\\) and a landing cost \\(c_i\\). There are \\(p\\) planes and \\(t \\ge p\\) passengers. All values are non-negative integers. The problem page describes plans and objectives.",
     "crumbs": [
       "Solver",
-      "Instances"
+      "Generate instances"
     ]
   },
   {
     "objectID": "instances/model.html#generator",
     "href": "instances/model.html#generator",
-    "title": "Instances",
+    "title": "Generate instances",
     "section": "Generator options",
-    "text": "Generator options\nWithout -d or --metric, zeno builds the instance from formulas.\n\n\n\n\n\n\n\n\nOption\nDefault\nMeaning\n\n\n\n\n-n N\n3\ncentral cities\n\n\n-t N\n3\npassengers\n\n\n-p N\n2\nplanes, \\(1 \\le p \\le t\\)\n\n\n-C K\n3\nhow costs grow (codes below)\n\n\n-D K\n3\nhow flight times grow\n\n\n-E K, -W K\nnone\nflight times to \\(C_I\\) and to \\(C_G\\) separately. Both are needed, and -D is then ignored\n\n\n-r R\n1\nmultiply every value by \\(R\\), then truncate to an integer\n\n\n-j, -k\n1, 0\nscale and shift of the cost formula’s argument\n\n\n-l, -m\n1, 0\nscale and shift of the flight-time formula’s argument\n\n\n-x, -y\n1, 0\nscale and shift of every formula’s result\n\n\n\n\n\n\nCode\n\\(f(k)\\)\n\n\n\n\n1\n\\(\\ln k\\)\n\n\n2\n\\(\\sqrt k\\)\n\n\n3\n\\(k\\)\n\n\n4\n\\(2^k\\)\n\n\n5\n\\(5\\lfloor k/2 \\rfloor + 0.1\\,(k \\bmod 2)\\) (a staircase)\n\n\n\nCity \\(i\\) gets the cost \\(c_i = x\\,f_C(\\lfloor j\\,i + k \\rfloor) + y\\) and the flight time \\(d_i = x\\,f_D(\\lfloor l\\,(n+1-i) + m \\rfloor) + y\\). Costs grow with \\(i\\) and flight times shrink, so faster cities cost more. Then every value is multiplied by \\(r\\) and truncated. Use -r 100 with slow formulas such as \\(\\ln\\), or many cities get the same value.\n\n\n\n\n\n\n\nOptions\nInstance\n\n\n\n\n-n 4\n\\(d = (4, 3, 2, 1)\\), \\(c = (1, 2, 3, 4)\\)\n\n\n-n 4 -C 2 -D 2 -r 10\n\\(d = (20, 17, 14, 10)\\), \\(c = (10, 14, 17, 20)\\)\n\n\n-n 10 -D 1 -r 100\n\\(d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)\\), \\(c = (100, 200, \\dots, 1000)\\)\n\n\n-n 4 -E 3 -W 2 -r 10\n\\(d = (40, 30, 20, 10)\\), \\(\\bar d = (20, 17, 14, 10)\\), \\(c = (10, 20, 30, 40)\\)\n\n\n\nA generated instance has no table of flights between cities, so those flights take the default time given under data files and never help a plan.",
+    "text": "Generator options\nWithout -d or --metric, zeno builds the instance from formulas.\n\n\n\n\n\n\n\n\nOption\nDefault\nMeaning\n\n\n\n\n-n N\n3\ncentral cities\n\n\n-t N\n3\npassengers\n\n\n-p N\n2\nplanes, \\(1 \\le p \\le t\\)\n\n\n-C K\n3\nhow costs grow (codes below)\n\n\n-D K\n3\nhow flight times grow\n\n\n-E K, -W K\nnone\nflight times to \\(C_I\\) and to \\(C_G\\) separately. Both are needed, and -D is then ignored\n\n\n-r R\n1\nmultiply every value by \\(R\\), then truncate to an integer\n\n\n-j, -k\n1, 0\nscale and shift of the cost formula’s argument\n\n\n-l, -m\n1, 0\nscale and shift of the flight-time formula’s argument\n\n\n-x, -y\n1, 0\nscale and shift of every formula’s result\n\n\n\n\n\n\nCode\n\\(f(k)\\)\n\n\n\n\n1\n\\(\\ln k\\)\n\n\n2\n\\(\\sqrt k\\)\n\n\n3\n\\(k\\)\n\n\n4\n\\(2^k\\)\n\n\n5\n\\(5\\lfloor k/2 \\rfloor + 0.1\\,(k \\bmod 2)\\) (a staircase)\n\n\n\nCity \\(i\\) gets the cost \\(c_i = x\\,f_C(\\lfloor j\\,i + k \\rfloor) + y\\) and the flight time \\(d_i = x\\,f_D(\\lfloor l\\,(n+1-i) + m \\rfloor) + y\\). Costs grow with \\(i\\) and flight times shrink, so faster cities cost more. Then every value is multiplied by \\(r\\) and truncated. Use -r 100 with slow formulas such as \\(\\ln\\), or many cities get the same value.\n\n\n\n\n\n\n\nOptions\nInstance\n\n\n\n\n-n 4\n\\(d = (4, 3, 2, 1)\\), \\(c = (1, 2, 3, 4)\\)\n\n\n-n 4 -C 2 -D 2 -r 10\n\\(d = (20, 17, 14, 10)\\), \\(c = (10, 14, 17, 20)\\)\n\n\n-n 10 -D 1 -r 100\n\\(d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)\\), \\(c = (100, 200, \\dots, 1000)\\)\n\n\n-n 4 -E 3 -W 2 -r 10\n\\(d = (40, 30, 20, 10)\\), \\(\\bar d = (20, 17, 14, 10)\\), \\(c = (10, 20, 30, 40)\\)\n\n\n\nAn instance built from formulas has no table of flights between cities, so those flights take the default time given below and never help a plan.",
     "crumbs": [
       "Solver",
-      "Instances"
-    ]
-  },
-  {
-    "objectID": "instances/model.html#data-files",
-    "href": "instances/model.html#data-files",
-    "title": "Instances",
-    "section": "Data files",
-    "text": "Data files\n-d FILE reads the instance from a file. -n, -t and -p are still given on the command line, and -n must match the file.\nTwo lines, symmetric. Flight times, then costs.\n6 10\n40 20\nzeno -n 2 -t 5 -p 2 -d example.dat\nThree lines. Flight times to \\(C_I\\), flight times to \\(C_G\\), then costs. With equal first two lines the instance is symmetric.\n3 19\n3 11\n5 1\nFlights between cities. Planes may also fly directly from one city to another. To give those flight times, add a line central after either layout, then \\(n\\) lines of \\(n\\) flight times \\(d_{ij}\\). The table must be symmetric with a zero diagonal. Without it, each such flight lasts \\(\\max(d_i, \\bar d_i) + \\max(d_j, \\bar d_j) + 100\\), longer than going through a hub, so it never helps a plan.\n15 17 29\n1 2 3\ncentral\n0 3 17\n3 0 19\n17 19 0\nValues are whole numbers separated by spaces, one city per column. Blank lines are skipped. Decimals are truncated (3.7 reads as 3), and negative values are rejected. -r applies to files too. The order of the cities does not change the front. zeno generate writes this format, so its output reads back as the same instance.",
-    "crumbs": [
-      "Solver",
-      "Instances"
+      "Generate instances"
     ]
   },
   {
     "objectID": "instances/model.html#maps",
     "href": "instances/model.html#maps",
-    "title": "Instances",
+    "title": "Generate instances",
     "section": "Maps",
     "text": "Maps\n--metric plane puts the hub and the cities at random points of a 100 × 100 square. Every flight time is the rounded distance, and every flight between cities is in the table. --metric sphere does the same on the Earth, in kilometres.\nzeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20\n66 192\n74 150\n78 130\n82 108\n86 88\n90 66\n\n\n\n\n\n\n\n\nOption\nDefault\nMeaning\n\n\n\n\n--seed S\n1\nseed of the points and the costs\n\n\n--hubs same or apart\nsame\none point for both hubs (symmetric), or two points\n\n\n--coords FILE\nnone\nyour own points, one x,y (or lat,lon) per line, hubs first\n\n\n--random-costs LO,HI\nnone\nrandom integer costs. Without it, costs come from -C\n\n\n\nThe instances of ZenoBench are maps drawn this way.",
     "crumbs": [
       "Solver",
-      "Instances"
+      "Generate instances"
+    ]
+  },
+  {
+    "objectID": "instances/model.html#data-files",
+    "href": "instances/model.html#data-files",
+    "title": "Generate instances",
+    "section": "Read your own instance",
+    "text": "Read your own instance\n-d FILE reads the instance from a file. -n, -t and -p are still given on the command line, and -n must match the file.\nTwo lines, symmetric. Flight times, then costs.\n6 10\n40 20\nzeno -n 2 -t 5 -p 2 -d example.dat\nThree lines. Flight times to \\(C_I\\), flight times to \\(C_G\\), then costs. With equal first two lines the instance is symmetric.\n3 19\n3 11\n5 1\nFlights between cities. Planes may also fly directly from one city to another. To give those flight times, add a line central after either layout, then \\(n\\) lines of \\(n\\) flight times \\(d_{ij}\\). The table must be symmetric with a zero diagonal. Without it, each such flight lasts \\(\\max(d_i, \\bar d_i) + \\max(d_j, \\bar d_j) + 100\\), longer than going through a hub, so it never helps a plan.\n15 17 29\n1 2 3\ncentral\n0 3 17\n3 0 19\n17 19 0\nValues are whole numbers separated by spaces, one city per column. Blank lines are skipped. Decimals are truncated (3.7 reads as 3), and negative values are rejected. -r applies to files too. The order of the cities does not change the front. zeno generate writes this format, so its output reads back as the same instance.",
+    "crumbs": [
+      "Solver",
+      "Generate instances"
     ]
   },
   {
     "objectID": "instances/model.html#assumptions",
     "href": "instances/model.html#assumptions",
-    "title": "Instances",
-    "section": "When the front is exact",
-    "text": "When the front is exact\nzeno proves the front exact only when flights between cities cannot be used as shortcuts in certain ways. It checks the instance and says on standard error which condition holds.\n\n\n\n\n\n\n\n\nName\nCondition\nHolds for\n\n\n\n\n(S)\n\\(d_i = \\bar d_i\\) for every city\ngenerator without -E/-W, two-line files, maps with --hubs same\n\n\n(A1)\nsymmetric, and \\(d_{ij} \\ge d_i + d_j\\)\nthe default flights between cities\n\n\n(A1-NS)\n\\(d_{ij} \\ge \\min(d_i + d_j,\\ \\bar d_i + \\bar d_j)\\)\nthe default flights between cities\n\n\n(AΔ)\nthe triangle inequality on every flight\nmaps\n\n\n(H)\n\\(d_{ij} \\ge \\lvert d_i - d_j \\rvert\\)\nimplied by (A1) and by (AΔ)\n\n\n(T)\n(H), and \\(d_{ij} \\ge \\lvert \\bar d_i - \\bar d_j \\rvert\\)\nimplied by (AΔ)\n\n\n\nSymmetric instances under (A1) or (AΔ) always get an exact front. The other cases, and the messages zeno prints, are on Command line.",
+    "title": "Generate instances",
+    "section": "Which instances get an exact front",
+    "text": "Which instances get an exact front\nzeno proves the front exact only when flights between cities cannot be used as shortcuts in certain ways. It checks the instance and says on standard error which condition holds.\n\n\n\n\n\n\n\n\nName\nCondition\nHolds for\n\n\n\n\n(S)\n\\(d_i = \\bar d_i\\) for every city\ngenerator without -E/-W, two-line files, maps with --hubs same\n\n\n(A1)\nsymmetric, and \\(d_{ij} \\ge d_i + d_j\\)\nthe default flights between cities\n\n\n(A1-NS)\n\\(d_{ij} \\ge \\min(d_i + d_j,\\ \\bar d_i + \\bar d_j)\\)\nthe default flights between cities\n\n\n(AΔ)\nthe triangle inequality on every flight\nmaps\n\n\n(H)\n\\(d_{ij} \\ge \\lvert d_i - d_j \\rvert\\)\nimplied by (A1) and by (AΔ)\n\n\n(T)\n(H), and \\(d_{ij} \\ge \\lvert \\bar d_i - \\bar d_j \\rvert\\)\nimplied by (AΔ)\n\n\n\nSymmetric instances under (A1) or (AΔ) always get an exact front. The other cases, and the messages zeno prints, are on Command line.",
     "crumbs": [
       "Solver",
-      "Instances"
+      "Generate instances"
     ]
   },
   {
@@ -573,7 +573,7 @@
     "href": "solver/install.html#compute-a-front",
     "title": "Getting started",
     "section": "Compute a front",
-    "text": "Compute a front\nTwo central cities, three passengers and two planes, with the default generator:\nzeno -n 2 -t 3 -p 2\n4 8\n6 6\n8 4\nEach line is a point of the front, cost makespan, from the cheapest plan to the fastest. Instances shows the other ways to describe an instance: generator options, a data file, or a random map.",
+    "text": "Compute a front\nTwo central cities, three passengers and two planes, with the default generator:\nzeno -n 2 -t 3 -p 2\n4 8\n6 6\n8 4\nEach line is a point of the front, cost makespan, from the cheapest plan to the fastest. Generate instances shows the other ways to describe an instance: generator options, a data file, or a random map.",
     "crumbs": [
       "Solver",
       "Getting started"

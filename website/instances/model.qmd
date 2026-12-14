@@ -1,15 +1,10 @@
 ---
-title: "Instances"
-subtitle: "Three ways to give zeno an instance: generator options, a data file, or a map"
+title: "Generate instances"
+subtitle: "Use `zeno` to build instances from formulas or random maps, or to read your own from a file"
 ---
 
-An instance has a start hub $C_I$, a goal hub $C_G$ and $n$ central cities. City $i$ has a flight
-time $d_i$ to $C_I$, a flight time $\bar d_i$ to $C_G$ and a landing cost $c_i$. There are $p$
-planes and $t \ge p$ passengers. All values are non-negative integers. The
-[problem page](../problem.qmd) describes plans and objectives.
-
-Every command of `zeno` except `check` takes the same instance options. `zeno generate` prints the
-instance they describe, which is the easiest way to see what an option does:
+`zeno generate` prints an instance. Every command of `zeno` except `check` takes the same instance
+options, so this is the easiest way to see what an option does:
 
 ```sh
 zeno generate -n 4 -C 2 -D 2 -r 10
@@ -19,7 +14,13 @@ zeno generate -n 4 -C 2 -D 2 -r 10
 10 14 17 20
 ```
 
-The first line is the flight times, the second the costs.
+The first line is the flight times, the second the costs. `-O FILE` writes the instance to a file,
+and [`zeno pddl`](../solver/cli.qmd#pddl) writes it as a PDDL problem.
+
+An instance has a start hub $C_I$, a goal hub $C_G$ and $n$ central cities. City $i$ has a flight
+time $d_i$ to $C_I$, a flight time $\bar d_i$ to $C_G$ and a landing cost $c_i$. There are $p$
+planes and $t \ge p$ passengers. All values are non-negative integers. The
+[problem page](../problem.qmd) describes plans and objectives.
 
 ## Generator options {#generator}
 
@@ -58,10 +59,37 @@ slow formulas such as $\ln$, or many cities get the same value.
 | `-n 10 -D 1 -r 100` | $d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)$, $c = (100, 200, \dots, 1000)$ |
 | `-n 4 -E 3 -W 2 -r 10` | $d = (40, 30, 20, 10)$, $\bar d = (20, 17, 14, 10)$, $c = (10, 20, 30, 40)$ |
 
-A generated instance has no table of flights between cities, so those flights take the default
-time given under [data files](#data-files) and never help a plan.
+An instance built from formulas has no table of flights between cities, so those flights take the default
+time given [below](#data-files) and never help a plan.
 
-## Data files {#data-files}
+## Maps {#maps}
+
+`--metric plane` puts the hub and the cities at random points of a 100 × 100 square. Every flight
+time is the rounded distance, and every flight between cities is in the table. `--metric sphere`
+does the same on the Earth, in kilometres.
+
+```sh
+zeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20
+```
+```text
+66 192
+74 150
+78 130
+82 108
+86 88
+90 66
+```
+
+| Option | Default | Meaning |
+|---|---|---|
+| `--seed S` | 1 | seed of the points and the costs |
+| `--hubs same` or `apart` | `same` | one point for both hubs (symmetric), or two points |
+| `--coords FILE` | none | your own points, one `x,y` (or `lat,lon`) per line, hubs first |
+| `--random-costs LO,HI` | none | random integer costs. Without it, costs come from `-C` |
+
+The instances of [ZenoBench](../suite/v1/index.qmd) are maps drawn this way.
+
+## Read your own instance {#data-files}
 
 `-d FILE` reads the instance from a file. `-n`, `-t` and `-p` are still given on the command line,
 and `-n` must match the file.
@@ -106,34 +134,7 @@ Decimals are truncated (`3.7` reads as 3), and negative values are rejected. `-r
 too. The order of the cities does not change the front. `zeno generate` writes this format, so its
 output reads back as the same instance.
 
-## Maps {#maps}
-
-`--metric plane` puts the hub and the cities at random points of a 100 × 100 square. Every flight
-time is the rounded distance, and every flight between cities is in the table. `--metric sphere`
-does the same on the Earth, in kilometres.
-
-```sh
-zeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20
-```
-```text
-66 192
-74 150
-78 130
-82 108
-86 88
-90 66
-```
-
-| Option | Default | Meaning |
-|---|---|---|
-| `--seed S` | 1 | seed of the points and the costs |
-| `--hubs same` or `apart` | `same` | one point for both hubs (symmetric), or two points |
-| `--coords FILE` | none | your own points, one `x,y` (or `lat,lon`) per line, hubs first |
-| `--random-costs LO,HI` | none | random integer costs. Without it, costs come from `-C` |
-
-The instances of [ZenoBench](../suite/v1/index.qmd) are maps drawn this way.
-
-## When the front is exact {#assumptions}
+## Which instances get an exact front {#assumptions}
 
 `zeno` proves the front exact only when flights between cities cannot be used as shortcuts in
 certain ways. It checks the instance and says on standard error which condition holds.

@@ -11,7 +11,7 @@ zeno generate [instance options] [-O FILE]
 ```
 
 Without a command, `zeno` runs `front`. The instance options (`-n`, `-t`, `-p`, `-d`, `--metric`…)
-are on the [Instances](../instances/model.qmd) page. `zeno --help` prints every option.
+are on the [Generate instances](../instances/model.qmd) page. `zeno --help` prints every option.
 
 | Exit code | Meaning |
 |--:|---|
@@ -55,7 +55,7 @@ The summary ends with one of three verdicts.
 | `the front is a bracket` | Every point is a real plan, but a better plan may exist in some gaps. Each such gap gets an `open gap` or `unproved gap` line. |
 | `the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact` | The proof holds for this instance's own flights between cities, but a certificate cannot carry it. |
 
-| `X` | Condition ([Instances](../instances/model.qmd#assumptions)) |
+| `X` | Condition ([Generate instances](../instances/model.qmd#assumptions)) |
 |---|---|
 | `A1-NS` | no flight between cities is faster than through a hub |
 | `T+AL` | (T), and the two hubs rank the cities in the same order |
