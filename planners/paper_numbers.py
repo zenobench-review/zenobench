@@ -35,22 +35,22 @@ MAIN_SEED = 1  # the main table's seed: every planner gets the same budget
 # MO-DaE_YAHSP exits 100, 101 or 134 when it runs out of its 4 GiB, and 102 on a failed malloc; the patched build
 # prints the archive of the last checkpoint on 100, 101 and 102.
 DAE_EXITS = {"0": "completed", "100": "out_of_memory", "101": "out_of_memory", "102": "out_of_memory", "134": "out_of_memory", "137": "killed", "139": "segfault"}
-# Planner versions as results-v1/README.md gives them.
+# Planner versions as results/README.md gives them.
 VERSIONS = {"lpg_td": "1.4", "optic": "770a60c", "kairos": "1.0.7", "panino": "team-3 67c8c08, clock encoding",
             "mo_dae_yahsp": "descarwin cf58125e, guarded against an empty population, archive printed on running out of memory", "val": "3c7a1f33",
             "score_front": "solver@scorer"}
 COMMAND = "python3 planners/paper_numbers.py --out paper/results/S1_suite_eval"
 INPUTS = [
-    "python3 eval_bundle.py ../v1 runs/eval/bundle-222 --domain runs/eval/bundle/domain.pddl --shards 1",
+    "python3 eval_bundle.py ../benchmark runs/eval/bundle-222 --domain runs/eval/bundle/domain.pddl --shards 1",
     "python3 collect.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --score SCORE_FRONT_PY "
-    "--results results-v1/retimed --retimed",
+    "--results results/retimed --retimed",
     "python3 collect.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --score SCORE_FRONT_PY "
-    "--results results-v1/seeds/sS --retimed --planners lpg,dae --seed S   # S = 1, 2, 3",
-    "python3 greedy_eval.py ../v1 runs/eval/bundle-222 --greedy runs/bin/greedy --score SCORE_FRONT_PY "
-    "--results results-v1/greedy",
-    "python3 handover_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results-v1/handover",
-    "python3 planner_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results-v1/points",
-    "uv run --no-project --python 3.13 --with-requirements requirements-figures.txt python front_figures.py",
+    "--results results/seeds/sS --retimed --planners lpg,dae --seed S   # S = 1, 2, 3",
+    "python3 provenance/greedy_eval.py ../benchmark runs/eval/bundle-222 --greedy runs/bin/greedy --score SCORE_FRONT_PY "
+    "--results results/greedy",
+    "python3 handover_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results/handover",
+    "python3 planner_points.py runs/eval/bundle-222 $(bash runs/eval-slow/outs.sh) --results results/points",
+    "python3 provenance/front_figures.py",
 ]
 
 
@@ -208,7 +208,7 @@ def metrics() -> dict[str, Any]:
 
 
 def fronts() -> dict[str, Any]:
-    """The numbers behind front_figures.py's figures, read from its tables (results-v1/figures)."""
+    """The numbers behind front_figures.py's figures, read from its tables (results/figures)."""
     fig = RESULTS / "figures"
     union = read_tsv(fig / "union.tsv")
     total = lambda col: (lambda rs: sum(int(r[col]) for r in rs))  # noqa: E731
@@ -294,7 +294,7 @@ def main() -> int:
                        "LPG-td and OPTIC calibrated the size bands (on a disjoint development pool); Kairos, "
                        "MO-DaE_YAHSP and Panino are the independent test.",
         "command": COMMAND,
-        "inputs": "suite/calibration/results-v1, made by (in suite/calibration; runs/ holds the pods' outputs, "
+        "inputs": "planners/results, made by (in planners; runs/ holds the pods' outputs, "
                   "not part of this copy): " + " ; ".join(INPUTS),
         "metrics": m,
     }

@@ -6,7 +6,7 @@
     build_pool.py verify SPEC ROOT --zeno ZENO [--jobs J]
     build_pool.py disjoint SUITE_ROOT DEV_ROOT
 
-SPEC is suite/pool/spec.json or dev-spec.json: {"strata": {NAME: STRATUM}, "limits": {...}}. A
+SPEC is construction/pool/spec.json or dev-spec.json: {"strata": {NAME: STRATUM}, "limits": {...}}. A
 STRATUM is one regime or map-family object of pool.py's spec (docstring of bench/tools/pool.py) plus
 "regime" and, optionally, "purpose": core (the default), open (published as brackets) or trap (used
 for trap pairs only, never for the core cells). NAME is FAMILY.SIZE.DSCALE.CSCALE. The strata are sampling strata, chosen to span the space; they

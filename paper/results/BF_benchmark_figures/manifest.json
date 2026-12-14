@@ -49,10 +49,10 @@
     "paper/inputs/benchmark-figures/fonts/qhvb.pfb": "e8d7275b00201004f15a5e8303ea755504cad55a7d12cfe23dc9f3753c6c2ced",
     "paper/inputs/benchmark-figures/fonts/qhvr.afm": "5b1eaa44977c787f7c581d462af4465077b8f251611b063b5702504cb7105195",
     "paper/inputs/benchmark-figures/fonts/qhvr.pfb": "df26dfd6987c9b6a1df471179bc8db08c90acf7d515045c8bd23e0980d2ab9a3",
-    "paper/inputs/benchmark-figures/front_figures.py": "59e993cb9835ef6cfce1470b189146c9f5dbfbe73e1bf242b723d09354546a4d",
+    "paper/inputs/benchmark-figures/front_figures.py": "983b799ad82d92074ff73e3725a4d15ca0755d2cc55a1acded8e4eae2115485a",
     "paper/inputs/benchmark-figures/instances.json": "45c8d07abf724485f607b4e5893553bc1b79e9c2f3835c9de7aee3273cd4ee0e",
     "paper/inputs/benchmark-figures/points.tsv": "ea5b4b2ad57f0d161ca05243ccf8ee3e72d9456b1a031489cc866a71df5ac33c",
-    "paper/inputs/benchmark-figures/provenance.json": "630a02f22b909782b1cb9608957c6c679e4c60da85be8886416134bbd733312a",
+    "paper/inputs/benchmark-figures/provenance.json": "5d4fdf90b6ad4b5d6d2677838945401f2183103c62772e5bb7908fadbeb4240a",
     "paper/inputs/benchmark-figures/score_front.py": "e38382809eb3a56cd4c94cbca70acf736cc2de8b5401fcc845dd7545a6148ed4",
     "paper/scripts/gen_benchmark_figures.py": "a1ca58c17f0ae9cdeed778d097ceecc3f8e7c8973ba4400784d4533e686e665d"
   },

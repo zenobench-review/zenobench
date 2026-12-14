@@ -51,7 +51,7 @@ unproved); 27 have a single one.
 ## Reproduce
 
 ```
-python3 suite/pool/crossed-2nd/recheck.py ROOT --zeno ZENO --check ZENO_CHECK \
+python3 construction/pool/crossed-2nd/recheck.py ROOT --zeno ZENO --check ZENO_CHECK \
   --old-zeno OLD_ZENO --old-check OLD_ZENO_CHECK --workers 8
 ```
 

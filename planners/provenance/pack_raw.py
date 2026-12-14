@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pack the planner runs scored in results-v1 into one archive that collect.py, handover_points.py and
+"""Pack the planner runs scored in planners/results into one archive that collect.py, handover_points.py and
 planner_points.py read as they read the pods' output folders.
 
     python3 pack_raw.py OUT [OUT ...] --pack PACK.tar.xz      (OUT: the folders of runs/eval-slow/outs.sh, in order)
@@ -14,7 +14,7 @@ What each run.py output folder becomes (folder K of the list, renamed part-KK so
   bench.tsv                                the seeded LPG-td bench of the pod, unchanged
 Dropped: env.txt and pod-logs.txt (host names, CPU listings; pods.md, committed, has what the paper uses), fused/,
 problems/ (the bundle's, rebuilt by eval_bundle.py). The list order is kept (collect.py takes the first folder that
-holds an instance and planner), so scoring the unpacked parts in order gives results-v1 again: check with
+holds an instance and planner), so scoring the unpacked parts in order gives planners/results again: check with
 `verify_raw.sh`. Writes PACK and PACK.sha256; prints counts. Committed in parts under 15 MB:
 `split -b 12000000 -a 2 -d PACK PACK.part-` (verify_raw.sh joins them).
 """

@@ -5,11 +5,11 @@
 
 FIGURE: union, union_example, coordination, complement, positions, classes, or all (the default).
 
-Reads committed files only, all inside the suite folder: suite/v1/statsjson (the certified fronts, the ones collect.py
-scores against), suite/v1/nh (the exact fronts with transfers forbidden, pool/handover.py), suite/v1/describe
-(supported points), results-v1/retimed/instances.tsv (family, size and band of each instance) and
-results-v1/points/points.tsv (planner_points.py). Writes, per
-figure, results-v1/figures/NAME.pdf and NAME.svg and NAME.tsv, the values plotted; paper_numbers.py reads the tables
+Reads committed files only, all inside the repository: benchmark/statsjson (the certified fronts, the ones collect.py
+scores against), benchmark/nh (the exact fronts with transfers forbidden, pool/handover.py), benchmark/describe
+(supported points), planners/results/retimed/instances.tsv (family, size and band of each instance) and
+planners/results/points/points.tsv (planner_points.py). Writes, per
+figure, planners/results/figures/NAME.pdf and NAME.svg and NAME.tsv, the values plotted; paper_numbers.py reads the tables
 for S1. ReportLab 4.4.9 and the other pins of requirements-figures.txt; the
 PDFs are written in ReportLab's invariant mode, so a rerun gives the same bytes. Each figure is drawn at its printed size, one column
 (238 pt) or the text width (504 pt), so its font sizes are the printed ones (7.5 pt at least, 8 pt for

@@ -1,11 +1,11 @@
 # Evaluation of ZenoBench v1.0, 4–6 Dec 2026
 
-Private. Five planners on the 222 instances of [ZenoBench v1.0](../../v1/README.md) (named MultiZenoTravel suite v1.0
+Private. Five planners on the 222 instances of [ZenoBench v1.0](../../benchmark/README.md) (named MultiZenoTravel suite v1.0
 until 5 Dec). The 35 instances that the between-hubs cells added on 6 Dec ran on a rental of their own (section "What
 ran"); every other number comes from the rental of 4–5 Dec. 90 instance–planner sets first ran on
 two slow hosts; they were run again on 5 Dec on pods that passed a bench gate, and every number below is from the
 re-run (section "Slow hosts", [slow-hosts.tsv](slow-hosts.tsv)). Scored against v1.0 after its second pass, in
-which all 9 instances of the open part are certified (5 Dec, [../../v1/README.md](../../v1/README.md)); the planners'
+which all 9 instances of the open part are certified (5 Dec, [benchmark/README.md](../../benchmark/README.md)); the planners'
 runs are the same.
 
 ## What ran
@@ -31,13 +31,13 @@ runs are the same.
 - **Main run, 12:28–20:01:** 34 pods (Ubuntu 20.04), one shard each, LPG-td and OPTIC (`run.py all`), then Kairos,
   then MO-DaE_YAHSP; 6 Panino pods (Ubuntu 22.04), two shards at a time. Its MO-DaE_YAHSP runs are set aside (below).
 - **MO-DaE_YAHSP re-run, 18:40–23:27:** 34 pods, one shard each, the guarded binary
-  ([dae-build.sh](../dae-build.sh), sha256 `c51e26bd…`).
+  ([dae-build.sh](../provenance/dae-build.sh), sha256 `c51e26bd…`).
 - **Slow-host re-run, 4 Dec 23:48 – 5 Dec 08:28:** 15 pods, one job each: `run.py all` and Kairos on the six shards of
   the 9× host, MO-DaE_YAHSP on the nine shards of the two slow hosts, with the code above (instant_order.py's exact
   decision included).
 - **MO-DaE_YAHSP, archive on running out of memory, 7 Dec 14:09–22:38:** 37 pods, one shard each (then 30 more: the
   49 runs that ended in 134 one per pod, and the three slowest shards split by seed), one run at a time, binary
-  sha256 `c834afce…` ([dae-build.sh](../dae-build.sh)); merged by `runs/eval-dae2/merge.py`, one run per instance and
+  sha256 `c834afce…` ([dae-build.sh](../provenance/dae-build.sh)); merged by `runs/eval-dae2/merge.py`, one run per instance and
   seed. Shard 7's driver was killed by its pod at the fifth of its six instances, and its job still reported done; its
   14 runs left were run on 8 Dec, 09:01–09:34, one per pod, with 2 runs of one pod that had ended in 134 on the
   binary before the uncaught-exception case (09:41–10:13).
@@ -49,7 +49,7 @@ runs are the same.
   planner, the VAL-valid plans of every variant are pooled; *solved* = every exact point reached; *hv* =
   hypervolume ratio. **The main table is seed 1 of every planner** (decision, 5 Dec): each then has the budget of design
   §8 once, 20 × 60 s per instance (MO-DaE_YAHSP 1,200 CPU s). LPG-td's and MO-DaE_YAHSP's three seeds pooled, three
-  times that budget, are reported after it (section "Spread across seeds"). Two scorings: [retimed/](retimed/) (LPG-td's and OPTIC's plans re-timed by [retime.py](../retime.py),
+  times that budget, are reported after it (section "Spread across seeds"). Two scorings: [retimed/](retimed/) (LPG-td's and OPTIC's plans re-timed by [retime.py](../provenance/retime.py),
   as in the calibration; the bands and every number below use it) and [printed/](printed/).
 
 ## Slow hosts
@@ -120,7 +120,7 @@ degenerate front (one or two points): 3 of the 57 other large instances are solv
 | front shape: degenerate | 14/15 | 12/15 | 8/15 | 34/45 |
 
 Every instance has the answer since 8 Dec: asymmetric-between-hubs' fronts without hand-over were then computed
-([annotate_handover.py](../annotate_handover.py); Theorem 5.17(b) needs p ≤ t and (H), checked on each instance, not
+(annotate_handover.py, not in this copy; Theorem 5.17(b) needs p ≤ t and (H), checked on each instance, not
 alignment; 42 of 42 matched by the Lean `zeno-front`), 22 of its 42 need a hand-over; within that family, 2/5, 0/10,
 0/7 against 10/10, 3/5, 1/5. The groups still differ in planes (medians: medium 4 against 8, large 5 against 22),
 cities (large 14 against 4) and front size, so the counts do not isolate the hand-over. Within the same instances
@@ -160,7 +160,7 @@ pooled, the five planners together solve 65, 33, 11; 109 in all.
 
 The greedy of the build's descriptors (experiments/E10_greedy_density/greedy.cpp: for every multiset of landings,
 the crossings dealt longest first to the least-loaded plane) on the 71 symmetric instances where the build ran it
-(at most 10⁸ multisets; [greedy_eval.py](../greedy_eval.py), [greedy/](greedy/)). Each run took at most 6.4 s; its
+(at most 10⁸ multisets; [greedy_eval.py](../provenance/greedy_eval.py), [greedy/](greedy/)). Each run took at most 6.4 s; its
 points and misses equal the descriptors' on every instance. It reaches the whole front on 68 of the 71 (small 30 of
 30, medium 21 of 23, large 17 of 18; mean hv 1.00 in each band, to two decimals). It misses a point on three core
 instances (s 10, 14 and 19; the first was also the greedy-miss trap instance of its family). On the same 71, the
@@ -172,11 +172,11 @@ knows the problem; it does not apply to the three asymmetric families.
 
 [planner_points.py](../planner_points.py) lists every distinct (cost, makespan) point of every planner's VAL-valid
 plans, per instance and seed ([points/points.tsv](points/points.tsv), 56,328 rows; read as collect.py reads them,
-and its reached counts equal collect.py's on all 2,442 rows of retimed/ and seeds/). [front_figures.py](../front_figures.py)
-draws six figures from it, the certified fronts, suite/v1/nh and suite/v1/describe, with ReportLab 4.4.9 (the
+and its reached counts equal collect.py's on all 2,442 rows of retimed/ and seeds/). [front_figures.py](../provenance/front_figures.py)
+draws six figures from it, the certified fronts, benchmark/nh and benchmark/describe, with ReportLab 4.4.9 (the
 manuscript's figure toolchain), into [figures/](figures/): a PDF and an SVG each, and the plotted values as TSV.
 Each is drawn at its printed size, one column (238 pt) or the text width (504 pt), with TeX Gyre Heros embedded
-([../fonts](../fonts), GUST font licence), labels at 8 pt; explanations of method and selection are left to the captions,
+([paper/inputs/benchmark-figures/fonts](../../paper/inputs/benchmark-figures/fonts), GUST font licence), labels at 8 pt; explanations of method and selection are left to the captions,
 and MO-DaE_YAHSP is abbreviated MO-DaE in the figures. Re-running it gives the same TSV and SVG files.
 
 - **union** (one column, for the main text): the pooled planner front, the nondominated union of the points of all
@@ -205,7 +205,7 @@ numbers into S1's `fronts`.
 ### For the paper
 
 [paper_numbers.py](../paper_numbers.py) writes these numbers in the format of the paper's `make numbers`
-(claims/results/S1_suite_eval: summary.json and manifest.json, run from the repository's root). MO-DaE_YAHSP's runs
+(paper/results/S1_suite_eval: summary.json and manifest.json, run from the repository's root). MO-DaE_YAHSP's runs
 on the 222 instances: 334 completed, 332 out of memory, each with its archive printed (exits 100, 101 and 102); 107
 instances without a completed run of any seed, 110 without a completed run of seed 1; a valid plan on every instance,
 of seed 1 and of every seed.
@@ -226,10 +226,10 @@ beyond the exact front** (0 "impossible" points, either scoring).
 (On the 189; on the 204 selected: LPG-td 72,910, 58,227 and 72,910; OPTIC 5,433; Kairos 3,248; MO-DaE_YAHSP's earlier runs 2,897,
 2,896 and 2,896; Panino 2,303.)
 
-LPG-td's 12,725 rejections as printed (14,683 on the 204) are the single-precision times of the calibration ([../results/README.md](../results/README.md)).
+LPG-td's 12,725 rejections as printed (14,683 on the 204) are the single-precision times of the calibration.
 Kairos's, MO-DaE_YAHSP's and Panino's plans are written re-timed by their pod scripts. MO-DaE_YAHSP's 72 rejections
 (21 instances, 71 of them from archives printed on running out of memory) are members with an instant whose actions
-have no executable order: [dae_unordered.py](../dae_unordered.py) proves it by a count for 26 and by the exhaustive
+have no executable order: [dae_unordered.py](../provenance/dae_unordered.py) proves it by a count for 26 and by the exhaustive
 search for 46.
 
 ## MO-DaE_YAHSP
@@ -248,7 +248,7 @@ one-line guard (design §8):
 **Archive on running out of memory (7 Dec).** Of the scored runs above, 107 instances had no valid plan of seed 1
 (a question of 7 Dec: the runs out of memory coincide with them, and daemo prints its archive only at a normal
 exit). The binary now prints the archive of its last checkpoint when it runs out of memory
-([archive-on-oom.patch](../../../experiments/b3-planner-spike/docker/dae/patches/archive-on-oom.patch); pod/dae.py's
+([archive-on-oom.patch](../provenance/images/dae/patches/archive-on-oom.patch); pod/dae.py's
 docstring): YAHSP's allocation failure (exit 100), `operator new` failing (101,
 after a 64 MiB reserve is freed for the printing), an uncaught exception (102; on these runs always "Cannot open
 memstream for printing Plan", a failed malloc). Runs one at a time, so that a run has its 4 GiB without the pod's
@@ -270,13 +270,13 @@ the pod's 8.0 GB, so these are most likely the cgroup's OOM killer. For the hidd
 each.
 
 **Order within an instant.** daemo lists the actions of an instant in no meaningful order, and
-[pod/dae.py](../pod/dae.py) orders them by a depth-first search ([pod/instant_order.py](../pod/instant_order.py)). On
+[provenance/pod/dae.py](../provenance/pod/dae.py) orders them by a depth-first search ([provenance/pod/instant_order.py](../provenance/pod/instant_order.py)). On
 the pods that search gave up (200,000 nodes) on 48 plans, which VAL then rejected. instant_order.py now decides such an
 instant exactly (groups that share no plane and no person; an order built in four phases, kept only if it executes;
 otherwise an exhaustive search with dead states remembered). The plans were extracted again locally from the
 pods' daemo logs (`runs/eval-dae/reextract.sh`, no daemo run) and checked by the pods' own VAL binary in an x86-64
 Ubuntu 20.04 container (`runs/eval-dae/val.sh`; it agrees with the pods' VAL on all 3,617 unchanged plans). 30 plans
-now pass VAL. The other 18 have no executable order: [dae_unordered.py](../dae_unordered.py) proves it, by a count for
+now pass VAL. The other 18 have no executable order: [dae_unordered.py](../provenance/dae_unordered.py) proves it, by a count for
 13 (a plane boarding several persons with no debark between) and by the exhaustive search for 5 (for one, person16
 lands in city6 at 33 and boards plane22 in city0 at 66). No hv or solved value changed; eps and IGD+ improved on
 symmetric-clusters.TP22.d1.c100-0015. All 18 were on the slow hosts' shards, since run again with this code on the
@@ -293,28 +293,28 @@ no order for its instant 9614 by the exhaustive search.
 
 ## Reproduce
 
-In this copy, `bash verify_raw.sh SOLVER` does the scoring below from the packed runs ([raw-pack/](raw-pack/))
+In this copy, `bash verify_raw.sh SOLVER` does the scoring below from the packed runs ([raw-pack/](../raw-pack/))
 and compares every file with the committed one. The commands as run on the pods' outputs:
 
 ```
-python3 retime.py runs/eval-slow/pulled/POD/out ... --domain runs/eval/bundle/domain.pddl \
+python3 provenance/retime.py runs/eval-slow/pulled/POD/out ... --domain runs/eval/bundle/domain.pddl \
   --validate VALIDATE --tool RETIME_PLAN_PY --jobs 6   # the six slow-host re-run pods' LPG-td and OPTIC plans
 python3 runs/eval-dae2/merge.py      # MO-DaE_YAHSP's 7 Dec re-run, one run per instance and seed
 outs=$(bash runs/eval-slow/outs.sh)   # main run and re-run, the slow-host pods replaced; MO-DaE_YAHSP's merged set first
-python3 eval_bundle.py ../v1 runs/eval/bundle-222 --domain runs/eval/bundle/domain.pddl --shards 1
-python3 collect.py runs/eval/bundle-222 $outs --score SCORE_FRONT_PY --results results-v1/retimed --retimed
-python3 collect.py runs/eval/bundle-222 $outs --score SCORE_FRONT_PY --results results-v1/printed
+python3 eval_bundle.py ../benchmark runs/eval/bundle-222 --domain runs/eval/bundle/domain.pddl --shards 1
+python3 collect.py runs/eval/bundle-222 $outs --score SCORE_FRONT_PY --results results/retimed --retimed
+python3 collect.py runs/eval/bundle-222 $outs --score SCORE_FRONT_PY --results results/printed
 python3 runs/eval-slow/slow_hosts.py  # slow-hosts.tsv's re-run columns
 for s in 1 2 3; do python3 collect.py runs/eval/bundle-222 $outs --score SCORE_FRONT_PY \
-  --results results-v1/seeds/s$s --retimed --planners lpg,dae --seed $s; done
-python3 handover_points.py runs/eval/bundle-222 $outs --results results-v1/handover
-python3 planner_points.py runs/eval/bundle-222 $outs --results results-v1/points
+  --results results/seeds/s$s --retimed --planners lpg,dae --seed $s; done
+python3 handover_points.py runs/eval/bundle-222 $outs --results results/handover
+python3 planner_points.py runs/eval/bundle-222 $outs --results results/points
 uv run --no-project --python 3.13 --with-requirements requirements-figures.txt python front_figures.py  # pins in requirements-figures.txt
-python3 greedy_eval.py ../v1 runs/eval/bundle-222 --greedy runs/bin/greedy --score SCORE_FRONT_PY \
-  --results results-v1/greedy
-cd ../.. && python3 suite/calibration/paper_numbers.py --out claims/results/S1_suite_eval   # committed files only
+python3 provenance/greedy_eval.py ../benchmark runs/eval/bundle-222 --greedy runs/bin/greedy --score SCORE_FRONT_PY \
+  --results results/greedy
+cd .. && python3 planners/paper_numbers.py --out paper/results/S1_suite_eval   # committed files only
 ```
 
-`runs/` is git-ignored and not part of this copy (its scored files are in raw-pack/). runs.tsv and pods.md are the same in both scorings and are kept once
+`runs/` is git-ignored and not part of this copy (its scored files are in planners/raw-pack/). runs.tsv and pods.md are the same in both scorings and are kept once
 (the seeds' runs.tsv, summary.md and pods.md are not kept: runs.tsv has a seed column).
 outs.sh refuses a list in which two folders hold the same instance and planner (collect.py would read the first).

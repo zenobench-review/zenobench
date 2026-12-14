@@ -10,6 +10,6 @@
   "zeno": "solver/build/release/zeno",
   "zeno-check": "solver/lean/.lake/build/bin/zeno-check",
   "zeno-front": "solver/lean/.lake/build/bin/zeno-front",
-  "greedy": "suite/calibration/runs/bin/greedy"
+  "greedy": "out/greedy"
  }
 }

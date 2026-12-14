@@ -15,7 +15,6 @@ every number, table and figure of the paper.
 | `paper/` | result records, inputs, generators and the generated figures, tables and numbers |
 | `website/`, `docs/` | website sources and the built site |
 
-Records keep the paths of the trees they were made in; `PATHS.md` maps them to this layout.
 
 ## Requirements
 

@@ -5,17 +5,17 @@
 
 FIGURE: union, union_example, coordination, complement, positions, classes, or all (the default).
 
-Reads committed files only, all inside the suite folder: suite/v1/statsjson (the certified fronts, the ones collect.py
-scores against), suite/v1/nh (the exact fronts with transfers forbidden, pool/handover.py), suite/v1/describe
-(supported points), results-v1/retimed/instances.tsv (family, size and band of each instance) and
-results-v1/points/points.tsv (planner_points.py). Writes, per
-figure, results-v1/figures/NAME.pdf and NAME.svg and NAME.tsv, the values plotted; paper_numbers.py reads the tables
+Reads committed files only, all inside the repository: benchmark/statsjson (the certified fronts, the ones collect.py
+scores against), benchmark/nh (the exact fronts with transfers forbidden, pool/handover.py), benchmark/describe
+(supported points), planners/results/retimed/instances.tsv (family, size and band of each instance) and
+planners/results/points/points.tsv (planner_points.py). Writes, per
+figure, planners/results/figures/NAME.pdf and NAME.svg and NAME.tsv, the values plotted; paper_numbers.py reads the tables
 for S1. ReportLab 4.4.9 and the other pins of requirements-figures.txt; the
 PDFs are written in ReportLab's invariant mode, so a rerun gives the same bytes. Each figure is drawn at its printed size, one column
 (238 pt) or the text width (504 pt), so its font sizes are the printed ones (7.5 pt at least, 8 pt for
 labels). Explanations of method and selection belong in the captions, not in the figures. MO-DaE_YAHSP is "MO-DaE"
 in the figures. The font is TeX Gyre
-Heros (fonts/, GUST font licence), a Helvetica clone with Helvetica's metrics, embedded in the PDFs.
+Heros (paper/inputs/benchmark-figures/fonts/, GUST font licence), a Helvetica clone with Helvetica's metrics, embedded in the PDFs.
 
 union          Main text, one column. The pooled planner front: the nondominated union U of the points of every
                planner and every recorded seed, against the exact front F. Per band, two bars: F's points that U
@@ -66,9 +66,10 @@ from reportlab.pdfbase import pdfmetrics
 
 rl_config.invariant = 1  # no creation date or random document id in the PDFs
 HERE = Path(__file__).resolve().parent
-SUITE = HERE.parent / "v1"
-RESULTS = HERE / "results-v1"
+SUITE = HERE.parents[1] / "benchmark"
+RESULTS = HERE.parent / "results"
 OUT = RESULTS / "figures"
+FONTS = HERE.parents[1] / "paper" / "inputs" / "benchmark-figures" / "fonts"
 BANDS = ("small", "medium", "large")
 PLANNERS = ("lpg", "optic", "kairos", "dae", "panino")
 NAMES = {"lpg": "LPG-td", "optic": "OPTIC", "panino": "Panino", "kairos": "Kairos", "dae": "MO-DaE_YAHSP",
@@ -84,7 +85,7 @@ SERIES = {"lpg": colors.HexColor("#257de0"), "optic": colors.HexColor("#f47230")
 
 def register_fonts() -> None:
     for name, stem in (("Heros", "qhvr"), ("Heros-Bold", "qhvb")):
-        face = pdfmetrics.EmbeddedType1Face(str(HERE / "fonts" / f"{stem}.afm"), str(HERE / "fonts" / f"{stem}.pfb"))
+        face = pdfmetrics.EmbeddedType1Face(str(FONTS / f"{stem}.afm"), str(FONTS / f"{stem}.pfb"))
         pdfmetrics.registerTypeFace(face)
         pdfmetrics.registerFont(pdfmetrics.Font(name, face.name, "WinAnsiEncoding"))
     # the renderer starts every drawing with the default font, Times-Roman, which the PDF would then list unembedded
@@ -619,7 +620,7 @@ def load_scorer(path: Path):
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("figures", nargs="*", choices=FIGURES + ["all"])
-    ap.add_argument("--score", type=Path, default=HERE / "score_front.py",
+    ap.add_argument("--score", type=Path, default=HERE.parents[1] / "tools" / "score_front.py",
                     help="the scorer of collect.py (default: score_front.py next to this script)")
     a = ap.parse_args()
     names = FIGURES if not a.figures or "all" in a.figures else a.figures

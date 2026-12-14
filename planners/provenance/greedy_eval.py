@@ -3,7 +3,7 @@
 
     python3 greedy_eval.py SUITE BUNDLE --greedy GREEDY --score SCORE_FRONT_PY --results DIR [--workers W]
 
-SUITE is the built suite (suite/v1), BUNDLE its eval_bundle.py bundle (fronts/ID.front), GREEDY the binary of
+SUITE is the benchmark (benchmark/), BUNDLE its eval_bundle.py bundle (fronts/ID.front), GREEDY the binary of
 SUITE/build.json's `greedy` sha256. The greedy runs on the instances where the build ran it (SUITE/extra.tsv's greedy_status "ok": symmetric,
 at most 10^8 multisets), with the build's 60 s timeout and pool/extra.py's own call, so its front is the one the
 descriptors count: greedy_points and greedy_missed must come out equal, and every greedy point must be weakly

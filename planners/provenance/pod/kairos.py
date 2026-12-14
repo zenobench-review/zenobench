@@ -64,7 +64,7 @@ from retime_plan import retime  # noqa: E402
 
 KAIROS = os.environ.get("KAIROS", "/opt/py/bin/kairos")
 LINE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*:\s*\(([^)]*)\)\s*\[\s*(\d+(?:\.\d+)?)\s*\]")
-FUSED_DOMAIN = """; MultiZenoTravel, fused encoding for deadline runs (suite/calibration/pod/kairos.py): a plane flies empty (fly)
+FUSED_DOMAIN = """; MultiZenoTravel, fused encoding for deadline runs (planners/provenance/pod/kairos.py): a plane flies empty (fly)
 ; or with one person (carry); no board or debark. The same plans as the temporal domain (solver
 ; pddl/multi-zeno-travel.pddl, flights on a route) up to epsilon separations (a person who stays aboard over
 ; several legs is carried on each). Every action needs (open), which a timed initial literal removes at the deadline.

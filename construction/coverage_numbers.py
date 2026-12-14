@@ -55,7 +55,7 @@ _spec.loader.exec_module(pn)  # dump() and git(): the same JSON writing and comm
 FAMILIES = {"symmetric-line": "line", "symmetric-clusters": "clusters", "asymmetric-beyond-goal": "beyond",
             "asymmetric-off-centre-line": "offcentre", "asymmetric-between-hubs": "between"}
 BANDS = ("small", "medium", "large")
-COMMAND = ("python3 suite/coverage_numbers.py --out claims/results/S3_suite_coverage --zeno ZENO "
+COMMAND = ("python3 construction/coverage_numbers.py --out paper/results/S3_suite_coverage --zeno ZENO "
            "--check ZENO_CHECK")
 
 
@@ -244,7 +244,7 @@ def suite_metrics(suite: Path, zeno: str, check: str) -> dict[str, Any]:
     index = {r["id"]: r for r in read_tsv(suite / "index.tsv")}
     desc = {r["id"]: r for r in read_tsv(suite / "descriptors.tsv")}
     if set(index) != set(desc) or not all(certified(r) for r in desc.values()):
-        sys.exit("coverage_numbers: suite/v1 is not 204 certified instances with descriptors")
+        sys.exit("coverage_numbers: benchmark/ is not 204 certified instances with descriptors")
     fam = {i: FAMILIES[r["regime"]] for i, r in index.items()}
     out: dict[str, Any] = {"instances": {
         f: {b: sum(fam[i] == f and band(desc[i]["s"]) == b for i in index) for b in BANDS}
@@ -364,8 +364,8 @@ def main() -> int:
                        "the cost of its certificates (size; both checkers' time and memory, measured again), and "
                        "the candidate pool's certification rates (solver@suite-build; the crossed brackets again with solver@suite-checkers).",
         "command": COMMAND,
-        "inputs": "suite/v1, suite/pool/index.tsv, descriptors.tsv, crossed-2nd/descriptors.tsv; ZENO and "
-                  "ZENO_CHECK of suite/pool/second-pass.json",
+        "inputs": "benchmark/, construction/pool/index.tsv, descriptors.tsv, crossed-2nd/descriptors.tsv; ZENO and "
+                  "ZENO_CHECK of construction/pool/second-pass.json",
         "metrics": m,
     }
     manifest = {
