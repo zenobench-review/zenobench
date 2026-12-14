@@ -75,9 +75,7 @@ const HELP = {
   "Knee strength": "How far the best compromise sticks out beyond the straight line from the cheapest plan to the fastest, on the 0–1 scale. At 0 no plan beats that line. Close to 1, one plan is nearly as cheap as the cheapest and nearly as fast as the fastest.",
   "Largest gap (normalised)": "The longest jump between two neighbouring front points on the 0–1 scale. A large gap is a range of trade-offs where no plan exists.",
   "Crossed pairs of cities": "Pairs of cities where one is closer to the start but farther from the goal than the other. The symmetric families and the two aligned ones (beyond the goal, off-centre line) have none. In the asymmetric between-the-hubs family, a crossed pair can make a direct flight between cities pay off.",
-  "Cities beaten by another (no slower, no dearer)": "Cities for which another city is no slower to reach from the start, no slower to the goal, and no more expensive. A best plan never needs them, and the solver drops them before solving.",
-  "Solver time": "Time the solver took to compute the exact front and its proof on one thread.",
-  "Lean check time": "Time the Lean-verified checker took to accept the solver's certificate. A dash means it was not recorded."};
+  "Cities beaten by another (no slower, no dearer)": "Cities for which another city is no slower to reach from the start, no slower to the goal, and no more expensive. A best plan never needs them, and the solver drops them before solving."};
 TRAPS.forEach(([, l, e]) => { HELP[l] = e + " The problem page shows an example."; });
 SHAPES.forEach(([, l, e]) => { HELP["shape:" + l] = e; });
 const q = k => HELP[k] ? `<button type="button" class="qm" data-h="${esc(k)}" aria-label="What is this: ${esc(k)}?">?</button>` : "";
@@ -118,6 +116,7 @@ const title = i => `${REG[D.family[i]].name} · ${sizeText(i)}`;
 const regDot = r => `<span class="dot" style="background:var(${REG[r].col})"></span>`;
 const ALLX = () => D.certified.every(Boolean);
 const status = i => D.certified[i] ? `<span class="st ok">Exact front</span>` : `<span class="st no">Bounds only</span>`;
+const suiteTraps = () => TRAPS.filter(([k]) => D.id.some((_, i) => traps(i)[k]));
 const trapTags = i => { const t = traps(i); return TRAPS.filter(([k]) => t[k]).map(([, l]) => `<span class="tag">${l}</span>`).join(""); };
 const partTags = i => partsOf(i).map(p => `<span class="tag part">${PARTN[p]}</span>`).join("");
 const idx = id => D.id.indexOf(id);
@@ -226,7 +225,7 @@ function browse() {
     <fieldset><legend>Family</legend>${RK.map(r => `<label class="opt"><input type="checkbox" data-f="reg" value="${r}" ${F.reg.has(r) ? "checked" : ""}>${regDot(r)}${REG[r].name}<span class="c">${nf(count(i => D.family[i] === r))}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Size</legend><label class="opt"><input type="radio" name="band" value="" ${!F.band ? "checked" : ""}>Any size</label>${BANDS.map(([v, l, d]) => `<label class="opt"><input type="radio" name="band" value="${v}" ${F.band === v ? "checked" : ""}>${l} <span class="muted small">${d}</span></label>`).join("")}</fieldset>
     <fieldset><legend>Front shape</legend>${SHAPES.map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="shape" value="${k}" ${F.shape.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => D.shape[i] === k))}</span></label>`).join("")}</fieldset>
-    <fieldset><legend>Difficulties (all ticked must hold)</legend>${TRAPS.filter(([k]) => count(i => traps(i)[k])).map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="trap" value="${k}" ${F.traps.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => traps(i)[k]))}</span></label>`).join("")}</fieldset>
+    <fieldset><legend>Difficulties (all ticked must hold)</legend>${suiteTraps().map(([k, l, e]) => `<label class="opt" title="${esc(e)}"><input type="checkbox" data-f="trap" value="${k}" ${F.traps.has(k) ? "checked" : ""}>${l}<span class="c">${nf(count(i => traps(i)[k]))}</span></label>`).join("")}</fieldset>
     <fieldset${D.certified.some(c => !c) ? "" : " hidden"}><legend>Front</legend><select id="f-cert"><option value="">Exact or bounds</option><option value="yes" ${F.cert === "yes" ? "selected" : ""}>Exact front only</option><option value="no" ${F.cert === "no" ? "selected" : ""}>Bounds only</option></select></fieldset>
     <fieldset><legend>Costs</legend><select id="f-cost"><option value="">Any cost pattern</option>${Object.entries(COSTS).map(([k, l]) => `<option value="${k}" ${F.cost === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
     <fieldset><legend>Flight times</legend><select id="f-dur"><option value="">Any scale</option>${Object.entries(DUR).map(([k, l]) => `<option value="${k}" ${F.dur === k ? "selected" : ""}>${l}</option>`).join("")}</select></fieldset>
@@ -304,15 +303,14 @@ async function sheet(i) {
       <dt>Cost range${q("Cost range")}</dt><dd>${nf(D.cost_min[i])} to ${nf(D.cost_max[i])}</dd><dt>Makespan range${q("Makespan range")}</dt><dd>${nf(D.mk_min[i])} to ${nf(D.mk_max[i])}</dd>
       <dt>Costs${q("Costs")}</dt><dd>${esc(COSTS[D.assoc[i]] || D.assoc[i])}</dd><dt>Cost scale${q("Cost scale")}</dt><dd>${esc(CSC[D.cscale[i]] || D.cscale[i])}</dd>
       <dt>Flight times${q("Flight times")}</dt><dd>${esc(DUR[D.dscale[i]] || D.dscale[i])}</dd></dl>
-      <h4 style="margin-top:16px">Difficulties</h4><dl class="facts" style="margin-top:4px">${TRAPS.map(([k, l]) => `<dt>${l}${q(l)}</dt><dd>${detail(i, k, t[k])}</dd>`).join("")}</dl></div>
+      <h4 style="margin-top:16px">Difficulties</h4><dl class="facts" style="margin-top:4px">${suiteTraps().map(([k, l]) => `<dt>${l}${q(l)}</dt><dd>${detail(i, k, t[k])}</dd>`).join("")}</dl></div>
   </section>
   <section class="cols"><div class="box"><h3>The instance</h3><div class="fig dia" id="inst"></div><p class="small muted" id="centraltext"></p><p class="small muted" style="margin-top:8px" id="cityintro"></p><div class="scroll" style="max-height:340px;overflow-y:auto;margin-top:8px"><table id="cities"></table></div></div>
     <div class="box"><h3>Shape of the front</h3><dl class="facts" style="margin-top:8px">
       <dt>Hypervolume (normalised)${q("Hypervolume (normalised)")}</dt><dd>${f3(D.hv[i])}</dd><dt>Bulge κ${q("Bulge κ")}</dt><dd>${f3(D.kappa[i])}</dd>
       <dt>Knee strength${q("Knee strength")}</dt><dd>${f3(D.knee[i])}</dd><dt>Largest gap (normalised)${q("Largest gap (normalised)")}</dt><dd>${f3(D.gap[i])}</dd>
       <dt>Gapped${q("Gapped")}</dt><dd>${D.shape[i] ? (D.gapped[i] ? "yes" : "no") : "—"}</dd>
-      <dt>Crossed pairs of cities${q("Crossed pairs of cities")}</dt><dd>${nf(D.crossed[i])}</dd><dt>Cities beaten by another (no slower, no dearer)${q("Cities beaten by another (no slower, no dearer)")}</dt><dd>${nf(D.dominated[i])}</dd>
-      <dt>Solver time${q("Solver time")}</dt><dd>${D.sec[i] == null ? "—" : D.sec[i].toFixed(2) + " s"}</dd><dt>Lean check time${q("Lean check time")}</dt><dd>${D.lean_sec[i] == null || !D.certified[i] ? "—" : D.lean_sec[i].toFixed(2) + " s"}</dd></dl>
+      <dt>Crossed pairs of cities${q("Crossed pairs of cities")}</dt><dd>${nf(D.crossed[i])}</dd><dt>Cities beaten by another (no slower, no dearer)${q("Cities beaten by another (no slower, no dearer)")}</dt><dd>${nf(D.dominated[i])}</dd></dl>
       <details><summary>Front points as a list</summary><pre id="frontlist"></pre></details>
       <details><summary>How it was computed</summary><pre id="tech"></pre></details></div></section>
   <section class="box" style="margin-top:16px"><h3>Planner results</h3>
@@ -648,7 +646,7 @@ async function compare() {
     ${[["Family", i => regDot(D.family[i]) + esc(REG[D.family[i]].name)], ...(ALLX() ? [] : [["Front", status]]), ["Front shape", i => esc(SHN[D.shape[i]] || "—") + (D.gapped[i] ? ", gapped" : "")], ["Cities", i => nf(D.n[i])], ["Passengers", i => nf(D.t[i])], ["Planes", i => nf(D.p[i])], ["Landings (2t − p)", i => nf(D.s[i])],
        ["Points on the front", i => nf(D.k[i])], ["Unsupported points", i => `${nf(D.unsup[i])} (${pct(D.unsup_share[i])})`], ["Cost range", i => `${nf(D.cost_min[i])}–${nf(D.cost_max[i])}`],
        ["Makespan range", i => `${nf(D.mk_min[i])}–${nf(D.mk_max[i])}`], ["Bulge κ", i => f3(D.kappa[i])], ["Knee strength", i => f3(D.knee[i])], ["Costs", i => esc(COSTS[D.assoc[i]] || "")], ["Flight times", i => esc(DUR[D.dscale[i]] || "")],
-       ...TRAPS.map(([k, l]) => [l, i => detail(i, k, traps(i)[k])]), ["Solver time", i => D.sec[i] == null ? "—" : D.sec[i].toFixed(2) + " s"]]
+       ...suiteTraps().map(([k, l]) => [l, i => detail(i, k, traps(i)[k])])]
       .map(([l, f]) => `<tr><th class="l">${l}${q(l)}</th>${pins.map(i => `<td class="l">${f(i)}</td>`).join("")}</tr>`).join("")}</tbody></table></section>`;
   document.getElementById("clear").onclick = () => { pins = []; savePins(); compare(); };
   v.querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { togglePin(+b.dataset.rm); compare(); });
