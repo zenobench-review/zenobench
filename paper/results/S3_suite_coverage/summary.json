@@ -255,7 +255,12 @@
             "max": 130
           }
         }
-      }
+      },
+      "medium_line_convex_front_sizes": [
+        3,
+        19,
+        35
+      ]
     },
     "pool": {
       "line": {
@@ -416,6 +421,24 @@
           }
         }
       }
+    },
+    "calibration": {
+      "instances": 237,
+      "largest_size": 144,
+      "lpg": {
+        "small": 0.995,
+        "size_8": 0.84,
+        "medium": 0.82,
+        "large_to_40": 0.66,
+        "above_40": 0.38
+      },
+      "optic": {
+        "small": 0.464,
+        "size_8": 0.04,
+        "medium": 0.04,
+        "large_to_40": 0.13,
+        "above_40": 0.12
+      }
     }
   },
   "derivations": {
@@ -424,24 +447,49 @@
       "sources_sha256": {
         "benchmark/index.tsv": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd",
         "benchmark/descriptors.tsv": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a",
-        "construction/coverage_numbers.py": "9db652b09f6408749aa2ff47fe94c387f7db98e48d4408811f2cb7ec03e9e0fe"
+        "construction/coverage_numbers.py": "690ec4afc7282a27d91c4f50f00132a84c687e314179ffd725e9c028153e3816"
       },
       "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
-      "created_at": "2026-12-12T16:04:14+00:00",
+      "created_at": "2026-12-14T06:40:55+00:00",
       "git_sha": "release",
-      "git_dirty": false
+      "git_dirty": true
     },
     "suite/ranges": {
       "command": "python3 construction/coverage_numbers.py --refresh-counts --out paper/results/S3_suite_coverage",
       "sources_sha256": {
         "benchmark/index.tsv": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd",
         "benchmark/descriptors.tsv": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a",
-        "construction/coverage_numbers.py": "9db652b09f6408749aa2ff47fe94c387f7db98e48d4408811f2cb7ec03e9e0fe"
+        "construction/coverage_numbers.py": "690ec4afc7282a27d91c4f50f00132a84c687e314179ffd725e9c028153e3816"
       },
       "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
-      "created_at": "2026-12-12T16:04:14+00:00",
+      "created_at": "2026-12-14T06:40:55+00:00",
       "git_sha": "release",
-      "git_dirty": false
+      "git_dirty": true
+    },
+    "suite/medium_line_convex_front_sizes": {
+      "command": "python3 construction/coverage_numbers.py --refresh-counts --out paper/results/S3_suite_coverage",
+      "sources_sha256": {
+        "benchmark/index.tsv": "58b7920401c37c01775968e161ec1af660e52333194404dccd9122dc25cd3abd",
+        "benchmark/descriptors.tsv": "b5315c23522ee4db673b84480fdc0a0f2de88d753c1bafde06f6967daa2ca53a",
+        "construction/coverage_numbers.py": "690ec4afc7282a27d91c4f50f00132a84c687e314179ffd725e9c028153e3816"
+      },
+      "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
+      "created_at": "2026-12-14T06:40:55+00:00",
+      "git_sha": "release",
+      "git_dirty": true
+    },
+    "calibration": {
+      "command": "python3 construction/coverage_numbers.py --refresh-counts --out paper/results/S3_suite_coverage",
+      "sources_sha256": {
+        "construction/calibration/bundle-instances.tsv": "da2ef22b8ee3262bf7739c3b6462a53d36cbeeba59a7541e5d73c6228e057fa8",
+        "construction/calibration/retimed-instances.tsv": "a91c1ce7a787cf9719b64f2c0dfd44033f343c12defaec842fa20b197d834c53",
+        "construction/pool/grid.json": "2a7da666b35c48eafb33c9472b747365fe1b36bd3dc87aaa53639361fbbffbf7",
+        "construction/coverage_numbers.py": "690ec4afc7282a27d91c4f50f00132a84c687e314179ffd725e9c028153e3816"
+      },
+      "measurements_manifest_sha256": "87bbd0190ff048c327419001de118fb6a70e63ee43a18440674e1c0f77ed0e4b",
+      "created_at": "2026-12-14T06:40:55+00:00",
+      "git_sha": "release",
+      "git_dirty": true
     }
   }
 }

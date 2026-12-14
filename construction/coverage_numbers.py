@@ -6,7 +6,7 @@
 
 The first form reruns `zeno check` and the Lean zeno-check on every certificate of the benchmark and measures
 their time and peak memory on this machine; ZENO and ZENO_CHECK must match the binaries recorded in
-construction/pool/second-pass.json. The second recomputes the counts only and keeps the recorded measurements.
+construction/pool/second-pass.json. The second recomputes the counts and the size-band calibration only, and keeps the recorded measurements.
 Stops if benchmark/ has uncommitted changes.
 
 Metrics (counts as integers; seconds and kilobytes with two decimals; shares as fractions, printed as percentages):
@@ -20,6 +20,8 @@ Metrics (counts as integers; seconds and kilobytes with two decimals; shares as 
                                      build machine's)
   pool/FAMILY/PURPOSE/{drawn,certified,certified_share} at solver@suite-build; pool/FAMILY/core/BAND/{...}
   pool/between/recheck/{certified,certified_share} and per band: the solver@suite-checkers re-check of the 296 brackets
+  calibration/{instances,largest_size}, calibration/{lpg,optic}/BAND: mean HV of the development runs
+                                     (construction/calibration/) that set the size bands
 FAMILY: line, clusters, beyond, offcentre, between. Certified: verdict exact and both checkers accepting.
 """
 
@@ -155,6 +157,48 @@ def ranges_by_band(suite: Path, recorded: dict[str, Any]) -> dict[str, Any]:
     return out
 
 
+def medium_line_convex_front_sizes(suite: Path) -> list[int]:
+    """Front sizes of the three medium line instances with convex fronts."""
+    sizes = sorted(int(row["cardinality"]) for row in read_tsv(suite / "descriptors.tsv")
+                   if row["regime"] == "symmetric-line" and band(row["s"]) == "medium"
+                   and row["shape_class"] == "convex")
+    if len(sizes) != 3:
+        raise ValueError("Expected three medium line instances with convex fronts")
+    return sizes
+
+
+def calibration_metrics() -> dict[str, Any]:
+    """Mean HV per development instance for the two planners that set the size bands."""
+    bundle = read_tsv(HERE / "calibration" / "bundle-instances.tsv")
+    sizes = {r["id"]: int(r["s"]) for r in bundle}
+    if len(sizes) != len(bundle):
+        raise ValueError("Duplicate development instance")
+    scores = {"lpg": {}, "optic": {}}
+    for row in read_tsv(HERE / "calibration" / "retimed-instances.tsv"):
+        planner, iid = row["planner"], row["id"]
+        if planner not in scores:
+            continue
+        if iid in scores[planner] or sizes.get(iid) != int(row["s"]):
+            raise ValueError(f"Unexpected calibration score: {planner}, {iid}")
+        scores[planner][iid] = Decimal(row["hv"])
+    if any(set(values) != set(sizes) for values in scores.values()):
+        raise ValueError("Incomplete calibration scores")
+    for step in {r["step"] for r in bundle}:
+        ids = [r["id"] for r in bundle if r["step"] == step]
+        if statistics.mean(scores["lpg"][i] for i in ids) <= statistics.mean(scores["optic"][i] for i in ids):
+            raise ValueError(f"The reported LPG-td lead does not hold at calibration step {step}")
+    largest = max(sizes.values())
+    groups = {"small": (1, 7, 3), "size_8": (8, 8, 2), "medium": (8, 18, 2),
+              "large_to_40": (19, 40, 2), "above_40": (41, largest, 2)}
+    result = {"instances": len(sizes), "largest_size": largest}
+    for planner, values in scores.items():
+        result[planner] = {
+            key: round(statistics.mean(v for i, v in values.items() if low <= sizes[i] <= high), places)
+            for key, (low, high, places) in groups.items()
+        }
+    return result
+
+
 def refresh_shapes(out: Path) -> int:
     """Augment stored counts without re-running or re-dating the measured certificate checks."""
     summary_path, manifest_path = out / "summary.json", out / "manifest.json"
@@ -169,6 +213,8 @@ def refresh_shapes(out: Path) -> int:
         sys.exit("coverage_numbers: existing family shape counts disagree with the release")
     suite["shapes_by_family"] = counts
     suite["ranges"] = ranges_by_band(ROOT / "benchmark", suite)
+    suite["medium_line_convex_front_sizes"] = medium_line_convex_front_sizes(ROOT / "benchmark")
+    summary["metrics"]["calibration"] = calibration_metrics()
     output = out.resolve()
     output_arg = str(output.relative_to(ROOT)) if output.is_relative_to(ROOT) else str(output)
     sources = {"benchmark/index.tsv": ROOT / "benchmark" / "index.tsv",
@@ -182,10 +228,15 @@ def refresh_shapes(out: Path) -> int:
         "git_sha": pn.git("rev-parse", "HEAD"),
         "git_dirty": bool(pn.git("status", "--porcelain")),
     }
-    for key in ("suite/shapes_by_family", "suite/ranges"):
+    for key in ("suite/shapes_by_family", "suite/ranges", "suite/medium_line_convex_front_sizes"):
         summary.setdefault("derivations", {})[key] = derivation
+    calibration_sources = {str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                           for p in (HERE / "calibration" / "bundle-instances.tsv",
+                                     HERE / "calibration" / "retimed-instances.tsv",
+                                     HERE / "pool" / "grid.json", Path(__file__).resolve())}
+    summary["derivations"]["calibration"] = {**derivation, "sources_sha256": calibration_sources}
     summary_path.write_text(pn.dump(summary) + "\n", encoding="utf-8")
-    print("coverage_numbers: refreshed family shape counts and ranges; existing measurements and manifest retained")
+    print("coverage_numbers: refreshed family counts, ranges and calibration; existing measurements and manifest retained")
     return 0
 
 
@@ -228,6 +279,7 @@ def suite_metrics(suite: Path, zeno: str, check: str) -> dict[str, Any]:
                         "total_s": two(sum(w for w, _ in v)), "max_mib": two(max(m for _, m in v))}
                     for n, v in runs.items()}
     out["ranges"] = ranges_by_band(suite, out)
+    out["medium_line_convex_front_sizes"] = medium_line_convex_front_sizes(suite)
     secs = [float(d["seconds"]) for d in desc.values()]
     out["solve"] = {"median_s": two(statistics.median(secs)), "max_s": two(max(secs))}
     return out
@@ -274,7 +326,7 @@ def main() -> int:
                     help="accept a Lean zeno-check other than pool/second-pass.json's, such as one built from the "
                          "copy's Lean source (binaries differ by machine); the manifest says so")
     ap.add_argument("--refresh-counts", "--refresh-shapes", dest="refresh_shapes", action="store_true",
-                    help="refresh stored family shape counts and parameter ranges; no runs")
+                    help="refresh stored family shape counts, parameter ranges and development calibration; no runs")
     ap.add_argument("--allow-dirty", action="store_true", help="for a trial run: manifest.json then says git_dirty")
     a = ap.parse_args()
     if a.refresh_shapes:
@@ -302,7 +354,8 @@ def main() -> int:
         sys.exit(f"coverage_numbers: {path} has not the sha256 of pool/second-pass.json ({want[:12]})"
                  + ("; --any-zeno accepts another zeno" if name == "zeno" else "; --any-check accepts another zeno-check"))
     start = time.monotonic()
-    m = {"suite": suite_metrics(ROOT / "benchmark", a.zeno, a.check), "pool": pool_metrics(HERE / "pool")}
+    m = {"suite": suite_metrics(ROOT / "benchmark", a.zeno, a.check), "pool": pool_metrics(HERE / "pool"),
+         "calibration": calibration_metrics()}
     build = json.loads((ROOT / "benchmark" / "build.json").read_text(encoding="utf-8"))
     pools = json.loads((HERE / "pool" / "pools.json").read_text(encoding="utf-8"))["solver"]["commit"]
     summary = {

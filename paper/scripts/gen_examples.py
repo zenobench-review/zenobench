@@ -97,6 +97,29 @@ def price_arithmetic(cert, gap):
             'bound': -(-total // q), 'prices': ', '.join(listed[:-1]) + ' and ' + listed[-1]}
 
 
+def aligned_bound_values():
+    instance, stats = load_case('aligned-bounds')
+    fastest, following = stats['front'][:2]
+    gap = stats['gaps'][0]
+    bounds = gap['bounds']
+    if (gap['kind'] != 'balanced' or gap['level'] != following['makespan'] - 1
+            or bounds['balanced']['value'] != fastest['cost'] or not stats['flights']['aligned']):
+        raise ValueError('aligned-bounds: expected a balanced certificate for the first gap')
+    values = {
+        'abFastTime': fastest['makespan'], 'abFastCost': fastest['cost'],
+        'abNextTime': following['makespan'], 'abNextCost': following['cost'],
+        'abDeadline': gap['level'], 'abFleetLimit': instance['p'] * gap['level'],
+        'abRoleBound': bounds['roles'], 'abChargeBound': bounds['lagrangian']['value'],
+        'abBalancedBound': bounds['balanced']['value'],
+        'abCharge': instance['c'][0] - instance['c'][1],
+    }
+    for i, city in enumerate(('A', 'B')):
+        initial, goal = instance['d'][i], instance['db'][i]
+        values.update({f'abCost{city}': instance['c'][i], f'abCross{city}': initial + goal,
+                       f'abDrop{city}': 2 * initial, f'abPick{city}': 2 * goal})
+    return values
+
+
 def outputs():
     running, rs = load_case('running')
     crossed, cs = load_case('crossed')
@@ -118,6 +141,7 @@ def outputs():
     if central != least or any(crossed['D'][i][i] for i in range(crossed['n'])):
         raise ValueError('crossed example: Appendix D says the instance table is the least that (T) allows')
     vals = {'certExampleFastCost':fast['cost'], 'certExampleFastTime':fast['makespan'], 'certExampleCheapCost':cheap['cost'], 'certExampleCheapTime':cheap['makespan'], 'certExamplePriceLevel':price['level'], 'certExampleDenominator':price['q'], 'certExampleWalkBound':price['walk'], 'certExampleRouteBound':price['route'], 'certExamplePriceSum':price['total'], 'certExamplePrices':price['prices'], 'certExampleWorkBound':cs['fastest']['work_bound']['bound'], 'certExampleMinWeight':min(a+b for a,b in zip(crossed['d'],crossed['db'])), 'certExamplePlanes':crossed['p'], 'certExamplePassengers':crossed['t'], 'certExampleLandings':2*crossed['t']-crossed['p'], 'certExampleDOne':crossed['d'][0], 'certExampleDTwo':crossed['d'][1], 'certExampleDBOne':crossed['db'][0], 'certExampleDBTwo':crossed['db'][1], 'certExampleCOne':crossed['c'][0], 'certExampleCTwo':crossed['c'][1], 'certExampleCentral':central, 'examplePlanes':running['p'], 'examplePassengers':running['t'], 'exampleCities':running['n'], 'exampleCentral':running['D'][0][1], 'exampleLandings':2*running['t']-running['p']}
+    vals.update(aligned_bound_values())
     for index, word in enumerate(['One','Two']):
         vals[f'exampleD{word}'] = running['d'][index]
         vals[f'exampleC{word}'] = running['c'][index]

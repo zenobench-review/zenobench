@@ -63,7 +63,8 @@ s. Fifteen did not, all of them on two hosts:
 | A | 6 (main run), 4 (re-run) | 7.72–7.93 (about 9×) | LPG-td, OPTIC, Kairos on shards 20–23, 28, 29; MO-DaE_YAHSP on shards 1–4 |
 | B | 5 (re-run) | 61.8–64.5 (about 70×) | MO-DaE_YAHSP on shards 0, 30–33 |
 
-Every budget is in CPU seconds, so a slow host gives a planner less search for the same budget, not more time. These
+LPG-td, OPTIC, Kairos and Panino have wall-time limits, while MO-DaE_YAHSP has a user-CPU limit and a wall-time ceiling.
+Host speed can affect the amount of search completed within these limits. These
 90 sets (36 instances for the three temporal planners, 54 for MO-DaE_YAHSP; none for Panino) were set aside and run
 again: 15 pods, one job each. Before its job, the watcher timed each pod once on the same workload
 and would have recreated any pod above 1.2 CPU s and blacklisted its host, the two slow hosts and the two of 2 Dec

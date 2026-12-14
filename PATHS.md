@@ -35,6 +35,8 @@ commits their labels give. This table maps those paths to this repository.
 | `paper:suite/annotate_handover.py` | `construction/provenance/annotate_handover.py` |
 | `paper:suite/calibration/raw-pack` | `planners/raw-pack` |
 | `paper:suite/calibration/results-v1` | `planners/results` |
+| `paper:suite/calibration/results/bundle-instances.tsv` | `construction/calibration/bundle-instances.tsv` |
+| `paper:suite/calibration/results/retimed/instances.tsv` | `construction/calibration/retimed-instances.tsv` |
 | `paper:suite/calibration/verify_raw.sh` | `planners/verify_raw.sh` |
 | `paper:suite/calibration/eval_bundle.py` | `planners/eval_bundle.py` |
 | `paper:suite/calibration/collect.py` | `planners/collect.py` |

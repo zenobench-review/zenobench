@@ -1,0 +1,30 @@
+{
+  "purpose": "Worked example for the cost bounds on aligned instances in the certificate appendix.",
+  "reproducer_commit": "solver@export",
+  "claim_pin": "solver@export",
+  "threads": 1,
+  "machine": "arm64, macOS 15.7.1",
+  "commands": [
+    "zeno front -n 2 -t 3 -p 2 -d instance.dat --threads 1 --certificate front.cert --stats-json stats.json",
+    "zeno check front.cert",
+    "zeno-check front.cert"
+  ],
+  "checks": {
+    "cpp": {
+      "exit_code": 0,
+      "binary_sha256": "6482d2dcae47e48ef53e06c2cb38bd5f108855762393619997871f7f8d581ee2"
+    },
+    "lean": {
+      "exit_code": 0,
+      "binary_sha256": "cb18dcf757d3099852e6f396f5e94b48ca58a03b5c236834451179cbc095043f"
+    }
+  },
+  "sha256": {
+    "instance.dat": "20289c33d776b153654b44b71578a348855a32e811387f8e3eb30ce34a091b60",
+    "instance.json": "758eb60729708011899791854347b57036c8cea90ae3a2fdcba01f3195db21c8",
+    "front.cert": "9f6e27439f30d92c0416a3b394c629d428fcbcf7bb85cca98f9af0a6169131a8",
+    "stats.json": "b59c5081183973374e9f62c5f8a3f247e08c3d90f68156b696b2fa87b7a804dd",
+    "cpp-check.txt": "a67577582ab1aef16ebbb10b805dd2ac84c0b4c25cd1425032e2d4f0e3bdc3c7",
+    "lean-check.txt": "a4f48577c7d31b29ab039eeefe9ebb5edc363915d0c555ee5f8fafc35566cc59"
+  }
+}

@@ -1,0 +1,2 @@
+certificate accepted, assuming T+AL
+T+AL: the durations are aligned (checked); the bounds on role configurations hold when the central flights satisfy the hub triangles (T) (Theorem 5.12); the Lean checker is proved sound for such tables (Cert2.check_sound_aligned)
