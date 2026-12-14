@@ -105,8 +105,8 @@ What a verdict of `zeno-check`, or a front of `zeno-front`, relies on:
    `achievable` and `IsParetoFront` ([§1.2](../proofs.qmd#node-definition-1-2),
    [§1.5](../proofs.qmd#node-definition-1-6)). Plans may fly central-to-central legs of any
    duration `dc`, wait anywhere and hand passengers over anywhere; planes must end in $C_G$ in `Cert.check_sound`
-   [(`Cert.check_sound_anywhere` lifts this for version 1)]{.content-visible unless-profile="anon"}; `forest` gaps assume (A1) or (AΔ) on
-   `dc`, and the version 2 kinds other than `relaxed` assume (A1-NS), or the hub triangles (T) when
+   [(`Cert.check_sound_anywhere` lifts this for format 1)]{.content-visible unless-profile="anon"}; `forest` gaps assume (A1) or (AΔ) on
+   `dc`, and the format 2 kinds other than `relaxed` assume (A1-NS), or the hub triangles (T) when
    the certificate lists `T+AL`. Alignment is not assumed: `Cert2.check` tests it on the durations
    (`Cert2.aligned`, `Cert2.aligned_iff`).
 3. **The parser.** `parseAnyCert` and the `main` of `ZenoCheck.lean` / `ZenoFrontMain.lean` are

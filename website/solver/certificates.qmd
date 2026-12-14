@@ -1,6 +1,6 @@
 ---
 title: "Certificate format"
-subtitle: "What a front certificate proves, its syntax, and versions 1 and 2"
+subtitle: "What a front certificate proves, its syntax, and its two formats"
 ---
 
 A certificate lists one plan per front point and one lower bound per gap between consecutive
@@ -9,6 +9,10 @@ without trusting the solver ([Theorem 8.1](../proofs.qmd#node-theorem-8-1)). `ze
 FILE` writes one. `zeno check FILE` verifies it ([command line](cli.qmd#check)), and so does the
 Lean checker `zeno-check`, whose acceptance is backed by a kernel-checked soundness theorem
 ([Lean tools](lean.qmd#zeno-check)).
+
+There are two formats. `zeno` uses format 1 for symmetric instances and format 2 for
+non-symmetric ones. The first line of the file, `zeno-certificate 1` or `zeno-certificate 2`,
+says which.
 
 The four examples below are certificates that `zeno` writes. The last section is the
 [specification](#specification) that both checkers follow, `doc/certificate-format.md`, included
@@ -54,7 +58,7 @@ accepted: the 6 points are the Pareto front (all gaps relaxed: for every central
 
 ## A certificate that rests on the work bound
 
-Version 2 certifies non-symmetric fronts. Its first point may rest on the work bound of
+Format 2 certifies non-symmetric fronts. Its first point may rest on the work bound of
 [Proposition 3.7](../proofs.qmd#node-proposition-3-7): every plan has makespan at least
 $W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil$ when the central flights satisfy the hub
 triangles (T). A certificate does not hold the central flights, so it lists the assumption `T`, and
@@ -97,7 +101,7 @@ the first makespan is not $W$.
 
 ## A certificate that rests on the price bound
 
-The gaps and the first point of a version 2 certificate may also rest on the price bound of
+The gaps and the first point of a format 2 certificate may also rest on the price bound of
 [Proposition 3.8](../proofs.qmd#node-proposition-3-8). The certificate gives a level $M$, a
 denominator $q$ and prices $\mu$ on some flights. Every plan of makespan at most $M$ then costs at
 least $\lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$, with $V$ the walk bound and $\rho$ the route

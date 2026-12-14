@@ -495,7 +495,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <p>What a verdict of <code>zeno-check</code>, or a front of <code>zeno-front</code>, relies on:</p>
 <ol type="1">
 <li><strong>The Lean kernel and three axioms.</strong> Every theorem of <code>ZenoFront</code> is checked by the kernel and depends only on <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>. The axiom audit (<code>lake env lean scripts/CheckAxioms.lean</code>) enforces this over every declaration of the library, and rejects <code>sorryAx</code> and <code>Lean.ofReduceBool</code> (<code>native_decide</code>). CI runs it on every change.</li>
-<li><strong>The definitions.</strong> A theorem is only as good as the match between its definitions and the intended mathematics. For the checker these are <code>Feasible</code>, <code>planCost</code>, <code>planMakespan</code>, <code>achievable</code> and <code>IsParetoFront</code> (<a href="../review/proofs.html#res-1-2">Definition&nbsp;1.2</a>, <a href="../review/proofs.html#res-1-6">Definition&nbsp;1.6</a>). Plans may fly central-to-central legs of any duration <code>dc</code>, wait anywhere and hand passengers over anywhere; planes must end in <span class="math inline">\(C_G\)</span> in <code>Cert.check_sound</code> ; <code>forest</code> gaps assume (A1) or (AΔ) on <code>dc</code>, and the version 2 kinds other than <code>relaxed</code> assume (A1-NS), or the hub triangles (T) when the certificate lists <code>T+AL</code>. Alignment is not assumed: <code>Cert2.check</code> tests it on the durations (<code>Cert2.aligned</code>, <code>Cert2.aligned_iff</code>).</li>
+<li><strong>The definitions.</strong> A theorem is only as good as the match between its definitions and the intended mathematics. For the checker these are <code>Feasible</code>, <code>planCost</code>, <code>planMakespan</code>, <code>achievable</code> and <code>IsParetoFront</code> (<a href="../review/proofs.html#res-1-2">Definition&nbsp;1.2</a>, <a href="../review/proofs.html#res-1-6">Definition&nbsp;1.6</a>). Plans may fly central-to-central legs of any duration <code>dc</code>, wait anywhere and hand passengers over anywhere; planes must end in <span class="math inline">\(C_G\)</span> in <code>Cert.check_sound</code> ; <code>forest</code> gaps assume (A1) or (AΔ) on <code>dc</code>, and the format 2 kinds other than <code>relaxed</code> assume (A1-NS), or the hub triangles (T) when the certificate lists <code>T+AL</code>. Alignment is not assumed: <code>Cert2.check</code> tests it on the durations (<code>Cert2.aligned</code>, <code>Cert2.aligned_iff</code>).</li>
 <li><strong>The parser.</strong> <code>parseAnyCert</code> and the <code>main</code> of <code>ZenoCheck.lean</code> / <code>ZenoFrontMain.lean</code> are outside the verified statement. The theorems are about the parsed values, so a parser bug could make the checker verify a different front than the file’s. The parser only translates numbers and 1-based indices; it mirrors <code>readCertificate</code> in <code>src/zeno/certificate.cpp</code>.</li>
 <li><strong>The compiler.</strong> <code>lake exe zeno-check</code> runs the checking function as compiled code, so its verdict also trusts the Lean compiler and runtime, not only the kernel. To avoid that, a certificate can be checked by the kernel with <code>decide +kernel</code>. That is practical for small certificates only.</li>
 </ol>
@@ -525,7 +525,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 </thead>
 <tbody>
 <tr class="odd">
-<td>Lean <code>zeno-check</code>, test certificates (<code>lean/test/certificates</code>, versions 1 and 2)</td>
+<td>Lean <code>zeno-check</code>, test certificates (<code>lean/test/certificates</code>, formats 1 and 2)</td>
 <td style="text-align: right;">138</td>
 <td>46 accepted, 92 rejected (each as expected)</td>
 <td style="text-align: right;">25 ms</td>
@@ -533,7 +533,7 @@ accepted: the 9 points are the Pareto front of all feasible plans (version 2, fa
 <td>2026-12-06</td>
 </tr>
 <tr class="even">
-<td>Lean <code>zeno-check</code>, version 2 certificates of random non-symmetric instances</td>
+<td>Lean <code>zeno-check</code>, format 2 certificates of random non-symmetric instances</td>
 <td style="text-align: right;">152</td>
 <td>152 accepted, 0 rejected</td>
 <td style="text-align: right;">31 ms</td>
