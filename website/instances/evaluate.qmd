@@ -1,19 +1,19 @@
 ---
 title: "Evaluate a planner"
-subtitle: "Get the benchmark, run a planner, check and score its plans, and submit the results."
 bibliography: evaluate.bib
 link-citations: true
 ---
 
-<!-- The sample scores below are score_front.py on symmetric-clusters.S.d1.c10-0200 of ZenoBench v1
-     with three hand-written runs: a = "70 216, 90 180, 120 144"; b = "75 216, 90 180, 110 170,
-     130 144"; c = "60 216". Rerun it when the script's output changes. The archive's sha256 is
-     printed by bench/tools/release_suite.py and pinned in .github/workflows/results.yml. -->
+::: {.content-visible when-profile="anon"}
+To reproduce the [published scores](../suite/v1/results.qmd), run `make build` and then
+`make planners` from the [repository root]({{< meta zs-home >}}/blob/main/README.md#reproduce).
+This rescores the archived plans after conversion. It does not rerun the planners or repeat
+the conversion from their original output.
+:::
 
-A planner gets one instance as a PDDL problem and returns plans. Each valid plan is a point
-(cost, makespan). The points of a run are compared with the instance's exact Pareto front $F$: a
-perfect run finds every point of $F$. `ID` below stands for an instance id, as in the
-[explorer](../suite/v1/index.qmd).
+To evaluate a new planner, follow the four steps below. We use
+[the five-point example](../suite/v1/index.qmd#i=symmetric-clusters.S.d1.c10-0200)
+from [The problem](../problem.qmd#greedy).
 
 ## 1. Get the benchmark {#get}
 
@@ -35,149 +35,206 @@ unzip zenobench-v1.0.zip && cd zenobench-v1.0
 | one plan per front point | `v1/plans/ID.txt` |
 | the scorer (Python 3, standard library only) | `score_front.py` |
 
-The commands below run in `zenobench-v1.0/`.
+Run the remaining commands from `zenobench-v1.0/`.
+
+```bash
+id=symmetric-clusters.S.d1.c10-0200
+domain=multi-zeno-travel.pddl
+problem="v1/pddl/$id.pddl"
+```
 :::
 
 ::: {.content-visible when-profile="anon"}
-The benchmark is in this repository. Paths are from its top.
-
-| What | Where |
-|---|---|
-| the domain (PDDL 2.1, durative actions, numeric fluents) | `solver/pddl/multi-zeno-travel.pddl` |
-| the problem of each instance | `suite/v1/pddl/ID.pddl` |
-| its exact front, then one plan per front point | `suite/v1/plans/ID.txt` |
-| the scorer (Python 3, standard library only) | `solver/bench/tools/score_front.py` |
-
-Check the files, and cut each front out of its plans file (the first block, one `cost makespan`
-line per point):
+Run the commands from the repository root in the same shell. Verify the files first. If all checks pass,
+extract the five reference points. Each line gives the cost followed by the makespan.
 
 ```bash
-(cd suite/v1 && shasum -a 256 -c MANIFEST.sha256 --quiet)
-mkdir -p fronts
-for f in suite/v1/plans/*.txt; do sed '/^$/q' "$f" > fronts/$(basename "$f" .txt).front; done
+(cd benchmark && shasum -a 256 -c MANIFEST.sha256 --quiet)
 ```
+
+```bash
+id=symmetric-clusters.S.d1.c10-0200
+domain=solver/pddl/multi-zeno-travel.pddl
+problem="benchmark/pddl/$id.pddl"
+mkdir -p fronts
+sed '/^$/q' "benchmark/plans/$id.txt" > "fronts/$id.front"
+cat "fronts/$id.front"
+```
+
+The file `benchmark/plans/$id.txt` also contains one plan per point. Give the planner
+only the domain and the PDDL problem. The reference front is for scoring.
 :::
 
 ## 2. Run the planner {#run}
 
-The domain is PDDL 2.1 with durative actions and numeric fluents. A plane flies, a passenger boards
-and debarks, and every landing in a central city adds its cost to `total-cost`.
+The [domain file]({{< meta zs-repo >}}pddl/multi-zeno-travel.pddl) uses PDDL 2.1 with durative actions and numeric fluents. The predicate `route`
+lists the allowed flights. A plane cannot fly directly between the hubs or from a city
+to itself. The goal requires every plane and passenger to reach the destination.
 
-::: {.callout-note collapse="true" appearance="simple"}
-## The domain file
+The problem file gives both objectives in its final `:metric` clause.
 
-{{< include _pddl-domain.md >}}
-:::
-
-Three things to know about the problems:
-
-- `route` says which flights exist. There is none between the two hubs, nor from a city to itself.
-  `route` stays a fact because a flight may last 0 and several planners do not support numeric
-  conditions.
-- The goal puts every plane in the goal hub as well as every passenger.
-- The makespan ignores the ε separation PDDL 2.1 puts between dependent actions. A plan with $k$
-  actions on its critical path ends at $M + O(k\varepsilon)$, where $M$ is the sum of its flight
-  times, and $M$ is what the front counts. The scorer [rounds it back](#score).
-
-The problem asks for both objectives:
-`(:metric (and (minimize (total-time)) (minimize (total-cost))))`. A single-objective planner needs
-one call per point it looks for, in one of two ways.
-
-- **A bound.** Add `(<= (total-cost) B)` to the goal and minimise `(total-time)`, one call per
-  bound $B$. This can reach every front point if the planner supports numeric goals.
-- **A weighted sum.** Use `(:metric minimize (+ (* w (total-time)) (total-cost)))`, one call per
-  weight $w$. This reaches only the front points on the convex hull.
-
-Write one plan per file, in the IPC format, and put all the plans of one instance in one folder,
-`runs/ID/`. State the budget per instance when you report results. The
-[planner results](../suite/v1/results.qmd) used up to 20 searches of 60 s.
-
-```text
-0.000: (board person1 plane1 city0)
-0.001: (fly plane1 city0 city1) [27.000]
-27.002: (debark person1 plane1 city1)
+```lisp
+(:metric (and (minimize (total-time)) (minimize (total-cost))))
 ```
 
-`city0` is the start hub, `city1` to `cityN` the central cities, `city(N+1)` the goal hub.
+If your planner accepts only one objective, edit a copy of the problem. Keep the final
+parenthesis that closes the problem itself.
+
+- **Cost limit.** For example, insert `(<= (total-cost) 90)` inside the goal's `(and ...)`
+  and replace the metric with `(:metric minimize (total-time))`. Try several limits.
+  Setting the limit to a Pareto point's cost makes its makespan optimal under that limit,
+  even for a point no weighted sum can recover.
+- **Weighted sum.** Replace the metric with, for example,
+  `(:metric minimize (+ (* 2 (total-time)) (total-cost)))`. Vary the weight.
+  An optimal plan for a positive weighted sum always gives a supported point.
+  Intermediate plans found during the search can include unsupported points.
+
+Run your planner with the domain and each chosen problem. Save one IPC plan per file.
+Use `candidate.plan` for the first one. Record the total search time allowed per instance.
 
 ## 3. Validate the plans {#check}
 
-The scorer reads each plan's cost and makespan but does not check the plan. Validate every plan
-first with [VAL](https://github.com/KCL-Planning/VAL), with `-t` set to the separation the planner
-leaves between dependent actions, and keep only the plans it accepts:
+We used [VAL](https://github.com/KCL-Planning/VAL/tree/3c7a1f330bdab0ba28a4762bb45c3f06c27fb6d4) at revision `3c7a1f33`
+with tolerance `0.001`. Check each plan against the original PDDL problem after converting
+it back to the benchmark actions if necessary.
 
-::: {.content-visible unless-profile="anon"}
 ```bash
-Validate -t 0.001 multi-zeno-travel.pddl v1/pddl/ID.pddl runs/ID/*.plan
+Validate -t 0.001 "$domain" "$problem" candidate.plan
 ```
-:::
+
+Only if VAL reports **Plan valid**, copy the file into a clean directory for this run.
+
+```bash
+mkdir -p "accepted/$id"
+cp -i candidate.plan "accepted/$id/plan-001.plan"
+```
+
+Use a different name for each accepted plan. The scorer reads **every non-hidden file**
+in that directory. Keep logs, rejected plans and unchecked files elsewhere.
+Ignore VAL's “Final value” for a problem with two objectives.
+
+## 4. Score the accepted plans {#score}
 
 ::: {.content-visible when-profile="anon"}
 ```bash
-Validate -t 0.001 solver/pddl/multi-zeno-travel.pddl suite/v1/pddl/ID.pddl runs/ID/*.plan
+python3 tools/score_front.py "fronts/$id.front" "accepted/$id" \
+  --problem "$problem" --floor-makespan
 ```
 :::
-
-Ignore the "Final value" VAL prints: with two objectives it is neither the cost nor the makespan.
-
-## 4. Score {#score}
 
 ::: {.content-visible unless-profile="anon"}
 ```bash
-python3 score_front.py fronts/ID.front runs/ID --problem v1/pddl/ID.pddl --floor-makespan
+python3 score_front.py "fronts/$id.front" "accepted/$id" \
+  --problem "$problem" --floor-makespan
 ```
 :::
+
+The certified fronts allow a departure as soon as the passenger is ready. For PDDL validation
+we separated dependent actions by at least 0.001 time units. After validation, we round the
+makespan down. For example, a plan of cost 12 ending at 4.02 scores $(12,4)$.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Why rounding works
+
+With an integer flight duration $d$, a departure at time $a$ gives
+$\lfloor a+d\rfloor=\lfloor a\rfloor+d$. Rounding all departures down therefore
+preserves flight durations and the order of every plane and passenger connection in the
+zero-separation model. Any whole time units spent waiting still count.
+:::
+
+### Reading the scores {#indicators}
+
+A planner recovers a complete front when its valid plans reach every Pareto point.
+Add `--json` for machine-readable scores. The JSON field `found` counts the distinct Pareto points recovered. Divide `found` by `front`,
+the size of the certified front, to get the fraction recovered on one instance.
+**HV** is the hypervolume of the returned points divided by that of the certified front.
+
+To compare with the [planner results](../suite/v1/results.qmd), average the fractions and
+HV ratios over all instances, giving each instance the same weight. A run without a valid
+plan contributes zero to each mean. Report the number of such runs and the number of
+complete fronts. Repeat these calculations within each size band.
+
+If no certified point is at least as good as a reported pair in both objectives, the
+scorer flags that pair as `impossible`. Check the plan, the instance and the timing before
+using the scores. A count of zero impossible points cannot establish feasibility.
+
+::: {.content-visible when-profile="anon"}
+### Score all 222 instances {#batch}
+
+[Download the batch scorer](score_suite.py){download="score_suite.py"} and save it in the
+repository root. Provide one outcome for each ID from `benchmark/index.tsv`.
+
+- If VAL accepted any plans, place their `.plan` files in `accepted/ID/`.
+- If the run finished with no valid plan, create the empty file `accepted/ID.NO_VALID_PLAN`
+  instead. Use this marker only for a confirmed outcome.
+
+```bash
+python3 score_suite.py > scores.jsonl
+```
+
+The script uses `tools/score_front.py` and reads each certified front from `benchmark/plans/`.
+It reports the scores by size band and writes one JSON record per instance. It stops on
+missing or conflicting outcomes, duplicate IDs, malformed input or impossible points.
+It assumes you have already checked feasibility with VAL.
+:::
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Three example runs
+
+The scorer can also read files of `cost makespan` pairs. These examples use the same
+five-point front as the walkthrough.
+
+```bash
+printf '70 216\n90 180\n120 144\n' > a.txt
+printf '75 216\n90 180\n110 170\n130 144\n' > b.txt
+printf '60 216\n' > c.txt
+```
 
 ::: {.content-visible when-profile="anon"}
 ```bash
-python3 solver/bench/tools/score_front.py fronts/ID.front runs/ID --problem suite/v1/pddl/ID.pddl --floor-makespan
+python3 tools/score_front.py "fronts/$id.front" a.txt b.txt c.txt
 ```
 :::
 
-`--problem` gives the landing costs and durations the plans are read with. `--floor-makespan` rounds
-each makespan down: PDDL planners separate dependent actions by a small $\varepsilon$ and report
-$M + k\varepsilon$ for a plan of makespan $M$, which the rounding undoes while $k\varepsilon < 1$.
-
-A run can also be a file of `cost makespan` lines. Three such runs on an instance whose front is
-(70, 216), (80, 198), (90, 180), (100, 162), (120, 144):
+::: {.content-visible unless-profile="anon"}
+```bash
+python3 score_front.py "fronts/$id.front" a.txt b.txt c.txt
+```
+:::
 
 ```text
-run         points  found     hv     eps    igd+  impossible
-runs/a.txt       3    3/5  0.8519  0.2500  0.0900           0
-runs/b.txt       4    1/5  0.7833  0.2000  0.1458           0
-runs/c.txt       1    0/5  0.0000     inf     inf           1
+run    points  found     hv     eps    igd+  impossible
+a.txt       3    3/5  0.8519  0.2500  0.0900           0
+b.txt       4    1/5  0.7833  0.2000  0.1458           0
+c.txt       1    0/5  0.0000     inf     inf           1
 ```
 
-- `a` has three front points.
-- `b` has one front point and three dominated ones. It is closer than `a` at its worst point
-  (`eps`), but covers less (`hv`, `igd+`).
-- `c` claims (60, 216), cheaper than any plan can be: an invalid plan or a mismeasured makespan.
-  It is counted as `impossible`, left out of the indicators, and the exit status is 1.
-
-Over the whole suite, `--json` prints one line per instance:
-
-::: {.content-visible unless-profile="anon"}
-```bash
-for f in fronts/*.front; do
-  id=$(basename "$f" .front)
-  python3 score_front.py "$f" runs/"$id" --problem v1/pddl/"$id".pddl --floor-makespan --json
-done > scores.jsonl
-```
+Run `a.txt` reaches three exact points. Run `b.txt` reaches one and returns three dominated points.
+Run `c.txt` claims a cost of 60, below the minimum of 70. The scorer excludes this impossible
+point and exits with status 1.
 :::
 
-::: {.content-visible when-profile="anon"}
-```bash
-for f in fronts/*.front; do
-  id=$(basename "$f" .front)
-  python3 solver/bench/tools/score_front.py "$f" runs/"$id" \
-    --problem suite/v1/pddl/"$id".pddl --floor-makespan --json
-done > scores.jsonl
-```
+::: {.callout-note collapse="true" appearance="simple"}
+## Hypervolume and the reference point
+
+For a certified front with $k>1$ points, we scale each objective using its minimum and
+maximum on that front. The front spans $[0,1]$ on each axis. Returned plans may fall
+outside that range. Both hypervolumes use the reference point $(r,r)$ with
+$r=1+1/(k-1)$ [@ishibuchi2018reference].
+
+For the 24 one-point fronts we use $(1,1)$ and scale each objective $x$ as
+$(x-x_*)/\max(x_*,1)$, where $x_*$ is its optimal value.
 :::
 
-To compare with the [planner results](../suite/v1/results.qmd), report per size band the
-instances whose whole front was found, the mean share of front points found (`found`), the mean
-`hv`, and the instances without a valid plan.
+::: {.callout-note collapse="true" appearance="simple"}
+## Other indicators
+
+The additive epsilon indicator (`eps`) measures how far the returned points must improve
+uniformly in both objectives to weakly dominate every reference point.
+IGD^+^ [@ishibuchi2015igd] averages the distance from each reference point to the nearest
+returned point, counting only objectives in which the returned point is worse.
+Both indicators use the same scaling as HV. For both, zero is best.
+:::
 
 ::: {.content-visible unless-profile="anon"}
 ## 5. Submit the results {#submit}
@@ -200,33 +257,6 @@ python3 bench/tools/check_results.py zenobench-v1.0 results/PLANNER-VERSION
 
 It scores every points file and fails if a point beats the exact front.
 :::
-
-## The indicators {#indicators}
-
-$F$ is the exact front and $A$ the points of a run.
-
-found
-: $|A \cap F|$, out of $|F|$.
-
-impossible
-: points of $A$ that no point of $F$ weakly dominates. No valid plan reaches them.
-
-The scorer also prints three indicators. Each maps cost and makespan to $[0, 1]$ by the smallest
-and largest values on $F$ (for a front of one point, relative to that point), and each is perfect
-exactly when $A$ contains $F$. The planner results use only `hv`.
-
-hv
-: the hypervolume of $A$ over that of $F$, with the reference point $(\rho, \rho)$,
-  $\rho = 1 + 1/(|F| - 1)$ [@ishibuchi2018reference]. 1 is best. `--ref` changes $\rho$, and
-  hypervolumes compare only at the same $\rho$.
-
-eps
-: the additive $\varepsilon$ indicator: how far the points of $A$ must move for every point of $F$
-  to be weakly dominated. 0 is best.
-
-igd+
-: IGD^+^ [@ishibuchi2015igd]: the mean, over the points of $F$, of the distance to the nearest
-  point of $A$, counting only where $A$ is worse. 0 is best.
 
 ## References {#references .unnumbered}
 

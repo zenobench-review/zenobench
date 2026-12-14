@@ -175,6 +175,13 @@
         t.textContent = String(pair[1]);
       });
     }
+    (inst.listed || []).forEach(function (f) {
+      var a = nodes["c" + f[0]], b = nodes["c" + f[1]];
+      el("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], "class": "zs-map-edge zs-map-central" }, gE);
+      var t = el("text", { x: (a[0] + b[0]) / 2 + (vertical ? 0 : 16), y: (a[1] + b[1]) / 2 + (vertical ? -10 : 4),
+                           "text-anchor": "middle", "class": "zs-map-dur" }, gL);
+      t.textContent = String(f[2]);
+    });
     var gN = el("g", null, svg);
     ["CI", "CG"].forEach(function (h) {
       var p = nodes[h];

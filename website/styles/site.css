@@ -110,3 +110,30 @@ body.quarto-dark :not(pre) > code {
   background-color: var(--zs-surface-2);
   color: var(--zs-ink);
 }
+
+/* Keep long mathematics and proof listings inside their own column. */
+main.content,main.content section,main.content details,main.content .cell,main.content .column-page-right {min-width:0}
+main.content :is(p,li,summary,td,dd) {overflow-wrap:anywhere}
+main.content .math.display,main.content mjx-container[display="true"] {display:block;overflow-x:auto;overflow-y:hidden;max-width:100%;padding:.2em 0}
+main.content :is(h2,h3,h4,details,[id^=res-]) {scroll-margin-top:5.6rem}
+@media(max-width:640px) {
+ main.content .math.inline {max-width:100%;display:inline-block;overflow-x:auto;vertical-align:middle}
+ main.content pre,main.content div.sourceCode {max-width:100%;overflow-x:auto;}
+}
+
+/* Long reference URLs must also wrap with system fallback fonts. */
+main.content .csl-entry a {overflow-wrap:anywhere;word-break:break-word}
+
+/* The supplement's number of a result (review copy). */
+.supp-tag {
+  display: inline-block;
+  margin-left: 0.4em;
+  padding: 0.05em 0.45em;
+  font-size: 0.72em;
+  font-weight: 600;
+  vertical-align: 0.15em;
+  color: var(--zs-series-1);
+  border: 1px solid color-mix(in srgb, var(--zs-series-1) 45%, var(--zs-surface));
+  border-radius: 3px;
+  white-space: nowrap;
+}

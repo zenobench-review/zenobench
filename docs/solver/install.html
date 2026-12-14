@@ -66,6 +66,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../">
 <link href="../instances/model.html" rel="next">
+<link href="../images/zeno-icon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -308,7 +309,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
-<span class="menu-text">Reproduce</span></a>
+<span class="menu-text">Reproduce on GitHub</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -362,7 +363,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../solver/certificates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Certificate format</span></a>
+ <span class="menu-text">Certificates and checking</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -383,7 +384,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <ul>
   <li><a href="#build" id="toc-build" class="nav-link active" data-scroll-target="#build">Build</a></li>
   <li><a href="#compute-a-front" id="toc-compute-a-front" class="nav-link" data-scroll-target="#compute-a-front">Compute a front</a></li>
-  <li><a href="#check-it" id="toc-check-it" class="nav-link" data-scroll-target="#check-it">Check it</a></li>
+  <li><a href="#check-it" id="toc-check-it" class="nav-link" data-scroll-target="#check-it">Check the front</a></li>
   <li><a href="#next" id="toc-next" class="nav-link" data-scroll-target="#next">Next</a></li>
   </ul>
 </nav>
@@ -395,7 +396,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Getting started</h1>
-<p class="subtitle lead">Build zeno, compute a front, and check it</p>
 </div>
 
 
@@ -412,42 +412,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
-<p><code>zeno</code> computes the exact Pareto front of a MultiZenoTravel instance and can write a certificate that proves it. A separate checker, written and proved correct in Lean, verifies that certificate.</p>
+<p>The solver command <code>zeno</code> finds plans and tries to prove that they cover the entire Pareto front. The <a href="../problem.html#example">three-city example</a> has six such trade-offs.</p>
 <section id="build" class="level2">
 <h2 class="anchored" data-anchor-id="build">Build</h2>
-<p>You need CMake 3.21 or later and a C++23 compiler (GCC 13, Clang 16 or Apple Clang 15, or later). There are no other dependencies.</p>
-<p>Get <a href="https://github.com/zenobench-review/zenobench">the source code</a>. From the folder that holds <code>CMakeLists.txt</code>:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--preset</span> release</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>The solver is <code>build/release/zeno</code>. The commands below assume it is on your <code>PATH</code>.</p>
+<p>Run the commands from the root of <a href="https://github.com/zenobench-review/zenobench">the repository</a>. The C++ solver needs CMake 3.21 or later and a C++23 compiler such as GCC 13, Clang 16 or Apple Clang 15. For the independent checker, install <a href="https://github.com/leanprover/elan">elan</a> as well. The file <code>lean/lean-toolchain</code> selects the Lean version. The first build downloads several GB of dependencies.</p>
+<p>To build the solver and both Lean tools, run</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">make</span> build</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Build only the C++ solver
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> solver <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--preset</span> release <span class="kw">&amp;&amp;</span> <span class="fu">cmake</span> <span class="at">--build</span> <span class="at">--preset</span> release<span class="kw">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>This also builds the C++ checker. You can skip the Lean command below.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="compute-a-front" class="level2">
 <h2 class="anchored" data-anchor-id="compute-a-front">Compute a front</h2>
-<p>Two central cities, three passengers and two planes, with the default generator:</p>
-<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 3 <span class="at">-p</span> 2</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<pre class="text"><code>4 8
-6 6
-8 4</code></pre>
-<p>Each line is a point of the front, <code>cost makespan</code>, from the cheapest plan to the fastest. <a href="../instances/model.html">Generate instances</a> shows the other ways to describe an instance: generator options, a data file, or a random map.</p>
+<p>Two planes carry three passengers. The data file gives the flight times and landing costs. The option <code>--certificate</code> saves a plan for each point and the bounds that rule out better plans.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">solver/build/release/zeno</span> <span class="at">-n</span> 3 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> website/problem/example.dat <span class="at">--certificate</span> example.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>4 20
+14 16
+20 14
+24 12
+30 10
+36 8</code></pre>
+<p>Each line gives the cost followed by the makespan. The cheapest plan costs 4 and finishes at time 20. The fastest finishes at time 8 and costs 36. Add <code>--plans</code> to see which flights attain each point.</p>
 </section>
 <section id="check-it" class="level2">
-<h2 class="anchored" data-anchor-id="check-it">Check it</h2>
-<p>Ask for a certificate, then check it:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">--certificate</span> front.cert</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> check front.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<h2 class="anchored" data-anchor-id="check-it">Check the front</h2>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">solver/build/release/zeno</span> check example.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>certificate accepted, assuming S</code></pre>
-<p><code>zeno check</code> is the solver’s own checker. For a check that does not trust the solver’s code, build the Lean tools and run <code>zeno-check</code> on the same file:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> lean</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> exe cache get      <span class="co"># the Mathlib build cache, several GB</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">lake</span> build zeno-check</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.lake/build/bin/zeno-check</span> ../front.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>You need <a href="https://github.com/leanprover/elan">elan</a>. The toolchain version is pinned in <code>lean/lean-toolchain</code>. <a href="../solver/certificates.html">Certificates and checking</a> says what a certificate proves.</p>
+<p><code>S</code> means that each central city is equally far from the two hubs. The checker verifies this from the durations in the file. For this example the bounds hold for any flight times between central cities.</p>
+<p>The C++ checker shares code with the solver. To check the same file independently, run</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lean/.lake/build/bin/zeno-check</span> example.cert</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The <a href="../solver/lean.html#zeno-check">Lean checker</a> confirms that the six points form the exact front. <a href="../solver/certificates.html">Certificates and checking</a> explains how to check the assumptions for other instances.</p>
 </section>
 <section id="next" class="level2">
 <h2 class="anchored" data-anchor-id="next">Next</h2>
-<ul>
-<li><a href="../solver/cli.html">Command line</a>: every command and option.</li>
-</ul>
+<p><a href="../instances/model.html">Generate an instance</a>, look up a <a href="../solver/cli.html">command</a> or follow the same example in <a href="../solver/algorithm.html">How the solver works</a>.</p>
 
 
 </section>
@@ -893,4 +905,5 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../js/navigation.js"></script>
 </body></html>

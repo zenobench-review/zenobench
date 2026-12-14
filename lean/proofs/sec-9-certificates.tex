@@ -51,7 +51,7 @@ the durations. The function \texttt{Cert.check} verifies:
 \item for each gap $i$, a bound at least $C_i$ at the level $T^\star_i = \lfloor\lfloor (M_{i+1} -
   1)/2\rfloor / g\rfloor$ of the instance with durations divided by $g$: for the kind \texttt{relaxed},
   the relaxation $L(T^\star_i)$ of Proposition~\ref{note:Proposition6.4}; for \texttt{forest},
-  $E(T^\star_i)$ by the link-forest DP or the $\sigma$-DP, whichever its estimate prefers, accepted only
+  $E(T^\star_i)$ by the transfer-forest DP or the $\sigma$-DP, whichever its estimate prefers, accepted only
   if \texttt{A1} is listed.
 \end{enumerate}
 
@@ -70,15 +70,15 @@ ZenoFront.planOK\_feasible}
 feasible plan have cost $C$ and makespan $M < M_{i+1}$. For \texttt{relaxed}, Lemma~\ref{note:Lemma3.5}
 (under (S), with no assumption on the central table) gives non-empty groups $Y_k$ of $s$ landings in all
 with $c(Y) \le C$ and $2\delta(Y_k) \le M$; for \texttt{forest} under (H), Theorem~\ref{note:Theorem4.4}
-gives an admissible partition with $c(X) \le C$ and $2\delta(X_k) \le M$. The loads are multiples of $g$,
+gives an admissible assignment with $c(X) \le C$ and $2\delta(X_k) \le M$. The loads are multiples of $g$,
 so in units of $g$ they are at most $T^\star_i$ (\texttt{ZenoFront.load\_eq\_scale\_mul}), and the bound
 at that level is at most $C$: by Proposition~\ref{note:Proposition6.4} for $L$, and by
 Theorems~\ref{note:Theorem6.7} and~\ref{note:Theorem6.8} for $E$. Theorem~\ref{note:Theorem8.1}
 concludes. For times in $\mathbb K$: rounding down maps a plan to an integer plan of the same cost and no
 larger makespan, and integer plans are plans in $\mathbb K$ (Lemma~\ref{note:Lemma1.3}). For planes ending
 anywhere: a feasible plan is a plan of the variant, and every plan of the variant gives an admissible
-partition of $s$ landings with cost at most its cost and every $2\delta(X_k)$ at most its makespan (proof of
-Theorem~\ref{note:Theorem4.5}). The bounds of (O2)--(O4) are lower bounds on such partitions (some group
+assignment of $s$ landings with cost at most its cost and every $2\delta(X_k)$ at most its makespan (proof of
+Theorem~\ref{note:Theorem4.5}). The bounds of (O2)--(O4) are lower bounds on such assignments (some group
 has $\lceil s/p\rceil$ landings, $s$ landings cost at least $s\,c_{\min}$, and the gap bounds are as
 above), so a listed point weakly dominates the plan's point.
 \end{proof}
@@ -402,9 +402,9 @@ $c(X)$ is at least the \texttt{odd} bound (Lemma~\ref{note:Lemma6.1}); as $X$ is
 landings, the plan costs at least $c(X)$. So (O3) holds for every gap, and (O2) holds: a plan faster than
 $M_1 > 0$ would cost at least $+\infty$. (O1) is the simulation and (O4) is
 Proposition~\ref{note:Proposition3.6}. Theorem~\ref{note:Theorem8.1} concludes. Under (A1-NS), with $p = 1$
-the plan has no hand-over, and Theorem~\ref{note:Theorem5.16} under (A1-NS) gives $X$ ($p \le t$ by the
+the plan has no transfer, and Theorem~\ref{note:Theorem5.16} under (A1-NS) gives $X$ ($p \le t$ by the
 header).
-(b) Under (H), Theorem~\ref{note:Theorem5.16} gives $X$, as with $p = 1$ the plan has no hand-over, and
+(b) Under (H), Theorem~\ref{note:Theorem5.16} gives $X$, as with $p = 1$ the plan has no transfer, and
 (c) applies. (T) contains (H) (Definition~\ref{note:Definition1.8}), and (A$\Delta$) implies (T)
 (Lemma~\ref{note:Lemma1.9}(a)).
 \end{proof}

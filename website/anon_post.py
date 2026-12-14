@@ -7,6 +7,7 @@ every linked file must exist there.
 """
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -156,8 +157,27 @@ def main() -> None:
             new = new.replace(old, value).replace(js_regex(old), js_regex(value))
         if p.suffix == ".html":
             new = rewrite_html(new, p, out, srcs, repo, counts)
+            script = os.path.relpath(out / "js/navigation.js", p.parent)
+            new = new.replace("</body>", f'<script src="{script}"></script>\n</body>')
         elif p.name == "search.json":
-            new = re.sub(r"\s*↗", "", new)
+            entries = json.loads(re.sub(r"\s*↗", "", new))
+            for entry in entries:
+                if entry["href"] == "suite/v1/index.html":
+                    entry["text"] = "Browse 222 instances by map, size, front shape and transfer requirement."
+                if entry["href"] == "problem.html":
+                    entry["text"] += " Passenger transfer, hand-over, no transfer, zero separation."
+                if entry["href"] == "instances/evaluate.html":
+                    entry["text"] += " Score a planner, PDDL validation and hypervolume."
+                if entry["href"] == "review/proofs.html":
+                    entry["text"] += " Every result of the supplement, with its proof and its Lean declarations."
+            data = json.loads((out / "suite/v1/data/index.json").read_text())["data"]
+            for i, name in enumerate(data["id"]):
+                href = f"suite/v1/index.html#i={name}"
+                label = "Transfer required" if data["needs_ho"][i] else "No transfer required"
+                entries.append({"objectID": href, "href": href, "title": name,
+                                "section": "ZenoBench v1",
+                                "text": f"{name} · {data['k'][i]} Pareto points · {label}"})
+            new = json.dumps(entries, ensure_ascii=False, indent=2)
         if new != t:
             p.write_text(new, encoding="utf-8")
     print("anon: " + ", ".join(f"{v} {k}" for k, v in counts.items()))

@@ -1,0 +1,87 @@
+/* The interactive certificate of solver/certificates.qmd (js/certificate.js). Colours read tokens.css. */
+
+.zs-cert {
+  display: grid;
+  grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+  gap: 1rem 1.5rem;
+  margin: 1.25rem 0;
+}
+@media (max-width: 720px) {
+  .zs-cert { grid-template-columns: minmax(0, 1fr); }
+}
+.zs-cert-text {
+  margin: 0;
+  padding: 0.5rem 0;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  max-height: 34rem;
+  overflow: auto;
+  white-space: pre;
+  background: var(--zs-surface-2);
+  border: 1px solid var(--zs-rule);
+  border-radius: 6px;
+}
+.zs-cert-block {
+  display: block;
+  padding: 0 0.75rem;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+}
+.zs-cert-end { cursor: default; }
+.zs-cert-block:hover, .zs-cert-block:focus-visible, .zs-cert-block.is-on {
+  background: var(--zs-surface);
+  border-left-color: var(--zs-series-1);
+  outline: none;
+}
+.zs-cert-fastest.is-on { border-left-color: var(--zs-pax-3); }
+.zs-cert-gap.is-on { border-left-color: var(--zs-series-1); }
+
+.zs-cert-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-variant-numeric: tabular-nums;
+}
+.zs-cert-axis { stroke: var(--zs-ink-3); stroke-width: 1; }
+.zs-cert-tick { fill: var(--zs-ink-2); font-size: 11px; }
+.zs-cert-title { fill: var(--zs-ink-2); font-size: 12px; }
+.zs-cert-dom { fill: var(--zs-surface-2); }
+.zs-cert-region { stroke-width: 1; transition: opacity 0.4s; }
+.zs-cert-r1 { fill: color-mix(in srgb, var(--zs-pax-3) 22%, var(--zs-surface)); stroke: var(--zs-pax-3); }
+.zs-cert-r2 { fill: color-mix(in srgb, var(--zs-series-1) 18%, var(--zs-surface)); stroke: var(--zs-series-1); }
+.zs-cert-r3 { fill: color-mix(in srgb, var(--zs-series-3) 20%, var(--zs-surface)); stroke: var(--zs-series-3); }
+.zs-cert-region.is-on { stroke-width: 2.5; }
+.zs-cert-region.is-dim { opacity: 0.35; }
+.zs-cert-rlabel { fill: var(--zs-ink-2); font-size: 11px; pointer-events: none; }
+.zs-cert-dot circle { fill: var(--zs-ink); stroke: var(--zs-surface); stroke-width: 2; transition: r 0.2s; }
+.zs-cert-dot.is-on circle { fill: var(--zs-series-2); r: 8; }
+.zs-cert-dlabel {
+  fill: var(--zs-ink);
+  font-size: 12px;
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--zs-surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.is-checking .zs-cert-region:not(.is-shown),
+.is-checking .zs-cert-dom:not(.is-shown),
+.is-checking .zs-cert-dot:not(.is-shown) { opacity: 0; }
+.zs-cert-dom, .zs-cert-dot { transition: opacity 0.4s; }
+
+.zs-cert-side { display: flex; flex-direction: column; gap: 0.5rem; }
+.zs-cert-note { min-height: 3em; margin: 0; color: var(--zs-ink); }
+.zs-cert-check {
+  align-self: flex-start;
+  font: inherit;
+  padding: 0.3rem 0.9rem;
+  border: 1px solid var(--zs-series-1);
+  border-radius: 4px;
+  background: var(--zs-surface);
+  color: var(--zs-ink);
+  cursor: pointer;
+}
+.zs-cert-check:hover { background: var(--zs-surface-2); }
+.zs-cert-check:focus-visible { outline: 2px solid var(--zs-series-1); outline-offset: 2px; }
+.zs-cert-viewer { grid-column: 1 / -1; }
+.zs-map-central { stroke-dasharray: 5 4; }

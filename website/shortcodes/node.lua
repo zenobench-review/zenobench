@@ -1,5 +1,6 @@
 -- {{< node "Theorem 4.5" [text="..."] [badge=false] >}}: link to a blueprint node, with its Lean badge.
 -- `zs-nodes` and `zs-blueprint` (anon profile) select another index and page.
+-- {{< supp "A.5" >}} shows the supplement's number (anon profile, `zs-supp: true`).
 
 local index = nil
 
@@ -49,5 +50,10 @@ return {
     end
     local badge = pandoc.Span(entry.lean, pandoc.Attr("", { "badge", entry.class }))
     return pandoc.Inlines({ link, pandoc.Space(), badge })
+  end,
+  -- {{< supp "A.5" >}}: the supplement's number of a result, shown only where `zs-supp` is set.
+  ["supp"] = function(args, kwargs, meta)
+    if meta_str(meta, "zs-supp", "false") ~= "true" then return pandoc.Inlines({}) end
+    return pandoc.Span("Supplement " .. pandoc.utils.stringify(args[1]), pandoc.Attr("", { "supp-tag" }))
   end,
 }

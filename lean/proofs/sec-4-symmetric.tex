@@ -3,21 +3,21 @@
 
 \begin{theorem}[achievability]
 \label{note:Theorem4.1}
-Assume (S) and $p \le t$. For every central table, every admissible partition $X_1, \dots, X_p$ with $|X| =
+Assume (S) and $p \le t$. For every central table, every admissible assignment $X_1, \dots, X_p$ with $|X| =
 2t - p$ is flown by a feasible plan whose planes land exactly at the groups (up to relabelling the planes),
 of cost $c(X)$ and makespan $2\max_k \delta(X_k)$.
 \end{theorem}
 \lean{ZenoFront.Admissible.exists\_plan, ZenoFront.admissiblePoints\_subset\_achievable}
 \begin{proof}
-Take a link forest (Lemma~\ref{note:Lemma2.6}) and label the planes by its trees. A link at $i$ from a parent
+Take a transfer forest (Lemma~\ref{note:Lemma2.6}) and label the planes by its trees. A transfer at $i$ from a parent
 $u$ to a child $v$ carries a passenger: $u$ drops it in $i$ (a visit $B$) and $v$ picks it up (a visit $\bar
 B$). Every plane $k$ flies, from time 0:
 \begin{enumerate}
-\item its drop-offs, one per child link: $\CI \to b \to \CI$, carrying a new passenger from $\CI$ and
+\item its drop-offs, one per child transfer: $\CI \to b \to \CI$, carrying a new passenger from $\CI$ and
   leaving it in $b$;
 \item its free landings, an odd number by (F2), as crossings $A, \bar A, \dots, A$: each $A$ carries a new
   passenger from $\CI$ to $\CG$, each $\bar A$ flies empty;
-\item if it has a parent link at $i$: $\CG \to i \to \CG$, leaving $i$ once the passenger dropped there by
+\item if it has a parent transfer at $i$: $\CG \to i \to \CG$, leaving $i$ once the passenger dropped there by
   its parent has arrived, and carrying it to $\CG$.
 \end{enumerate}
 Every leg departs as soon as the plane arrives, except the last leg of a pick-up. Under (S) every visit at
@@ -28,7 +28,7 @@ and $i$ at $2\delta(X_v) - d_i$; it leaves $i$ at the later of that time and the
 back by $\max(2\delta(X_v), 2\delta(X_u))$. So every plane ends by $2\max_k \delta(X_k)$, and the plane of
 largest load ends exactly then.
 
-\emph{Passengers.} Let the forest have $N$ links. Each link uses one landing in each of its two groups, so
+\emph{Passengers.} Let the forest have $N$ transfers. Each transfer uses one landing in each of its two groups, so
 the free landings number $s - 2N$, and each plane makes one more $A$ than $\bar A$, so there are $(s - 2N +
 p)/2 = t - N$ crossings $A$. These and the $N$ drop-offs carry $t$ distinct passengers out of $\CI$, each
 delivered to $\CG$ by its $A$ or by the pick-up linked to its drop-off, which leaves no earlier than the
@@ -38,7 +38,7 @@ plane $k$ are its group, so the cost is $c(X)$.
 
 \begin{lemma}[adding a plane]
 \label{note:Lemma4.2}
-An admissible partition of $q$ planes with $2t - q$ landings, $t \ge q + 1$, gives an admissible partition of
+An admissible assignment of $q$ planes with $2t - q$ landings, $t \ge q + 1$, gives an admissible assignment of
 $q + 1$ planes with $2t - q - 1$ landings, taken among the old ones (a sub-multiset, so of no larger cost for
 every cost function), and loads bounded by every bound on the old loads. Repeating, it gives one of $p$
 planes for every $q \le p \le t$.
@@ -80,11 +80,11 @@ two planes whose sets $\eta$ contain it. Both keep a parity matrix.
 \label{note:Theorem4.4}
 Assume (S), (H) and $p \le t$. If every plane flies a route from $\CI$ at time 0 to $\CG$ (items 1 and 2 of
 Definition~\ref{note:Definition1.2}) and every passenger rides a chain (Lemma~\ref{note:Lemma3.2}(a)) of legs
-of the plan, then some admissible partition $X_1, \dots, X_p$ has $|X| = 2t - p$, $c(X)$ at most the plan's
+of the plan, then some admissible assignment $X_1, \dots, X_p$ has $|X| = 2t - p$, $c(X)$ at most the plan's
 cost and $2\delta(X_k) \le F_k$ for every plane. Moreover $X \le \mathcal L$, where $\mathcal L$ is the
 multiset of the plan's \emph{central landings}, with one copy of city $i$ for every leg that lands in $i$. So
 $X$ does not depend on the costs, and $c(X) \le c(\mathcal L)$, the plan's cost, for every cost function $c$.
-In particular every feasible plan of makespan $M$ gives such a partition, with $2\delta(X_k) \le F_k \le M$.
+In particular every feasible plan of makespan $M$ gives such an assignment, with $2\delta(X_k) \le F_k \le M$.
 \end{theorem}
 \lean{ZenoFront.exists\_admissible\_of\_chains, ZenoFront.Feasible.exists\_admissible\_hub, ZenoFront.exists\_admissible\_of\_blocks, ZenoFront.planLandings, ZenoFront.planCost\_eq\_cost\_planLandings}
 \begin{proof}
@@ -145,7 +145,7 @@ landings are distinct central landings of the plan, each in the city its block t
 and $c(X) \le c(\mathcal L)$ for every $c$. Let $\tilde h_{k,y}$ be the number of ends of plane $k$ at city
 $y$. Each is the end of a block of $k$ that takes $y$, so $\tilde h_{k,y} \le X_k(y)$; $\sum_y \tilde h_{k,y}
 \equiv |X_k| + 1$ by (iii); and $\sum_k \tilde h_{k,y}$ is even by (ii). By Lemma~\ref{note:Lemma2.2} the
-partition is admissible.
+assignment is admissible.
 
 \emph{Step 5: size.} $|X| = \sum_k m_k \ge 2t - p \ge p$, and $|X| \equiv p$ by Lemma~\ref{note:Lemma2.4}.
 Lemma~\ref{note:Lemma4.3} removes landings down to exactly $2t - p$; the groups shrink, so $X \le \mathcal L$
@@ -158,10 +158,10 @@ By Lemma~\ref{note:Lemma1.5} the converse holds under (A1) and under (A$\Delta$)
 \begin{theorem}[symmetric front]
 \label{note:Theorem4.5}
 Assume (S), (H) and $p \le t$. Let $\mathcal P$ be the set of the points $(c(X),\allowbreak 2\max_k \delta(X_k))$ of
-the admissible partitions $X$ with $|X| = 2t - p$. For a multiset $X$, let $M(X)$ be the least $2\max_k
-\delta(X_k)$ over the admissible partitions of $X$ into $p$ groups (0 if there is none), and let $\mathcal X$
+the admissible assignments $X$ with $|X| = 2t - p$. For a multiset $X$, let $M(X)$ be the least $2\max_k
+\delta(X_k)$ over the admissible assignments of $X$ to the $p$ planes (0 if there is none), and let $\mathcal X$
 be the set of the points $(c(X), M(X))$ of the multisets of $2t - p$ landings that have an admissible
-partition. Then
+assignment. Then
 \[
 \mathcal F = \mathrm{Min}\,\mathcal A' = \mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X.
 \]
@@ -180,21 +180,21 @@ an empty leg $b \to \CG$ leaving at $a$. By Lemma~\ref{note:Lemma3.4}(b) the cha
 least $d_b$ after $a$, by $M'$, so the new leg, which lasts $\dbar_b = d_b$, arrives by $M'$. A route with no
 chain leg becomes empty. The chains are kept, the cost does not grow ($\CG$ is free), and the $q \le p \le t$
 planes with a non-empty route now fly routes from $\CI$ at time 0 to $\CG$, with flight times at most $M'$.
-Theorem~\ref{note:Theorem4.4} on these planes gives an admissible partition over them with $2t - q$ landings,
+Theorem~\ref{note:Theorem4.4} on these planes gives an admissible assignment over them with $2t - q$ landings,
 cost at most $C$ and every $2\delta(X_k) \le M'$, and Lemma~\ref{note:Lemma4.2} adds the $p - q$ other planes.
 Theorem~\ref{note:Theorem4.1} flies the result with cost at most $C$ and makespan at most $M'$. So every point
 of $\mathcal A'$ is weakly dominated by a point of $\mathcal A$, and Lemma~\ref{note:Lemma1.7}(a) applies.
 
-\emph{$\mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X$.} A multiset has finitely many partitions, so the
-point of a multiset of $\mathcal X$ is the point of a partition that attains $M(X)$: $\mathcal X \subseteq
-\mathcal P$. The point of a partition is weakly dominated by the point of its multiset.
+\emph{$\mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X$.} A multiset has finitely many assignments, so the
+point of a multiset of $\mathcal X$ is the point of an assignment that attains $M(X)$: $\mathcal X \subseteq
+\mathcal P$. The point of an assignment is weakly dominated by the point of its multiset.
 Lemma~\ref{note:Lemma1.7}(a) applies.
 \end{proof}
 
 \begin{corollary}[family of objectives]
 \label{note:Corollary4.9}
 Assume (S), (H) and $p \le t$. Let a feasible plan have makespan $M$, flight times $F_k$ and central landings
-$\mathcal L$ (Theorem~\ref{note:Theorem4.4}). Then one admissible partition $X_1, \dots, X_p$ with $|X| = 2t -
+$\mathcal L$ (Theorem~\ref{note:Theorem4.4}). Then one admissible assignment $X_1, \dots, X_p$ with $|X| = 2t -
 p$ and $2\delta(X_k) \le F_k \le M$ for every plane satisfies all of the following.
 \begin{enumerate}
 \item \emph{Additive costs.} $c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
@@ -209,11 +209,11 @@ end anywhere, of makespan $M'$, with $2\delta(X_k) \le M'$ in place of $2\delta(
 \end{corollary}
 \lean{ZenoFront.Feasible.exists\_admissible\_hub\_family, ZenoFront.FeasibleAnywhere.exists\_admissible\_hub\_family, ZenoFront.le\_iff\_forall\_cost\_le, ZenoFront.le\_planLandings\_iff\_forall\_cost\_le, ZenoFront.cost\_le\_planCost\_of\_le\_planLandings, ZenoFront.count\_le\_of\_le\_planLandings, ZenoFront.mem\_planLandings\_of\_le, ZenoFront.sup\_le\_of\_le\_planLandings}
 \begin{proof}
-Take the partition of Theorem~\ref{note:Theorem4.4}, so $X \le \mathcal L$. For multisets $Y \le Z$: $Z = Y +
+Take the assignment of Theorem~\ref{note:Theorem4.4}, so $X \le \mathcal L$. For multisets $Y \le Z$: $Z = Y +
 W$ for some $W$ and costs are natural numbers, so $c(Y) \le c(Z)$; $Y(i) \le Z(i)$; and a city of $Y$ is a
 city of $Z$, so a maximum over the cities of $Y$ is one over some cities of $Z$. Conversely, if $c(Y) \le
 c(Z)$ for every $c$, the indicator of a city $i$ gives $Y(i) \le Z(i)$, for every $i$. For a plan of the
 variant, the proof of Theorem~\ref{note:Theorem4.5} cuts every route after a leg and may append a leg to
-$\CG$, which adds no central landing; Theorem~\ref{note:Theorem4.4} gives a partition of landings of the cut
+$\CG$, which adds no central landing; Theorem~\ref{note:Theorem4.4} gives an assignment of landings of the cut
 plan, and Lemma~\ref{note:Lemma4.2} adds the other planes without adding a landing.
 \end{proof}

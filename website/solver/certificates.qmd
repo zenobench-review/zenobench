@@ -1,168 +1,132 @@
 ---
-title: "Certificate format"
-subtitle: "What a front certificate proves, its syntax, and its two formats"
+title: "Certificates and checking"
+css: [../styles/problem.css, ../styles/certificate.css]
 ---
 
-A certificate lists one plan per front point and one lower bound per gap between consecutive
-points. A checker that verifies its four obligations has proved that the list is the Pareto front,
-without trusting the solver ([Theorem 8.1](../proofs.qmd#node-theorem-8-1)). `zeno --certificate
-FILE` writes one. `zeno check FILE` verifies it ([command line](cli.qmd#check)), and so does the
-Lean checker `zeno-check`, whose acceptance is backed by a kernel-checked soundness theorem
-([Lean tools](lean.qmd#zeno-check)).
+## Two plans and one gap {#a-small-certificate}
 
-There are two formats. `zeno` uses format 1 for symmetric instances and format 2 for
-non-symmetric ones. The first line of the file, `zeno-certificate 1` or `zeno-certificate 2`,
-says which.
+In the [two-city crossed example](cli.qmd#bracket), two plans attain $(15,8)$ and $(4,10)$.
+Could another plan improve on either trade-off?
 
-The four examples below are certificates that `zeno` writes. The last section is the
-[specification](#specification) that both checkers follow, `doc/certificate-format.md`, included
-as it stands in the repository.
+- No plan finishes before time 8.
+- Every plan finishing before time 10 costs at least 15.
+- No plan costs less than 4.
 
-## A small certificate
+These bounds cover every possible finishing time. Together with the two plans they establish
+the [exact Pareto front](../proofs.qmd#node-theorem-8-1).
 
-`zeno -n 2 -t 5 -p 2 -d tests/golden/data/lpt-counterexample.dat --certificate lpt.cert` writes,
-for $d = (6, 10)$, $c = (40, 20)$, $t = 5$, $p = 2$:
+Point at a part of the certificate to see which part of the plane it covers. A plan block also
+plays that plan below. **Check it** replays the checker: each plan becomes a point, each bound
+empties a region, until no room is left for a better plan.
 
-```text
-zeno-certificate 1
-instance 2 5 2
-d 6 10
-dbar 6 10
-c 40 20
-assume S
-front 6
-320 48
-280 56
-260 60
-240 64
-200 72
-160 80
-plan 1 2
-plane 1 …
-…
-lower-bounds 5
-…
-end
+```{=html}
+<div class="zs-cert" data-src="#zs-cert-src code">
+  <div data-part="text"></div>
+  <div class="zs-cert-side">
+    <div data-part="plot"></div>
+    <p data-part="note" class="zs-cert-note" aria-live="polite"></p>
+    <button type="button" data-part="check" class="zs-cert-check">Check it</button>
+  </div>
+  <div data-part="viewer" class="zs-cert-viewer zs-plan" id="zs-cert-plan">
+    <div class="zs-plan-stage">
+      <div data-part="map" class="zs-plan-map"></div>
+      <div data-part="controls" class="zs-plan-controls"></div>
+      <p data-part="story" class="zs-plan-story" aria-live="polite"></p>
+    </div>
+    <div data-part="gantt" class="zs-plan-gantt"></div>
+  </div>
+  <noscript><p>The interactive certificate needs JavaScript. The full certificate is below.</p></noscript>
+</div>
+<script src="../js/plan-viewer.js"></script>
+<script src="../js/certificate.js"></script>
 ```
 
-The points are listed by increasing makespan. The certificate lists `assume S` only: the
-relaxation $L$ closes every gap, so the certificate holds for central flights of any duration.
-Both checkers accept it:
+::: {.content-visible when-profile="anon"}
+Check the [certificate](https://anon.invalid/repo/blob/main/paper/inputs/crossed/front.cert)
+from the repository root after [building the tools](install.qmd#build).
 
-```text
-$ zeno check lpt.cert
-certificate accepted, assuming S
-$ lake exe zeno-check lpt.cert
-accepted: the 6 points are the Pareto front (all gaps relaxed: for every central flight table; ZenoFront.Cert.check_sound)
+```sh
+solver/build/release/zeno check paper/inputs/crossed/front.cert
+lean/.lake/build/bin/zeno-check paper/inputs/crossed/front.cert
 ```
+:::
+::: {.content-visible unless-profile="anon"}
+From the repository root, [build the tools](install.qmd#build), then run
 
-## A certificate that rests on the work bound
-
-Format 2 certifies non-symmetric fronts. Its first point may rest on the work bound of
-[Proposition 3.7](../proofs.qmd#node-proposition-3-7): every plan has makespan at least
-$W = \lceil (2t - p)\,\min_i (d_i + \bar d_i)/p\rceil$ when the central flights satisfy the hub
-triangles (T). A certificate does not hold the central flights, so it lists the assumption `T`, and
-the checkers recompute $W$ from `d` and `dbar`. On the crossed instance $d = (1, 4, 5)$,
-$\bar d = (9, 4, 5)$, $c = (9, 6, 5)$, $t = 3$, $p = 2$ (`tests/aligned/work-crossed.dat`, whose table
-satisfies the triangle inequality), $W = \lceil 4 \cdot 8 / 2\rceil = 16$ is the makespan of the
-fastest plan, and the two gaps are closed by the relaxation:
-
-```text
-zeno-certificate 2
-instance 3 3 2
-d 1 4 5
-dbar 9 4 5
-c 9 6 5
-assume T
-front 3
-24 16
-22 18
-20 20
-fastest work
-plan 1 2
-…
-lower-bounds 2
-1 relaxed
-2 relaxed
-end
+```sh
+build/release/zeno -n 2 -t 3 -p 2 -d tests/aligned/example-5-10.dat --certificate crossed.cert
+build/release/zeno check crossed.cert
+lean/.lake/build/bin/zeno-check crossed.cert
 ```
+:::
 
-```text
-$ zeno check work-crossed.cert
-certificate accepted, assuming T
-…
-$ lake exe zeno-check work-crossed.cert
-accepted: the 3 points are the Pareto front of all feasible plans (version 2, fastest work, all gaps relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_work)
-```
+## Which instance does the certificate cover? {#instance}
 
-The Lean theorem is [Theorem 8.9](../proofs.qmd#node-theorem-8-9). Without `T` (or `T+AL`, which
-states (T) as well) both checkers reject the certificate, and they reject `fastest work` whenever
-the first makespan is not $W$.
+Both checkers accept this certificate under `T`. For the intended instance, acceptance
+establishes the complete front of the zero-separation model if the data match and the
+[stated assumptions](../instances/model.qmd#assumptions) hold.
 
-## A certificate that rests on the price bound
+1. Compare the numbers of cities, passengers and planes, the flight times to both hubs
+   and the landing costs with the instance.
+2. A certificate may list central flights used by a plan or bound. Check their durations
+   against the instance.
+3. Check the assumptions on the **full** table of central flights. Here the two cities
+   differ by 2 in their flight times to each hub. Their central flight takes 2 units,
+   meeting both hub inequalities in `T`.
 
-The gaps and the first point of a format 2 certificate may also rest on the price bound of
-[Proposition 3.8](../proofs.qmd#node-proposition-3-8). The certificate gives a level $M$, a
-denominator $q$ and prices $\mu$ on some flights. Every plan of makespan at most $M$ then costs at
-least $\lceil (p\,V(M, C_G) + t\,\rho(C_G))/q\rceil$, with $V$ the walk bound and $\rho$ the route
-bound. The checkers compute both on the least central table that (T) allows and check every
-inequality (the kind `price` of the [specification](#specification)); the certificate lists `T`
-(or `T+AL`).
+::: {.content-visible when-profile="anon"}
+We checked these conditions and matched each certified front to the released front for all
+222 instances. See the [audit report](https://anon.invalid/repo/blob/main/paper/inputs/certificate-binding/report.json)
+in `paper/inputs/certificate-binding/report.json`.
+:::
 
-On the crossed instance $d = (2, 1, 4)$, $\bar d = (8, 6, 6)$, $c = (1, 6, 6)$, $t = 3$, $p = 2$,
-with central flights of 2, 2 and 3 (`tests/aligned/price-crossed.dat`), lemma R and the work bound
-leave the first point and the three gaps open: `zeno --switches price-bound=off` reports a bracket.
-With the price bound, prices certify all four, and the front is exact:
+The C++ checker shares code with the solver. The [independent Lean checker](lean.qmd#trust)
+has a soundness proof for its mathematical checking function. PDDL plans require
+[separate validation](../instances/evaluate.qmd#check).
 
-```text
-zeno-certificate 2
-instance 3 3 2
-d 2 1 4
-dbar 8 6 6
-c 1 6 6
-assume T
-front 4
-19 19
-14 22
-9 23
-4 26
-fastest price 18 1 3 1 4 1 2 4 1 3 4 1
-plan 1 2
-…
-lower-bounds 3
-1 price 21 1 8 0 1 1 0 2 6 0 3 6 1 2 5 1 3 5 1 4 16 2 4 11 3 4 11
-2 price 22 1 8 0 1 1 0 2 6 0 3 6 1 2 5 1 3 5 1 4 11 2 4 6 3 4 6
-3 price 25 1 6 0 1 1 0 2 1 0 3 1 1 4 6 2 4 6 3 4 6
-end
-```
+## The two formats {#certificate-reference}
 
-Gap 3 reads: at level $M = 25$, with $q = 1$ and six prices (`0 1 1`: 1 on the flight from $C_I$ to
-city 1; `4` is $C_G$), every plan of makespan below 26 costs at least 9. The first point is ruled
-out with the weights $-\mu$ at level 18: no plan has makespan at most 18.
+`zeno` uses format 1 for symmetric instances and format 2 for non-symmetric ones.
+The first line, `zeno-certificate 1` or `zeno-certificate 2`, identifies the format.
 
-```text
-$ zeno check price-crossed.cert
-certificate accepted, assuming T
-…
-$ lake exe zeno-check price-crossed.cert
-accepted: the 4 points are the Pareto front of all feasible plans (version 2, fastest price, 3 price gap(s), the others relaxed: for every central flight table satisfying the hub triangles (T); ZenoFront.Cert2.check_sound_price)
-```
+[]{#certificate-formats-and-bound-kinds}
 
-The Lean theorem is [Theorem 8.10](../proofs.qmd#node-theorem-8-10). The dynamic programs are not
-proved: only the checks are, and they imply the hypotheses of Proposition 3.8.
+| Format | How the fastest time is checked | ZenoBench certificates |
+|---|---|---:|
+| [1](#format-1) | A formula using the shortest flight time | 90 |
+| [2](#format-2) | The bound named on the `fastest` line | 132 |
 
-## A certificate that lists central flights {#central}
+In both formats the checker simulates one plan per point. It verifies a cost bound for
+each gap and checks that the cheapest plan pays the minimum possible cost.
 
-The plans of the certificates above fly between a hub and a central city only, so they are
-feasible whatever the central flights. For $t = p + 1$, `zeno` also builds plans that fly between
-central cities ([command line](cli.qmd#run-configurations)), and for $t \ge p + 2$ it searches them
-([command line](cli.qmd#thread-configurations)). Such a plan is feasible only for the
-tables that give its central flights their durations, so its certificate lists them in a block
-`central`, after the line `c`. On the instance of
-[Example 5.10](../proofs.qmd#node-example-5-10) (`tests/aligned/example-5-10.dat`: $d = (1, 3)$,
-$\bar d = (3, 1)$, $c = (6, 1)$, $t = 3$, $p = 2$, a central flight of 2), the plan of the first point
-flies from city 2 to city 1 (the leg `2 1 3 5 0`):
+## Reading the crossed certificate {#example}
 
+### Ruling out an earlier arrival {#a-certificate-that-rests-on-the-work-bound}
+
+The line `fastest work` selects the [work bound](../proofs.qmd#node-proposition-3-7).
+The hubs are four time units apart. The three passengers need $3\times4=12$ units of
+progress towards the goal. The two planes finish there, so their net progress is only
+$2\times4=8$. They must fly back at least four units along the way.
+That gives at least 16 units of flying in total, or a makespan of at least 8.
+
+### Ruling out a cheaper plan {#a-certificate-that-rests-on-the-price-bound}
+
+The line beginning `1 price 9 3 5` gives a [price bound](#price) for the first gap.
+The deadline is 9, the last integer time before 10. The checker uses five flight prices
+with denominator 3 to show that every plan meeting this deadline costs at least 15.
+From time 10 onwards the plan costing 4 is available. Every plan makes at least
+$2t-p=4$ central landings, each costing at least 1.
+
+### When a plan uses a central flight {#central}
+
+The fastest plan sends plane 2 from city 2 to city 1 without a passenger.
+The line `2 1 3 5 0` records its departure at time 3 and arrival at time 5.
+The `central` block lists this pair of cities once, with a duration of 2 in either direction.
+
+::: {.callout-note collapse="true" appearance="simple"}
+## Complete certificate for the two-city example
+
+::: {#zs-cert-src}
 ```text
 zeno-certificate 2
 instance 2 3 2
@@ -178,60 +142,37 @@ front 2
 fastest work
 plan 1 2
 plane 1 6
-…
+0 1 0 1 1
+1 0 1 2 0
+0 2 2 5 2
+2 3 5 6 2
+3 2 6 7 0
+2 3 7 8 3
 plane 2 3
 0 2 0 3 3
 2 1 3 5 0
 1 3 5 8 1
 plan 2 2
-…
+plane 1 4
+0 2 0 3 1
+2 0 3 6 0
+0 2 6 9 2
+2 3 9 10 2
+plane 2 4
+0 2 0 3 3
+2 3 3 4 3
+3 2 4 5 0
+2 3 5 6 1
 lower-bounds 1
-1 price 9 1 5 0 1 6 0 2 12 1 2 6 1 3 7 2 3 1
+1 price 9 3 5 0 1 18 0 2 34 1 2 16 1 3 19 2 3 3
 end
 ```
-
-```text
-$ zeno check ex510.cert
-certificate accepted, assuming T
-central: the plans fly 1 listed central flight with the listed durations (checked), and no entry contradicts a listed assumption (checked); the points are the front for the central tables that agree with the listed flights and satisfy the assumptions; the Lean checker is proved sound for such tables (CentralCert.check_sound_listed)
-…
-$ lake exe zeno-check ex510.cert
-accepted: the 2 points are the Pareto front of all feasible plans (version 2 with 1 central flight(s), fastest work: for every central flight table satisfying the hub triangles (T) that agrees with the listed central flights; ZenoFront.CentralCert.check_sound_listed)
-```
-
-The statement is for fewer tables than without the block: those that satisfy (T) and give the
-flight between cities 1 and 2 the duration 2. The bounds of this certificate are the same as
-without the block, and do not read it. The Lean theorem is [Theorem 8.12](../proofs.qmd#node-theorem-8-12). Here, under `T`,
-the checkers reject an entry for cities 1 and 2 with a duration below
-$\max(|d_1 - d_2|, |\bar d_1 - \bar d_2|) = 2$.
-
-The block can also carry a bound. Some gaps close only with prices that hold on the instance's own
-central flights. The kind `price-central` has the payload of `price`, and the checkers verify its
-prices on the table that gives the listed pairs their listed durations and every other pair the
-least duration that (T) allows. The certificate lists `T` or `T+AL`, and the flights the bound
-relies on. An accepted certificate gives the front for every central table that agrees with the
-listed flights and satisfies the listed assumptions, as above
-([Theorem 8.13](../proofs.qmd#node-theorem-8-13)). `zeno` writes this kind only where `price` fails
-(switch `price-central`, [command line](cli.qmd)[; [results](../results.qmd#price-central)]{.content-visible unless-profile="anon"}).
-
-Prices hold for fractional plans, so some gaps have no prices on any table. The kind `split` closes
-such a gap by a tree of case splits on the numbers of landings in the cities: a branch splits the
-plans into those with at most $k$ landings in a city and those with at least $k + 1$, and each leaf
-is a price bound whose weights carry a charge on the landings
-([Proposition 8.14](../proofs.qmd#node-proposition-8-14)). The two cases of a branch cover every
-plan, so the checkers test no cover: they evaluate every leaf on the box of landings its branches
-leave, and take the least bound. The kind needs `T` or `T+AL`
-([Theorem 8.15](../proofs.qmd#node-theorem-8-15)). `zeno` writes it only for trees given with
-`--splits` ([command line](cli.qmd#splits)[; [results](../results.qmd#split)]{.content-visible unless-profile="anon"}).
-
-## The specification {#specification}
-
-::: {.content-visible unless-profile="anon"}
-{{< include _certificate-format.md >}}
+:::
 :::
 
 ::: {.content-visible when-profile="anon"}
-{{< include _certificate-format-anon.md >}}
+For comparison, open a [symmetric certificate](https://anon.invalid/repo/blob/main/paper/inputs/running/front.cert)
+or an [aligned non-symmetric certificate](https://anon.invalid/repo/blob/main/paper/inputs/aligned-bounds/front.cert).
+:::
 
 {{< include _certificate-reference.md >}}
-:::

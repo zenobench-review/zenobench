@@ -4,6 +4,12 @@
 
 ### 1.1 Instances and plans
 
+The formal model allows zero durations, different times in opposite directions between
+central cities and flights from a city to itself. Each theorem states which restrictions
+it needs. In the [released benchmark](../suite/v1/index.qmd), flights between distinct
+locations have positive durations and satisfy the triangle inequality. The PDDL problems
+omit flights from a location to itself.
+
 #### Definition 1.1 (instance) {#res-1-1}
 
 ::: {.review-statement}
@@ -19,9 +25,15 @@ $1 \le p \le t$ where they use it.
 
 :::
 
-::: {.node-lean}
-Lean: [`Network`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L71-L74), [`Network.duration`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L79-L85).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Network`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L71-L74), [`Network.duration`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L79-L85).
+
+```{=html}
+</details>
+```
 
 #### Definition 1.2 (plan) {#res-1-2}
 
@@ -50,9 +62,15 @@ is the set of the points of the plans of the variant.
 
 :::
 
-::: {.node-lean}
-Lean: [`Leg`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L59-L65), [`Plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L68), [`Flies`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L87-L88), [`IsRoute`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L91-L93), [`PlaneFeasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L121-L124), [`Feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L134-L137), [`planCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L145), [`planMakespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L148), [`durSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L138), [`achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L31-L32), [`PlaneFeasibleAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L29-L31), [`FeasibleAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L34-L37), [`achievableAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L44-L45).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Leg`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L59-L65), [`Plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L68), [`Flies`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L87-L88), [`IsRoute`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L91-L93), [`PlaneFeasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L121-L124), [`Feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L134-L137), [`planCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L145), [`planMakespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Plan.lean#L148), [`durSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L138), [`achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L31-L32), [`PlaneFeasibleAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L29-L31), [`FeasibleAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L34-L37), [`achievableAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L44-L45).
+
+```{=html}
+</details>
+```
 
 Waiting is implicit, for planes and passengers; a leg names at most one passenger (capacity one);
 boarding and debarking take no time, and a passenger may change planes in any city.
@@ -69,9 +87,15 @@ natural-number times, read in $\mathbb K$, satisfies items 1--3 with the same co
 
 :::
 
-::: {.node-lean}
-Lean: [`QFeasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L74-L77), [`QFeasible.floor`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L142-L158), [`qPlanCost_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L159-L161), [`planMakespan_floor_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L189-L207), [`Feasible.toRat`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L239-L269).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`QFeasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L74-L77), [`QFeasible.floor`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L142-L158), [`qPlanCost_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L159-L161), [`planMakespan_floor_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L189-L207), [`Feasible.toRat`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L239-L269).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -108,9 +132,15 @@ Each is used only where a result states it.
 
 :::
 
-::: {.node-lean}
-Lean: [`Network.A1`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L25-L27), [`Network.A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L24-L25), [`Network.ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L27-L29), [`Network.ATriHub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L32-L33).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Network.A1`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L25-L27), [`Network.A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L24-L25), [`Network.ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L27-L29), [`Network.ATriHub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L32-L33).
+
+```{=html}
+</details>
+```
 
 \(H\) is (A$\Delta$) on the triangles through $C_I$; (S) is the hypothesis `N.dbar = N.d` in Lean.
 
@@ -122,9 +152,15 @@ Lean: [`Network.A1`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symm
 
 :::
 
-::: {.node-lean}
-Lean: [`Network.A1.hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L39-L43), [`Network.ATri.hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L35-L37).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Network.A1.hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L39-L43), [`Network.ATri.hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L35-L37).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -153,9 +189,15 @@ pairwise incomparable.
 
 :::
 
-::: {.node-lean}
-Lean: [`achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L31-L32), [`achievableAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L44-L45), [`IsParetoFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L35-L38).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L31-L32), [`achievableAnywhere`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L44-L45), [`IsParetoFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L35-L38).
+
+```{=html}
+</details>
+```
 
 #### Lemma 1.7 (dominating sets) {#res-1-7}
 
@@ -169,9 +211,15 @@ $\mathrm{Min}\,\mathcal S$.
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_iff_of_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L898-L901), [`minimal_iff_of_subset_of_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L443-L455), [`IsParetoFront.mem_iff_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L40-L58).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_iff_of_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L898-L901), [`minimal_iff_of_subset_of_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L443-L455), [`IsParetoFront.mem_iff_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L40-L58).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -194,7 +242,7 @@ listed $x \le z$ lies in $\mathcal S$, so $x = z$.
 $s = 2t - p$. For multisets of central cities: $Y(i)$ is the multiplicity of $i$,
 $|Y|$ the size, $\mathrm{supp}\,Y$ the support, $Y + Z$ the sum and $Z \le Y$ inclusion; $c(Y) = \sum_{w \in
 Y} c_w$, $\delta(Y) = \sum_{w\in Y} d_w$, $\bar\delta(Y) = \sum_{w \in Y} \bar d_w$, and with $e_i = \min(d_i,
-\bar d_i)$, $e(Y) = \sum_{w \in Y} e_w$. A *partition* of $X$ over the $p$ planes is a family $X_1,
+\bar d_i)$, $e(Y) = \sum_{w \in Y} e_w$. An *assignment* of $X$ to the $p$ planes is a family $X_1,
 \dots, X_p$ of groups, possibly empty, with $\sum_k X_k = X$; its *loads* are the $\delta(X_k)$. For
 a weight $w$ on the cities, $G_w[m][T]$ is the least $c(Y)$ over the multisets $Y$ with $|Y| = m$ and $w(Y)
 \le T$ ($\infty$ if there is none), and $G = G_d$. $d_{\min}$, $d_{\max}$ and $c_{\min}$ are the least and
@@ -215,9 +263,15 @@ that is, (H) for the durations to $C_I$ and for the durations to $C_G$. Central 
 
 :::
 
-::: {.node-lean}
-Lean: [`Network.ATriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L25-L26), [`Network.Aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L22).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Network.ATriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L25-L26), [`Network.Aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L22).
+
+```{=html}
+</details>
+```
 
 #### Lemma 1.9 (aligned instances and (T)) {#res-1-9}
 
@@ -228,9 +282,15 @@ instance is aligned iff no pair of central cities is crossed.
 
 :::
 
-::: {.node-lean}
-Lean: [`Network.ATri.hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L28-L31), [`Network.ATriHub.hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L46-L47), [`Network.aligned_of_sym`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L33-L35), [`Network.aligned_iff_no_crossed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L37-L44).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Network.ATri.hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L28-L31), [`Network.ATriHub.hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L46-L47), [`Network.aligned_of_sym`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L33-L35), [`Network.aligned_iff_no_crossed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Aligned.lean#L37-L44).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -245,13 +305,13 @@ d_y$ and $\bar d_y < \bar d_x$".
 </details>
 ```
 
-## 2 Admissible partitions {#sec-2}
+## 2 Admissible assignments {#sec-2}
 
-#### Definition 2.1 (admissible partition) {#res-2-1}
+#### Definition 2.1 (admissible assignment) [Supplement A.1]{.supp-tag} {#res-2-1}
 
 ::: {.review-statement}
 
-Let $X_1, \dots, X_p$ be a partition of $X$. A *parity matrix* for it gives every plane $k$ a set
+Let $X_1, \dots, X_p$ be an assignment of $X$. A *parity matrix* for it gives every plane $k$ a set
 $\eta_k$ of central cities such that
 
 - (h1) $\eta_k \subseteq \mathrm{supp}\,X_k$;
@@ -260,28 +320,40 @@ $\eta_k$ of central cities such that
 
 - (h3) every city lies in an even number of the sets $\eta_k$.
 
-The partition is *admissible* if it has a parity matrix. The matrix *touches* the cities of
+The assignment is *admissible* if it has a parity matrix. The matrix *touches* the cities of
 $Z(\eta) = \bigcup_k \eta_k$, and its *entries* are the pairs $(k, i)$ with $i \in \eta_k$.
 
 :::
 
-::: {.node-lean}
-Lean: [`IsParityWitness`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L30-L33), [`Admissible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L35).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`IsParityWitness`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L30-L33), [`Admissible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L35).
+
+```{=html}
+</details>
+```
 
 #### Lemma 2.2 (integer form) {#res-2-2}
 
 ::: {.review-statement}
 
-A partition is admissible iff some $\tilde h \in \mathbb N^{p \times n}$ has $\tilde h_{k,i} \le X_k(i)$ for
+An assignment is admissible iff some $\tilde h \in \mathbb N^{p \times n}$ has $\tilde h_{k,i} \le X_k(i)$ for
 all $k, i$, $\sum_i \tilde h_{k,i} \equiv |X_k| + 1 \pmod 2$ for every plane $k$, and $\sum_k \tilde h_{k,i}$
 even for every city $i$.
 
 :::
 
-::: {.node-lean}
-Lean: [`admissible_iff_exists_natWitness`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L96-L123), [`card_filter_odd_mod_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L89-L93).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`admissible_iff_exists_natWitness`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L96-L123), [`card_filter_odd_mod_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L89-L93).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -301,13 +373,19 @@ The indicator matrix of a parity matrix is such an $\tilde h$, by (h1). Converse
 ::: {.review-statement}
 
 For every parity matrix and plane $k$, $|\eta_k| + 1 \le |X_k|$. Hence the groups of an admissible
-partition are non-empty, and $|X| \equiv p \pmod 2$.
+assignment are non-empty, and $|X| \equiv p \pmod 2$.
 
 :::
 
-::: {.node-lean}
-Lean: [`IsParityWitness.card_add_one_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L69-L74), [`Admissible.card_pos`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L83-L87), [`IsParityWitness.size_mod_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L30-L41).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`IsParityWitness.card_add_one_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L69-L74), [`Admissible.card_pos`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Admissible.lean#L83-L87), [`IsParityWitness.size_mod_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L30-L41).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -321,43 +399,55 @@ $|\eta_k| \le |\mathrm{supp}\,X_k| \le |X_k|$ by (h1), and $|\eta_k| \ne |X_k|$ 
 </details>
 ```
 
-#### Definition 2.4 (link forest) {#res-2-4}
+#### Definition 2.4 (transfer forest) {#res-2-4}
 
 ::: {.review-statement}
 
-A *rooted link tree* is a plane with a multiset of *free landings* and a list of
-*children*, each a rooted link tree hung from the plane by a *link* labelled with a central city.
-The group of a plane consists of its free landings, one copy of the label of each of its child links, and
-one copy of the label of its parent link (none for a root). (F2): every plane has an odd number of free
-landings. A *link forest* of a partition is a list of rooted link trees satisfying (F2) whose groups
-are the groups of the partition, up to relabelling the planes.
+A *rooted transfer tree* is a plane with a multiset of *free landings* and a list of
+*children*, each a rooted transfer tree hung from the plane by a *transfer* labelled with a central city.
+The group of a plane consists of its free landings, one copy of the label of each of its child transfers, and
+one copy of the label of its parent transfer (none for a root). (F2): every plane has an odd number of free
+landings. A *transfer forest* of an assignment is a list of rooted transfer trees satisfying (F2) whose groups
+are the groups of the assignment, up to relabelling the planes.
 
 :::
 
-::: {.node-lean}
-Lean: [`LTree`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L25-L26), [`LKids`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L28-L30), [`LTree.groups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L39-L40), [`LTree.WF`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L48-L49), [`forestGroups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L55-L58).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
 
-#### Lemma 2.5 (link forests) {#res-2-5}
+[`LTree`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L25-L26), [`LKids`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L28-L30), [`LTree.groups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L39-L40), [`LTree.WF`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L48-L49), [`forestGroups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L55-L58).
+
+```{=html}
+</details>
+```
+
+#### Lemma 2.5 (transfer forests) [Supplement A.2]{.supp-tag} {#res-2-5}
 
 ::: {.review-statement}
 
-A partition is admissible iff it has a link forest.
+An assignment is admissible iff it has a transfer forest.
 
 :::
 
-::: {.node-lean}
-Lean: [`admissible_iff_exists_linkForest`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L488-L510), [`Admissible.exists_linkForest`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L193-L296), [`admissible_forestPartition`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L224-L241), [`IsParityWitness.exists_card_eq_one_of_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L154-L175), [`Admissible.exists_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L182-L190).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`admissible_iff_exists_linkForest`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L488-L510), [`Admissible.exists_linkForest`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L193-L296), [`admissible_forestPartition`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L224-L241), [`IsParityWitness.exists_card_eq_one_of_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/LinkForest.lean#L154-L175), [`Admissible.exists_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L182-L190).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-(If.) Let $\eta_u$ be the set of cities that label an odd number of links at plane $u$ (child and parent
-links together). Such a city labels a link at $u$, whose copy lies in $X_u$: (h1). The links at $u$ number
+(If.) Let $\eta_u$ be the set of cities that label an odd number of transfers at plane $u$ (child and parent
+transfers together). Such a city labels a transfer at $u$, whose copy lies in $X_u$: (h1). The transfers at $u$ number
 $|X_u|$ minus the free landings of $u$, which is $\equiv |X_u| + 1$ by (F2), and $|\eta_u|$ has the parity
-of that number: (h2). Every link counts at both its planes, so for every city the numbers of links at the
+of that number: (h2). Every transfer counts at both its planes, so for every city the numbers of transfers at the
 planes sum to an even number: (h3).
 
 (Only if.) By induction on the number $p$ of planes; with none, the empty list works. Let $p \ge 1$ and $\eta$ be a parity
@@ -370,13 +460,13 @@ independent; they lie in the hyperplane of vectors with coordinate sum 0, hence 
 every touched city carries at least two entries, so $2z \le \#\eta$. Together, $\#\eta \le 2p - 2$ and $z \le p - 1$.
 
 *Removing a leaf.* If some $\eta_u = \emptyset$, then $|X_u|$ is odd by (h2); the other planes with the
-same sets are admissible, by induction they have a link forest, and $u$ is added as a tree of its own with
+same sets are admissible, by induction they have a transfer forest, and $u$ is added as a tree of its own with
 free landings $X_u$. Otherwise, since $\#\eta \le 2p - 2$, some $\eta_u = \{i\}$. By (h3) another plane $v$ has
 $i \in \eta_v$. Remove plane $u$, and remove one copy of $i$ from $X_v$ and $i$ from $\eta_v$: (h1) holds
 for the other cities of $\eta_v$, the size and the row of $v$ both drop by one, and the column of $i$ drops
-by two, so this is a parity matrix of the smaller partition. By induction it has a link forest. Hang $u$,
+by two, so this is a parity matrix of the smaller assignment. By induction it has a transfer forest. Hang $u$,
 with free landings $X_u - \{i\}$ ($i \in X_u$ by (h1)), from the plane whose group is $X_v - \{i\}$, by a
-link labelled $i$. That plane's group becomes $X_v$, the group of $u$ is $X_u$, and $|X_u| - 1$ is odd
+transfer labelled $i$. That plane's group becomes $X_v$, the group of $u$ is $X_u$, and $|X_u| - 1$ is odd
 because $|\eta_u| = 1$ and (h2) make $|X_u|$ even.
 
 ```{=html}
@@ -387,14 +477,20 @@ because $|\eta_u| = 1$ and (h2) make $|X_u|$ even.
 
 ::: {.review-statement}
 
-Let $1 \le p \le t$. An admissible partition with $|X| = s$ has a parity matrix that touches at most
+Let $1 \le p \le t$. An admissible assignment with $|X| = s$ has a parity matrix that touches at most
 $\min(p - 1,\ t - p)$ cities.
 
 :::
 
-::: {.node-lean}
-Lean: [`Admissible.exists_card_touched_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L193-L197), [`IsParityWitness.card_touched_le_of_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L167-L178), [`IsParityWitness.card_touched_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/SupportBound.lean#L71-L75).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Admissible.exists_card_touched_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L193-L197), [`IsParityWitness.card_touched_le_of_minimal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinimalWitness.lean#L167-L178), [`IsParityWitness.card_touched_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/SupportBound.lean#L71-L75).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -420,9 +516,15 @@ leg into a central city $x$ followed by the next leg, out of $x$ into a hub. A v
 *crossing* ($A$ or $\bar A$), a *drop-off* ($B$) or a *pick-up* ($\bar B$), and its
 *role weight* is $d_x + \bar d_x$, $2d_x$ or $2\bar d_x$ respectively.
 
-::: {.node-lean}
-Lean: [`hubArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L30), [`Visit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Visits.lean#L30), [`KLeg`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Visits.lean#L24-L27), [`Visit.isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L45), [`Visit.isAbar`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L48), [`Visit.w`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L42), [`Visit.isB`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L112).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`hubArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L30), [`Visit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Visits.lean#L30), [`KLeg`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Visits.lean#L24-L27), [`Visit.isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L45), [`Visit.isAbar`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L48), [`Visit.w`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L42), [`Visit.isB`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L112).
+
+```{=html}
+</details>
+```
 
 #### Lemma 3.1 (crossings outnumber returns) {#res-3-1}
 
@@ -433,9 +535,15 @@ type $\bar A$. On a closed walk of visits, from a hub back to it, they are equal
 
 :::
 
-::: {.node-lean}
-Lean: [`TChain.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L797-L811), [`TRoute.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L813-L817), [`TChain.countP_isA_of_closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L828-L832), [`TLoop.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L820-L825).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`TChain.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L797-L811), [`TRoute.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L813-L817), [`TChain.countP_isA_of_closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L828-L832), [`TLoop.countP_isA`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L820-L825).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -461,9 +569,15 @@ than the first one arrives.
 
 :::
 
-::: {.node-lean}
-Lean: [`ToGoal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L28-L31), [`Feasible.exists_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L89-L102), [`FeasibleAnywhere.exists_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L323-L337), [`FeasibleAnywhere.exists_transfer`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L64-L80), [`Feasible.exists_transfer`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L82-L86), [`exists_chain`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L63-L86), [`ToGoal.dst_ne_ci`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L120-L132), [`exists_transfer_pw`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L29-L61).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`ToGoal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L28-L31), [`Feasible.exists_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L89-L102), [`FeasibleAnywhere.exists_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L323-L337), [`FeasibleAnywhere.exists_transfer`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L64-L80), [`Feasible.exists_transfer`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L82-L86), [`exists_chain`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L63-L86), [`ToGoal.dst_ne_ci`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L120-L132), [`exists_transfer_pw`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L29-L61).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -488,9 +602,15 @@ $k$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.le_sum_hubArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L122-L135), [`PlaneFeasible.ciDepartures_add_cgArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L50-L54), [`Feasible.le_ciDepartures`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L96-L107), [`Feasible.le_cgArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L109-L120).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.le_sum_hubArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L122-L135), [`PlaneFeasible.ciDepartures_add_cgArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L50-L54), [`Feasible.le_ciDepartures`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L96-L107), [`Feasible.le_cgArrivals`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L109-L120).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -527,9 +647,15 @@ hub whose legs all arrive by $M$ last at most $M$ in total.
 
 :::
 
-::: {.node-lean}
-Lean: [`PlaneFeasible.exists_segments_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L248-L257), [`PlaneFeasible.exists_segments_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L240-L247), [`ToGoal.arr_add_d_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L100-L118), [`Node.w_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L411-L419), [`TChain.sum_w_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L782-L795), [`ToGoal.add_d_le_endTime`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L78-L97).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`PlaneFeasible.exists_segments_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L248-L257), [`PlaneFeasible.exists_segments_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L240-L247), [`ToGoal.arr_add_d_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L100-L118), [`Node.w_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L411-L419), [`TChain.sum_w_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L782-L795), [`ToGoal.add_d_le_endTime`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L78-L97).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -558,7 +684,7 @@ their durations sum to at most the last arrival.
 </details>
 ```
 
-#### Lemma 3.5 (relaxation) {#res-3-5}
+#### Lemma 3.5 (relaxation) [Supplement C.2]{.supp-tag} {#res-3-5}
 
 ::: {.review-statement}
 
@@ -569,9 +695,15 @@ Hence $C \ge L_e(\lfloor M/2\rfloor)$, where $L_e(T)$ is the least $\sum_k G_e[m
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.exists_relaxation_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L316-L342), [`Feasible.relaxCost_le_planCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L72-L83), [`Network.emin_eq_of_sym`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L161-L163), [`Feasible.exists_relaxation`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L352-L356), [`relaxCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L29-L31).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.exists_relaxation_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L316-L342), [`Feasible.relaxCost_le_planCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L72-L83), [`Network.emin_eq_of_sym`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L161-L163), [`Feasible.exists_relaxation`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/PlanBounds.lean#L352-L356), [`relaxCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L29-L31).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -597,9 +729,15 @@ plan has makespan at least $2d_{\min}\lceil s/p\rceil$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.minOf_le_cost_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L55-L63), [`Feasible.minOf_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L31-L43), [`minOf`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L61-L62), [`Feasible.minOf_le_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L46-L52).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.minOf_le_cost_emin`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L55-L63), [`Feasible.minOf_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L31-L43), [`minOf`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Front.lean#L61-L62), [`Feasible.minOf_le_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L46-L52).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -613,7 +751,7 @@ $2\delta(Y_k) \le M$.
 </details>
 ```
 
-#### Proposition 3.7 (work bound) {#res-3-7}
+#### Proposition 3.7 (work bound) [Supplement C.1]{.supp-tag} {#res-3-7}
 
 ::: {.review-statement}
 
@@ -640,9 +778,15 @@ $$W = \Big\lceil \frac{s\,\min_i (d_i + \bar d_i)}{p} \Big\rceil .$$
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.work_bound_div`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L242-L246), [`Feasible.work_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L249-L253), [`Feasible.work_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L256-L259), [`FeasibleAnywhere.work_bound_div`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L273-L281), [`FeasibleAnywhere.work_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L262-L270), [`FeasibleAnywhere.work_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L284-L289), [`Network.IsPotential.le_durSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L130-L139), [`Network.ATriHub.isPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L298-L303), [`Network.ATriHubGoal.isPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L306-L311), [`Feasible.work_bound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L323-L326), [`Feasible.work_bound_goal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L329-L332), [`Feasible.work_bound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L335-L338), [`FeasibleAnywhere.work_bound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L341-L344), [`FeasibleAnywhere.work_bound_goal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L347-L352), [`Feasible.workBound_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L359-L364), [`FeasibleAnywhere.workBound_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L367-L374), [`Network.IsPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L30-L34), [`legRise`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L47), [`legFall`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L50), [`locPot_add_riseSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L59-L69), [`workBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L355-L356).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.work_bound_div`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L242-L246), [`Feasible.work_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L249-L253), [`Feasible.work_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L256-L259), [`FeasibleAnywhere.work_bound_div`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L273-L281), [`FeasibleAnywhere.work_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L262-L270), [`FeasibleAnywhere.work_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L284-L289), [`Network.IsPotential.le_durSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L130-L139), [`Network.ATriHub.isPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L298-L303), [`Network.ATriHubGoal.isPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L306-L311), [`Feasible.work_bound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L323-L326), [`Feasible.work_bound_goal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L329-L332), [`Feasible.work_bound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L335-L338), [`FeasibleAnywhere.work_bound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L341-L344), [`FeasibleAnywhere.work_bound_goal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L347-L352), [`Feasible.workBound_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L359-L364), [`FeasibleAnywhere.workBound_le_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L367-L374), [`Network.IsPotential`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L30-L34), [`legRise`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L47), [`legFall`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L50), [`locPot_add_riseSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L59-L69), [`workBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L355-L356).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -676,7 +820,7 @@ j)$, by (H) for the durations to $C_G$. (T) is the conjunction of the two assump
 </details>
 ```
 
-#### Proposition 3.8 (price bound) {#res-3-8}
+#### Proposition 3.8 (price bound) [Supplement C.3]{.supp-tag} {#res-3-8}
 
 ::: {.review-statement}
 
@@ -708,9 +852,15 @@ above $M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.price_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L177-L196), [`Feasible.price_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L206-L214), [`int_ceil_div_le_of_le_mul`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L199-L203), [`Network.IsWalkBound.mono`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L246-L255), [`Network.IsWalkBound.of_dc_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L258-L266), [`Network.IsRouteBound.of_network`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L140-L149), [`Network.aTriHub2_iff_triLower_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L276-L285), [`Network.triLower_aTriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L287-L288), [`Feasible.price_bound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L291-L298), [`Feasible.lt_makespan_of_price`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L229-L243), [`Feasible.walkBound_ne_top`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L216-L220), [`Feasible.lt_makespan_of_top`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L222-L226), [`Network.IsWalkBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L54-L58), [`Network.IsRouteBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L114-L117), [`Network.triLower`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L269-L273).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.price_bound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L177-L196), [`Feasible.price_bound_ceil`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L206-L214), [`int_ceil_div_le_of_le_mul`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L199-L203), [`Network.IsWalkBound.mono`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L246-L255), [`Network.IsWalkBound.of_dc_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L258-L266), [`Network.IsRouteBound.of_network`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L140-L149), [`Network.aTriHub2_iff_triLower_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L276-L285), [`Network.triLower_aTriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L287-L288), [`Feasible.price_bound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L291-L298), [`Feasible.lt_makespan_of_price`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L229-L243), [`Feasible.walkBound_ne_top`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L216-L220), [`Feasible.lt_makespan_of_top`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L222-L226), [`Network.IsWalkBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L54-L58), [`Network.IsRouteBound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L114-L117), [`Network.triLower`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L269-L273).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -748,35 +898,41 @@ feasible plan of makespan at most $M$. For the last claim, the legs of the first
 
 ## 4 Symmetric front {#sec-4}
 
-#### Theorem 4.1 (achievability) {#res-4-1}
+#### Theorem 4.1 (achievability) [Supplement A.3]{.supp-tag} {#res-4-1}
 
 ::: {.review-statement}
 
-Assume (S) and $p \le t$. For every central table, every admissible partition $X_1, \dots, X_p$ with $|X| =
+Assume (S) and $p \le t$. For every central table, every admissible assignment $X_1, \dots, X_p$ with $|X| =
 2t - p$ is flown by a feasible plan whose planes land exactly at the groups (up to relabelling the planes),
 of cost $c(X)$ and makespan $2\max_k \delta(X_k)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Admissible.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L747-L859), [`admissiblePoints_subset_achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L908-L912).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Admissible.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L747-L859), [`admissiblePoints_subset_achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L908-L912).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-Take a link forest (Lemma [2.5](#res-2-5)) and label the planes by its trees. A link at $i$ from a parent
+Take a transfer forest (Lemma [2.5](#res-2-5)) and label the planes by its trees. A transfer at $i$ from a parent
 $u$ to a child $v$ carries a passenger: $u$ drops it in $i$ (a visit $B$) and $v$ picks it up (a visit $\bar
 B$). Every plane $k$ flies, from time 0:
 
-1.  its drop-offs, one per child link: $C_I\to b \to C_I$, carrying a new passenger from $C_I$ and
+1.  its drop-offs, one per child transfer: $C_I\to b \to C_I$, carrying a new passenger from $C_I$ and
     leaving it in $b$;
 
 2.  its free landings, an odd number by (F2), as crossings $A, \bar A, \dots, A$: each $A$ carries a new
     passenger from $C_I$ to $C_G$, each $\bar A$ flies empty;
 
-3.  if it has a parent link at $i$: $C_G\to i \to C_G$, leaving $i$ once the passenger dropped there by
+3.  if it has a parent transfer at $i$: $C_G\to i \to C_G$, leaving $i$ once the passenger dropped there by
     its parent has arrived, and carrying it to $C_G$.
 
 Every leg departs as soon as the plane arrives, except the last leg of a pick-up. Under (S) every visit at
@@ -787,7 +943,7 @@ and $i$ at $2\delta(X_v) - d_i$; it leaves $i$ at the later of that time and the
 back by $\max(2\delta(X_v), 2\delta(X_u))$. So every plane ends by $2\max_k \delta(X_k)$, and the plane of
 largest load ends exactly then.
 
-*Passengers.* Let the forest have $N$ links. Each link uses one landing in each of its two groups, so
+*Passengers.* Let the forest have $N$ transfers. Each transfer uses one landing in each of its two groups, so
 the free landings number $s - 2N$, and each plane makes one more $A$ than $\bar A$, so there are $(s - 2N +
 p)/2 = t - N$ crossings $A$. These and the $N$ drop-offs carry $t$ distinct passengers out of $C_I$, each
 delivered to $C_G$ by its $A$ or by the pick-up linked to its drop-off, which leaves no earlier than the
@@ -802,16 +958,22 @@ plane $k$ are its group, so the cost is $c(X)$.
 
 ::: {.review-statement}
 
-An admissible partition of $q$ planes with $2t - q$ landings, $t \ge q + 1$, gives an admissible partition of
+An admissible assignment of $q$ planes with $2t - q$ landings, $t \ge q + 1$, gives an admissible assignment of
 $q + 1$ planes with $2t - q - 1$ landings, taken among the old ones (a sub-multiset, so of no larger cost for
 every cost function), and loads bounded by every bound on the old loads. Repeating, it gives one of $p$
 planes for every $q \le p \le t$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Admissible.addPlane_of_size`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L90-L96), [`Admissible.addPlanes_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L313-L321), [`Admissible.addPlane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L32-L87), [`Admissible.addPlanes`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L99-L109).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Admissible.addPlane_of_size`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L90-L96), [`Admissible.addPlanes_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L313-L321), [`Admissible.addPlane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L32-L87), [`Admissible.addPlanes`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/AddPlane.lean#L99-L109).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -847,9 +1009,15 @@ p + 2$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Admissible.exists_shrink`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L207-L214), [`Admissible.exists_remove_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L250-L257), [`IsParityWitness.exists_shrink_step`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L44-L193).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Admissible.exists_shrink`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L207-L214), [`Admissible.exists_remove_two`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriSegments.lean#L250-L257), [`IsParityWitness.exists_shrink_step`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L44-L193).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -864,23 +1032,29 @@ two planes whose sets $\eta$ contain it. Both keep a parity matrix.
 </details>
 ```
 
-#### Theorem 4.4 (converse under (S) and (H)) {#res-4-4}
+#### Theorem 4.4 (converse under (S) and (H)) [Supplement A.4]{.supp-tag} {#res-4-4}
 
 ::: {.review-statement}
 
 Assume (S), (H) and $p \le t$. If every plane flies a route from $C_I$ at time 0 to $C_G$ (items 1 and 2 of
 Definition [1.2](#res-1-2)) and every passenger rides a chain (Lemma [3.2](#res-3-2)(a)) of legs
-of the plan, then some admissible partition $X_1, \dots, X_p$ has $|X| = 2t - p$, $c(X)$ at most the plan's
+of the plan, then some admissible assignment $X_1, \dots, X_p$ has $|X| = 2t - p$, $c(X)$ at most the plan's
 cost and $2\delta(X_k) \le F_k$ for every plane. Moreover $X \le \mathcal L$, where $\mathcal L$ is the
 multiset of the plan's *central landings*, with one copy of city $i$ for every leg that lands in $i$. So
 $X$ does not depend on the costs, and $c(X) \le c(\mathcal L)$, the plan's cost, for every cost function $c$.
-In particular every feasible plan of makespan $M$ gives such a partition, with $2\delta(X_k) \le F_k \le M$.
+In particular every feasible plan of makespan $M$ gives such an assignment, with $2\delta(X_k) \le F_k \le M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`exists_admissible_of_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L395-L535), [`Feasible.exists_admissible_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L544-L551), [`exists_admissible_of_blocks`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriCore.lean#L695-L783), [`planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L45), [`planCost_eq_cost_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L69-L74).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`exists_admissible_of_chains`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L395-L535), [`Feasible.exists_admissible_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L544-L551), [`exists_admissible_of_blocks`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/TriCore.lean#L695-L783), [`planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L45), [`planCost_eq_cost_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L69-L74).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -946,7 +1120,7 @@ landings are distinct central landings of the plan, each in the city its block t
 and $c(X) \le c(\mathcal L)$ for every $c$. Let $\tilde h_{k,y}$ be the number of ends of plane $k$ at city
 $y$. Each is the end of a block of $k$ that takes $y$, so $\tilde h_{k,y} \le X_k(y)$; $\sum_y \tilde h_{k,y}
 \equiv |X_k| + 1$ by (iii); and $\sum_k \tilde h_{k,y}$ is even by (ii). By Lemma [2.2](#res-2-2) the
-partition is admissible.
+assignment is admissible.
 
 *Step 5: size.* $|X| = \sum_k m_k \ge 2t - p \ge p$, and $|X| \equiv p$ by Lemma [2.3](#res-2-3).
 Lemma [4.3](#res-4-3) removes landings down to exactly $2t - p$; the groups shrink, so $X \le \mathcal L$
@@ -959,22 +1133,28 @@ by $M$, so $F_k \le M$.
 
 By Lemma [1.5](#res-1-5) the converse holds under (A1) and under (A$\Delta$).
 
-#### Theorem 4.5 (symmetric front) {#res-4-5}
+#### Theorem 4.5 (symmetric front) [Supplement A.5]{.supp-tag} {#res-4-5}
 
 ::: {.review-statement}
 
 Assume (S), (H) and $p \le t$. Let $\mathcal P$ be the set of the points $(c(X),\allowbreak 2\max_k \delta(X_k))$ of
-the admissible partitions $X$ with $|X| = 2t - p$. For a multiset $X$, let $M(X)$ be the least $2\max_k
-\delta(X_k)$ over the admissible partitions of $X$ into $p$ groups (0 if there is none), and let $\mathcal X$
+the admissible assignments $X$ with $|X| = 2t - p$. For a multiset $X$, let $M(X)$ be the least $2\max_k
+\delta(X_k)$ over the admissible assignments of $X$ to the $p$ planes (0 if there is none), and let $\mathcal X$
 be the set of the points $(c(X), M(X))$ of the multisets of $2t - p$ landings that have an admissible
-partition. Then
+assignment. Then
 $$\mathcal F = \mathrm{Min}\,\mathcal A' = \mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X.$$
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_achievable_iff_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L875-L882), [`minimal_achievable_iff_admissiblePoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L925-L932), [`minimal_achievable_iff_multisetPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L960-L964), [`minimal_admissiblePoints_iff_multisetPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L943-L957), [`FeasibleAnywhere.exists_admissible_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L341-L426), [`FeasibleAnywhere.exists_feasible_le_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L862-L872).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_achievable_iff_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L875-L882), [`minimal_achievable_iff_admissiblePoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L925-L932), [`minimal_achievable_iff_multisetPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L960-L964), [`minimal_admissiblePoints_iff_multisetPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L943-L957), [`FeasibleAnywhere.exists_admissible_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L341-L426), [`FeasibleAnywhere.exists_feasible_le_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Achievability.lean#L862-L872).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -992,14 +1172,14 @@ an empty leg $b \to C_G$ leaving at $a$. By Lemma [3.4](#res-3-4)(b) the chain 
 least $d_b$ after $a$, by $M'$, so the new leg, which lasts $\bar d_b = d_b$, arrives by $M'$. A route with no
 chain leg becomes empty. The chains are kept, the cost does not grow ($C_G$ is free), and the $q \le p \le t$
 planes with a non-empty route now fly routes from $C_I$ at time 0 to $C_G$, with flight times at most $M'$.
-Theorem [4.4](#res-4-4) on these planes gives an admissible partition over them with $2t - q$ landings,
+Theorem [4.4](#res-4-4) on these planes gives an admissible assignment over them with $2t - q$ landings,
 cost at most $C$ and every $2\delta(X_k) \le M'$, and Lemma [4.2](#res-4-2) adds the $p - q$ other planes.
 Theorem [4.1](#res-4-1) flies the result with cost at most $C$ and makespan at most $M'$. So every point
 of $\mathcal A'$ is weakly dominated by a point of $\mathcal A$, and Lemma [1.7](#res-1-7)(a) applies.
 
-*$\mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X$.* A multiset has finitely many partitions, so the
-point of a multiset of $\mathcal X$ is the point of a partition that attains $M(X)$: $\mathcal X \subseteq
-\mathcal P$. The point of a partition is weakly dominated by the point of its multiset.
+*$\mathrm{Min}\,\mathcal P = \mathrm{Min}\,\mathcal X$.* A multiset has finitely many assignments, so the
+point of a multiset of $\mathcal X$ is the point of an assignment that attains $M(X)$: $\mathcal X \subseteq
+\mathcal P$. The point of an assignment is weakly dominated by the point of its multiset.
 Lemma [1.7](#res-1-7)(a) applies.
 
 ```{=html}
@@ -1011,7 +1191,7 @@ Lemma [1.7](#res-1-7)(a) applies.
 ::: {.review-statement}
 
 Assume (S), (H) and $p \le t$. Let a feasible plan have makespan $M$, flight times $F_k$ and central landings
-$\mathcal L$ (Theorem [4.4](#res-4-4)). Then one admissible partition $X_1, \dots, X_p$ with $|X| = 2t -
+$\mathcal L$ (Theorem [4.4](#res-4-4)). Then one admissible assignment $X_1, \dots, X_p$ with $|X| = 2t -
 p$ and $2\delta(X_k) \le F_k \le M$ for every plane satisfies all of the following.
 
 1.  *Additive costs.* $c(X) \le c(\mathcal L)$ for every cost function $c$ on the cities.
@@ -1028,20 +1208,26 @@ end anywhere, of makespan $M'$, with $2\delta(X_k) \le M'$ in place of $2\delta(
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.exists_admissible_hub_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L572-L582), [`FeasibleAnywhere.exists_admissible_hub_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L429-L441), [`le_iff_forall_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Model.lean#L95-L99), [`le_planLandings_iff_forall_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L93-L96), [`cost_le_planCost_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L88-L91), [`count_le_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L98-L100), [`mem_planLandings_of_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L102-L104), [`sup_le_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L106-L109).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.exists_admissible_hub_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/ConverseTri.lean#L572-L582), [`FeasibleAnywhere.exists_admissible_hub_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Bridge.lean#L429-L441), [`le_iff_forall_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Model/Model.lean#L95-L99), [`le_planLandings_iff_forall_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L93-L96), [`cost_le_planCost_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L88-L91), [`count_le_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L98-L100), [`mem_planLandings_of_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L102-L104), [`sup_le_of_le_planLandings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Converse.lean#L106-L109).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-Take the partition of Theorem [4.4](#res-4-4), so $X \le \mathcal L$. For multisets $Y \le Z$: $Z = Y +
+Take the assignment of Theorem [4.4](#res-4-4), so $X \le \mathcal L$. For multisets $Y \le Z$: $Z = Y +
 W$ for some $W$ and costs are natural numbers, so $c(Y) \le c(Z)$; $Y(i) \le Z(i)$; and a city of $Y$ is a
 city of $Z$, so a maximum over the cities of $Y$ is one over some cities of $Z$. Conversely, if $c(Y) \le
 c(Z)$ for every $c$, the indicator of a city $i$ gives $Y(i) \le Z(i)$, for every $i$. For a plan of the
 variant, the proof of Theorem [4.5](#res-4-5) cuts every route after a leg and may append a leg to
-$C_G$, which adds no central landing; Theorem [4.4](#res-4-4) gives a partition of landings of the cut
+$C_G$, which adds no central landing; Theorem [4.4](#res-4-4) gives an assignment of landings of the cut
 plan, and Lemma [4.2](#res-4-2) adds the other planes without adding a landing.
 
 ```{=html}
@@ -1066,9 +1252,15 @@ The configurations for $t$ passengers are those with $|X|=2t-p$.
 
 :::
 
-::: {.node-lean}
-Lean: [`RoleConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Roles.lean#L24-L32), [`RoleConfig.groups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Roles.lean#L38), [`RoleConfig.roleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L233-L235).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`RoleConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Roles.lean#L24-L32), [`RoleConfig.groups`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Roles.lean#L38), [`RoleConfig.roleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L233-L235).
+
+```{=html}
+</details>
+```
 
 A drop-off and the pick-up of the same passenger form a *link*; with $N$ links,
 $|X|=2N+\sum_k|\mathrm{Cr}_k|$, and the passengers are the $N$ linked ones and one per crossing of type
@@ -1096,9 +1288,15 @@ and crossings, as a multiset.
 
 :::
 
-::: {.node-lean}
-Lean: [`Sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L30-L34), [`Sched.Valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L41-L47), [`Sched.size`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L49), [`Sched.cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L51-L52), [`Sched.load`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L67-L69), [`Sched.pre`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L72), [`Sched.suf`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L75), [`Sched.term`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L78-L79), [`Sched.tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L82-L83), [`Sched.Schedules`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L123-L125), [`Sched.landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L55-L56).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L30-L34), [`Sched.Valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L41-L47), [`Sched.size`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L49), [`Sched.cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L51-L52), [`Sched.load`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L67-L69), [`Sched.pre`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L72), [`Sched.suf`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L75), [`Sched.term`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L78-L79), [`Sched.tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L82-L83), [`Sched.Schedules`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L123-L125), [`Sched.landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L55-L56).
+
+```{=html}
+</details>
+```
 
 #### Theorem 5.3 (Schedulable domination) {#res-5-3}
 
@@ -1114,9 +1312,15 @@ makespan $M_{\rm tmpl}(S)\le M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`schedulableDomination_all`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L441-L572), [`schedulableDomination_template`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L300-L310); supporting lemmas: [`Feasible.split`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L196-L222), [`exists_transfer_pw`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L29-L61), [`exists_rewired`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L627-L737), [`exists_links`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/LinkCount.lean#L25-L145), [`toSched_landings_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L507-L512), [`exists_sched_of`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L647-L766).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`schedulableDomination_all`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L441-L572), [`schedulableDomination_template`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L300-L310); supporting lemmas: [`Feasible.split`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NonSymmetric.lean#L196-L222), [`exists_transfer_pw`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/DominationAll.lean#L29-L61), [`exists_rewired`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Rewire.lean#L627-L737), [`exists_links`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/LinkCount.lean#L25-L145), [`toSched_landings_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L507-L512), [`exists_sched_of`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedBuild.lean#L647-L766).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1221,9 +1425,15 @@ configuration with $2t-p$ landings, cost at most $C$ and every $\lambda_k\le M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.exists_roleConfig_of_domination`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L277-L285), [`Sched.load_le_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L259-L261).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.exists_roleConfig_of_domination`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L277-L285), [`Sched.load_le_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L259-L261).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1237,7 +1447,7 @@ balance holds. Its cost is $c(S)\le C$, and every $\lambda_k$ is a term of $M_{\
 </details>
 ```
 
-#### Lemma 5.5 (Template plans) {#res-5-5}
+#### Lemma 5.5 (Template plans) [Supplement A.6]{.supp-tag} {#res-5-5}
 
 ::: {.review-statement}
 
@@ -1260,9 +1470,15 @@ are allowed.
 
 :::
 
-::: {.node-lean}
-Lean: [`Sched.tmplPlan_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L670-L781), [`Sched.Valid.count_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L628-L640); supporting lemmas: [`Sched.tmplPlan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L132), [`Sched.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L783-L786), [`Sched.planLandings_tmplPlan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L612-L617).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Sched.tmplPlan_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L670-L781), [`Sched.Valid.count_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L628-L640); supporting lemmas: [`Sched.tmplPlan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L132), [`Sched.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L783-L786), [`Sched.planLandings_tmplPlan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/Template.lean#L612-L617).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1311,9 +1527,15 @@ and a list is the Pareto front of the feasible plans iff it is the Pareto front 
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_achievable_iff_schedPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L80-L83), [`minimal_achievable_iff_configPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L252-L257), [`isParetoFront_achievable_iff_schedPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L85-L88).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_achievable_iff_schedPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L80-L83), [`minimal_achievable_iff_configPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L252-L257), [`isParetoFront_achievable_iff_schedPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L85-L88).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1357,9 +1579,15 @@ $(15,8)$ needs a central flight.
 
 :::
 
-::: {.node-lean}
-Lean: [`Shuttle.net_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L112-L119), [`Shuttle.not_net_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L122), [`Shuttle.plan_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L137-L146), [`Shuttle.plan_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L149), [`Shuttle.plan_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L152), [`Shuttle.front_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L155-L160), [`Shuttle.net_not_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L316-L319), [`Shuttle.lt_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L322-L395), [`Shuttle.not_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L398-L402).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Shuttle.net_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L112-L119), [`Shuttle.not_net_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L122), [`Shuttle.plan_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L137-L146), [`Shuttle.plan_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L149), [`Shuttle.plan_makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L152), [`Shuttle.front_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L155-L160), [`Shuttle.net_not_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L316-L319), [`Shuttle.lt_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L322-L395), [`Shuttle.not_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L398-L402).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1402,9 +1630,15 @@ $M_{\rm tmpl}(S)\le M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`schedulableDomination_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L328-L338), [`Sched.cost_eq_cost_landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L61-L64).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`schedulableDomination_family`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/NSFront.lean#L328-L338), [`Sched.cost_eq_cost_landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L61-L64).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1420,7 +1654,7 @@ template is a feasible plan with central landings $X$ and makespan $M_{\rm tmpl}
 
 ### Aligned instances {#aligned-instances-1 .unnumbered}
 
-#### Theorem 5.9 (Schedulable domination, aligned instances) {#res-5-9}
+#### Theorem 5.9 (Schedulable domination, aligned instances) [Supplement A.7]{.supp-tag} {#res-5-9}
 
 ::: {.review-statement}
 
@@ -1436,17 +1670,28 @@ the makespan of the plan of Example [5.7](#res-5-7).
 
 :::
 
-::: {.node-lean}
-Lean: [`schedulableDomination_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L214-L242), [`schedulableDomination_template_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L249-L257), [`Shuttle.net_not_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L316-L319), [`Shuttle.lt_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L322-L395), [`Shuttle.not_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L398-L402); supporting lemmas: [`Feasible.exists_legSys`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/LegSystem.lean#L278-L364), [`LegSys.OK.exists_normal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/NormalForm.lean#L190-L208), [`hub_times`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/HubTimes.lean#L94-L103), [`LegSys.OK.pair_flown`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L492-L550), [`LegSys.OK.pay_inj`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L833-L868), [`LegSys.OK.exists_pax_pair`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L600-L719), [`PairSys.OK.exists_sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/PairSched.lean#L307-L429).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`schedulableDomination_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L214-L242), [`schedulableDomination_template_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L249-L257), [`Shuttle.net_not_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L316-L319), [`Shuttle.lt_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L322-L395), [`Shuttle.not_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/Shuttle.lean#L398-L402); supporting lemmas: [`Feasible.exists_legSys`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/LegSystem.lean#L278-L364), [`LegSys.OK.exists_normal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/NormalForm.lean#L190-L208), [`hub_times`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/HubTimes.lean#L94-L103), [`LegSys.OK.pair_flown`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L492-L550), [`LegSys.OK.pay_inj`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L833-L868), [`LegSys.OK.exists_pax_pair`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/Payment.lean#L600-L719), [`PairSys.OK.exists_sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/PairSched.lean#L307-L429).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
+**Aim.** Replace the plan by scheduled visits that finish no later. To preserve the cost
+bound for every choice of landing fees, we must account for each new landing by a
+different original landing at the same city.
+
 The legs of the plan are kept, each taken with its plane and position so that equal flights stay
 distinct; who follows whom is rearranged. If $t=0$ then $p=0$ and the empty configuration works; let
 $t\ge1$, so $p\ge1$, as a passenger rides a leg. For a leg $\ell$, $\mathrm{dep}(\ell)$ and $\mathrm{arr}(\ell)$ are its departure and arrival.
+
 For a partial injection $f$ of a finite set, the *track* of an element without predecessor is the
 list of its iterates up to an element without successor; tracks are without repetition and pairwise
 disjoint, and $f$ permutes the elements on no track (its *cycles*).
@@ -1465,15 +1710,23 @@ $\mathrm{succ}$ is the next leg of the same plane, and the chain of $\pi$ is the
 Lemma [3.2](#res-3-2)(a), from its last departure from $C_I$ up to its next arrival in $C_G$; $\mathrm{next}$ is injective as a leg
 carries at most one passenger.
 
+We first separate stops that give a passenger to another plane from stops that
+receive one. We keep all flight times and change only which legs follow one another.
+
 A leg $i$ is a *hand-off* if $\mathrm{next}(i)$ is defined and differs from $\mathrm{succ}(i)$.
 For $i$ with $\mathrm{succ}(i)=j$, the stop of $i$ *brings* if $\mathrm{next}(i)=k\ne j$, and
 *takes* if $\mathrm{next}(l)=j$ for some $l\ne i$. The system is *normal* if no stop brings
 and takes. Suppose the stop of $i$ does both; $i$ and $l$ land in a city $x$, and $j$ and $k$ leave it.
+
 If $\mathrm{arr}(l)\le\mathrm{dep}(k)$, set $\mathrm{next}(i)=j$ and $\mathrm{next}(l)=k$; both are in
-order, by the succession and by hypothesis. Otherwise let $\tau$ be the predecessor of $k$ under
+order, by the succession and by hypothesis.
+
+Otherwise let $\tau$ be the predecessor of $k$ under
 $\mathrm{succ}$ (it exists, as $k$ leaves a central city) and set $\mathrm{succ}(i)=k$,
 $\mathrm{succ}(\tau)=j$: $\mathrm{arr}(i)\le\mathrm{dep}(k)$ by the chain, and
-$\mathrm{arr}(\tau)\le\mathrm{dep}(k)<\mathrm{arr}(l)\le\mathrm{dep}(j)$. Each move keeps the domains
+$\mathrm{arr}(\tau)\le\mathrm{dep}(k)<\mathrm{arr}(l)\le\mathrm{dep}(j)$.
+
+Each move keeps the domains
 and images of $\mathrm{succ}$ and $\mathrm{next}$ and the first legs, so it gives a leg system on the same
 legs. After it $i$ is no hand-off and no leg becomes one: in the second move, $\tau$ was a hand-off if it
 is one, as $\mathrm{next}(\tau)\ne k=\mathrm{next}(i)$. By induction on the number of hand-offs, some
@@ -1488,16 +1741,18 @@ in a hub $h'$ at $\varphi$. Then
 \end{equation}$$
 Indeed, by induction along the legs and the first and third inequalities of (T), a leg landing in $x$
 arrives no earlier than $\sigma+\mathrm{dur}(h,x)$; by the second and fourth, a leg leaving $x$ leaves no
-later than $\varphi-\mathrm{dur}(x,h')$. A *segment* is the track of $\mathrm{succ}$ from a leg $o$
+later than $\varphi-\mathrm{dur}(x,h')$.
+
+A *segment* is the track of $\mathrm{succ}$ from a leg $o$
 leaving a hub (its *start*) to the first leg $\omega=\mathrm{seg}(o)$ arriving in a hub (its
 *end*); $\mathrm{seg}$ is a bijection from the starts to the ends, and a leg lies in at most one
 segment. Write $\sigma(o)=\mathrm{dep}(o)$ and $\varphi(\omega)=\mathrm{arr}(\omega)$. By [(1)](#eq:s5-hubtimes):
 
-1.  $\sigma(o)+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(\mathrm{seg}(o))$ for every city $x$
-    the segment of $o$, from $h$ to $h'$, lands in;
+- **(a)** $\sigma(o)+\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(\mathrm{seg}(o))$ for every city $x$
+  the segment of $o$, from $h$ to $h'$, lands in;
 
-2.  $\sigma(\alpha_\pi)+d_x+\bar d_x\le\varphi(\beta_\pi)$ for every city $x$ the chain of $\pi$ lands
-    in.
+- **(b)** $\sigma(\alpha_\pi)+d_x+\bar d_x\le\varphi(\beta_\pi)$ for every city $x$ the chain of $\pi$ lands
+  in.
 
 *Step 3: full paths.* Draw an *arrow* from the segment of $\alpha_\pi$ to the segment that
 $\beta_\pi$ ends. Distinct passengers have distinct $\alpha_\pi$ and distinct $\beta_\pi$, so the arrows
@@ -1506,7 +1761,9 @@ incoming arrow ends in $C_G$. A *full path* is a track of arrows
 $\gamma_0\to\dots\to\gamma_{m+1}$, $m\ge0$, with $\gamma_0$ from $C_I$ to $C_I$ and $\gamma_{m+1}$
 starting in $C_G$; then $\gamma_1,\dots,\gamma_m$ go from $C_I$ to $C_G$ and $\gamma_{m+1}$ from $C_G$ to
 $C_G$. Write $o_i,\omega_i,\sigma_i,\varphi_i$ for the start, end and hub times of $\gamma_i$, and $\pi_i$ for
-the passenger of $\gamma_i\to\gamma_{i+1}$, so $\alpha_{\pi_i}=o_i$ and $\beta_{\pi_i}=\omega_{i+1}$. A chain
+the passenger of $\gamma_i\to\gamma_{i+1}$, so $\alpha_{\pi_i}=o_i$ and $\beta_{\pi_i}=\omega_{i+1}$.
+
+A chain
 follows $\mathrm{succ}$ up to a hand-off. So if $\beta_\pi$ is not the end of the segment of
 $\alpha_\pi$, the chain of $\pi$ has a first hand-off, whose first leg lies in the segment of
 $\alpha_\pi$, and a last hand-off $(b,b')$, with $b'$ in the segment that $\beta_\pi$ ends and not its
@@ -1514,6 +1771,10 @@ start. On a full path this applies to $\pi_0$ and $\pi_m$; let $u$ be the city w
 of $\pi_0$ lands and $v$ the city where the last hand-off of $\pi_m$ lands. Then $\gamma_0$ and the chain
 of $\pi_0$ land in $u$, and $\gamma_{m+1}$ (by the leg before $b'$) and the chain of $\pi_m$ land in
 $v$.
+
+The first transfer offers a city $u$ and the last offers a city $v$.
+We need one common city for both ends of the new transfer and enough time for each trip.
+Alignment lets us choose between these cities without lengthening either route.
 
 *Step 4: re-pairing.* We pair every start with an end. Off the full paths, $o$ keeps
 $\mathrm{seg}(o)$. On a full path:
@@ -1545,36 +1806,55 @@ weight $w(P)=\mathrm{dur}(h,x)+\mathrm{dur}(x,h')\le\varphi(P)-\sigma(P)$, or is
 only pairs with a city from a hub to itself are the drop-offs ($2d_x$) and pick-ups ($2\bar d_x$) of the
 full paths, and a pair between the two hubs weighs $d_x+\bar d_x$.
 
+**Which landing pays for each trip?** The time inequalities alone do not protect the
+cost bound. We must exclude the possibility that two trips use the same original landing.
+
 *Step 5: payment.* Every pair with a city gets a leg of the plan landing in that city, distinct
 pairs getting distinct legs. On a full path, let $(b,b')$ be the hand-off of its *link*: the first
 hand-off of $\pi_0$ for (R), the last of $\pi_m$ for (F). The drop-off is paid by $b$, the
 *bringing stop*, and the pick-up by the predecessor of $b'$ under $\mathrm{succ}$, the
-*taking stop*; both land in the link's city. For (R) the pair of $o_i$ ($1\le i\le m$) is paid by
-$o_i$; for (F) the pair with end $\omega_i$ by the predecessor of $\omega_i$. A segment $\rho$ between the two hubs,
+*taking stop*; both land in the link's city.
+
+For (R) the pair of $o_i$ ($1\le i\le m$) is paid by
+$o_i$; for (F) the pair with end $\omega_i$ by the predecessor of $\omega_i$.
+
+A segment $\rho$ between the two hubs,
 off the full paths, is paid by its start, unless the start is the taking stop of the link of an (R) path.
 In that case $\pi_0$ of that path rides $\rho$ from $b'$ on, and not to the end of $\rho$, since
 $\rho\ne\gamma_1$; so it leaves $\rho$ by a later hand-off $(i',k')$, $i'\in\rho$, and $i'$ pays $\rho$.
 
-These legs are pairwise distinct. (i) A bringing stop brings and a taking stop takes, so no leg is both,
+These legs are pairwise distinct.
+
+(i) A bringing stop brings and a taking stop takes, so no leg is both,
 by normality; a bringing stop lies in the chain of its link's passenger, which determines the path, and a
-taking stop determines $b'$, hence $b$. (ii) $o_i$ on an (R) path is no stop of a link: it has a next leg,
+taking stop determines $b'$, hence $b$.
+
+(ii) $o_i$ on an (R) path is no stop of a link: it has a next leg,
 so it takes nothing (if it brings, by normality; if not, $\mathrm{next}(o_i)=\mathrm{succ}(o_i)$ is the
 image of no other leg), and it lies only in the chain of $\pi_i$, which is the link's passenger of no
-path. The predecessor $q$ of $\omega_i$ on an (F) path is followed by $\omega_i$, the next leg of the previous leg
+path.
+
+The predecessor $q$ of $\omega_i$ on an (F) path is followed by $\omega_i$, the next leg of the previous leg
 of the chain of $\pi_{i-1}$; if that leg is $q$, $q$ brings nothing, and otherwise $q$ takes, so by
 normality it brings nothing; and it is a taking stop only of a link of passenger $\pi_{i-1}$, which is
-the link's passenger of no path. (iii) The start of $\rho$, when it pays, is no stop of a link: not a
+the link's passenger of no path.
+
+(iii) The start of $\rho$, when it pays, is no stop of a link: not a
 taking stop of an (R) link by choice, nor of an (F) link, which lies in some $\gamma_{m+1}$; and a
 bringing stop that leaves a hub is the first leg of its passenger, $o_0$ or $o_m$ of a full path. The leg
 $i'$ brings, so takes nothing; it is no bringing stop of an (R) link, which lies in some $\gamma_0$, nor
 of an (F) link, which lies in the chain of that path's last passenger, while $i'$ lies in the chain of
-the first passenger of an (R) path, a different passenger. (iv) The remaining paying legs lie in the segment of their pair ($o_i$ and the predecessor
+the first passenger of an (R) path, a different passenger.
+
+(iv) The remaining paying legs lie in the segment of their pair ($o_i$ and the predecessor
 of $\omega_i$ in $\gamma_i$, the payer of $\rho$ in $\rho$), and a leg lies in one segment.
 
 *Step 6: passengers.* Every passenger gets the link of a full path or a pair from $C_I$ to $C_G$
 (a *crossing*), distinct passengers getting distinct ones. On an (R) path $\pi_0$ gets the link and
 $\pi_i$ the pair of $o_i$; on an (F) path $\pi_m$ gets the link and $\pi_{i-1}$ the pair with end $\omega_i$
-($1\le i\le m$). Off the full paths, let $\rho$ be the segment of $\alpha_\pi$. If the arrows from $\rho$
+($1\le i\le m$).
+
+Off the full paths, let $\rho$ be the segment of $\alpha_\pi$. If the arrows from $\rho$
 lead to a segment starting in $C_G$, $\pi$ gets $\rho$: it ends in $C_G$, as otherwise
 it has no incoming arrow and its track is a full path. Otherwise $\pi$ gets the segment $\rho'$ that
 $\beta_\pi$ ends, which starts in $C_I$, as otherwise $\rho'$ has no outgoing arrow and ends the track.
@@ -1595,12 +1875,16 @@ $C_I$ to $C_G$ as back. Attach every cycle to some plane. Plane $k$ gets as drop
 of its cycles, then those of its track in order; as pick-ups those of its track in order, then those of
 its cycles; as crossings the cities of its pairs between the two hubs, track and cycles. Each pick-up is
 matched to the drop-off of its link. The crossings of plane $k$ number $2a_k+1$, with $a_k$ the number of
-its pairs from $C_G$ to $C_I$, so the configuration is valid. Telescoping along the track, the pairs
+its pairs from $C_G$ to $C_I$, so the configuration is valid.
+
+Telescoping along the track, the pairs
 before $P$ weigh at most $\sigma(P)$ in all, those after $Q$ at most $M-\varphi(Q)$, and the track at
 most $M$; the cycles weigh 0. Hence $\lambda_k\le M$; and for a link with drop-off $P$ (slot $(u,j)$)
 and pick-up $Q$ (slot $(v,l)$) at $x$, $\mathrm{Pre}_u(j)\le\sigma(P)$ and $\mathrm{Suf}_v(l)\le
 M-\varphi(Q)$ (also when $P$ or $Q$ is on a cycle), so (Lk), $\sigma(P)+d_x+\bar d_x\le\varphi(Q)$, bounds
-the term of the link by $M$. By Step 6 the configuration has $|\Lambda|+\#A\ge t$ passengers, with
+the term of the link by $M$.
+
+By Step 6 the configuration has $|\Lambda|+\#A\ge t$ passengers, with
 $\Lambda$ its links and $\#A=\sum_k(a_k+1)$. Step 6 of the proof of Theorem [5.3](#res-5-3) (which
 uses $p\le t$) shrinks it to a valid $S$ with $|S|=2t-p$ and $M_{\rm tmpl}(S)\le M$ whose landings are
 cities of distinct pairs, paid by distinct legs of the plan landing in those cities; so they form a
@@ -1616,30 +1900,36 @@ plane with the heavier one has role load at least 10, a contradiction.
 </details>
 ```
 
-#### Corollary 5.10 (Aligned instances: role loads, the front, a family of objectives) {#res-5-10}
+#### Corollary 5.10 (Aligned instances: role loads, the front, a family of objectives) [Supplement A.8]{.supp-tag} {#res-5-10}
 
 ::: {.review-statement}
 
 Assume (T), an aligned instance and $p\le t$.
 
-1.  Every feasible plan with makespan $M$ gives a role configuration with $2t-p$ landings, taken among
-    the central landings of the plan (so of cost at most the plan's, for every cost function), and every
-    $\lambda_k\le M$.
+- **(a)** Every feasible plan with makespan $M$ gives a role configuration with $2t-p$ landings, taken among
+  the central landings of the plan (so of cost at most the plan's, for every cost function), and every
+  $\lambda_k\le M$.
 
-2.  With $\mathcal K_S$ and $\mathcal K$ as in Corollary [5.6](#res-5-6), $\mathcal
-      F=\mathrm{Min}\,\mathcal K_S=\mathrm{Min}\,\mathcal K$, and a list is the Pareto front of the feasible
-    plans iff it is the Pareto front of $\mathcal K_S$. Hence two central tables that satisfy (T), for the
-    same hub durations and costs, give the same front.
+- **(b)** With $\mathcal K_S$ and $\mathcal K$ as in Corollary [5.6](#res-5-6), $\mathcal
+    F=\mathrm{Min}\,\mathcal K_S=\mathrm{Min}\,\mathcal K$, and a list is the Pareto front of the feasible
+  plans iff it is the Pareto front of $\mathcal K_S$. Hence two central tables that satisfy (T), for the
+  same hub durations and costs, give the same front.
 
-3.  Every feasible plan gives one valid scheduled configuration with the properties (1)--(3) of
-    Corollary [5.8](#res-5-8), whose template is a feasible plan with its landings and makespan
-    $M_{\rm tmpl}(S)$.
+- **(c)** Every feasible plan gives one valid scheduled configuration with the properties (1)--(3) of
+  Corollary [5.8](#res-5-8), whose template is a feasible plan with its landings and makespan
+  $M_{\rm tmpl}(S)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.exists_roleConfig_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L261-L267), [`minimal_achievable_iff_schedPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L269-L272), [`isParetoFront_achievable_iff_schedPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L274-L277), [`minimal_achievable_iff_configPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L279-L282), [`minimal_achievable_congr_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L285-L296), [`schedulableDomination_family_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L299-L309).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.exists_roleConfig_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L261-L267), [`minimal_achievable_iff_schedPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L269-L272), [`isParetoFront_achievable_iff_schedPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L274-L277), [`minimal_achievable_iff_configPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L279-L282), [`minimal_achievable_congr_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L285-L296), [`schedulableDomination_family_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/AlignedDomination.lean#L299-L309).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1654,32 +1944,38 @@ only the hub durations and the costs, and alignment is a property of the hub dur
 </details>
 ```
 
-## 6 Plans without hand-over and small fleets {#sec-6}
+## 6 Plans without transfers and small fleets {#sec-6}
 
 A passenger *changes plane* if two different planes carry it. This section gives the front of the
 plans in which no passenger does, for any durations, under (H) alone or under (A1-NS); the front of all
 plans with one plane; and the front with at most two planes, read off the role loads.
 
-#### Definition 6.1 (Plans without hand-over, odd partitions) {#res-6-1}
+#### Definition 6.1 (Plans without transfers, odd assignments) {#res-6-1}
 
 ::: {.review-statement}
 
-A plan has *no hand-over* if whenever a leg of plane $k$ and a leg of plane $k'$ carry the same
+A plan has *no transfer* if whenever a leg of plane $k$ and a leg of plane $k'$ carry the same
 passenger, $k=k'$. The *crossing weight* of a central city $x$ is $w_x=d_x+\bar d_x$, and
-$w(Y)=\sum_{x\in Y}w_x$. An *odd partition* is a partition $X_1,\dots,X_p$ in which every $|X_k|$
+$w(Y)=\sum_{x\in Y}w_x$. An *odd assignment* is an assignment $X_1,\dots,X_p$ in which every $|X_k|$
 is odd; its *point* is $(c(X),\max_kw(X_k))$. $\mathcal O$ is the set of the points of the odd
-partitions with $|X|=2t-p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are the sets of the points
-of the feasible plans without hand-over and of the plans of the variant of
-Definition [1.2](#res-1-2) (planes ending anywhere) without hand-over, and $\mathcal
+assignments with $|X|=2t-p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are the sets of the points
+of the feasible plans without transfers and of the plans of the variant of
+Definition [1.2](#res-1-2) (planes ending anywhere) without transfers, and $\mathcal
 F_{\rm nh}=\mathrm{Min}\,\mathcal A_{\rm nh}$.
 
 :::
 
-::: {.node-lean}
-Lean: [`NoHandover`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L29-L30), [`Network.wcross`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L33), [`oddPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L832-L834), [`achievableNH`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L837-L838), [`achievableAnywhereNH`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L841-L842); supporting lemmas: [`noHandover_of_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1284-L1285), [`achievableNH_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1288-L1291).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
 
-With one plane, every plan has no hand-over.
+[`NoHandover`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L29-L30), [`Network.wcross`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L33), [`oddPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L832-L834), [`achievableNH`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L837-L838), [`achievableAnywhereNH`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L841-L842); supporting lemmas: [`noHandover_of_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1284-L1285), [`achievableNH_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1288-L1291).
+
+```{=html}
+</details>
+```
+
+With one plane, every plan has no transfer.
 
 #### Lemma 6.2 (Crossing bound, returns) {#res-6-2}
 
@@ -1687,21 +1983,27 @@ With one plane, every plan has no hand-over.
 
 Nothing is assumed on the durations, which may be 0.
 
-1.  Let a list of legs, each a flight, form a route from $C_I$ that arrives in $C_G$ at some leg, and
-    let every central leg $i\to j$ of it satisfy $d_j\le d_i+d_c(i,j)$. Then it lands in a central city
-    $y$ with $w_y$ at most the sum of the durations of its legs.
+- **(a)** Let a list of legs, each a flight, form a route from $C_I$ that arrives in $C_G$ at some leg, and
+  let every central leg $i\to j$ of it satisfy $d_j\le d_i+d_c(i,j)$. Then it lands in a central city
+  $y$ with $w_y$ at most the sum of the durations of its legs.
 
-2.  Let $E$ be a finite multiset of legs, each a flight, such that every central leg $i\to j$ of $E$
-    satisfies $d_i\le d_c(i,j)+d_j$, every central city has at most as many departures as arrivals among
-    the legs of $E$, and $C_I$ has at least $k$ more arrivals than departures. Then some sub-multiset $Y$
-    of the central landings of $E$ (one copy of city $i$ for every leg of $E$ that lands in $i$) has
-    $|Y|=k$ and $w(Y)$ at most the sum of the durations of the legs of $E$.
+- **(b)** Let $E$ be a finite multiset of legs, each a flight, such that every central leg $i\to j$ of $E$
+  satisfies $d_i\le d_c(i,j)+d_j$, every central city has at most as many departures as arrivals among
+  the legs of $E$, and $C_I$ has at least $k$ more arrivals than departures. Then some sub-multiset $Y$
+  of the central landings of $E$ (one copy of city $i$ for every leg of $E$ that lands in $i$) has
+  $|Y|=k$ and $w(Y)$ at most the sum of the durations of the legs of $E$.
 
 :::
 
-::: {.node-lean}
-Lean: [`exists_cross_landing_half`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L191-L198), [`exists_returns`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L323-L333); supporting lemmas: [`exists_cross_landing_half_aux`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L126-L182), [`exists_returns_aux`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L208-L320).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`exists_cross_landing_half`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L191-L198), [`exists_returns`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L323-L333); supporting lemmas: [`exists_cross_landing_half_aux`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L126-L182), [`exists_returns_aux`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L208-L320).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1733,20 +2035,26 @@ duration does not grow. The lemma is the case $V=\emptyset$.
 </details>
 ```
 
-#### Theorem 6.3 (Converse without hand-over) {#res-6-3}
+#### Theorem 6.3 (Converse without transfers) {#res-6-3}
 
 ::: {.review-statement}
 
-Assume $p\le t$, and (H) or (A1-NS). Every plan of the variant without hand-over, in particular every
-feasible plan without hand-over, with makespan $M$, gives an odd partition $X_1,\dots,X_p$ with
+Assume $p\le t$, and (H) or (A1-NS). Every plan of the variant without transfers, in particular every
+feasible plan without transfers, with makespan $M$, gives an odd assignment $X_1,\dots,X_p$ with
 $|X|=2t-p$, $X\le\mathcal L$, the multiset of the plan's central landings (so $c(X)$ is at most the
 plan's cost for every cost function $c$), and $w(X_k)\le M$ for every plane $k$.
 
 :::
 
-::: {.node-lean}
-Lean: [`FeasibleAnywhere.exists_oddPartition_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L649-L653), [`Feasible.exists_oddPartition_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L655-L659), [`FeasibleAnywhere.exists_oddPartition_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L705-L714), [`Feasible.exists_oddPartition_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L716-L720).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`FeasibleAnywhere.exists_oddPartition_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L649-L653), [`Feasible.exists_oddPartition_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L655-L659), [`FeasibleAnywhere.exists_oddPartition_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L705-L714), [`Feasible.exists_oddPartition_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L716-L720).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1754,11 +2062,11 @@ Lean: [`FeasibleAnywhere.exists_oddPartition_hub`](https://source.invalid/repo/b
 
 Under (A1-NS), first split every central leg $a\to b$ into $a\to h\to b$ through a hub, as in Step 1 of
 the proof of Theorem [5.3](#res-5-3). Each new leg carries the passenger of the leg it replaces, on
-the same plane, so the plan keeps no hand-over; it stays a plan of the variant (feasible if it was), with
+the same plane, so the plan still has no transfer; it stays a plan of the variant (feasible if it was), with
 the same central landings and a makespan no larger, and it has no central leg. So in both cases every
 central leg of the plan satisfies both halves of (H).
 
-*One plane.* Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without hand-over, the legs
+*One plane.* Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without transfers, the legs
 carrying a passenger $\pi\in S_k$ are legs of plane $k$; let $E$ be the legs of plane $k$ that carry
 nobody. Along a route from $a$ that ends at $b$, every location $v$ has
 $\#\{\text{departures}\}+[v=b]=\#\{\text{arrivals}\}+[v=a]$, by induction on the legs. Apply it to the
@@ -1782,12 +2090,12 @@ $2m_k-1$ landings, an odd number, and $|X|=2t-p$.
 </details>
 ```
 
-#### Theorem 6.4 (Front without hand-over) {#res-6-4}
+#### Theorem 6.4 (Front without transfers) [Supplement A.12]{.supp-tag} {#res-6-4}
 
 ::: {.review-statement}
 
-\(a\) For every central table and all durations, every odd partition $X$ with $|X|=2t-p$ is flown by a
-feasible plan without hand-over whose central landings are exactly $X$, of cost $c(X)$ and makespan
+\(a\) For every central table and all durations, every odd assignment $X$ with $|X|=2t-p$ is flown by a
+feasible plan without transfers whose central landings are exactly $X$, of cost $c(X)$ and makespan
 $\max_kw(X_k)$: every plane flies its group as crossings, $C_I\to x\to C_G$ carrying a new passenger and
 $C_G\to x\to C_I$ empty, alternately, from time 0 without waiting. (b) Assume $p\le t$, and (H) or
 (A1-NS). Then
@@ -1795,9 +2103,15 @@ $$\mathcal F_{\rm nh}=\mathrm{Min}\,\mathcal A'_{\rm nh}=\mathrm{Min}\,\mathcal 
 
 :::
 
-::: {.node-lean}
-Lean: [`exists_noHandover_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L793-L800), [`exists_noHandover_plan_crossings`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L803-L829), [`minimal_achievableNH_iff_oddPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L882-L887), [`minimal_achievableAnywhereNH_iff_oddPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L889-L893), [`minimal_achievableNH_iff_oddPoints_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L895-L900), [`minimal_achievableAnywhereNH_iff_oddPoints_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L902-L908).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`exists_noHandover_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L793-L800), [`exists_noHandover_plan_crossings`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L803-L829), [`minimal_achievableNH_iff_oddPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L882-L887), [`minimal_achievableAnywhereNH_iff_oddPoints_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L889-L893), [`minimal_achievableNH_iff_oddPoints_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L895-L900), [`minimal_achievableAnywhereNH_iff_oddPoints_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L902-L908).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1826,16 +2140,22 @@ landings. This holds whether the instance is aligned or not.
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_achievable_iff_oddPoints_one_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1294-L1298); supporting lemmas: [`achievableNH_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1288-L1291), [`noHandover_of_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1284-L1285).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_achievable_iff_oddPoints_one_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1294-L1298); supporting lemmas: [`achievableNH_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1288-L1291), [`noHandover_of_one`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1284-L1285).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-With one plane every plan has no hand-over, so $\mathcal A=\mathcal A_{\rm nh}$, and
-Theorem [6.4](#res-6-4)(b) applies; a multiset of $2t-1$ landings is an odd partition on one
+With one plane every plan has no transfer, so $\mathcal A=\mathcal A_{\rm nh}$, and
+Theorem [6.4](#res-6-4)(b) applies; a multiset of $2t-1$ landings is an odd assignment on one
 plane.
 
 ```{=html}
@@ -1860,9 +2180,15 @@ Pareto front of the feasible plans iff it is the Pareto front of $\mathcal K_\la
 
 :::
 
-::: {.node-lean}
-Lean: [`RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L258-L275), [`RoleConfig.leastTmpl_eq_maxRoleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L282-L287), [`SchedDominated.minimal_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L321-L325), [`SchedDominated.isParetoFront_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L327-L331), [`minimal_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L333-L336), [`isParetoFront_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L338-L341), [`minimal_achievable_iff_loadPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L343-L346), [`isParetoFront_achievable_iff_loadPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L348-L351); supporting lemmas: [`block_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L35-L58), [`TwoPlanes.sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L139-L144), [`TwoPlanes.sched_valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L172-L203), [`TwoPlanes.sched_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L249-L252).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`RoleConfig.exists_sched_tmpl_eq_maxRoleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L258-L275), [`RoleConfig.leastTmpl_eq_maxRoleLoad`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L282-L287), [`SchedDominated.minimal_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L321-L325), [`SchedDominated.isParetoFront_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L327-L331), [`minimal_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L333-L336), [`isParetoFront_achievable_iff_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L338-L341), [`minimal_achievable_iff_loadPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L343-L346), [`isParetoFront_achievable_iff_loadPoints_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L348-L351); supporting lemmas: [`block_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L35-L58), [`TwoPlanes.sched`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L139-L144), [`TwoPlanes.sched_valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L172-L203), [`TwoPlanes.sched_tmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Aligned/TwoPlanes.lean#L249-L252).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1925,23 +2251,29 @@ $d_c(1,2)=d_c(2,1)=3$, $d_c(1,1)=4$, $d_c(2,2)=2$ satisfies (A$\Delta$), hence (
 instance is aligned, and $\bar d_x\le d_x+d_y+\bar d_y$ and $d_x\le\bar d_x+d_y+\bar d_y$ for all cities
 $x,y$. For every central table satisfying (A1-NS) or (T):
 
-1.  Some role configuration with 17 landings has cost 5 and every $\lambda_k=14$, and every role
-    configuration with 17 landings and every $\lambda_k\le14$ costs at least 5.
+- **(a)** Some role configuration with 17 landings has cost 5 and every $\lambda_k=14$, and every role
+  configuration with 17 landings and every $\lambda_k\le14$ costs at least 5.
 
-2.  Every valid scheduled configuration with 17 landings and cost at most 5 has $M_{\rm tmpl}>14$. In
-    particular the configuration of (a) has $m(\mathrm{cfg})>14=\max_k\lambda_k$.
+- **(b)** Every valid scheduled configuration with 17 landings and cost at most 5 has $M_{\rm tmpl}>14$. In
+  particular the configuration of (a) has $m(\mathrm{cfg})>14=\max_k\lambda_k$.
 
-3.  Every feasible plan of makespan at most 14 costs at least 6, and some feasible plan has cost 6 and
-    makespan 14.
+- **(c)** Every feasible plan of makespan at most 14 costs at least 6, and some feasible plan has cost 6 and
+  makespan 14.
 
 So $(5,14)$ is a minimal point of $\mathcal K_\lambda$, but no feasible plan has cost at most 5 and
 makespan at most 14: the conclusion of Corollary [6.6](#res-6-6) fails for $p=5$.
 
 :::
 
-::: {.node-lean}
-Lean: [`TriWaiting.net_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L61-L68), [`TriWaiting.net_ATriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L70), [`TriWaiting.net_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L73-L75), [`TriWaiting.net_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L82), [`TriWaiting.net_phi`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L85-L87), [`TriWaiting.cfg5_load`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L328-L330), [`TriWaiting.cheapest_roleConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L342-L353), [`TriWaiting.tmpl_gt_of_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L223-L314), [`TriWaiting.maxRoleLoad_lt_leastTmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L434-L439), [`TriWaiting.cost_ge_of_makespan_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L356-L365), [`TriWaiting.mem_achievable_6_14`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L396-L400), [`TriWaiting.leastCost_14`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L403-L410), [`TriWaiting.harmful_waiting`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L413-L425), [`TriWaiting.front_ne_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L442-L463); supporting lemmas: [`Sched.Valid.sum_load_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L27-L40).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`TriWaiting.net_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L61-L68), [`TriWaiting.net_ATriHub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L70), [`TriWaiting.net_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L73-L75), [`TriWaiting.net_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L82), [`TriWaiting.net_phi`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L85-L87), [`TriWaiting.cfg5_load`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L328-L330), [`TriWaiting.cheapest_roleConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L342-L353), [`TriWaiting.tmpl_gt_of_cost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L223-L314), [`TriWaiting.maxRoleLoad_lt_leastTmpl`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L434-L439), [`TriWaiting.cost_ge_of_makespan_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L356-L365), [`TriWaiting.mem_achievable_6_14`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L396-L400), [`TriWaiting.leastCost_14`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L403-L410), [`TriWaiting.harmful_waiting`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L413-L425), [`TriWaiting.front_ne_loadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L442-L463); supporting lemmas: [`Sched.Valid.sum_load_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Examples/TriWaiting.lean#L27-L40).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -1989,18 +2321,18 @@ plan has cost at most 5 and makespan at most 14.
 </details>
 ```
 
-## 7 Thread configurations: the front for $t = p + r$ under (A$\Delta$) {#sec-7}
+## 7 Configurations of crossed instances: the front for $t = p + r$ under (A$\Delta$) {#sec-7}
 
 This section describes the front of all plans under (A$\Delta$), crossed pairs of cities included, by a
 finite family of plan skeletons indexed by $r = t - p$. Throughout, $\mathrm{dur}(a,b)$ is the duration of
 the flight $a \to b$ (Definition [1.1](#res-1-1)), $w_z = d_z + \bar d_z$ is the crossing weight
 (Definition [6.1](#res-6-1)), and $\mathcal A$, $\mathcal F$ are as in Definitions [1.2](#res-1-2) and [1.6](#res-1-6).
 
-#### Definition 7.1 (thread configurations) {#res-7-1}
+#### Definition 7.1 (configurations) {#res-7-1}
 
 ::: {.review-statement}
 
-Let $p, r \ge 0$. A *thread configuration* for $p$ planes and $r$ *return routes* consists of
+Let $p, r \ge 0$. A *configuration* for $p$ planes and $r$ *return routes* consists of
 
 - for every route $k < r$, a list of central cities $y^k_1, \dots, y^k_{m_k-1}$; the route is
   $C_G= y^k_0 \to y^k_1 \to \dots \to y^k_{m_k-1} \to y^k_{m_k} = C_I$, and its *flights* are
@@ -2028,40 +2360,52 @@ a plane with an empty block at $w_{z_1}$. The *latest arrival* of a timetable is
 ($\infty$ if it has none), attained when finite. The *landings* of the configuration are the cities
 $y^k_i$, $1 \le i < m_k$, of its routes, the city $b$ of every way from $a \ne b$ to a central city $b$,
 and the city $z$ of every way from $C_I$ to $C_G$; its *cost* is the sum of their landing costs.
-$\mathcal T$ is the set of the points (cost, latest arrival) of the valid thread configurations with a
+$\mathcal T$ is the set of the points (cost, latest arrival) of the valid configurations with a
 timetable.
 
 :::
 
-::: {.node-lean}
-Lean: [`ThreadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L60-L66), [`ThreadConfig.Valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L87-L92), [`Network.hop`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L40-L44), [`ThreadConfig.IsTimetable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L110-L113), [`ThreadConfig.arrival`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L116-L117), [`ThreadConfig.makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L120-L121), [`ThreadConfig.landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L129), [`ThreadConfig.cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L131-L133), [`threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L283-L285); supporting lemmas: [`ThreadConfig.BlockOK`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L97-L101), [`ThreadConfig.IsTimetable.makespan_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L265-L267), [`ThreadConfig.exists_isTimetable_of_makespan_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L270-L278).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`ThreadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L60-L66), [`ThreadConfig.Valid`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L87-L92), [`Network.hop`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L40-L44), [`ThreadConfig.IsTimetable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L110-L113), [`ThreadConfig.arrival`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L116-L117), [`ThreadConfig.makespan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L120-L121), [`ThreadConfig.landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L129), [`ThreadConfig.cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L131-L133), [`threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L283-L285); supporting lemmas: [`ThreadConfig.BlockOK`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L97-L101), [`ThreadConfig.IsTimetable.makespan_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L265-L267), [`ThreadConfig.exists_isTimetable_of_makespan_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Config.lean#L270-L278).
+
+```{=html}
+</details>
+```
 
 A flight of a route never leaves $C_I$ and never arrives in $C_G$. Hence a way goes from $a \ne C_G$ to
 $b \ne C_I$, and among such pairs with $a \ne b$ the only one without a flight is $(C_I, C_G)$. Latest
 arrivals are natural numbers, so the makespan is attained when finite.
 
-#### Theorem 7.2 (thread configurations and plans) {#res-7-2}
+#### Theorem 7.2 (configurations and plans) [Supplement A.9]{.supp-tag} {#res-7-2}
 
 ::: {.review-statement}
 
 Let $p, r \ge 0$ and $t = p + r$.
 
-1.  For all durations and every central table, a valid thread configuration with a timetable is flown
-    by a feasible plan with $p$ planes and $t$ passengers whose central landings are the landings of the
-    configuration, so that its cost is that of the configuration, and whose makespan is the latest
-    arrival of the timetable. So $\mathcal T \subseteq \mathcal A$.
+- **(a)** For all durations and every central table, a valid configuration with a timetable is flown
+  by a feasible plan with $p$ planes and $t$ passengers whose central landings are the landings of the
+  configuration, so that its cost is that of the configuration, and whose makespan is the latest
+  arrival of the timetable. So $\mathcal T \subseteq \mathcal A$.
 
-2.  Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. Every
-    feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid thread configuration
-    with a timetable of latest arrival at most $M$ whose landings form a sub-multiset of the central
-    landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
+- **(b)** Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. Every
+  feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid configuration
+  with a timetable of latest arrival at most $M$ whose landings form a sub-multiset of the central
+  landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
 
 :::
 
-::: {.node-lean}
-Lean: [`ThreadConfig.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/ConfigPax.lean#L399-L403), [`threadPoints_subset_achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L24-L28), [`Feasible.exists_threadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L47-L51), [`achievable_dominated_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L67-L69); steps: [`Feasible.dropLoops`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/OfPlan.lean#L69-L96), [`Feasible.exists_threadSys`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/OfPlan.lean#L263-L358), [`ThreadSys.OK.shortcut`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L79-L105), [`ThreadSys.OK.loop`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L446-L473), [`ThreadSys.OK.delay`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L508-L626), [`ThreadSys.OK.exists_normal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Normal.lean#L63-L125), [`ThreadSys.OK.flown_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Normal.lean#L338-L395), [`Network.ATri.hop_add_le_endTime`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Shortest.lean#L117-L152), [`ThreadSys.OK.exists_threadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Extract.lean#L215-L354).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`ThreadConfig.exists_plan`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/ConfigPax.lean#L399-L403), [`threadPoints_subset_achievable`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L24-L28), [`Feasible.exists_threadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L47-L51), [`achievable_dominated_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L67-L69); steps: [`Feasible.dropLoops`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/OfPlan.lean#L69-L96), [`Feasible.exists_threadSys`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/OfPlan.lean#L263-L358), [`ThreadSys.OK.shortcut`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L79-L105), [`ThreadSys.OK.loop`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L446-L473), [`ThreadSys.OK.delay`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Moves.lean#L508-L626), [`ThreadSys.OK.exists_normal`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Normal.lean#L63-L125), [`ThreadSys.OK.flown_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Normal.lean#L338-L395), [`Network.ATri.hop_add_le_endTime`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Shortest.lean#L117-L152), [`ThreadSys.OK.exists_threadConfig`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Extract.lean#L215-L354).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2077,6 +2421,19 @@ with $j \le i$ were the first repetition, then $j \ge 1$ ($u$ is a source) and i
 $f^i(u) = f^{j-1}(u)$, an earlier one; so it is finite and ends at a sink. Tracks of sources $u \ne u'$
 are disjoint: at a common element $f^i(u) = f^j(u')$ with $i + j$ least, injectivity forces $i = 0$ or
 $j = 0$, and then $u$ or $u'$ is a value of $f$.
+
+**Reading a return route.** In [Example 5.7](#res-5-7), the empty flights form
+$C_G\to 2\to 1\to C_I$. Their departures are at times 6, 3 and 1.
+A plane must fly its own legs in time order, but the return route can link the
+empty flights of several planes. P1, P2 and P3 label the three passengers.
+
+::: {.alg-ink}
+{{< include ../algorithm/_return-route.md >}}
+:::
+
+First we construct a plan with exactly the prescribed landings and finish time.
+Then we start from any plan and find a configuration that adds no landing and
+finishes no later.
 
 *Part (a).* Let $K$ be a valid configuration and $\mathrm{dep}$ a timetable.
 
@@ -2101,7 +2458,9 @@ then $\nu(W)$ is the way right after $e^k_i$ in the block containing it. By vali
 exactly one place in one block, so $\nu$ is well defined and injective. If $\nu(W) = W'$, then $W$ ends at
 $o(e^k_{i+1}) = v(e^k_i)$, where $W'$ begins, and $W$ is due at $\mathrm{dep}(e^k_{i+1}) \le
 \mathrm{dep}(e^k_i) + \ell^k_i$, the time at which $W'$ starts: this is the route inequality, and its only
-use. A sink of $\nu$ ends in $C_G$: it is the last way of a plane, or the flight after it is some $e^k_1$,
+use.
+
+A sink of $\nu$ ends in $C_G$: it is the last way of a plane, or the flight after it is some $e^k_1$,
 which leaves $C_G$. The first way of each plane and, for each route $k$, the way after $e^k_{m_k}$ are
 $p + r$ distinct sources of $\nu$ (distinct, as a first way follows no flight and each flight has one
 place; sources, as a way is a value of $\nu$ only if it follows some $e^k_i$ with $i < m_k$), and each
@@ -2130,17 +2489,17 @@ $x$ with next leg $o$ to a stop $y$ is a *flight step* if $y = o$, and a *wait b
 $\mathrm{dst}(y) = \mathrm{src}(o)$ and $\mathrm{arr}(y) \le \mathrm{dep}(o)$. The system is *sound
 for $M$* if
 
-- every live leg is a flight with $\mathrm{dep} < \mathrm{arr} \le M$;
+- **(P1)** every live leg is a flight with $\mathrm{dep} < \mathrm{arr} \le M$;
 
-- $\nu$ is defined on live legs only, with live values; a live leg without next leg arrives in
+- **(P2)** $\nu$ is defined on live legs only, with live values; a live leg without next leg arrives in
   $C_G$; the live sources of $\nu$ are exactly $s_1, \dots, s_p$, which are distinct, live, and leave
   $C_I$;
 
-- every element of a thread is a stop; consecutive elements are joined by a step; the first
+- **(Th)** every element of a thread is a stop; consecutive elements are joined by a step; the first
   element of every thread arrives in $C_G$ and the next leg of its last element leaves $C_I$; no leg
   occurs twice in the $r$ threads together;
 
-- for every leg $x$ with next leg $o$: $\mathrm{dst}(x) = \mathrm{src}(o)$ and $\mathrm{arr}(x)
+- **(L)** for every leg $x$ with next leg $o$: $\mathrm{dst}(x) = \mathrm{src}(o)$ and $\mathrm{arr}(x)
       \le \mathrm{dep}(o)$.
 
 In a sound system $\mathrm{arr}(x) \le \mathrm{dep}(o) < \mathrm{arr}(o)$ along $\nu$. Following
@@ -2150,6 +2509,11 @@ at time 0 ending in $C_G$ by $M$, the *route of plane $k$*. The *landings* of th
 central destinations of its live legs, the sum of those of the plane routes. The *flown legs* of a
 thread are its elements that are the next leg of the element before them.
 
+In the diagram, plane 1 arrives in city 2 at time 7 and collects passenger 3.
+Trace that passenger back to the arrival of plane 2 at time 3. Follow its empty flight
+to city 1, then trace passenger 1 back to the arrival of plane 1 at time 1.
+These two backward steps connect the three empty flights of the return route.
+
 *B2 (the threads of a plan).* Take the legs of $P$ (with their plane and position), all live, with
 $\nu(x)$ the leg after $x$ in its plane and $s_k$ the first leg of plane $k$ (every plane has a leg, as it
 ends in $C_G$). (P1), (P2) and (L) hold by
@@ -2158,18 +2522,26 @@ Lemma [3.2](#res-3-2)(a) every passenger $\pi$ has a *chain* of legs carrying i
 leaving $C_I$, the last, $z_\pi$, arriving in $C_G$, and every other leg $y$ followed by a leg $o$ with
 $\mathrm{dst}(y) = \mathrm{src}(o)$ central and $\mathrm{arr}(y) \le \mathrm{dep}(o)$; it has no repetition
 since arrivals increase strictly along it. Capacity one makes chains of different passengers disjoint.
+
 For a leg $x$ with next leg $o$ put $\psi(x) = o$ if $o$ is in no chain, $\psi(x) =$ the leg before $o$ in
 its chain if $o$ is in a chain and not its first leg, and leave $\psi(x)$ undefined otherwise (and when $x$
-has no next leg). Then:
-$\psi$ is a partial injection ($\psi(x)$ determines $o$, which determines $x$);
-if $\psi(x) = y$ there is a step from $x$ to $y$ (a flight step or, by the chain property, a wait back);
+has no next leg).
+
+$\psi$ is a partial injection because $\psi(x)$ determines $o$, which determines $x$.
+If $\psi(x) = y$ there is a step from $x$ to $y$ (a flight step or, by the chain property, a wait back);
 each $z_\pi$ is a source of $\psi$ (it is the last leg of its chain);
 and if $\psi$ is undefined at a leg with next leg $o$, then $o$ is the first leg of a chain and leaves
-$C_I$. The $p + r$ tracks of the sources $z_\pi$ are disjoint and end at distinct sinks; at most $p$ sinks
+$C_I$.
+
+The $p + r$ tracks of the sources $z_\pi$ are disjoint and end at distinct sinks; at most $p$ sinks
 have no next leg (the last legs of the planes), so at least $r$ tracks end at a leg whose next leg leaves
 $C_I$. Take $r$ of them as the threads: (Th) holds (an element where $\psi$ is defined has a next leg, and
 so has the chosen end), and the system is sound for $M$ with landings
 $\Lambda$. This is the only use of the number of passengers.
+
+We now shorten the threads or change the timing of a leg. Throughout, the flights
+must still fit the planes' schedules, the threads must remain disjoint and we must
+keep the same upper bounds on the makespan and on the number of landings at each city.
 
 *B3 (three moves).* Each move below turns a system sound for $M$ into one sound for $M$, with $r$
 threads and landings a sub-multiset of the old ones. Write a thread $A, x, Q, y, B$ when it passes the
@@ -2189,6 +2561,7 @@ is a step from $u$ to $v$ depends on $\nu(u)$ and $v$ only, so all steps from st
 unchanged, and the new step from $x$ to the head of $B$ is the old step from $y$; if $y$ was last, $x$ is
 last with next leg $o'$, which leaves $C_I$. (L) is kept at every leg other than $x$: the only new case is
 $\nu(y) = o$ when $y \ne o$, where the wait back gives (L).
+
 Now let a thread be $A, x, Q, y, B$ with $o' = \nu(y)$, and contract successively the step from $x$ to the
 head of $Q$, then to the next element, ..., finally to $y$. By induction on $|Q|$ the result satisfies
 (P1), (P2), (Th) and (L) except possibly at $x$; the thread is $A, x, B$; and $\nu(x) = o'$, as the earlier
@@ -2208,6 +2581,7 @@ landings, are unchanged.
 $\mathrm{dep}(o) < \mathrm{arr}(y)$; (N2) if $\mathrm{dst}(y) = \mathrm{dst}(x)$, then $\mathrm{dep}(o') <
 \mathrm{arr}(x)$; and (N3) for every thread $A, a, b, c, B$ with $b = \nu(a)$ and $c = \nu(b)$,
 $\mathrm{dep}(c) \le \mathrm{arr}(b)$.
+
 Every sound system leads by moves to a normal sound one. Order systems by the triple (number of live
 legs, total length of the threads, $\sum_{x \text{ live}} (M - \mathrm{dep}(x))$) lexicographically. If
 (N1) fails, a shortcut with $Q \ne \emptyset$ applies and the second entry decreases with the first
@@ -2216,6 +2590,7 @@ decreases (the thread loses $y$); if (N3) fails, the delay applies, the first tw
 the third decreases, since $\mathrm{dep}(b)$ increases and stays below $M$. Induction on the triple.
 
 *B5 (flown legs of a normal system).* Let the system be sound and normal.
+
 *Two stops at one location:* if a thread is $A, x, Q, y, B$ with $\mathrm{dst}(y) = \mathrm{dst}(x)$,
 $o = \nu(x)$, $o' = \nu(y)$, then $Q = \emptyset$, the step $x \to y$ is a wait back and not a flight step,
 and $\mathrm{dep}(o') < \mathrm{arr}(x)$. Indeed (N2) gives the inequality. If $Q \ne \emptyset$, (N1)
@@ -2226,22 +2601,22 @@ If $y = o$, then $\mathrm{arr}(x) \le \mathrm{dep}(y) < \mathrm{arr}(y) \le \mat
 A wait back keeps the location: $\mathrm{dst}(y) = \mathrm{src}(o) = \mathrm{dst}(x)$ by (L). Let $f_1,
 \dots, f_q$ be the flown legs of a thread, in order. Then:
 
-1.  $q \ge 1$, $f_1$ leaves $C_G$ and $f_q$ arrives in $C_I$. The elements before $f_1$ are joined by
-    waits back to the first element, which arrives in $C_G$, and $f_1$ leaves where its predecessor
-    arrives, by (L). The last element arrives where its next leg leaves, in $C_I$; the steps after $f_q$
-    are waits back, so $f_q$ arrives in $C_I$; and with $q = 0$ the last element would arrive in $C_G$.
+- **(F1)** $q \ge 1$, $f_1$ leaves $C_G$ and $f_q$ arrives in $C_I$. The elements before $f_1$ are joined by
+  waits back to the first element, which arrives in $C_G$, and $f_1$ leaves where its predecessor
+  arrives, by (L). The last element arrives where its next leg leaves, in $C_I$; the steps after $f_q$
+  are waits back, so $f_q$ arrives in $C_I$; and with $q = 0$ the last element would arrive in $C_G$.
 
-2.  $\mathrm{dst}(f_i) = \mathrm{src}(f_{i+1})$ and $\mathrm{dep}(f_{i+1}) \le \mathrm{arr}(f_i)$. Let
-    $u$ be the element before $f_{i+1}$. The elements from $f_i$ to $u$ are joined by waits back, so they
-    arrive at one location, and by the fact above $u = f_i$ or $u$ follows $f_i$ directly. If $u = f_i$,
-    (N3) and (L) give the claims. Otherwise the fact applied to $f_i, u$ gives $\mathrm{dep}(f_{i+1}) <
-        \mathrm{arr}(f_i)$, and $\mathrm{src}(f_{i+1}) = \mathrm{dst}(u) = \mathrm{dst}(f_i)$.
+- **(F2)** $\mathrm{dst}(f_i) = \mathrm{src}(f_{i+1})$ and $\mathrm{dep}(f_{i+1}) \le \mathrm{arr}(f_i)$. Let
+  $u$ be the element before $f_{i+1}$. The elements from $f_i$ to $u$ are joined by waits back, so they
+  arrive at one location, and by the fact above $u = f_i$ or $u$ follows $f_i$ directly. If $u = f_i$,
+  (N3) and (L) give the claims. Otherwise the fact applied to $f_i, u$ gives $\mathrm{dep}(f_{i+1}) <
+      \mathrm{arr}(f_i)$, and $\mathrm{src}(f_{i+1}) = \mathrm{dst}(u) = \mathrm{dst}(f_i)$.
 
-3.  $C_G, \mathrm{dst}(f_1), \dots, \mathrm{dst}(f_q)$ are distinct: of two elements arriving at one
-    location the second follows the first by a step that is not a flight step, so it is not flown; the
-    first element of the thread, which arrives in $C_G$, is not flown either.
+- **(F3)** $C_G, \mathrm{dst}(f_1), \dots, \mathrm{dst}(f_q)$ are distinct: of two elements arriving at one
+  location the second follows the first by a step that is not a flight step, so it is not flown; the
+  first element of the thread, which arrives in $C_G$, is not flown either.
 
-4.  Flown legs are live (stops are live), and no leg is flown twice in all threads.
+- **(F4)** Flown legs are live (stops are live), and no leg is flown twice in all threads.
 
 *B6 (a way is a shortest route).* This is the only use of (A$\Delta$). Let $G$ be a route of flights
 from $a$ at $\tau$ ending in $b$ at $\tau_1$, with $a \ne C_G$, $b \ne C_I$. If $(a,b) = (C_I,C_G)$, let $z$ be
@@ -2259,16 +2634,23 @@ decrease. If $a = b$: $\tau \le \tau_1$. If $b$ is a city $\ne a$: $\tau + \math
 at $\tau_z \ge \tau + d_z$ and the previous case on the rest gives $\tau_z + \bar d_z \le \tau_1$, so $\tau +
 w_z \le \tau_1$, with landing $z$.
 
+We can now read the return routes from the threads. The remaining task is to
+show that the connections fit between the retained departures and introduce no
+additional central landing.
+
 *B7 (the configuration).* Let the system be sound and normal, with landings $\Lambda'$, and let
 $f^k_1, \dots, f^k_{q_k}$ be the flown legs of thread $k$. Only (F1)--(F4) are used.
+
 *Routes.* By (F1)--(F3) the destinations of the $f^k_i$ are distinct, not $C_G$, and the last is
 $C_I$: they are distinct cities $y^k_1, \dots, y^k_{q_k-1}$ followed by $C_I$, and $f^k_i$ goes from
 $y^k_{i-1}$ to $y^k_i$ ($y^k_0 = C_G$). Route $k$ is $C_G\to y^k_1 \to \dots \to C_I$, $m_k = q_k$; it has
 a city, since there is no flight $C_G\to C_I$. Set $\mathrm{dep}(e^k_i) = \mathrm{dep}(f^k_i)$; by (P1)
 $\mathrm{arr}(f^k_i) = \mathrm{dep}(e^k_i) + \ell^k_i$, and the route inequality is (F2).
+
 *Blocks.* The block of plane $k$ lists the flights of the flown legs on the route of plane $k$, in
 route order. By (F4) and B1 each flown leg is on exactly one plane route, once, and flown legs of
 different threads are distinct: the configuration is valid.
+
 *Timetable.* On a plane route, let $g_1, \dots, g_j$ be its flown legs. They cut the route into routes
 of flights $G_1, \dots, G_{j+1}$: $G_i$ goes from $a_i$ at $\sigma_i$ (as in A1) to $b_i$, ending by
 $\mathrm{dep}(g_i)$ for $i \le j$ and by $M$ for $i = j+1$. Origins of flown legs are $C_G$ or cities and
@@ -2276,6 +2658,7 @@ destinations are cities or $C_I$, so $a_i \ne C_G$, $b_i \ne C_I$. Choose $z_i$ 
 of $G_i$ when $(a_i,b_i) = (C_I, C_G)$, otherwise any city; one exists, as the first leg of the plane
 lands in one). B6 gives the block inequalities and $\sigma_{j+1} +
 h_{z_{j+1}}(a_{j+1}, C_G) \le M$: $\mathrm{dep}$ is a timetable of latest arrival at most $M$.
+
 *Landings.* The landings of a plane in the configuration are those of its ways, each a landing of a
 leg of $G_i$ (B6), and the central destinations of the $g_i$. These are distinct legs of the plane route,
 so summing over planes the landings form a sub-multiset of $\Lambda'$.
@@ -2295,15 +2678,20 @@ $P$.
 Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. For $p$
 planes and $t = p + r$ passengers, $\mathcal F = \mathrm{Min}\,\mathcal T$; a list of points is the Pareto
 front of $\mathcal A$ iff it is the Pareto front of $\mathcal T$; and $\mathcal F$ is also the set of the
-minimal points (cost, makespan) of the valid thread configurations with a finite makespan. For every $C$
-and $M$, some feasible plan has cost at most $C$ and makespan at most $M$ iff some valid thread
-configuration has cost at most $C$ and a timetable of latest arrival at most $M$.
+minimal points (cost, makespan) of the valid configurations with a finite makespan. For every $C$
+and $M$, some feasible plan has cost at most $C$ and makespan at most $M$ iff some valid configuration has cost at most $C$ and a timetable of latest arrival at most $M$.
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_achievable_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L85-L88), [`isParetoFront_achievable_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L102-L105), [`minimal_achievable_iff_threadMakespanPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L160-L163), [`achievable_le_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L123-L126).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_achievable_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L85-L88), [`isParetoFront_achievable_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L102-L105), [`minimal_achievable_iff_threadMakespanPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L160-L163), [`achievable_le_iff_threadPoints`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Front.lean#L123-L126).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2327,7 +2715,7 @@ its point with the makespan; Lemma [1.7](#res-1-7)(a) gives $\mathrm{Min}\,\mat
 
 ::: {.review-statement}
 
-Let a thread configuration and durations be given. Its *precedence graph* has a source $\bot$, a sink
+Let a configuration and durations be given. Its *precedence graph* has a source $\bot$, a sink
 $\top$ and the flights as vertices, and the arcs
 
 - $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
@@ -2347,34 +2735,46 @@ D(v)$ for every arc $(u,v,w)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`LongestPath.Feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L31), [`LongestPath.IsWalk`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L34-L36), [`LongestPath.weight`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L38), [`LongestPath.NoPosCycle`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L40-L42), [`LongestPath.dist`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L168-L170), [`LongestPath.Closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L173-L174), [`PNode`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L24-L28), [`ThreadConfig.arcs`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L45-L46), [`ThreadConfig.makespanLP`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L215-L216).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
 
-#### Theorem 7.5 (the makespan is a longest walk) {#res-7-5}
+[`LongestPath.Feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L31), [`LongestPath.IsWalk`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L34-L36), [`LongestPath.weight`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L38), [`LongestPath.NoPosCycle`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L40-L42), [`LongestPath.dist`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L168-L170), [`LongestPath.Closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/LongestPath.lean#L173-L174), [`PNode`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L24-L28), [`ThreadConfig.arcs`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L45-L46), [`ThreadConfig.makespanLP`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L215-L216).
+
+```{=html}
+</details>
+```
+
+#### Theorem 7.5 (the makespan is a longest walk) [Supplement A.10]{.supp-tag} {#res-7-5}
 
 ::: {.review-statement}
 
-Let $A$ be the list of the arcs of the precedence graph of a thread configuration, for given durations,
+Let $A$ be the list of the arcs of the precedence graph of a configuration, for given durations,
 and $D = D_{|A|}$ its table from $\bot$.
 
-1.  Departures $\mathrm{dep}$ are a timetable with every plane in $C_G$ by $M$ iff $x(\bot) = 0$, $x(f) =
-        \mathrm{dep}(f)$, $x(\top) = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u,v,w)$.
+- **(a)** Departures $\mathrm{dep}$ are a timetable with every plane in $C_G$ by $M$ iff $x(\bot) = 0$, $x(f) =
+      \mathrm{dep}(f)$, $x(\top) = M$ satisfy $x(u) + w \le x(v)$ for every arc $(u,v,w)$.
 
 Let the configuration be valid.
 
-1.  It has a timetable iff no closed walk has positive weight, iff $D$ is closed.
+- **(b)** It has a timetable iff no closed walk has positive weight, iff $D$ is closed.
 
-2.  Its makespan is $D(\top)$ if $D$ is closed ($0$ if moreover $p = 0$, where $D(\top) = -\infty$), and
-    $\infty$ otherwise; so it is computed by $|A|$ rounds of the iteration.
+- **(c)** Its makespan is $D(\top)$ if $D$ is closed ($0$ if moreover $p = 0$, where $D(\top) = -\infty$), and
+  $\infty$ otherwise; so it is computed by $|A|$ rounds of the iteration.
 
-3.  If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $\bot$ to $\top$.
+- **(d)** If it has a timetable and $p \ge 1$, its makespan is the largest weight of a walk from $\bot$ to $\top$.
 
 :::
 
-::: {.node-lean}
-Lean: [`ThreadConfig.feasible_pot_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L168-L186), [`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L262-L267), [`ThreadConfig.Valid.exists_isTimetable_iff_closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L270-L273), [`ThreadConfig.Valid.makespan_eq_makespanLP`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L287-L298), [`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L301-L315).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`ThreadConfig.feasible_pot_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L168-L186), [`ThreadConfig.Valid.exists_isTimetable_iff_noPosCycle`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L262-L267), [`ThreadConfig.Valid.exists_isTimetable_iff_closed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L270-L273), [`ThreadConfig.Valid.makespan_eq_makespanLP`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L287-L298), [`ThreadConfig.Valid.isGreatest_weight_of_makespan_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Precedence.lean#L301-L315).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2404,7 +2804,7 @@ the largest weight of a walk from $\bot$ to $\top$; for $p = 0$ no arc enters $\
 </details>
 ```
 
-#### Theorem 7.6 (the thread configurations form a finite family) {#res-7-6}
+#### Theorem 7.6 (the configurations form a finite family) [Supplement A.11]{.supp-tag} {#res-7-6}
 
 ::: {.review-statement}
 
@@ -2413,24 +2813,30 @@ a list of $r$ nonempty lists of distinct cities; an order of all their flights; 
 $p$ consecutive blocks, in the order of the planes; and, for every plane with a block of $j$ flights, $j +
 1$ cities for its ways (without city, the only configuration is the empty one, for $p = r = 0$).
 
-1.  Every configuration of $\mathcal L$ is valid, and every valid configuration has the routes, the
-    blocks and, for every plane with a block of $j$ flights, the first $j+1$ cities of a configuration of
-    $\mathcal L$. Two such configurations have the same timetables, latest arrivals, makespan, landings
-    and cost.
+- **(a)** Every configuration of $\mathcal L$ is valid, and every valid configuration has the routes, the
+  blocks and, for every plane with a block of $j$ flights, the first $j+1$ cities of a configuration of
+  $\mathcal L$. Two such configurations have the same timetables, latest arrivals, makespan, landings
+  and cost.
 
-2.  For all durations and every central table, $\mathcal T$ is the set of the points of the
-    configurations of $\mathcal L$, and the list $\mathcal F_{\mathcal L}$ of the minimal points among the
-    points (cost, makespan) of the configurations of $\mathcal L$ that have a timetable, the makespan
-    computed by Theorem [7.5](#res-7-5)(c), is the Pareto front of $\mathcal T$.
+- **(b)** For all durations and every central table, $\mathcal T$ is the set of the points of the
+  configurations of $\mathcal L$, and the list $\mathcal F_{\mathcal L}$ of the minimal points among the
+  points (cost, makespan) of the configurations of $\mathcal L$ that have a timetable, the makespan
+  computed by Theorem [7.5](#res-7-5)(c), is the Pareto front of $\mathcal T$.
 
-3.  Under the hypotheses of Theorem [7.2](#res-7-2)(b), $\mathcal F_{\mathcal L}$ is the Pareto
-    front of $\mathcal A$ for $p$ planes and $t = p + r$ passengers.
+- **(c)** Under the hypotheses of Theorem [7.2](#res-7-2)(b), $\mathcal F_{\mathcal L}$ is the Pareto
+  front of $\mathcal A$ for $p$ planes and $t = p + r$ passengers.
 
 :::
 
-::: {.node-lean}
-Lean: [`ThreadConfig.enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L308-L311), [`ThreadConfig.valid_of_mem_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L327-L331), [`ThreadConfig.Valid.exists_mem_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L363-L373), [`threadPoints_eq_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L381-L390), [`threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L418-L419), [`isParetoFront_threadPoints_threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L428-L431), [`isParetoFront_achievable_threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L434-L437).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`ThreadConfig.enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L308-L311), [`ThreadConfig.valid_of_mem_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L327-L331), [`ThreadConfig.Valid.exists_mem_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L363-L373), [`threadPoints_eq_enum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L381-L390), [`threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L418-L419), [`isParetoFront_threadPoints_threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L428-L431), [`isParetoFront_achievable_threadFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Threads/Finite.lean#L434-L437).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2468,9 +2874,15 @@ The memoised table, with rows $0, \dots, m_{\max}$ and columns $0, \dots, T_{\ma
 
 :::
 
-::: {.node-lean}
-Lean: [`oneplane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L33-L35), [`isLeast_oneplane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L96-L109), [`oneplane_eq_top_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L83-L94), [`oneplaneTable_getD`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L194-L201), [`oneplane_le_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L44-L58).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`oneplane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L33-L35), [`isLeast_oneplane`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L96-L109), [`oneplane_eq_top_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L83-L94), [`oneplaneTable_getD`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L194-L201), [`oneplane_le_cost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/OnePlane.lean#L44-L58).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2491,24 +2903,30 @@ The lemma holds for any durations; with a weight $w$ in place of $d$ it gives th
 
 ::: {.review-statement}
 
-Let $E(T)$ be the least cost of an admissible partition of $s$ landings into $p$ groups with every
+Let $E(T)$ be the least cost of an admissible assignment of $s$ landings to $p$ planes with every
 $\delta(X_k) \le T$ ($\infty$ if there is none). $E$ is non-increasing and attained when finite. If
 $1 \le p$, then $E(T) = \infty$ for $T < d_{\min}\lceil s/p\rceil$. A level $T$ at which $E$ drops
 ($E(T) = C$ and $E(T') > C$ for every $T' < T$) has $T \le s\,d_{\max}$.
 
 :::
 
-::: {.node-lean}
-Lean: [`minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L22-L24), [`minCost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L26-L29), [`minCost_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L31-L47), [`minCost_antitone`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L49-L53), [`minCost_eq_top_of_lt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L274-L287), [`breakpoint_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L250-L264).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L22-L24), [`minCost_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L26-L29), [`minCost_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L31-L47), [`minCost_antitone`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/MinCost.lean#L49-L53), [`minCost_eq_top_of_lt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L274-L287), [`breakpoint_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L250-L264).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-A larger level allows more partitions, and there are finitely many partitions of $s$ landings over the
-$n$ cities. Some group of every partition has at least $\lceil s/p\rceil$ landings, each of duration at
-least $d_{\min}$. A partition attaining $E(T)$ has every load at most $s\,d_{\max}$, so $E(s\,d_{\max})
+A larger level allows more assignments, and there are finitely many assignments of $s$ landings at the
+$n$ cities. Some group of every assignment has at least $\lceil s/p\rceil$ landings, each of duration at
+least $d_{\min}$. An assignment attaining $E(T)$ has every load at most $s\,d_{\max}$, so $E(s\,d_{\max})
 \le C$; if $T > s\,d_{\max}$, $E$ would not drop at $T$.
 
 ```{=html}
@@ -2524,9 +2942,15 @@ and $E(T') > C$ for every $T' < T$.
 
 :::
 
-::: {.node-lean}
-Lean: [`minimal_achievable_iff_minCost_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L374-L380), [`minimal_admissiblePoints_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L180-L237).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`minimal_achievable_iff_minCost_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L374-L380), [`minimal_admissiblePoints_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L180-L237).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2534,7 +2958,7 @@ Lean: [`minimal_achievable_iff_minCost_hub`](https://source.invalid/repo/blob/re
 
 By Theorem [4.5](#res-4-5), $\mathcal F = \mathrm{Min}\,\mathcal P$. Let $(C, M) \in
 \mathrm{Min}\,\mathcal P$ be the point of an admissible $X$, and $T = \max_k \delta(X_k)$, so $M = 2T$ and
-$E(T) \le C$. A partition attaining $E(T)$ has a point $\le (C, M)$, so $E(T) = C$; and $E(T') \le C$
+$E(T) \le C$. An assignment attaining $E(T)$ has a point $\le (C, M)$, so $E(T) = C$; and $E(T') \le C$
 for some $T' < T$ would give a point $\le (C, 2T')$, below $(C, M)$. Conversely, let $E(T) = C < E(T')$
 for all $T' < T$, and let $X$ attain $E(T)$. Then $T'' = \max_k \delta(X_k) \le T$ and $E(T'') \le C$,
 so $T'' = T$ and $(C, 2T) \in \mathcal P$. A point $(C', 2T_1) \in \mathcal P$ below it has $T_1 \le T$
@@ -2553,28 +2977,34 @@ and $E(T_1) \le C' \le C$, so $T_1 = T$ and $C' = C$.
 Let $L(T) = L_d(T)$ be the relaxation of Lemma [3.5](#res-3-5), the least $\sum_k G[m_k][T]$ over
 $m_1, \dots, m_p \ge 1$ with $\sum_k m_k = s$, computed from the table of Lemma [8.1](#res-8-1).
 Let $U_2(T) \in \mathbb N \cup \{\infty\}$ be the value of the *pairs program* at level $T$, a
-dynamic program over the partitions of $s$ landings with every load at most $T$ whose link forest has
+dynamic program over the assignments of $s$ landings with every load at most $T$ whose transfer forest has
 trees of one or two planes: a single plane with an odd number of landings, or two planes linked at a
 city $b$ in the image of $\mathrm{domRep}$ (Proposition [8.5](#res-8-5)), each with one copy of
 $b$ and an odd number of free landings drawn from the table of Lemma [8.1](#res-8-1); every finite
-value of $U_2(T)$ is the cost of such a partition. Then at every level $T \le T_{\max}$,
+value of $U_2(T)$ is the cost of such an assignment. Then at every level $T \le T_{\max}$,
 $L(T) \le E(T) \le U_2(T)$, and $E(T) = L(T)$ where $L(T) = U_2(T)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`relaxedBoundAt_le_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L258-L262), [`minCost_le_pairsBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L236-L256), [`minCost_eq_of_bracket`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L265-L269), [`pairsBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L62-L72), [`relaxedBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L106-L107), [`pairRows_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L148-L234).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`relaxedBoundAt_le_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L258-L262), [`minCost_le_pairsBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L236-L256), [`minCost_eq_of_bracket`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L265-L269), [`pairsBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L62-L72), [`relaxedBoundAt`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/Relaxation.lean#L106-L107), [`pairRows_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PairBound.lean#L148-L234).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-The groups of an admissible partition are non-empty (Lemma [2.3](#res-2-3)), with sizes summing to
+The groups of an admissible assignment are non-empty (Lemma [2.3](#res-2-3)), with sizes summing to
 $s$, and group $k$ costs at least $G[|X_k|][T]$: $L \le E$. By induction on the rows of the program, a
 finite value of $U_2(T)$ is a sum of costs $c_b$ and finite entries of $G$, each attained by a multiset
-(Lemma [8.1](#res-8-1)); together they form a partition with loads at most $T$ and a link forest of
-such trees, which satisfy (F2), so it is admissible by Lemma [2.5](#res-2-5): $E \le U_2$. (That no such partition is cheaper than $U_2(T)$
+(Lemma [8.1](#res-8-1)); together they form an assignment with loads at most $T$ and a transfer forest of
+such trees, which satisfy (F2), so it is admissible by Lemma [2.5](#res-2-5): $E \le U_2$. (That no such assignment is cheaper than $U_2(T)$
 is neither used nor proved.)
 
 ```{=html}
@@ -2585,8 +3015,8 @@ is neither used nor proved.)
 
 ::: {.review-statement}
 
-For every map $\mathrm{rep}$ from cities to cities, replacing every landing of an admissible partition
-by its image gives an admissible partition with the same group sizes. The map $\mathrm{domRep}$, which
+For every map $\mathrm{rep}$ from cities to cities, replacing every landing of an admissible assignment
+by its image gives an admissible assignment with the same group sizes. The map $\mathrm{domRep}$, which
 scans the cities in index order from $i$ and moves to a city that dominates $i$ whenever its $(d, c)$ is
 lexicographically smaller than the current one's, has $d_{\mathrm{domRep}(i)} \le d_i$ and
 $c_{\mathrm{domRep}(i)} \le c_i$; replacing every landing by its image under $\mathrm{domRep}$ does not
@@ -2594,9 +3024,15 @@ raise the cost or the loads.
 
 :::
 
-::: {.node-lean}
-Lean: [`Admissible.map_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L177-L187), [`domRep_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L157-L174), [`Admissible.map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L217-L263), [`domRep`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L153-L155).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Admissible.map_dominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L177-L187), [`domRep_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L157-L174), [`Admissible.map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Symmetric/Shrink.lean#L217-L263), [`domRep`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L153-L155).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2626,9 +3062,15 @@ larger $M_{\rm tmpl}$.
 
 :::
 
-::: {.node-lean}
-Lean: [`RoleConfig.size_map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L404-L406), [`RoleConfig.totalCost_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L408-L413), [`RoleConfig.roleLoad_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L415-L428), [`Sched.Valid.map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L33-L40), [`Sched.size_map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L42-L43), [`Sched.cost_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L45-L55), [`Sched.tmpl_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L100-L107), [`domRep3_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L369-L386).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`RoleConfig.size_map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L404-L406), [`RoleConfig.totalCost_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L408-L413), [`RoleConfig.roleLoad_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L415-L428), [`Sched.Valid.map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L33-L40), [`Sched.size_map`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L42-L43), [`Sched.cost_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L45-L55), [`Sched.tmpl_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L100-L107), [`domRep3_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L369-L386).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2646,14 +3088,14 @@ larger.
 
 ### 8.3 Two exact dynamic programs
 
-#### Theorem 8.7 (link-forest DP) {#res-8-7}
+#### Theorem 8.7 (transfer-forest DP) [Supplement B.1]{.supp-tag} {#res-8-7}
 
 ::: {.review-statement}
 
-Fix $1 \le p$ and a level $T \le T_{\max}$. The *link labels* are the cities in the image of
+Fix $1 \le p$ and a level $T \le T_{\max}$. The *transfer labels* are the cities in the image of
 $\mathrm{domRep}$. For $\tau \in [0, T]$ and odd $r \ge 1$, define
 
-- $\mathrm{Ch}_q[\tau][j]$, the least cost of a multiset of *child items*, each a link label
+- $\mathrm{Ch}_q[\tau][j]$, the least cost of a multiset of *child items*, each a transfer label
   $b$ with one copy of $b$ in the parent's group and a subtree hanging from it, the labels' durations
   summing to $\tau$, the subtrees having $q$ planes, and $j$ counting one landing per item plus the
   subtrees' landings: $\mathrm{Ch}_0[0][0] = 0$, the other entries of $\mathrm{Ch}_0$ are $\infty$, and
@@ -2663,7 +3105,7 @@ $\mathrm{domRep}$. For $\tau \in [0, T]$ and odd $r \ge 1$, define
 
 - $\mathrm{Sub}_b[q][j] = \min_{\tau,\ j' + 1 + r = j}\bigl(c_b + \mathrm{Ch}_{q-1}[\tau][j'] +
     G[r][T - d_b - \tau]\bigr)$, a subtree with $q$ planes and $j$ landings whose root holds one copy of
-  $b$ for its parent link;
+  $b$ for its parent transfer;
 
 - $\mathrm{Root}[q][j] = \min_{\tau,\ j' + r = j}\bigl(\mathrm{Ch}_{q-1}[\tau][j'] + G[r][T -
     \tau]\bigr)$, a tree with $q$ planes and $j$ landings;
@@ -2675,9 +3117,15 @@ Then $\mathrm{For}[p][s] = E(T)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`treeBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L463-L486), [`treeBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeBound.lean#L498-L524), [`TreeData.attained_ch_sub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L285-L368), [`TreeData.attained_root`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L371-L399), [`TreeData.attained_for`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L402-L441).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`treeBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L463-L486), [`treeBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeBound.lean#L498-L524), [`TreeData.attained_ch_sub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L285-L368), [`TreeData.attained_root`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L371-L399), [`TreeData.attained_for`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/TreeExact.lean#L402-L441).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2685,18 +3133,18 @@ Lean: [`treeBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/Ze
 
 ($\ge$) By induction on the number of planes, every finite entry is the cost of child items, a subtree, a
 tree or a forest with these parameters, whose groups have loads at most $T$ (the free landings of a plane
-are a cheapest multiset of Lemma [8.1](#res-8-1) within $T$ minus the durations of its link labels)
+are a cheapest multiset of Lemma [8.1](#res-8-1) within $T$ minus the durations of its transfer labels)
 and whose planes have an odd number $r$ of free landings. The forest behind $\mathrm{For}[p][s]$ satisfies
-(F2) and has $p$ planes and $s$ landings, so its groups form an admissible partition
+(F2) and has $p$ planes and $s$ landings, so its groups form an admissible assignment
 (Lemma [2.5](#res-2-5)), and $\mathrm{For}[p][s] \ge E(T)$.
 
 ($\le$) Take $X$ attaining $E(T)$. By Proposition [8.5](#res-8-5) its image under
-$\mathrm{domRep}$ is admissible, with the same sizes, no larger cost and no larger loads; take a link
-forest of the image (Lemma [2.5](#res-2-5)). Its labels are landings of the image, hence link labels,
+$\mathrm{domRep}$ is admissible, with the same sizes, no larger cost and no larger loads; take a transfer
+forest of the image (Lemma [2.5](#res-2-5)). Its labels are landings of the image, hence transfer labels,
 and its loads are at most $T$. For a plane $u$ whose child labels have total duration $\tau_u$, the free
 landings, an odd number $r_u$ by (F2), have duration at most $T - \tau_u$, less $d_b$ if $u$ hangs from a
-link labelled $b$, so they cost at least the matching entry of $G$. With this, by induction on $q$: a
-subtree with $q$ planes and $j$ landings hanging from a link labelled $b$ costs at least
+transfer labelled $b$, so they cost at least the matching entry of $G$. With this, by induction on $q$: a
+subtree with $q$ planes and $j$ landings hanging from a transfer labelled $b$ costs at least
 $\mathrm{Sub}_b[q][j]$, and child items whose subtrees have $q$ planes, with $j$ landings and labels of
 total duration $\tau$, cost at least $\mathrm{Ch}_q[\tau][j]$ (remove one item, bound its subtree by
 $\mathrm{Sub}_b$ and the rest by $\mathrm{Ch}_{q - q'}$). So every tree costs at least the matching entry of
@@ -2719,9 +3167,15 @@ a path from $(0, 0, \emptyset)$ to $(p, s, \emptyset)$ is $E(T)$.
 
 :::
 
-::: {.node-lean}
-Lean: [`sigmaBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L117-L163), [`sigmaBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L322-L368), [`sigmaDP_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L32-L66), [`groupOption_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L69-L94), [`isParityWitness_of_list`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L97-L115).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`sigmaBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L117-L163), [`sigmaBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/AdmissibleBound.lean#L322-L368), [`sigmaDP_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L32-L66), [`groupOption_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L69-L94), [`isParityWitness_of_list`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L97-L115).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2731,7 +3185,7 @@ Lean: [`sigmaBoundAt_eq_minCost`](https://source.invalid/repo/blob/review/lean/Z
 |H_k|$ cities within $T - \delta(H_k)$, and let $X_k$ be their sum. Then $H_k \subseteq \mathrm{supp}\,
 X_k$, $|H_k| \equiv |X_k| + 1$ and $\delta(X_k) \le T$; the path ends at $H_1 \mathbin{\triangle} \dots
 \mathbin{\triangle} H_p = \emptyset$, so every city lies in an even number of the $H_k$. So the $H_k$ form
-a parity matrix of a partition of $s$ landings, of the path's cost.
+a parity matrix of an assignment of $s$ landings, of the path's cost.
 
 ($\le$) Take $X$ attaining $E(T)$ and its image under $\mathrm{domRep}$, admissible with $|X| = s$ and no
 larger cost or loads (Proposition [8.5](#res-8-5)). By Lemma [2.6](#res-2-6) it has a parity
@@ -2754,14 +3208,20 @@ options $(|X_k|, \eta_k)$ form a path of cost at most $c(X)$.
 Assume (S), (H) and $1 \le p \le t$. The list `solveFront d c t p` is the Pareto front of the
 feasible plans. The function lists, by increasing makespan, the points $(E(T), 2T)$ at which $E$ drops,
 found by splitting intervals of the levels $d_{\min}\lceil s/p\rceil, \dots, s\,d_{\max}$; at each level
-it evaluates $E(T)$ as $L(T)$ where $L(T) = U_2(T)$, and otherwise by the link-forest DP or the
+it evaluates $E(T)$ as $L(T)$ where $L(T) = U_2(T)$, and otherwise by the transfer-forest DP or the
 $\sigma$-DP, whichever its cost estimate prefers.
 
 :::
 
-::: {.node-lean}
-Lean: [`solveFront_isParetoFront_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L383-L418), [`solveFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L296-L309), [`solveFront_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L312-L358), [`mem_solveFront_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L361-L371), [`breakpoints_eq_scanFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/Breakpoints.lean#L195-L204), [`splitFront_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/Breakpoints.lean#L160-L189).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`solveFront_isParetoFront_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L383-L418), [`solveFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L296-L309), [`solveFront_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L312-L358), [`mem_solveFront_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Solver.lean#L361-L371), [`breakpoints_eq_scanFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/Breakpoints.lean#L195-L204), [`splitFront_eq`](https://source.invalid/repo/blob/review/lean/ZenoFront/Mathlib/Breakpoints.lean#L160-L189).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2776,7 +3236,7 @@ keeps $(E(T), 2T)$ whenever $E(T)$ is below every earlier value, so its points a
 Proposition [8.3](#res-8-3), the points of $\mathrm{Min}\,\mathcal P = \mathcal F$
 (Theorem [4.5](#res-4-5)); they increase in makespan and decrease in cost, so they are pairwise
 incomparable, and each is achieved (Theorem [4.1](#res-4-1)). A feasible plan of cost $C$ and
-makespan $M$ gives, by Theorem [4.4](#res-4-4), an admissible partition with loads at most $T =
+makespan $M$ gives, by Theorem [4.4](#res-4-4), an admissible assignment with loads at most $T =
 \lfloor M/2\rfloor$, so $E(T) \le C$. Let $T_1 \le T$ be the least level with $E(T_1) \le E(T)$; then
 $E(T_1) = E(T)$ and $E$ drops at $T_1$, so $(E(T), 2T_1)$ is listed, and it weakly dominates $(C, M)$.
 
@@ -2788,38 +3248,44 @@ $E(T_1) = E(T)$ and $E$ drops at $T_1$, so $(E(T), 2T_1)$ is listed, and it weak
 
 ::: {.review-statement}
 
-Let $w_x = d_x + \bar d_x$, $E_{\rm odd}(T)$ the least cost of an odd partition
-(Definition [6.1](#res-6-1)) of $s$ landings into $p$ groups with every $w(X_k) \le T$
+Let $w_x = d_x + \bar d_x$, $E_{\rm odd}(T)$ the least cost of an odd assignment
+(Definition [6.1](#res-6-1)) of $s$ landings to $p$ planes with every $w(X_k) \le T$
 ($\infty$ if none), and $G_w$ the table of Lemma [8.1](#res-8-1) for the weight $w$. Let
 $\mathrm{Odd}_0(u) = 0$ if $u = 0$ and $\infty$ otherwise, and $\mathrm{Odd}_{j+1}(u) = \min_r
 \bigl(G_w[r][T] + \mathrm{Odd}_j(u - r)\bigr)$ over the odd $r \le u$.
 
-1.  $\mathrm{Odd}_p(s) = E_{\rm odd}(T)$, and the memoised rows over the table of
-    Lemma [8.1](#res-8-1) with columns $0, \dots, T_{\max}$ agree with it at every level $T \le
-      T_{\max}$.
+- **(a)** $\mathrm{Odd}_p(s) = E_{\rm odd}(T)$, and the memoised rows over the table of
+  Lemma [8.1](#res-8-1) with columns $0, \dots, T_{\max}$ agree with it at every level $T \le
+    T_{\max}$.
 
-2.  $E_{\rm odd}$ is non-increasing and attained when finite; a level at which it drops is at most $s
-      \max_x w_x$.
+- **(b)** $E_{\rm odd}$ is non-increasing and attained when finite; a level at which it drops is at most $s
+    \max_x w_x$.
 
-3.  $(C, M) \in \mathrm{Min}\,\mathcal O$ iff $E_{\rm odd}(M) = C$ and $E_{\rm odd}(T') > C$ for every
-    $T' < M$. Hence, under (H) or (A1-NS) with $p \le t$, $(C, M) \in \mathcal F_{\rm nh}$ iff the same
-    holds. The levels are makespans: there is no factor 2.
+- **(c)** $(C, M) \in \mathrm{Min}\,\mathcal O$ iff $E_{\rm odd}(M) = C$ and $E_{\rm odd}(T') > C$ for every
+  $T' < M$. Hence, under (H) or (A1-NS) with $p \le t$, $(C, M) \in \mathcal F_{\rm nh}$ iff the same
+  holds. The levels are makespans: there is no factor 2.
 
 :::
 
-::: {.node-lean}
-Lean: [`oddCost_eq_minCostOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1012-L1043), [`oddBoundAt_eq_minCostOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1073-L1081), [`minCostOdd_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L990-L1004), [`minCostOdd_antitone`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1007-L1009), [`breakpoint_le_odd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1157-L1172), [`minimal_oddPoints_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1098-L1154), [`minimal_achievableNH_iff_minCostOdd_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1269-L1273), [`minimal_achievableNH_iff_minCostOdd_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1275-L1281).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`oddCost_eq_minCostOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1012-L1043), [`oddBoundAt_eq_minCostOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1073-L1081), [`minCostOdd_attained`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L990-L1004), [`minCostOdd_antitone`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1007-L1009), [`breakpoint_le_odd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1157-L1172), [`minimal_oddPoints_iff`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1098-L1154), [`minimal_achievableNH_iff_minCostOdd_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1269-L1273), [`minimal_achievableNH_iff_minCostOdd_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1275-L1281).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
 ```
 
-\(a\) An odd partition has no linking constraint. A group of $r$ landings of weight at most $T$ costs at
-least $G_w[r][T]$, and the sizes are odd and sum to $s$, so the partition costs at least
+\(a\) An odd assignment has no linking constraint. A group of $r$ landings of weight at most $T$ costs at
+least $G_w[r][T]$, and the sizes are odd and sum to $s$, so the assignment costs at least
 $\mathrm{Odd}_p(s)$. Conversely, a finite value of the program is a sum of entries $G_w[r_k][T]$ over odd
 $r_k$ summing to $s$, each attained by a multiset of weight at most $T$ (Lemma [8.1](#res-8-1)): an odd
-partition. The rows compute the same recursion. (b) As Lemma [8.2](#res-8-2), with $w$ for $d$.
+assignment. The rows compute the same recursion. (b) As Lemma [8.2](#res-8-2), with $w$ for $d$.
 (c) As Proposition [8.3](#res-8-3), with the level $M$ in place of $2T$; then
 Theorem [6.4](#res-6-4)(b).
 
@@ -2827,13 +3293,13 @@ Theorem [6.4](#res-6-4)(b).
 </details>
 ```
 
-#### Theorem 8.11 (verified solver without hand-over) {#res-8-11}
+#### Theorem 8.11 (verified solver without transfers) {#res-8-11}
 
 ::: {.review-statement}
 
 For all durations, the list `solveFrontNH w c t p`, with $w = d + \bar d$, is the Pareto front of $\mathcal O$. If $p \le t$
-and (H) or (A1-NS) holds, it is the Pareto front of the feasible plans without hand-over and of the plans
-of the variant without hand-over; if (H) holds and $p = 1 \le t$, it is the Pareto front of all feasible
+and (H) or (A1-NS) holds, it is the Pareto front of the feasible plans without transfers and of the plans
+of the variant without transfers; if (H) holds and $p = 1 \le t$, it is the Pareto front of all feasible
 plans. The function lists, by increasing makespan, the points $(E_{\rm odd}(T), T)$ at which $E_{\rm
 odd}$ drops, found by splitting intervals of the levels $0, \dots, s\max_x w_x$; at each level it
 evaluates $E_{\rm odd}$ by the program of Proposition [8.10](#res-8-10) on the table $G_w$,
@@ -2841,9 +3307,15 @@ computed once.
 
 :::
 
-::: {.node-lean}
-Lean: [`solveFrontNH_isParetoFront_odd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1210-L1241), [`solveFrontNH_isParetoFront_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1244-L1248), [`solveFrontNH_isParetoFront_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1250-L1254), [`solveFrontNH_isParetoFront_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1256-L1260), [`solveFrontNH_isParetoFront_anywhere_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1262-L1266), [`solveFrontNH_isParetoFront_one_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1300-L1303).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`solveFrontNH_isParetoFront_odd`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1210-L1241), [`solveFrontNH_isParetoFront_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1244-L1248), [`solveFrontNH_isParetoFront_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1250-L1254), [`solveFrontNH_isParetoFront_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1256-L1260), [`solveFrontNH_isParetoFront_anywhere_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1262-L1266), [`solveFrontNH_isParetoFront_one_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/NoHandover/NoHandover.lean#L1300-L1303).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2863,7 +3335,7 @@ one plane, $\mathcal A = \mathcal A_{\rm nh}$.
 
 Under (S), (H) and $1 \le p \le t$, Theorems [8.9](#res-8-9) and [8.11](#res-8-11) list
 $\mathcal F$ and $\mathcal F_{\rm nh}$ exactly (Lemma [1.7](#res-1-7)(b)), so comparing the two lists
-decides whether the front needs a hand-over.
+decides whether the front needs a transfer.
 
 ### 8.5 Complexity
 
@@ -2874,31 +3346,37 @@ strong NP-completeness of 3-Partition and the NP-completeness of Partition (not 
 strongly NP-hard when $p$ is part of the input and NP-hard for $p = 2$. By contrast, $E(T)$ and the front
 are pseudo-polynomial:
 
-#### Theorem 8.12 (step count) {#res-8-12}
+#### Theorem 8.12 (step count) [Supplement B.2]{.supp-tag} {#res-8-12}
 
 ::: {.review-statement}
 
 In the cost model below:
 
-1.  at every level $T$, the link-forest DP of Theorem [8.7](#res-8-7) with a step counter returns
-    the value of the DP, which is $E(T)$ when $1 \le p$, $T \le T_{\max}$ and the table is that of
-    Lemma [8.1](#res-8-1), in at most $\mathrm{St}(n, t, p, T) = 30\,(n+1)^2(p+1)^2(t+1)^2(T+1)$ steps, whatever
-    table it reads;
+- **(a)** at every level $T$, the transfer-forest DP of Theorem [8.7](#res-8-7) with a step counter returns
+  the value of the DP, which is $E(T)$ when $1 \le p$, $T \le T_{\max}$ and the table is that of
+  Lemma [8.1](#res-8-1), in at most $\mathrm{St}(n, t, p, T) = 30\,(n+1)^2(p+1)^2(t+1)^2(T+1)$ steps, whatever
+  table it reads;
 
-2.  with $1 \le p \le t$, building the one-plane table once for the levels $0, \dots, T_{\rm top} =
-      s\,d_{\max}$ and running the counted DP at each of them returns `solveFront d c t p`, the list of
-    Theorem [8.9](#res-8-9), in at most $(T_{\rm top} + 1)\,\mathrm{St}(n, t, p, T_{\rm top})$ steps, the table
-    included.
+- **(b)** with $1 \le p \le t$, building the one-plane table once for the levels $0, \dots, T_{\rm top} =
+    s\,d_{\max}$ and running the counted DP at each of them returns `solveFront d c t p`, the list of
+  Theorem [8.9](#res-8-9), in at most $(T_{\rm top} + 1)\,\mathrm{St}(n, t, p, T_{\rm top})$ steps, the table
+  included.
 
 A step is one iteration of a minimum loop, one cell of a table, one element scanned by a membership test,
-or one level of the scan; computing the $n$ link labels costs $n^2$ steps, and testing them $n^2$ more;
+or one level of the scan; computing the $n$ transfer labels costs $n^2$ steps, and testing them $n^2$ more;
 constant-time work outside loops is free.
 
 :::
 
-::: {.node-lean}
-Lean: [`treeBoundSteps_value`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L494-L500), [`treeBoundSteps_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L503-L507), [`treeBoundSteps_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L559-L564), [`scanSteps_fst`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L664-L669), [`scanSteps_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L672-L709), [`scanSteps_isParetoFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L712-L716).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`treeBoundSteps_value`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L494-L500), [`treeBoundSteps_eq_minCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L503-L507), [`treeBoundSteps_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L559-L564), [`scanSteps_fst`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L664-L669), [`scanSteps_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L672-L709), [`scanSteps_isParetoFront`](https://source.invalid/repo/blob/review/lean/ZenoFront/Solver/Complexity.lean#L712-L716).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2907,7 +3385,7 @@ Lean: [`treeBoundSteps_value`](https://source.invalid/repo/blob/review/lean/Zeno
 The counted functions are those of Lemma [8.1](#res-8-1) and Theorem [8.7](#res-8-7) line for
 line, with every loop counting its iterations; each returns its value and its number of steps, and the
 value equals the uncounted one, by induction on the tables. With $R \le n$ labels, $S$ landings, $P$
-planes and level $T$, one level, the link labels included, takes at most $7\,(P+1)^2(n+1)^2(T+1)(S+2)^2$
+planes and level $T$, one level, the transfer labels included, takes at most $7\,(P+1)^2(n+1)^2(T+1)(S+2)^2$
 steps, by counting the cells of $\mathrm{Ch}$, $\mathrm{Sub}$, $\mathrm{Root}$ and $\mathrm{For}$ and the
 iterations of their minima; with $P = p$ and $S = 2t - p \le 2t$, $(S+2)^2 \le 4(t+1)^2$, so this is at
 most $\mathrm{St}(n, t, p, T)$, which gives (a). For (b), the scan returns the drops of $E$ on the levels $0, \dots, T_{\rm top}$,
@@ -2933,7 +3411,7 @@ is rejected by the parser, outside the verified functions. Hypotheses on the cen
 tested, since the table is not in the certificate: they are assumed, and the theorems quantify over the
 tables that satisfy them.
 
-#### Theorem 9.1 (obligations imply the front) {#res-9-1}
+#### Theorem 9.1 (obligations imply the front) [Supplement C]{.supp-tag} {#res-9-1}
 
 ::: {.review-statement}
 
@@ -2948,9 +3426,15 @@ then the list is the Pareto front of $\mathcal S$.
 
 :::
 
-::: {.node-lean}
-Lean: [`isParetoFront_of_obligations`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L153-L167), [`exists_le_of_chain`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L110-L126).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`isParetoFront_of_obligations`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L153-L167), [`exists_le_of_chain`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L110-L126).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -2988,7 +3472,7 @@ the durations. The function `Cert.check` verifies:
 3.  for each gap $i$, a bound at least $C_i$ at the level $T^\star_i = \lfloor\lfloor (M_{i+1} -
       1)/2\rfloor / g\rfloor$ of the instance with durations divided by $g$: for the kind `relaxed`,
     the relaxation $L(T^\star_i)$ of Proposition [8.4](#res-8-4); for `forest`,
-    $E(T^\star_i)$ by the link-forest DP or the $\sigma$-DP, whichever its estimate prefers, accepted only
+    $E(T^\star_i)$ by the transfer-forest DP or the $\sigma$-DP, whichever its estimate prefers, accepted only
     if `A1` is listed.
 
 #### Theorem 9.2 (v1 checker) {#res-9-2}
@@ -3003,9 +3487,15 @@ anywhere.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert.check_sound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L302-L343), [`Cert.check_sound_rat_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L277-L303), [`Cert.check_sound_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAnywhere.lean#L87-L97), [`Cert.check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L268-L269), [`planOK_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Simulate.lean#L133-L139).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert.check_sound_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L302-L343), [`Cert.check_sound_rat_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Extensions/RationalPlans.lean#L277-L303), [`Cert.check_sound_anywhere_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAnywhere.lean#L87-L97), [`Cert.check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Checker.lean#L268-L269), [`planOK_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/Simulate.lean#L133-L139).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3015,15 +3505,15 @@ Lean: [`Cert.check_sound_hub`](https://source.invalid/repo/blob/review/lean/Zeno
 feasible plan have cost $C$ and makespan $M < M_{i+1}$. For `relaxed`, Lemma [3.5](#res-3-5)
 (under (S), with no assumption on the central table) gives non-empty groups $Y_k$ of $s$ landings in all
 with $c(Y) \le C$ and $2\delta(Y_k) \le M$; for `forest` under (H), Theorem [4.4](#res-4-4)
-gives an admissible partition with $c(X) \le C$ and $2\delta(X_k) \le M$. The loads are multiples of $g$,
+gives an admissible assignment with $c(X) \le C$ and $2\delta(X_k) \le M$. The loads are multiples of $g$,
 so in units of $g$ they are at most $T^\star_i$ (`ZenoFront.load_eq_scale_mul`), and the bound
 at that level is at most $C$: by Proposition [8.4](#res-8-4) for $L$, and by
 Theorems [8.7](#res-8-7) and [8.8](#res-8-8) for $E$. Theorem [9.1](#res-9-1)
 concludes. For times in $\mathbb K$: rounding down maps a plan to an integer plan of the same cost and no
 larger makespan, and integer plans are plans in $\mathbb K$ (Lemma [1.3](#res-1-3)). For planes ending
 anywhere: a feasible plan is a plan of the variant, and every plan of the variant gives an admissible
-partition of $s$ landings with cost at most its cost and every $2\delta(X_k)$ at most its makespan (proof of
-Theorem [4.5](#res-4-5)). The bounds of (O2)--(O4) are lower bounds on such partitions (some group
+assignment of $s$ landings with cost at most its cost and every $2\delta(X_k)$ at most its makespan (proof of
+Theorem [4.5](#res-4-5)). The bounds of (O2)--(O4) are lower bounds on such assignments (some group
 has $\lceil s/p\rceil$ landings, $s$ landings cost at least $s\,c_{\min}$, and the gap bounds are as
 above), so a listed point weakly dominates the plan's point.
 
@@ -3058,9 +3548,15 @@ $G_{d + \bar d}[s][pT]$. It is at most the cost of every role configuration
 
 :::
 
-::: {.node-lean}
-Lean: [`rolesBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/RoleBound.lean#L178-L238), [`Cert2.rolesWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L375-L384), [`sum_roleLoad_eq_load_fill`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/RoleBound.lean#L163-L176).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`rolesBoundAt_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/RoleBound.lean#L178-L238), [`Cert2.rolesWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L375-L384), [`sum_roleLoad_eq_load_fill`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/RoleBound.lean#L163-L176).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3091,9 +3587,15 @@ checker).
 
 :::
 
-::: {.node-lean}
-Lean: [`LagData.value_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L300-L357), [`Cert2.lagWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L387-L407).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`LagData.value_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LagrangianBound.lean#L300-L357), [`Cert2.lagWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L387-L407).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3120,9 +3622,15 @@ and every $\lambda_k \le T$, for the weights and the crossing table that the che
 
 :::
 
-::: {.node-lean}
-Lean: [`BalData.value_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L818-L839), [`Cert2.balWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L410-L433), [`BalData.layers_dominate`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L380-L431), [`RoleConfig.norm_prefix_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L668-L699).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`BalData.value_le_totalCost`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L818-L839), [`Cert2.balWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L410-L433), [`BalData.layers_dominate`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L380-L431), [`RoleConfig.norm_prefix_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/BalancedBound.lean#L668-L699).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3153,9 +3661,15 @@ included) reports the gap closed at level $T$, then every valid scheduled config
 
 :::
 
-::: {.node-lean}
-Lean: [`SearchData.closed_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L283-L453), [`Cert2.searchWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L436-L470), [`Sched.mul_tmpl_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L110-L142).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`SearchData.closed_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SearchGap.lean#L283-L453), [`Cert2.searchWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L436-L470), [`Sched.mul_tmpl_map_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Scheduled/SchedMap.lean#L110-L142).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3193,9 +3707,15 @@ lists neither.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert2.check_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L757-L763), [`Cert2.check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L289-L290).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert2.check_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L757-L763), [`Cert2.check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L289-L290).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3229,22 +3749,28 @@ Theorem [9.10](#res-9-10)(b) gives the bound. Theorem [9.1](#res-9-1) conclude
 
 Let `Cert2.check` accept a certificate of format v2.
 
-1.  If it lists `T+AL`, its durations are aligned; so a certificate that lists `T+AL` and
-    has a crossed pair of cities is rejected.
+- **(a)** If it lists `T+AL`, its durations are aligned; so a certificate that lists `T+AL` and
+  has a crossed pair of cities is rejected.
 
-2.  If it lists `T+AL`, its points are the Pareto front of the feasible plans for every central
-    table that satisfies (T), in particular every table that satisfies (A$\Delta$).
+- **(b)** If it lists `T+AL`, its points are the Pareto front of the feasible plans for every central
+  table that satisfies (T), in particular every table that satisfies (A$\Delta$).
 
-3.  Whatever it lists, its points are the Pareto front for every central table that is
-    schedule-dominated if `A1-NS` or `T+AL` is listed, and satisfies (T) if `T` is
-    listed. In particular for every table satisfying (A1-NS); and for every table satisfying (A1-NS) if
-    `A1-NS` is listed and (T) if `T+AL` or `T` is listed.
+- **(c)** Whatever it lists, its points are the Pareto front for every central table that is
+  schedule-dominated if `A1-NS` or `T+AL` is listed, and satisfies (T) if `T` is
+  listed. In particular for every table satisfying (A1-NS); and for every table satisfying (A1-NS) if
+  `A1-NS` is listed and (T) if `T+AL` or `T` is listed.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert2.aligned_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L478-L484), [`Cert2.check_eq_false_of_crossed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L487-L492), [`Cert2.check_sound_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L32-L37), [`Cert2.check_sound_aligned_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L39-L43), [`Cert2.check_sound_of_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L722-L741), [`Cert2.check_sound_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L744-L748), [`Cert2.check_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L46-L53).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert2.aligned_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L478-L484), [`Cert2.check_eq_false_of_crossed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L487-L492), [`Cert2.check_sound_aligned`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L32-L37), [`Cert2.check_sound_aligned_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L39-L43), [`Cert2.check_sound_of_schedDominated`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L722-L741), [`Cert2.check_sound_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L744-L748), [`Cert2.check_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L46-L53).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3282,24 +3808,30 @@ applies; otherwise it is Theorem [9.7](#res-9-7).
 
 Let `Cert2.check` accept a certificate of format v2.
 
-1.  If its `fastest` kind is `work` and $M_1 \ne 0$, it lists `T` or
-    `T+AL`, and $M_1 = W = \lceil s\min_i(d_i + \bar d_i)/p\rceil$.
+- **(a)** If its `fastest` kind is `work` and $M_1 \ne 0$, it lists `T` or
+  `T+AL`, and $M_1 = W = \lceil s\min_i(d_i + \bar d_i)/p\rceil$.
 
-2.  If it lists neither `A1-NS` nor `T+AL`, its points are the Pareto front for every
-    central table that satisfies (H) or (H) for the durations to $C_G$, and (T) if the certificate uses
-    `price`; in particular for every table that satisfies (T).
+- **(b)** If it lists neither `A1-NS` nor `T+AL`, its points are the Pareto front for every
+  central table that satisfies (H) or (H) for the durations to $C_G$, and (T) if the certificate uses
+  `price`; in particular for every table that satisfies (T).
 
-3.  Whatever it lists, its points are the Pareto front for every central table that is
-    schedule-dominated if `A1-NS` or `T+AL` is listed, under which every feasible plan has
-    makespan at least $W$ if the `fastest` kind is `work` and `T` or `T+AL` is
-    listed, and which is price-bounded if `price` is used and `T` or `T+AL` is listed.
-    On a schedule-dominated table, every feasible plan has makespan at least $W$.
+- **(c)** Whatever it lists, its points are the Pareto front for every central table that is
+  schedule-dominated if `A1-NS` or `T+AL` is listed, under which every feasible plan has
+  makespan at least $W$ if the `fastest` kind is `work` and `T` or `T+AL` is
+  listed, and which is price-bounded if `price` is used and `T` or `T+AL` is listed.
+  On a schedule-dominated table, every feasible plan has makespan at least $W$.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert2.work_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L495-L505), [`Cert2.check_sound_work`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L766-L773), [`Cert2.check_sound_work_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L775-L779), [`Cert2.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L709-L719), [`SchedDominated.workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L390-L408), [`workBounded_of_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L381-L383).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert2.work_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L495-L505), [`Cert2.check_sound_work`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L766-L773), [`Cert2.check_sound_work_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L775-L779), [`Cert2.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L709-L719), [`SchedDominated.workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L390-L408), [`workBounded_of_hub`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/WorkBound.lean#L381-L383).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3343,24 +3875,30 @@ for the fastest point. The programs are not trusted: a table failing a check rej
 
 Let `Cert2.check` accept a certificate of format v2.
 
-1.  If a gap has the kind `price`, the certificate lists `T` or `T+AL`. If the
-    `fastest` kind is `price` and $M_1 \ne 0$, it lists `T` or `T+AL` and the
-    level is $M_1 - 1$.
+- **(a)** If a gap has the kind `price`, the certificate lists `T` or `T+AL`. If the
+  `fastest` kind is `price` and $M_1 \ne 0$, it lists `T` or `T+AL` and the
+  level is $M_1 - 1$.
 
-2.  Every table satisfying (T) is price-bounded, and so is every schedule-dominated table. On a
-    price-bounded table, the bound computed for a `price` gap below $M_{i+1}$ ($0$ unless `T`
-    or `T+AL` is listed and the level is $M_{i+1} - 1$) is at most the cost of every feasible plan of
-    makespan below $M_{i+1}$, and an accepted `fastest price` at level $M_1 - 1$ shows that every
-    feasible plan has makespan at least $M_1$.
+- **(b)** Every table satisfying (T) is price-bounded, and so is every schedule-dominated table. On a
+  price-bounded table, the bound computed for a `price` gap below $M_{i+1}$ ($0$ unless `T`
+  or `T+AL` is listed and the level is $M_{i+1} - 1$) is at most the cost of every feasible plan of
+  makespan below $M_{i+1}$, and an accepted `fastest price` at level $M_1 - 1$ shows that every
+  feasible plan has makespan at least $M_1$.
 
-3.  Whatever it lists, its points are the Pareto front for every central table that satisfies (T), and
-    (A1-NS) if `A1-NS` is listed.
+- **(c)** Whatever it lists, its points are the Pareto front for every central table that satisfies (T), and
+  (A1-NS) if `A1-NS` is listed.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert2.price_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L539-L547), [`Cert2.fastest_price_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L550-L562), [`Network.ATriHub2.priceBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L33-L34), [`SchedDominated.priceBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L36-L51), [`Cert2.priceWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L508-L518), [`priceCostBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L222-L242), [`lt_makespan_of_priceFastOK`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L260-L286), [`walkBoundOK_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L93-L105), [`routeBoundOK_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L115-L122), [`Cert2.check_sound_price`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L56-L60), [`Cert2.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L709-L719).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert2.price_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L539-L547), [`Cert2.fastest_price_of_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L550-L562), [`Network.ATriHub2.priceBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L33-L34), [`SchedDominated.priceBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L36-L51), [`Cert2.priceWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L508-L518), [`priceCostBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L222-L242), [`lt_makespan_of_priceFastOK`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L260-L286), [`walkBoundOK_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L93-L105), [`routeBoundOK_spec`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/PriceCheck.lean#L115-L122), [`Cert2.check_sound_price`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerAligned.lean#L56-L60), [`Cert2.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L709-L719).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3408,22 +3946,28 @@ Theorems [9.7](#res-9-7)--[9.10](#res-9-10) are unchanged.
 
 Let `Cert2.checkOdd` accept a certificate of format v2.
 
-1.  It has one plane and lists `H`; a certificate with two planes or more is rejected.
+- **(a)** It has one plane and lists `H`; a certificate with two planes or more is rejected.
 
-2.  Its points are the Pareto front of the feasible plans for every central table that satisfies (H),
-    whatever $\bar d$: aligned or crossed durations, with or without (A1-NS); in particular for every table
-    that satisfies (T), or (A$\Delta$).
+- **(b)** Its points are the Pareto front of the feasible plans for every central table that satisfies (H),
+  whatever $\bar d$: aligned or crossed durations, with or without (A1-NS); in particular for every table
+  that satisfies (T), or (A$\Delta$).
 
-3.  They are also the Pareto front for every table that satisfies (A1-NS). More generally, for every
-    central table under which every feasible plan gives a multiset of $2t - 1$ of its landings with $w(X)$
-    at most its makespan, the `odd` bound below $M$ is at most the cost of every feasible plan of
-    makespan below $M$, and the points are the Pareto front.
+- **(c)** They are also the Pareto front for every table that satisfies (A1-NS). More generally, for every
+  central table under which every feasible plan gives a multiset of $2t - 1$ of its landings with $w(X)$
+  at most its makespan, the `odd` bound below $M$ is at most the cost of every feasible plan of
+  makespan below $M$, and the points are the Pareto front.
 
 :::
 
-::: {.node-lean}
-Lean: [`Cert2.one_of_checkOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L79-L81), [`Cert2.hub_of_checkOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L84-L86), [`Cert2.checkOdd_eq_false_of_two_planes`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L89-L92), [`Cert2.checkOdd_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L160-L165), [`Cert2.checkOdd_sound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L167-L170), [`Cert2.checkOdd_sound_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L172-L175), [`Cert2.checkOdd_sound_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L177-L182), [`Cert2.oddBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L95-L106), [`Cert2.checkOdd_sound_of_oddPartition`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L109-L152).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Cert2.one_of_checkOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L79-L81), [`Cert2.hub_of_checkOdd`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L84-L86), [`Cert2.checkOdd_eq_false_of_two_planes`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L89-L92), [`Cert2.checkOdd_sound`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L160-L165), [`Cert2.checkOdd_sound_hub2`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L167-L170), [`Cert2.checkOdd_sound_ATri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L172-L175), [`Cert2.checkOdd_sound_A1NS`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L177-L182), [`Cert2.oddBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L95-L106), [`Cert2.checkOdd_sound_of_oddPartition`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerOnePlane.lean#L109-L152).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3436,9 +3980,9 @@ $c(X)$ is at least the `odd` bound (Lemma [8.1](#res-8-1)); as $X$ is among the
 landings, the plan costs at least $c(X)$. So (O3) holds for every gap, and (O2) holds: a plan faster than
 $M_1 > 0$ would cost at least $+\infty$. (O1) is the simulation and (O4) is
 Proposition [3.6](#res-3-6). Theorem [9.1](#res-9-1) concludes. Under (A1-NS), with $p = 1$
-the plan has no hand-over, and Theorem [6.3](#res-6-3) under (A1-NS) gives $X$ ($p \le t$ by the
+the plan has no transfer, and Theorem [6.3](#res-6-3) under (A1-NS) gives $X$ ($p \le t$ by the
 header).
-(b) Under (H), Theorem [6.3](#res-6-3) gives $X$, as with $p = 1$ the plan has no hand-over, and
+(b) Under (H), Theorem [6.3](#res-6-3) gives $X$, as with $p = 1$ the plan has no transfer, and
 (c) applies. (T) contains (H) (Definition [1.8](#res-1-8)), and (A$\Delta$) implies (T)
 (Lemma [1.9](#res-1-9)(a)).
 
@@ -3468,19 +4012,25 @@ or `T+AL` is listed, $\theta \ge \min(d_i + d_j, \bar d_i + \bar d_j)$ if `A1-NS
 
 Let `CentralCert.check` accept a certificate of format v2 that lists central flights.
 
-1.  Every plan it accepts is feasible for every central table that agrees with the entries.
+- **(a)** Every plan it accepts is feasible for every central table that agrees with the entries.
 
-2.  Its points are the Pareto front of the feasible plans for every central table that agrees with the
-    entries and satisfies the listed assumptions: (A1-NS) for `A1-NS`, (T) for `T+AL` and for
-    `T`; so for every agreeing table if it lists none of them.
+- **(b)** Its points are the Pareto front of the feasible plans for every central table that agrees with the
+  entries and satisfies the listed assumptions: (A1-NS) for `A1-NS`, (T) for `T+AL` and for
+  `T`; so for every agreeing table if it lists none of them.
 
-3.  If it lists `T` or `T+AL`, some central table agrees with the entries and satisfies (T).
+- **(c)** If it lists `T` or `T+AL`, some central table agrees with the entries and satisfies (T).
 
 :::
 
-::: {.node-lean}
-Lean: [`planOKC_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L88-L95), [`CentralCert.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L142-L155), [`CentralCert.check_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L158-L182), [`CentralCert.check_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L194-L198), [`CentralCert.exists_table`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L294-L297), [`Cert2.sound_of_obligations`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L687-L706).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`planOKC_feasible`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L88-L95), [`CentralCert.check_sound_of_workBounded`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L142-L155), [`CentralCert.check_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L158-L182), [`CentralCert.check_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L194-L198), [`CentralCert.exists_table`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentral.lean#L294-L297), [`Cert2.sound_of_obligations`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerV2.lean#L687-L706).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3517,28 +4067,34 @@ $M_1 - 1$ and the infeasibility check on $d_L$. Other kinds keep their bounds; `
 
 Let `CentralCert.checkPrice` accept a certificate of format v2 that lists central flights.
 
-1.  If a gap has the kind `price-central`, it lists `T` or `T+AL`; if the
-    `fastest` kind is `price-central` and $M_1 \ne 0$, it lists `T` or `T+AL`
-    and the level is $M_1 - 1$.
+- **(a)** If a gap has the kind `price-central`, it lists `T` or `T+AL`; if the
+  `fastest` kind is `price-central` and $M_1 \ne 0$, it lists `T` or `T+AL`
+  and the level is $M_1 - 1$.
 
-2.  Let $d_c$ agree with the entries. If $d_c$ satisfies (T), then $d_L \le d_c$, and every walk bound up
-    to $M$ and every route bound of the network with $d_L$ bound every feasible plan of makespan at most $M$
-    of the network with $d_c$ as in Proposition [3.8](#res-3-8)(a), for every cost function,
-    denominator, level and prices; the same holds if $d_c$ is schedule-dominated. Then the computed
-    `price-central` gap bound below $M_{i+1}$ is at most the cost of every feasible plan of makespan
-    below $M_{i+1}$, and an accepted `fastest price-central` at level $M_1 - 1$ shows that every
-    feasible plan has makespan at least $M_1$.
+- **(b)** Let $d_c$ agree with the entries. If $d_c$ satisfies (T), then $d_L \le d_c$, and every walk bound up
+  to $M$ and every route bound of the network with $d_L$ bound every feasible plan of makespan at most $M$
+  of the network with $d_c$ as in Proposition [3.8](#res-3-8)(a), for every cost function,
+  denominator, level and prices; the same holds if $d_c$ is schedule-dominated. Then the computed
+  `price-central` gap bound below $M_{i+1}$ is at most the cost of every feasible plan of makespan
+  below $M_{i+1}$, and an accepted `fastest price-central` at level $M_1 - 1$ shows that every
+  feasible plan has makespan at least $M_1$.
 
-3.  Its points are the Pareto front for every central table that agrees with the entries and satisfies
-    the listed assumptions, as in Theorem [9.12](#res-9-12)(b).
+- **(c)** Its points are the Pareto front for every central table that agrees with the entries and satisfies
+  the listed assumptions, as in Theorem [9.12](#res-9-12)(b).
 
-4.  If it lists `T` or `T+AL`, $d_L$ agrees with the entries and satisfies (T).
+- **(d)** If it lists `T` or `T+AL`, $d_L$ agrees with the entries and satisfies (T).
 
 :::
 
-::: {.node-lean}
-Lean: [`CentralCert.priceCentral_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L374-L383), [`CentralCert.fastest_priceCentral_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L386-L399), [`CentralCert.table_le_of_agrees`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L138-L150), [`Network.PriceBoundedBy.of_dc_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L35-L39), [`CentralCert.priceBoundedBy_of_agrees`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L153-L158), [`SchedDominated.priceBoundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L42-L55), [`priceCostBound_le_of_boundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L58-L78), [`lt_makespan_of_priceFastOK_of_boundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L81-L108), [`CentralCert.priceCentralWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L256-L267), [`CentralCert.checkPrice_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L324-L349), [`CentralCert.checkPrice_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L361-L367), [`CentralCert.exists_table_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L402-L406), [`CentralCert.checkPrice_eq_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L245-L253).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`CentralCert.priceCentral_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L374-L383), [`CentralCert.fastest_priceCentral_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L386-L399), [`CentralCert.table_le_of_agrees`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L138-L150), [`Network.PriceBoundedBy.of_dc_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L35-L39), [`CentralCert.priceBoundedBy_of_agrees`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L153-L158), [`SchedDominated.priceBoundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L42-L55), [`priceCostBound_le_of_boundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L58-L78), [`lt_makespan_of_priceFastOK_of_boundedBy`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L81-L108), [`CentralCert.priceCentralWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L256-L267), [`CentralCert.checkPrice_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L324-L349), [`CentralCert.checkPrice_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L361-L367), [`CentralCert.exists_table_of_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L402-L406), [`CentralCert.checkPrice_eq_check`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerCentralPrice.lean#L245-L253).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3578,27 +4134,33 @@ $\kappa_x \in \mathbb Z$ for every city. The charged weight of a flight is $w_\k
 \mu(a, b) + \kappa_b$, with $c(b) = \kappa_b = 0$ at a hub. Walk and route bounds are those of
 Proposition [3.8](#res-3-8); nothing is assumed on central flights, and flights may last 0.
 
-1.  Let $V$ be a walk bound up to $M$ for $w_\kappa$, $\rho$ a route bound for $\mu$, and $v \le V(M,
-      C_G)$ an integer. Every feasible plan $P$ with cost $C$ and makespan at most $M$ satisfies $p\,v +
-      t\,\rho(C_G) \le q\,C + \sum_x \kappa_x L_x(P)$.
+- **(a)** Let $V$ be a walk bound up to $M$ for $w_\kappa$, $\rho$ a route bound for $\mu$, and $v \le V(M,
+    C_G)$ an integer. Every feasible plan $P$ with cost $C$ and makespan at most $M$ satisfies $p\,v +
+    t\,\rho(C_G) \le q\,C + \sum_x \kappa_x L_x(P)$.
 
-2.  A *box* gives every city a natural $lo_x$ and possibly a natural $hi_x$; $P$ is in the box if
-    $lo_x \le L_x(P)$ for all $x$ and $L_x(P) \le hi_x$ where $hi_x$ exists. Let every city with $\kappa_x >
-      0$ have a $hi_x$, and $k_x = hi_x$ if $\kappa_x > 0$, $k_x = lo_x$ if $\kappa_x < 0$ (any value if
-    $\kappa_x = 0$). Under (a), every feasible plan in the box with cost $C$ and makespan at most $M$
-    satisfies $p\,v + t\,\rho(C_G) - \sum_x \kappa_x k_x \le q\,C$, so $C \ge \lceil (p\,v + t\,\rho(C_G) -
-      \sum_x \kappa_x k_x)/q\rceil$ if $q \ge 1$. If $p \ge 1$ and $V(M, C_G) = +\infty$, no feasible plan has
-    makespan at most $M$.
+- **(b)** A *box* gives every city a natural $lo_x$ and possibly a natural $hi_x$; $P$ is in the box if
+  $lo_x \le L_x(P)$ for all $x$ and $L_x(P) \le hi_x$ where $hi_x$ exists. Let every city with $\kappa_x >
+    0$ have a $hi_x$, and $k_x = hi_x$ if $\kappa_x > 0$, $k_x = lo_x$ if $\kappa_x < 0$ (any value if
+  $\kappa_x = 0$). Under (a), every feasible plan in the box with cost $C$ and makespan at most $M$
+  satisfies $p\,v + t\,\rho(C_G) - \sum_x \kappa_x k_x \le q\,C$, so $C \ge \lceil (p\,v + t\,\rho(C_G) -
+    \sum_x \kappa_x k_x)/q\rceil$ if $q \ge 1$. If $p \ge 1$ and $V(M, C_G) = +\infty$, no feasible plan has
+  makespan at most $M$.
 
-3.  If $N'$ has the hub durations of $N$ and a central table $d'_c \le d_c$, (a) and (b) hold for the
-    feasible plans of $N$ with walk and route bounds of $N'$; in particular, under (T), with those of the
-    least table that (T) allows.
+- **(c)** If $N'$ has the hub durations of $N$ and a central table $d'_c \le d_c$, (a) and (b) hold for the
+  feasible plans of $N$ with walk and route bounds of $N'$; in particular, under (T), with those of the
+  least table that (T) allows.
 
 :::
 
-::: {.node-lean}
-Lean: [`Feasible.price_bound_landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L86-L110), [`Feasible.price_bound_landings_of_mem`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L149-L160), [`Feasible.price_bound_landings_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L163-L172), [`Network.IsWalkBound.le_planeSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L100-L111).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`Feasible.price_bound_landings`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L86-L110), [`Feasible.price_bound_landings_of_mem`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L149-L160), [`Feasible.price_bound_landings_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/LandingBound.lean#L163-L172), [`Network.IsWalkBound.le_planeSum`](https://source.invalid/repo/blob/review/lean/ZenoFront/Bounds/PriceBound.lean#L100-L111).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>
@@ -3639,26 +4201,32 @@ the level is $M_{i+1} - 1$, and $0$ otherwise. `CentralCert.checkSplit` accepts 
 
 Let `CentralCert.checkSplit` accept a certificate of format v2.
 
-1.  Let $N$ have the hub durations of $N'$ and a central table nowhere below that of $N'$, and $p \ge
-      1$. For every tree, box $B$ and level $M$, the bound of the tree in $B$ at $M$ on $N'$ is at most the cost
-    of every feasible plan of $N$ of makespan at most $M$ in $B$; in particular, with the box of all plans,
-    of every feasible plan of makespan at most $M$.
+- **(a)** Let $N$ have the hub durations of $N'$ and a central table nowhere below that of $N'$, and $p \ge
+    1$. For every tree, box $B$ and level $M$, the bound of the tree in $B$ at $M$ on $N'$ is at most the cost
+  of every feasible plan of $N$ of makespan at most $M$ in $B$; in particular, with the box of all plans,
+  of every feasible plan of makespan at most $M$.
 
-2.  If a gap has the kind `split`, the certificate lists `T` or `T+AL`.
+- **(b)** If a gap has the kind `split`, the certificate lists `T` or `T+AL`.
 
-3.  Its points are the Pareto front for every central table that agrees with the listed entries and
-    satisfies the listed assumptions ((A1-NS) for `A1-NS`, (T) for `T+AL` and `T`); with
-    no entry, for every table under the listed assumptions.
+- **(c)** Its points are the Pareto front for every central table that agrees with the listed entries and
+  satisfies the listed assumptions ((A1-NS) for `A1-NS`, (T) for `T+AL` and `T`); with
+  no entry, for every table under the listed assumptions.
 
-4.  If it lists `T` or `T+AL`, $d_L$ agrees with the entries and satisfies (T). On a
-    certificate that does not use `split`, `CentralCert.checkSplit` is
-    `CentralCert.checkPrice`.
+- **(d)** If it lists `T` or `T+AL`, $d_L$ agrees with the entries and satisfies (T). On a
+  certificate that does not use `split`, `CentralCert.checkSplit` is
+  `CentralCert.checkPrice`.
 
 :::
 
-::: {.node-lean}
-Lean: [`leafBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L84-L116), [`treeBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L129-L146), [`CentralCert.splitWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L233-L243), [`CentralCert.split_of_checkSplit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L343-L351), [`CentralCert.checkSplit_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L246-L306), [`CentralCert.checkSplit_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L318-L322), [`CentralCert.checkSplit_sound_noEntries`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L330-L336), [`CentralCert.exists_table_of_checkSplit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L354-L358), [`CentralCert.checkSplit_eq_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L222-L230).
-:::
+```{=html}
+<details class="node-lean"><summary>Lean source</summary>
+```
+
+[`leafBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L84-L116), [`treeBound_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L129-L146), [`CentralCert.splitWith_le`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L233-L243), [`CentralCert.split_of_checkSplit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L343-L351), [`CentralCert.checkSplit_sound_listed`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L246-L306), [`CentralCert.checkSplit_sound_tri`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L318-L322), [`CentralCert.checkSplit_sound_noEntries`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L330-L336), [`CentralCert.exists_table_of_checkSplit`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L354-L358), [`CentralCert.checkSplit_eq_checkPrice`](https://source.invalid/repo/blob/review/lean/ZenoFront/Checker/CheckerSplit.lean#L222-L230).
+
+```{=html}
+</details>
+```
 
 ```{=html}
 <details class="node-more"><summary>Proof</summary>

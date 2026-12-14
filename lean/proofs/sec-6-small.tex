@@ -1,25 +1,25 @@
-\section{Plans without hand-over and small fleets}
+\section{Plans without transfers and small fleets}
 \label{sec:small}
 
 A passenger \emph{changes plane} if two different planes carry it. This section gives the front of the
 plans in which no passenger does, for any durations, under (H) alone or under (A1-NS); the front of all
 plans with one plane; and the front with at most two planes, read off the role loads.
 
-\begin{definition}[Plans without hand-over, odd partitions]
+\begin{definition}[Plans without transfers, odd assignments]
 \label{note:Definition5.14}
-A plan has \emph{no hand-over} if whenever a leg of plane $k$ and a leg of plane $k'$ carry the same
+A plan has \emph{no transfer} if whenever a leg of plane $k$ and a leg of plane $k'$ carry the same
 passenger, $k=k'$. The \emph{crossing weight} of a central city $x$ is $w_x=d_x+\dbar_x$, and
-$w(Y)=\sum_{x\in Y}w_x$. An \emph{odd partition} is a partition $X_1,\dots,X_p$ in which every $|X_k|$
+$w(Y)=\sum_{x\in Y}w_x$. An \emph{odd assignment} is an assignment $X_1,\dots,X_p$ in which every $|X_k|$
 is odd; its \emph{point} is $(c(X),\max_kw(X_k))$. $\mathcal O$ is the set of the points of the odd
-partitions with $|X|=2t-p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are the sets of the points
-of the feasible plans without hand-over and of the plans of the variant of
-Definition~\ref{note:Definition1.2} (planes ending anywhere) without hand-over, and $\mathcal
+assignments with $|X|=2t-p$. $\mathcal A_{\rm nh}$ and $\mathcal A'_{\rm nh}$ are the sets of the points
+of the feasible plans without transfers and of the plans of the variant of
+Definition~\ref{note:Definition1.2} (planes ending anywhere) without transfers, and $\mathcal
 F_{\rm nh}=\mathrm{Min}\,\mathcal A_{\rm nh}$.
 \end{definition}
 \lean{ZenoFront.NoHandover, ZenoFront.Network.wcross, ZenoFront.oddPoints, ZenoFront.achievableNH,
 ZenoFront.achievableAnywhereNH; partial: ZenoFront.noHandover\_of\_one, ZenoFront.achievableNH\_one}
 
-With one plane, every plan has no hand-over.
+With one plane, every plan has no transfer.
 
 \begin{lemma}[Crossing bound, returns]
 \label{note:Lemma5.15}
@@ -62,10 +62,10 @@ $d_{z'}\le d_c(z',z)+d_z\le d_c(z',z)+D$. In every case the counts keep their in
 duration does not grow. The lemma is the case $V=\emptyset$.
 \end{proof}
 
-\begin{theorem}[Converse without hand-over]
+\begin{theorem}[Converse without transfers]
 \label{note:Theorem5.16}
-Assume $p\le t$, and (H) or (A1-NS). Every plan of the variant without hand-over, in particular every
-feasible plan without hand-over, with makespan $M$, gives an odd partition $X_1,\dots,X_p$ with
+Assume $p\le t$, and (H) or (A1-NS). Every plan of the variant without transfers, in particular every
+feasible plan without transfers, with makespan $M$, gives an odd assignment $X_1,\dots,X_p$ with
 $|X|=2t-p$, $X\le\mathcal L$, the multiset of the plan's central landings (so $c(X)$ is at most the
 plan's cost for every cost function $c$), and $w(X_k)\le M$ for every plane $k$.
 \end{theorem}
@@ -75,11 +75,11 @@ ZenoFront.FeasibleAnywhere.exists\_oddPartition\_A1NS, ZenoFront.Feasible.exists
 \begin{proof}
 Under (A1-NS), first split every central leg $a\to b$ into $a\to h\to b$ through a hub, as in Step~1 of
 the proof of Theorem~\ref{note:Theorem5.3}. Each new leg carries the passenger of the leg it replaces, on
-the same plane, so the plan keeps no hand-over; it stays a plan of the variant (feasible if it was), with
+the same plane, so the plan still has no transfer; it stays a plan of the variant (feasible if it was), with
 the same central landings and a makespan no larger, and it has no central leg. So in both cases every
 central leg of the plan satisfies both halves of (H).
 
-\emph{One plane.} Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without hand-over, the legs
+\emph{One plane.} Let plane $k$ carry the $m_k$ passengers of a set $S_k$. Without transfers, the legs
 carrying a passenger $\pi\in S_k$ are legs of plane $k$; let $E$ be the legs of plane $k$ that carry
 nobody. Along a route from $a$ that ends at $b$, every location $v$ has
 $\#\{\text{departures}\}+[v=b]=\#\{\text{arrivals}\}+[v=a]$, by induction on the legs. Apply it to the
@@ -100,10 +100,10 @@ new group is a sub-multiset of an old one, so its weight stays at most $M$. At t
 $2m_k-1$ landings, an odd number, and $|X|=2t-p$.
 \end{proof}
 
-\begin{theorem}[Front without hand-over]
+\begin{theorem}[Front without transfers]
 \label{note:Theorem5.17}
-(a) For every central table and all durations, every odd partition $X$ with $|X|=2t-p$ is flown by a
-feasible plan without hand-over whose central landings are exactly $X$, of cost $c(X)$ and makespan
+(a) For every central table and all durations, every odd assignment $X$ with $|X|=2t-p$ is flown by a
+feasible plan without transfers whose central landings are exactly $X$, of cost $c(X)$ and makespan
 $\max_kw(X_k)$: every plane flies its group as crossings, $\CI\to x\to\CG$ carrying a new passenger and
 $\CG\to x\to\CI$ empty, alternately, from time 0 without waiting. (b) Assume $p\le t$, and (H) or
 (A1-NS). Then
@@ -138,8 +138,8 @@ landings. This holds whether the instance is aligned or not.
 ZenoFront.noHandover\_of\_one}
 
 \begin{proof}
-With one plane every plan has no hand-over, so $\mathcal A=\mathcal A_{\rm nh}$, and
-Theorem~\ref{note:Theorem5.17}(b) applies; a multiset of $2t-1$ landings is an odd partition on one
+With one plane every plan has no transfer, so $\mathcal A=\mathcal A_{\rm nh}$, and
+Theorem~\ref{note:Theorem5.17}(b) applies; a multiset of $2t-1$ landings is an odd assignment on one
 plane.
 \end{proof}
 

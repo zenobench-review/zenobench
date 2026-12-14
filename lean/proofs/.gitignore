@@ -1,0 +1,5 @@
+proofs.pdf
+*.aux
+*.log
+*.out
+*.toc

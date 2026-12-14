@@ -1,16 +1,20 @@
 ---
 title: "ZenoBench versions"
-subtitle: "Instances of MultiZenoTravel with known exact Pareto fronts, chosen by a fixed rule"
+toc: false
 ---
 
-ZenoBench is a set of bi-objective planning instances (cost and makespan) for comparing planners.
-Each instance is a map with its exact Pareto front. A fixed rule chose the instances from a seeded
-pool, using no planner scores. [Evaluate a planner](../instances/evaluate.qmd) shows how to run
-a planner and score its plans, and the [release's README](v1/data/README.md) lists the files.
+Each major version keeps its address. The [v1 explorer](v1/index.qmd) shows its latest revision.
 
-## Versions
+::: {.content-visible when-profile="anon"}
+| Version | Revision | Instances | Release |
+|:---|:---|---:|:---|
+| [v1](v1/index.qmd) | 1.0 | 222 | [Files]({{< meta zs-home >}}/tree/main/benchmark) · [SHA-256 manifest]({{< meta zs-home >}}/blob/main/benchmark/MANIFEST.sha256) · [Selection](v1/selection.qmd) |
 
-Each major version keeps its address, so a result reported on v1 can always be checked against
-[suite/v1/](v1/index.qmd). A version's page shows its latest revision.
+[File descriptions and verification instructions](v1/data/README.md)
+:::
 
+::: {.content-visible unless-profile="anon"}
 {{< include _versions.md >}}
+
+[Release files](v1/data/README.md) · [Selection](v1/selection.qmd)
+:::

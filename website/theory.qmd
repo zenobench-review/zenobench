@@ -1,122 +1,168 @@
 ---
 title: "Theory"
-description: "What is proved about the Pareto front of MultiZenoTravel, under which assumptions, and how it is checked in Lean 4."
+css: [styles/algorithm.css, styles/theory.css]
+description: "Which plans suffice to compute an exact Pareto front, and how can we prove it complete?"
 ---
 
-::: {.content-visible unless-profile="anon"}
-The fronts of ZenoBench rest on a theory note: which plans can reach the front, how to compute it,
-and how a certificate proves it exact. Its results are formalized in Lean 4.
-
-{{< include _theory-lean.md >}}
-
-:::
-
-::: {.content-visible when-profile="anon"}
-The fronts of ZenoBench rest on proved results: which plans can reach the front, how to compute it,
-and how a certificate proves it exact. The [proofs](review/proofs.qmd) give each result with its
-proof and its Lean declarations. Lean checks every one of them, with no axiom beyond `propext`,
-`Classical.choice` and `Quot.sound`.
-:::
+Can we compute the front by choosing where planes land, without enumerating every possible schedule?
+The answer depends on the flight times.
 
 ## What is proved {#proved}
 
-The two hubs rank the central cities by duration: $C_I$ by $d_i$, $C_G$ by $\bar d_i$. Cities $x$
-and $y$ are *crossed* when the rankings disagree, $d_x < d_y$ and $\bar d_y < \bar d_x$. An
-instance is *aligned* when no two of its cities are crossed ({{< node "Definition 1.8" >}}). Every
-symmetric instance is aligned. The costs play no part.
+In [MultiZenoTravel](problem.qmd), a flight from the initial hub $C_I$ to city $i$ takes $d_i$
+time units. From the goal hub $C_G$ it takes $\bar d_i$. The durations are the same on the way back.
+An instance is **symmetric** if $d_i=\bar d_i$ for every city.
 
-Whether the front is known exactly depends on the durations and on the flights between central
-cities. Three conditions on those flights matter ({{< node "Definition 1.4" >}},
-{{< node "Definition 1.8" >}}):
+Suppose city 1 is closer to $C_I$ than city 2, but city 2 is closer to $C_G$ than city 1.
+The two hubs rank these cities in opposite orders. We call such a pair **crossed**.
+An instance is **aligned** if it has no crossed pair. Every symmetric instance is aligned.
 
-- **(H)**, the hub triangles: flying from $C_I$ to a city directly is never slower than through
-  another central city. (A1), central flights never faster than through a hub, implies it, and so
-  does the triangle inequality (AΔ) ({{< node "Lemma 1.5" >}});
-- **(T)**: (H) for both hubs, $C_I$ and $C_G$; the triangle inequality implies it;
-- **(A1-NS)**: every central flight lasts at least as long as the shorter detour through a hub.
+In ZenoBench, flights between distinct locations take positive integer times and satisfy the
+triangle inequality. A direct flight, when available, takes no longer than a detour through a third
+location. Under these assumptions, the following descriptions suffice to recover every Pareto point.
+
+| Instance | What a plan must specify | Why |
+|---|---|---|
+| [Symmetric](#symmetric) | The trips of each plane and a transfer forest | At a given city, a trip takes the same time whichever hub the plane visits next. |
+| [Aligned](#aligned) | The order of the visits and which pick-up matches each drop-off | A plane can reach a pick-up before its passenger. |
+| [Crossed](#crossed) | Return routes that allow flights between central cities, and the flights of each plane | A flight between two central cities can improve a trade-off. |
+
+The proofs give the exact front for symmetric instances ({{< node "Theorem 4.5" badge=false >}} {{< supp "A.5" >}}),
+for aligned instances ({{< node "Corollary 5.13" badge=false >}} {{< supp "A.8" >}}) and for all three cases using
+return routes ({{< node "Theorem 5.28" badge=false >}} {{< supp "A.11" >}}).
+
+## Symmetric instances: transfer forests {#symmetric}
+
+A trip visits one central city between two hub visits. In a symmetric instance, a trip through city
+$i$ takes $2d_i$ whichever hubs surround it. With $t$ passengers and $p$ planes, a plan makes
+$s = 2t-p$ trips. An **assignment** gives each plane its trips.
+
+A **transfer** pairs a trip of one plane with a trip of another at the same city. One plane drops a
+passenger there and the other collects them. Each plane keeps an odd number of unpaired trips, its
+crossings between the hubs, so that it ends at $C_G$. An assignment is **admissible** if its
+transfers can form a forest on the planes ({{< node "Definition 2.1" badge=false >}} {{< supp "A.1" >}},
+{{< node "Lemma 2.6" badge=false >}} {{< supp "A.2" >}}).
+
+Every admissible assignment gives a plan. Its cost is the sum of the landing fees and its makespan is
+the largest plane load ({{< node "Theorem 4.1" badge=false >}} {{< supp "A.3" >}}). Every plan is
+dominated by such a plan ({{< node "Theorem 4.4" badge=false >}} {{< supp "A.4" >}}). The front is
+therefore the Pareto set of the admissible assignments ({{< node "Theorem 4.5" badge=false >}} {{< supp "A.5" >}}).
+
+Try it on the instance of the [problem page](problem.qmd): three passengers, two planes, and three
+cities at distances 2, 3 and 5 from both hubs, with landing fees 9, 6 and 1. With two planes, the
+forest has at most one edge, so there is one transfer or none.
+
+<div class="zs-forest" id="zs-forest" data-src="problem/plans.json"></div>
+<noscript><p>The figure needs JavaScript.</p></noscript>
+
+## Aligned instances: scheduled configurations {#aligned}
+
+When $d_i \ne \bar d_i$, a trip lasts $d_i + \bar d_i$ or $2d_i$ or $2\bar d_i$, depending on the
+hubs around it, and a plane may reach a pick-up before its passenger. A **scheduled configuration**
+fixes the order of the visits on each plane and the pick-up that matches each drop-off. Each one gives
+a plan ({{< node "Lemma 5.5" badge=false >}} {{< supp "A.6" >}}). Without crossed pairs, every plan
+is dominated by one of them ({{< node "Theorem 5.12" badge=false >}} {{< supp "A.7" >}}), so they give
+the front ({{< node "Corollary 5.13" badge=false >}} {{< supp "A.8" >}}).
+
+## Crossed instances: return routes {#crossed}
+
+Two planes carry three passengers. The flights to cities 1 and 2 take respectively 1 and 3 time
+units from $C_I$, and 3 and 1 from $C_G$. The flight between the cities takes 2.
+A landing costs 6 in city 1 and 1 in city 2. The diagram labels the three passengers P1, P2 and P3.
+
+The exact front consists of **(15, 8)** and **(4, 10)**, in (cost, makespan) order. The cheaper
+plan uses only city 2. To finish by time 8, a plane must fly between the two cities
+({{< node "Example 5.10" badge=false >}}, {{< node "Theorem 5.12" badge=false >}}).
+
+::: {#return-example .alg-ink}
+{{< include algorithm/_return-route.md >}}
+:::
+
+Passenger 1 waits in city 1 from time 1 to 5. Passenger 3 waits in city 2 from time 3 to 7.
+Read the three empty flights by their endpoints and they form a **return route**,
+$C_G \to 2 \to 1 \to C_I$. They depart at times 6, 3 and 1, respectively.
+A return route groups flights that different planes can make at different times.
+
+With $t$ passengers and $p$ planes, we need $t-p$ return routes. Each visits distinct central
+cities. Assign their flights to planes, order them on each plane and add the connections between
+them. These choices give a finite family containing a plan for every Pareto point
+({{< node "Definition 5.23" badge=false >}}, {{< node "Theorem 5.24" badge=false >}} {{< supp "A.9" >}}).
+The makespan of each choice follows from its timetable ({{< node "Theorem 5.27" badge=false >}} {{< supp "A.10" >}}),
+and the family is finite ({{< node "Theorem 5.28" badge=false >}} {{< supp "A.11" >}}).
+
+## Plans without transfers {#no-transfer}
+
+A plan has **no transfer** if every passenger travels with a single plane. Each plane then makes a
+positive odd number of trips, and the front of these plans is that of the odd assignments
+({{< node "Theorem 5.17" badge=false >}} {{< supp "A.12" >}}). With one plane, every plan has no
+transfer. On the same instance, compare the two fronts.
+
+<div class="zs-notransfer" id="zs-notransfer" data-src="problem/plans.json"></div>
+<noscript><p>The figure needs JavaScript.</p></noscript>
+
+## Computing the front {#computing}
+
+The [algorithm](solver/algorithm.qmd) computes the symmetric front from the admissible assignments
+without listing them ({{< node "Theorem 6.7" badge=false >}} {{< supp "B.1" >}}), in pseudo-polynomial
+time ({{< node "Theorem 7.3" badge=false >}} {{< supp "B.2" >}}). For the other classes, it searches
+configurations within a work limit and certifies the result.
+
+## How to check the front {#checking}
+
+The solver can stop searching before it has tried every configuration. The plans establish
+feasibility and the bounds rule out missing trade-offs. In the [worked certificate](solver/certificates.qmd#central),
+the work bound rules out a finish before time 8 ({{< node "Proposition 3.7" badge=false >}} {{< supp "C.1" >}}). The price bound shows that finishing before time
+10 costs at least 15 ({{< node "Proposition 3.8" badge=false >}} {{< supp "C.3" >}}). Any plan makes at least four central landings, so none costs less than 4.
+These three facts account for all possible finishing times ({{< node "Theorem 8.1" badge=false >}} {{< supp "C" >}}).
+
+If a bound leaves a gap, the solver reports it. The [algorithm](solver/algorithm.qmd#certificates)
+explains the checks. The [Lean tools](solver/lean.qmd#trust) describe what the soundness proof covers.
+
+## What the Lean proofs assume {#assumptions}
+
+::: {.content-visible when-profile="anon"}
+The paper assumes the triangle inequality throughout. The [formal model](review/proofs.qmd#res-1-1)
+also states weaker conditions on the flights between central cities. Let $d_c(i,j)$ denote the
+flight time from city $i$ to city $j$. Each condition holds for every ordered pair of central cities.
+
+| Condition | Meaning | Where it suffices |
+|---|---|---|
+| (AΔ) | The triangle inequality, as in the paper. | Every result of the supplement. |
+| (T) | $d_c(i,j)\ge\lvert d_i-d_j\rvert$ and $d_c(i,j)\ge\lvert\bar d_i-\bar d_j\rvert$: a direct flight from either hub is no slower than a detour through another city. | The [aligned front](review/proofs.qmd#res-5-10). |
+| (H) | $d_c(i,j)\ge \lvert d_i-d_j\rvert$, the same at $C_I$ only. | The [symmetric front](review/proofs.qmd#res-4-5), and the [front with one plane](review/proofs.qmd#res-6-5), even for crossed cities. |
+| (A1) | $d_c(i,j)\ge d_i+d_j$. This implies (H). | Lean only. |
+| (A1-NS) | $d_c(i,j)\ge\min(d_i+d_j,\bar d_i+\bar d_j)$: a central flight is no faster than the shorter detour through a hub. | Lean only. [Scheduled configurations](review/proofs.qmd#res-5-6) then suffice even for crossed cities. |
+
+(AΔ) implies (T), which implies (H). The supplement does not use (A1) or (A1-NS). They are
+generalisations proved in Lean. In the remaining cases, these results give no general reduction.
+Bounds can still certify an individual front.
+:::
+
+
+::: {.content-visible unless-profile="anon"}
+The weaker assumptions on central flights are given in {{< node "Definition 1.4" >}} and
+{{< node "Definition 1.8" >}}. (H) covers both directions through the initial hub, and
+(T) covers both hubs. The [theory note]({{< meta zs-repo >}}doc/theory/exact-front.md)
+also treats zero durations and incomplete flight graphs.
+
+{{< include _theory-lean.md >}}
+:::
 
 ::: {.content-visible unless-profile="anon"}
 | Durations | Flights between central cities | Front | Proved in Lean |
 |---|---|---|---|
-| symmetric | (H) | exact; a solver proved in Lean computes it | {{< node "Theorem 4.5" >}}, {{< node "Theorem 6.9" >}} |
+| symmetric | (H) | exact, with a verified solver in Lean | {{< node "Theorem 4.5" >}}, {{< node "Theorem 6.9" >}} |
 | non-symmetric | (A1-NS) | exact | {{< node "Corollary 5.6" >}} |
 | non-symmetric, aligned | (T) | exact, whatever the central flights within (T) | {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}} |
-| any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
+| any, with one plane | (H) | exact even for crossed instances, with a certificate | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
 | any, with as many planes as passengers ($p = t$) | (H) | exact: the minimal points $(t\,c_x,\ d_x + \bar d_x)$ over the central cities | {{< node "Theorem 5.21" >}} |
 | any, when $p$ divides $t$ | (T), every hub flight lasting at least 1 | the fastest point: makespan $(2t/p - 1)\min_x (d_x + \bar d_x)$, and its least cost | {{< node "Theorem 5.22" >}} |
-| any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | the front of the thread configurations, crossed pairs included; a characterisation: zeno searches them within a work limit, and the plans it finds certify nothing | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
-| any, $p \le t$ | not symmetric: (AΔ), or the weaker (W) of Theorem 5.32, and the flights of duration 0 between two different locations form no closed walk | the front of the thread configurations, as above | {{< node "Theorem 5.30" >}}, {{< node "Theorem 5.32" >}} |
-| any, $p \le t$ | any, with no triangle inequality, and any flight graph (flights may be missing or one-way); the flights of duration 0 between two different locations form no closed walk | the front of the thread configurations on the flight graph, a wider family whose ways are simple paths, with every landing in a city paid; a characterisation, which zeno does not use | {{< node "Theorem 5.36" >}}, {{< node "Corollary 5.37" >}} |
-| non-symmetric, with a crossed pair, $2 \le p < t$ | the flights of duration 0 between two different locations form a closed walk; on a symmetric central table, some flight between two different locations lasts 0 | open: zeno prints a bracket, which closes on some instances | — |
+| any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | exact using return routes, including crossed pairs. The solver searches within a work limit and checks completeness separately. | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
+| any, $p \le t$ | not symmetric: (AΔ), or the weaker (W) of Theorem 5.32, and the flights of duration 0 between two different locations form no closed walk | exact using return routes | {{< node "Theorem 5.30" >}}, {{< node "Theorem 5.32" >}} |
+| any, $p \le t$ | any, with no triangle inequality, and any flight graph (flights may be missing or one-way). The flights of duration 0 between two different locations form no closed walk | the front of the thread configurations on the flight graph, a wider family whose ways are simple paths with every landing in a city paid. The solver does not use this representation. | {{< node "Theorem 5.36" >}}, {{< node "Corollary 5.37" >}} |
+| non-symmetric, with a crossed pair, $2 \le p < t$ | the flights of duration 0 between two different locations form a closed walk | remaining cases. Bounds may certify an individual front. | No general result |
 
 :::
-
-::: {.content-visible when-profile="anon"}
-| Durations | Flights between central cities | Front | Proved in Lean |
-|---|---|---|---|
-| symmetric | (H) | exact; a solver proved in Lean computes it | {{< node "Theorem 4.5" >}}, {{< node "Theorem 6.9" >}} |
-| non-symmetric | (A1-NS) | exact | {{< node "Corollary 5.6" >}} |
-| non-symmetric, aligned | (T) | exact, whatever the central flights within (T) | {{< node "Theorem 5.12" >}}, {{< node "Corollary 5.13" >}} |
-| any, with one plane | (H) | exact, crossed or not; zeno computes it and certifies it | {{< node "Corollary 5.18" >}}, {{< node "Theorem 8.11" >}} |
-| any, $p \le t$ | the triangle inequality (AΔ), every flight between two different locations lasting at least 1 | the front of the thread configurations, crossed pairs included; a characterisation: zeno searches them within a work limit, and the plans it finds certify nothing | {{< node "Theorem 5.24" >}}, {{< node "Corollary 5.25" >}} |
-
-| non-symmetric, with a crossed pair, $2 \le p < t$ | without (AΔ), or with a flight of duration 0 between two different locations | not covered by these results: zeno prints a bracket, which closes on some instances | — |
-
-:::
-With crossed cities, a short flight between two of them can save time that no plan through the hubs
-saves. In {{< node "Example 5.10" >}} ($d = (1, 3)$, $\bar d = (3, 1)$, $c = (6, 1)$, $t = 3$,
-$p = 2$, a central flight of 2), a plan of cost 15 and makespan 8 uses the central flight, and Lean
-proves that no configuration of the kind the rows for (A1-NS) and (T) use reaches makespan 8
-({{< node "Theorem 5.12" >}}). Thread configurations include such plans
-({{< node "Definition 5.23" >}}): $r = t - p$ return routes from $C_G$ to $C_I$ through distinct
-cities, whose flights are dealt to the planes in ordered blocks.
-A thread is the path of one empty seat from $C_G$ back to $C_I$: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution (`zeno --threads` counts those).
-Under (AΔ), with every flight
-between two different locations lasting at least 1, the front is that of the thread
-configurations ({{< node "Corollary 5.25" >}}); the instance of Example 5.10 satisfies these
-hypotheses, and (15, 8) is a point of its front. The corollary characterises the front; it is not an
-algorithm. zeno searches thread configurations within a work limit and adds the plans it finds to its
-achieved points. It does not rely on the corollary: a point is certified by a bound, never by the
-search.
-
-zeno finds the plan of Example 5.10: for $t = p + 1$ it also builds plans
-that fly between central cities, and checks each by simulation. It then proves the front exact under
-(T): the work bound ({{< node "Proposition 3.7" >}}) shows that no plan is faster than 8, and the
-price bound ({{< node "Proposition 3.8" >}}) that no plan faster than 10 costs less than 15. The
-certificate lists the central flight, and the checkers accept it for every central table that gives
-that flight the same duration and satisfies (T) ({{< node "Theorem 8.12" >}}).
-
-::: {.content-visible unless-profile="anon"}
-On a symmetric central table, as zeno requires, the front of a crossed instance with $2 \le p < t$
-is characterised whenever every flight between two different locations lasts at least 1: under
-(AΔ) by the thread configurations ({{< node "Corollary 5.25" >}}), and without any triangle
-inequality by the thread configurations on the flight graph ({{< node "Corollary 5.37" >}}), whose
-ways may pass through several cities. Under (T) alone, whether the smaller family suffices is neither
-proved nor refuted. Theorems 5.30 and 5.32 extend Corollary 5.25 only to central tables that are not
-symmetric: on a symmetric table a flight of duration 0 and its return form a closed walk, and (W) is
-(AΔ) ({{< node "Example 5.31" >}}, {{< node "Example 5.33" >}}). On a symmetric table with a flight
-of duration 0 between two different locations, no theorem gives the front. A characterisation is not an algorithm: zeno
-does not use these corollaries to certify anything. On crossed instances the same bounds certify
-the fastest point and close gaps, and the bracket can close into an exact front
-([work bound](results.qmd#work), [price bound](results.qmd#price)). The results page measures how
-often the whole front is certified over $n$, $p$ and $t$ ([coverage](results.qmd#coverage)), and
-what the plans through central flights add when $t = p + 1$
-([one passenger more than planes](results.qmd#run-configs)) and when $t \ge p + 2$
-([two passengers or more beyond the planes](results.qmd#thread-configs)), and how many gaps
-that no prices close a tree of case splits on the landings closes ([case splits](results.qmd#split)).
-
-:::
-
-::: {.content-visible when-profile="anon"}
-On crossed instances the same bounds certify the fastest point and close gaps, and the bracket can
-close into an exact front. A characterisation is not an algorithm: zeno does not use the corollary on
-thread configurations to certify anything.
-:::
-
-Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in
-Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node "Theorem 8.8" >}},
-{{< node "Theorem 8.10" >}}, {{< node "Theorem 8.11" >}}, {{< node "Theorem 8.12" >}},
-{{< node "Theorem 8.13" >}}, {{< node "Theorem 8.15" >}}).
 
 ## Going further {#further}
 
@@ -131,3 +177,5 @@ Lean accept it ({{< node "Theorem 8.2" >}}, {{< node "Theorem 8.7" >}}, {{< node
 - [Algorithm](solver/algorithm.qmd): how `zeno` computes a front and its bounds.
 - [Proofs](review/proofs.qmd): every result with its proof and its Lean declarations.
 :::
+
+<script src="js/theory.js"></script>

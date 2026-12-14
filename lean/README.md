@@ -2,7 +2,7 @@
 
 Lean 4 / Mathlib proofs of the exact MultiZenoTravel front, with two executables: a certificate
 checker (`zeno-check`) and a solver for the symmetric front (`zeno-front`). The proofs in prose are
-in `proofs/proofs.pdf`.
+in `proofs/`, one LaTeX file per section.
 
 ## Build
 

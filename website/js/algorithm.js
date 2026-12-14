@@ -34,56 +34,46 @@
     return Math.max(step, Math.ceil(v / step) * step);
   };
 
-  // tooltip (one per page)
+  // A fixed readout works with touch, keyboard and mouse, and stays visible
+  // while the reader compares an assignment with the surrounding text.
+  function readout(host) {
+    const pane = htmlEl("div", "alg-reading", host);
+    pane.setAttribute("role", "status");
+    pane.setAttribute("aria-atomic", "true");
+    return (lines) => {
+      pane.replaceChildren();
+      lines.forEach((value, i) => htmlEl(i ? "div" : "strong", "", pane, value));
+    };
+  }
 
-  const tip = htmlEl("div", "alg-tooltip", document.body);
-  tip.setAttribute("role", "status");
-  tip.hidden = true;
-
-  function showTip(anchor, rows) {
-    tip.replaceChildren();
-    rows.forEach(([value, label], i) => {
-      const line = htmlEl("div", i === 0 ? "alg-tip-head" : "alg-tip-row", tip);
-      if (value) htmlEl("strong", "", line, value);
-      if (label) line.appendChild(document.createTextNode((value ? " " : "") + label));
+  function selectable(target, select) {
+    target.addEventListener("click", select);
+    target.addEventListener("focus", select);
+    target.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") select();
     });
-    tip.hidden = false;
-    let x, y;
-    if (anchor && anchor.clientX !== undefined) {
-      x = anchor.clientX;
-      y = anchor.clientY;
-    } else {
-      const r = anchor.getBoundingClientRect();
-      x = r.left + r.width / 2;
-      y = r.bottom;
-    }
-    const vw = document.documentElement.clientWidth;
-    const w = tip.offsetWidth;
-    let left = x + 14;
-    if (left + w > vw - 8) left = Math.max(8, x - w - 14);
-    tip.style.left = left + window.scrollX + "px";
-    tip.style.top = y + 16 + window.scrollY + "px";
   }
 
-  function hideTip() {
-    tip.hidden = true;
-  }
-
-  function hoverable(el, rows, onEnter, onLeave) {
-    el.setAttribute("tabindex", "0");
-    const enter = (ev) => {
-      if (onEnter) onEnter();
-      showTip(ev.type === "focus" ? el : ev, rows());
+  function selectLevel(host, hit, row, choose) {
+    hit.setAttribute("tabindex", "0");
+    hit.setAttribute("role", "button");
+    hit.setAttribute("aria-label", `Level ` + row.T + ", deadline " + row.makespan +
+      (row.E === null ? ", infeasible" : ", minimum cost " + row.E));
+    const select = () => {
+      host.dataset.level = row.T;
+      host.querySelectorAll(".alg-hit").forEach((el) =>
+        el.setAttribute("aria-pressed", String(el === hit)));
+      choose();
     };
-    const leave = () => {
-      if (onLeave) onLeave();
-      hideTip();
-    };
-    el.addEventListener("pointerenter", enter);
-    el.addEventListener("pointermove", (ev) => showTip(ev, rows()));
-    el.addEventListener("pointerleave", leave);
-    el.addEventListener("focus", enter);
-    el.addEventListener("blur", leave);
+    selectable(hit, select);
+    hit.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        select();
+      }
+    });
+    if (Number(host.dataset.level) === row.T) select();
+    else hit.setAttribute("aria-pressed", "false");
   }
 
   // shared axes
@@ -94,7 +84,7 @@
     const H = opts.height || (narrow ? 300 : 330);
     const m = { l: 38, r: 12, t: 30, b: 62 };
     const svg = svgEl("svg", {
-      viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "img", "aria-label": opts.label,
+      viewBox: `0 0 ${W} ${H}`, width: W, height: H, role: "group", "aria-label": opts.label,
     }, host);
     const y = linear(0, opts.yMax, H - m.b, m.t);
     const grid = svgEl("g", {}, svg);
@@ -105,7 +95,7 @@
     svgText(svg, m.l - 6, m.t - 14, "cost", "alg-tick", "start");
     svgText(svg, m.l - 6, H - m.b + 19, "T", "alg-tick-muted", "end");
     svgText(svg, m.l - 6, H - m.b + 36, "M", "alg-tick-muted", "end");
-    svgText(svg, (m.l + W - m.r) / 2, H - 6, "level T, and the makespan M = 2gT below it", "alg-tick-muted");
+    svgText(svg, (m.l + W - m.r) / 2, H - 6, "Level T and deadline M = 2gT", "alg-tick-muted");
     return { svg, W, H, m, y, narrow };
   }
 
@@ -116,10 +106,11 @@
     }
   }
 
-  // figure 3: E(T) and its breakpoints
+  // Figure 3. E(T) and its breakpoints
 
   function drawStaircase(host, ex) {
     host.replaceChildren();
+    host.dataset.level ||= "9";
     const T0 = ex.Tlo - 2, T1 = ex.Thi + 2;
     const levels = ex.levels.filter((r) => r.T >= T0 && r.T < T1);
     const finite = levels.filter((r) => r.E !== null);
@@ -150,37 +141,29 @@
       if (r.T > ex.Thi) continue;
       if (r.breakpoint) {
         svgEl("circle", { cx: x(r.T), cy: y(r.E), r: 5, class: "alg-dot" }, svg);
-        svgText(svg, x(r.T) + 7, y(r.E) - 9, `(${r.E}, ${r.makespan})`, "alg-pointlabel", "start");
+        if (!f.narrow) svgText(svg, x(r.T) + 7, y(r.E) - 9, `(${r.E}, ${r.makespan})`, "alg-pointlabel", "start");
       } else {
         svgEl("circle", { cx: x(r.T), cy: y(r.E), r: 4, class: "alg-dot-hollow" }, svg);
       }
     }
     xTicks(f, levels, x);
+    const describe = readout(host);
 
     for (const r of levels) {
       const hit = svgEl("rect", { x: x(r.T), y: top, width: x(r.T + 1) - x(r.T), height: bottom - top + 40, class: "alg-hit" }, svg);
-      hit.setAttribute("aria-label", `level ${r.T}`);
-      const prev = ex.levels.find((q) => q.T === r.T - 1);
-      hoverable(hit, () => {
-        const rows = [[`T = ${r.T}`, `makespan 2gT = ${r.makespan}`]];
-        if (r.E === null) {
-          rows.push(["E(T) = ∞", "no plan: below T_lo (Proposition 3.6)"]);
-          return rows;
-        }
-        rows.push([`E(T) = ${r.E}`, "cheapest admissible groups"]);
-        rows.push([groups(r.partition), ""]);
-        if (r.T > ex.Thi) rows.push(["", `above T_hi: E stays s·c_min = ${r.E}`]);
-        else if (r.breakpoint) rows.push([`(${r.E}, ${r.makespan})`, "front point: E drops here"]);
-        else rows.push(["no point", `E(${r.T}) = E(${prev.T}) = ${prev.E}`]);
-        return rows;
-      }, () => {
+      selectLevel(host, hit, r, () => {
         cursor.setAttribute("x", x(r.T));
         cursor.setAttribute("width", x(r.T + 1) - x(r.T));
-      }, () => cursor.setAttribute("width", 0));
+        const title = `Deadline ${r.makespan}  ·  T = ${r.T}`;
+        if (r.E === null) return describe([title, "No plan finishes this early."]);
+        const reason = r.breakpoint ? `A new Pareto point (${r.E}, ${r.makespan}).`
+          : "The extra time gives no cheaper plan.";
+        describe([title + `  ·  Minimum cost ${r.E}`, groups(r.partition) + ". " + reason]);
+      });
     }
   }
 
-  // figure 4: the bracket per level
+  // The two bounds by deadline.
 
   function drawBracket(host, inst) {
     host.replaceChildren();
@@ -198,7 +181,7 @@
     levels.forEach((r, i) => {
       if (r.L < r.U) {
         svgEl("rect", { x: cx(i) - bw / 2, y: top, width: bw, height: bottom - top, class: "alg-band" }, svg);
-        svgText(svg, cx(i), top + 14, "open", "alg-tick-muted");
+        if (!f.narrow) svgText(svg, cx(i), top + 14, "open", "alg-tick-muted");
       }
     });
     const cursor = svgEl("rect", { x: 0, y: top, width: 0, height: bottom - top, class: "alg-cursor" }, svg);
@@ -210,54 +193,52 @@
       svgEl("circle", { cx: c, cy: y(r.E), r: 4.5, class: "alg-dot" }, svg);
     });
     xTicks(f, levels, (T) => cx(levels.findIndex((r) => r.T === T)));
+    const describe = readout(host);
 
     levels.forEach((r, i) => {
       const hit = svgEl("rect", { x: cx(i) - bw / 2, y: top, width: bw, height: bottom - top + 40, class: "alg-hit" }, svg);
-      hit.setAttribute("aria-label", `level ${r.T}`);
-      hoverable(hit, () => {
-        const rows = [[`T = ${r.T}`, `makespan ${r.makespan}`]];
-        rows.push([`L = ${r.L}`, groups(r.relaxed) + (r.relaxedAdmissible ? "" : ", not admissible")]);
-        rows.push([`U = ${r.U}`, "pairs bound"]);
-        rows.push([`E = ${r.E}`, groups(r.partition)]);
-        rows.push(r.L === r.U
-          ? ["closed", "L = U, so E = L = U"]
-          : ["open", `L < U; E = U since q_max = ${inst.qmax} ≤ 2 (a shortcut of the C++ solver, checked by the certificate)`]);
-        return rows;
-      }, () => {
+      selectLevel(host, hit, r, () => {
         cursor.setAttribute("x", cx(i) - bw / 2);
         cursor.setAttribute("width", bw);
-      }, () => cursor.setAttribute("width", 0));
+        const title = `Deadline ${r.makespan}  ·  T = ${r.T}  ·  Minimum cost ${r.E}`;
+        const why = r.L === r.U
+          ? "The two bounds agree."
+          : "Both groups have even size and share no city. The cheaper split cannot support a transfer.";
+        describe([title, `Lower bound ${r.L} with ${groups(r.relaxed)}. ${why}`,
+          `Feasible cost ${r.U} with ${groups(r.partition)}.`]);
+      });
     });
   }
 
   function setupBracket(host, data) {
     const fig = host.closest("[data-figure]") || host.parentElement;
     const buttons = fig.querySelectorAll("[data-instance]");
-    const stats = fig.querySelector("[data-stats]");
+    host.dataset.level = "8";
     const note = fig.querySelector("[data-note]");
     let current = "example";
     const render = () => {
       const inst = data[current];
       drawBracket(host, inst);
-      if (stats) stats.textContent = inst.stats;
+
       if (note) {
         const open = inst.levels.filter((r) => r.T >= inst.Tlo && r.T <= inst.Thi && r.L < r.U).length;
         const total = inst.Thi - inst.Tlo + 1;
         note.textContent = open === 0
-          ? `All ${total} levels are closed by the bracket.`
-          : `${total - open} of ${total} levels are closed by the bracket; ${open} stay open and are settled by U, which is exact here.`;
+          ? `All ${total} levels have matching bounds. Select “Show a gap” to see where the bounds differ.`
+          : `${total - open} of ${total} levels have matching bounds. The other ${open} need a transfer check. With two planes, testing single planes and pairs covers every forest.`;
       }
       buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.instance === current)));
     };
     buttons.forEach((b) => b.addEventListener("click", () => {
       current = b.dataset.instance;
+      host.dataset.level = current === "example" ? "8" : "12";
       render();
     }));
     render();
     return render;
   }
 
-  // figure 5: the one-plane table G
+  // Figure 5. the one-plane table G
 
   function drawTable(host, ex, controls) {
     host.replaceChildren();
@@ -265,7 +246,7 @@
     const rows = G.values.length, cols = G.values[0].length;
     const grid = htmlEl("div", "alg-grid", host);
     grid.style.gridTemplateColumns = `minmax(2.4em, auto) repeat(${cols}, minmax(0, 1fr))`;
-    grid.setAttribute("role", "img");
+    grid.setAttribute("role", "group");
     grid.setAttribute("aria-label", "The one-plane table G[m][τ] of the worked example; the table view below lists the same values.");
     htmlEl("div", "alg-gh alg-corner", grid, "m \\ τ");
     for (let t = 0; t < cols; t++) htmlEl("div", "alg-gh", grid, String(t));
@@ -275,7 +256,7 @@
       cells.push([]);
       for (let t = 0; t < cols; t++) {
         const v = G.values[mm][t];
-        const cell = htmlEl("div", "alg-cell" + (v === null ? " alg-inf" : "") + (G.stair[mm][t] ? " alg-stair" : ""), grid, show(v));
+        const cell = htmlEl("button", "alg-cell" + (v === null ? " alg-inf" : "") + (G.stair[mm][t] ? " alg-stair" : ""), grid, show(v));
         cells[mm].push(cell);
       }
     }
@@ -283,60 +264,48 @@
       const i = G.pred[mm][t];
       return i === null ? null : [mm - 1, t - ex.d[i - 1]];
     };
-    const mark = (mm, t, on) => {
-      cells[mm][t].classList.toggle("is-active", on);
-      const p = predOf(mm, t);
-      if (p) cells[p[0]][p[1]].classList.toggle("is-pred", on);
-    };
-    const explain = (mm, t) => {
-      const v = G.values[mm][t];
-      const head = [`G[${mm}][${t}] = ${show(v)}`, ""];
-      if (mm === 0) return [head, ["", "no landing costs nothing"]];
-      if (v === null) {
-        const dmin = Math.min(...ex.d);
-        return [head, ["", `${mm} landings last at least ${mm}·${dmin} = ${mm * dmin} > ${t}`]];
-      }
-      const i = G.pred[mm][t];
-      const [pm, pt] = predOf(mm, t);
-      const out = [head,
-        [`= c${sub(i)} + G[${pm}][${pt}]`,`= ${ex.c[i - 1]} + ${G.values[pm][pt]}: one landing in city ${i}, then the rest within ${t} − ${ex.d[i - 1]}`],
-        [groups([G.witness[mm][t]]), "a cheapest group"]];
-      if (G.stair[mm][t]) out.push(["staircase point", `G[${mm}] drops at τ = ${t}`]);
-      return out;
-    };
-    for (let mm = 0; mm < rows; mm++) {
-      for (let t = 0; t < cols; t++) {
-        hoverable(cells[mm][t], () => explain(mm, t), () => mark(mm, t, true), () => mark(mm, t, false));
-      }
-    }
+    // Visit cells in recurrence order. The example at row 2, column 8 starts
+    // selected and its predecessor is visible even with reduced motion.
+    const describe = readout(host);
+    const previous = controls.querySelector('[data-step="-1"]');
+    const next = controls.querySelector('[data-step="1"]');
+    const all = controls.querySelector('[data-step="all"]');
+    const flat = cells.flat();
+    let current = 2 * cols + 8;
+    let showAll = false;
+    const choose = (index, revealAll = false) => {
+      current = index;
+      showAll = revealAll;
+      const m = Math.floor(index / cols), t = index % cols;
+      const pred = predOf(m, t);
+      flat.forEach((cell, k) => {
+        const hidden = !showAll && k >= cols && k > index;
+        cell.classList.toggle("is-hidden", hidden);
+        cell.disabled = hidden;
+        cell.classList.toggle("is-active", index === k);
+        cell.setAttribute("aria-pressed", String(index === k));
+        cell.classList.toggle("is-pred", Boolean(pred && k === pred[0] * cols + pred[1]));
+      });
+      previous.disabled = index === 0;
+      next.disabled = index === flat.length - 1;
+      all.setAttribute("aria-pressed", String(showAll));
 
-    let timer = null;
-    const button = controls && controls.querySelector("button");
-    const finish = () => {
-      if (timer) clearInterval(timer);
-      timer = null;
-      cells.flat().forEach((c) => c.classList.remove("is-hidden", "is-active", "is-pred"));
-      if (button) button.textContent = "Fill the table step by step";
+      const header = `G[${m}][${t}] = ${show(G.values[m][t])}`;
+      if (!m) return describe([header, "With no landings the cost is zero."]);
+      if (!pred) return describe([header, `Even the fastest ${m === 1 ? "trip needs" : "trips need"} a budget of ${m * Math.min(...ex.d)}.`]);
+      const city = G.pred[m][t], [pm, pt] = pred;
+      describe([header, `City ${city} uses ${ex.d[city - 1]} units and costs ${ex.c[city - 1]}. The remaining budget is ${pt}.`,
+        `c${sub(city)} + G[${pm}][${pt}] = ${ex.c[city - 1]} + ${G.values[pm][pt]} = ${G.values[m][t]}.  Cities ${groups([G.witness[m][t]])}.`]);
     };
-    if (button) {
-      button.onclick = () => {
-        if (timer) return finish();
-        const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduce) return finish();
-        for (let mm = 1; mm < rows; mm++) cells[mm].forEach((c) => c.classList.add("is-hidden"));
-        let k = 0, last = null;
-        button.textContent = "Show the whole table";
-        timer = setInterval(() => {
-          if (last) mark(last[0], last[1], false);
-          const mm = 1 + Math.floor(k / cols), t = k % cols;
-          if (mm >= rows) return finish();
-          cells[mm][t].classList.remove("is-hidden");
-          mark(mm, t, true);
-          last = [mm, t];
-          k++;
-        }, 220);
-      };
-    }
+    flat.forEach((cell, index) => {
+      cell.type = "button";
+      cell.setAttribute("aria-label", `${Math.floor(index / cols)} landings, budget ${index % cols}, cost ${cell.textContent}`);
+      cell.addEventListener("click", () => choose(index, showAll));
+    });
+    previous.addEventListener("click", () => choose(current - 1));
+    next.addEventListener("click", () => choose(current + 1));
+    all.addEventListener("click", () => choose(current, true));
+    choose(current);
   }
 
   // wiring
@@ -361,7 +330,7 @@
 
   function fail(hosts, err) {
     hosts.forEach((h) => {
-      if (h) htmlEl("p", "alg-error", h, "The figure data (algorithm/data.json) could not be loaded; the table view below has the same numbers.");
+      if (h) htmlEl("p", "alg-error", h, "The figure data (algorithm/data.json) could not be loaded. The table view below has the same numbers.");
     });
     if (window.console) console.error(err);
   }

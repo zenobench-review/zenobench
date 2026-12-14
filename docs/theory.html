@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="description" content="What is proved about the Pareto front of MultiZenoTravel, under which assumptions, and how it is checked in Lean 4.">
+<meta name="description" content="Which plans suffice to compute an exact Pareto front, and how can we prove it complete?">
 
 <title>Theory – ZenoBench</title>
 <style>
@@ -32,6 +32,7 @@ ul.task-list li input[type="checkbox"] {
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./solver/algorithm.html" rel="next">
+<link href="./images/zeno-icon.svg" rel="icon" type="image/svg+xml">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
@@ -108,6 +109,8 @@ window.Quarto = {
 <link rel="stylesheet" href="styles/tokens.css">
 <link rel="stylesheet" href="styles/provenance.css">
 <link rel="stylesheet" href="styles/site.css">
+<link rel="stylesheet" href="styles/algorithm.css">
+<link rel="stylesheet" href="styles/theory.css">
 </head>
 
 <body class="nav-sidebar docked nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
@@ -303,7 +306,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
-<span class="menu-text">Reproduce</span></a>
+<span class="menu-text">Reproduce on GitHub</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -365,6 +368,13 @@ window.Quarto = {
    
   <ul>
   <li><a href="#proved" id="toc-proved" class="nav-link active" data-scroll-target="#proved">What is proved</a></li>
+  <li><a href="#symmetric" id="toc-symmetric" class="nav-link" data-scroll-target="#symmetric">Symmetric instances: transfer forests</a></li>
+  <li><a href="#aligned" id="toc-aligned" class="nav-link" data-scroll-target="#aligned">Aligned instances: scheduled configurations</a></li>
+  <li><a href="#crossed" id="toc-crossed" class="nav-link" data-scroll-target="#crossed">Crossed instances: return routes</a></li>
+  <li><a href="#no-transfer" id="toc-no-transfer" class="nav-link" data-scroll-target="#no-transfer">Plans without transfers</a></li>
+  <li><a href="#computing" id="toc-computing" class="nav-link" data-scroll-target="#computing">Computing the front</a></li>
+  <li><a href="#checking" id="toc-checking" class="nav-link" data-scroll-target="#checking">How to check the front</a></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">What the Lean proofs assume</a></li>
   <li><a href="#further" id="toc-further" class="nav-link" data-scroll-target="#further">Going further</a></li>
   </ul>
 </nav>
@@ -380,7 +390,7 @@ window.Quarto = {
 
 <div>
   <div class="description">
-    What is proved about the Pareto front of MultiZenoTravel, under which assumptions, and how it is checked in Lean 4.
+    Which plans suffice to compute an exact Pareto front, and how can we prove it complete?
   </div>
 </div>
 
@@ -397,63 +407,130 @@ window.Quarto = {
 </header>
 
 
-<p>The fronts of ZenoBench rest on proved results: which plans can reach the front, how to compute it, and how a certificate proves it exact. The <a href="./review/proofs.html">proofs</a> give each result with its proof and its Lean declarations. Lean checks every one of them, with no axiom beyond <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>.</p>
+<p>Can we compute the front by choosing where planes land, without enumerating every possible schedule? The answer depends on the flight times.</p>
 <section id="proved" class="level2">
 <h2 class="anchored" data-anchor-id="proved">What is proved</h2>
-<p>The two hubs rank the central cities by duration: <span class="math inline">\(C_I\)</span> by <span class="math inline">\(d_i\)</span>, <span class="math inline">\(C_G\)</span> by <span class="math inline">\(\bar d_i\)</span>. Cities <span class="math inline">\(x\)</span> and <span class="math inline">\(y\)</span> are <em>crossed</em> when the rankings disagree, <span class="math inline">\(d_x &lt; d_y\)</span> and <span class="math inline">\(\bar d_y &lt; \bar d_x\)</span>. An instance is <em>aligned</em> when no two of its cities are crossed (<a href="./review/proofs.html#res-1-8" title="Proofs, Definition 1.8">Definition&nbsp;1.8</a> <span class="badge ok">Lean</span>). Every symmetric instance is aligned. The costs play no part.</p>
-<p>Whether the front is known exactly depends on the durations and on the flights between central cities. Three conditions on those flights matter (<a href="./review/proofs.html#res-1-4" title="Proofs, Definition 1.4">Definition&nbsp;1.4</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-1-8" title="Proofs, Definition 1.8">Definition&nbsp;1.8</a> <span class="badge ok">Lean</span>):</p>
-<ul>
-<li><strong>(H)</strong>, the hub triangles: flying from <span class="math inline">\(C_I\)</span> to a city directly is never slower than through another central city. (A1), central flights never faster than through a hub, implies it, and so does the triangle inequality (AΔ) (<a href="./review/proofs.html#res-1-5" title="Proofs, Lemma 1.5">Lemma&nbsp;1.5</a> <span class="badge ok">Lean</span>);</li>
-<li><strong>(T)</strong>: (H) for both hubs, <span class="math inline">\(C_I\)</span> and <span class="math inline">\(C_G\)</span>; the triangle inequality implies it;</li>
-<li><strong>(A1-NS)</strong>: every central flight lasts at least as long as the shorter detour through a hub.</li>
-</ul>
+<p>In <a href="./problem.html">MultiZenoTravel</a>, a flight from the initial hub <span class="math inline">\(C_I\)</span> to city <span class="math inline">\(i\)</span> takes <span class="math inline">\(d_i\)</span> time units. From the goal hub <span class="math inline">\(C_G\)</span> it takes <span class="math inline">\(\bar d_i\)</span>. The durations are the same on the way back. An instance is <strong>symmetric</strong> if <span class="math inline">\(d_i=\bar d_i\)</span> for every city.</p>
+<p>Suppose city 1 is closer to <span class="math inline">\(C_I\)</span> than city 2, but city 2 is closer to <span class="math inline">\(C_G\)</span> than city 1. The two hubs rank these cities in opposite orders. We call such a pair <strong>crossed</strong>. An instance is <strong>aligned</strong> if it has no crossed pair. Every symmetric instance is aligned.</p>
+<p>In ZenoBench, flights between distinct locations take positive integer times and satisfy the triangle inequality. A direct flight, when available, takes no longer than a detour through a third location. Under these assumptions, the following descriptions suffice to recover every Pareto point.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Durations</th>
-<th>Flights between central cities</th>
-<th>Front</th>
-<th>Proved in Lean</th>
+<th>Instance</th>
+<th>What a plan must specify</th>
+<th>Why</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>symmetric</td>
-<td>(H)</td>
-<td>exact; a solver proved in Lean computes it</td>
-<td><a href="./review/proofs.html#res-4-5" title="Proofs, Theorem 4.5">Theorem&nbsp;4.5</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-8-9" title="Proofs, Theorem 8.9">Theorem&nbsp;8.9</a> <span class="badge ok">Lean</span></td>
+<td><a href="#symmetric">Symmetric</a></td>
+<td>The trips of each plane and a transfer forest</td>
+<td>At a given city, a trip takes the same time whichever hub the plane visits next.</td>
 </tr>
 <tr class="even">
-<td>non-symmetric</td>
-<td>(A1-NS)</td>
-<td>exact</td>
-<td><p><a href="./review/proofs.html#res-5-6" title="Proofs, Corollary 5.6">Corollary&nbsp;5.6</a> <span class="badge ok">Lean</span></p></td>
+<td><a href="#aligned">Aligned</a></td>
+<td>The order of the visits and which pick-up matches each drop-off</td>
+<td>A plane can reach a pick-up before its passenger.</td>
 </tr>
 <tr class="odd">
-<td>non-symmetric, aligned</td>
-<td>(T)</td>
-<td>exact, whatever the central flights within (T)</td>
-<td><a href="./review/proofs.html#res-5-9" title="Proofs, Theorem 5.9">Theorem&nbsp;5.9</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-5-10" title="Proofs, Corollary 5.10">Corollary&nbsp;5.10</a> <span class="badge ok">Lean</span></td>
-</tr>
-<tr class="even">
-<td>any, with one plane</td>
-<td>(H)</td>
-<td>exact, crossed or not; zeno computes it and certifies it</td>
-<td><a href="./review/proofs.html#res-6-5" title="Proofs, Corollary 6.5">Corollary&nbsp;6.5</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-11" title="Proofs, Theorem 9.11">Theorem&nbsp;9.11</a> <span class="badge ok">Lean</span></td>
-</tr>
-<tr class="odd">
-<td>any, <span class="math inline">\(p \le t\)</span></td>
-<td>the triangle inequality (AΔ), every flight between two different locations lasting at least 1</td>
-<td>the front of the thread configurations, crossed pairs included; a characterisation: zeno searches them within a work limit, and the plans it finds certify nothing</td>
-<td><a href="./review/proofs.html#res-7-2" title="Proofs, Theorem 7.2">Theorem&nbsp;7.2</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-7-3" title="Proofs, Corollary 7.3">Corollary&nbsp;7.3</a> <span class="badge ok">Lean</span></td>
+<td><a href="#crossed">Crossed</a></td>
+<td>Return routes that allow flights between central cities, and the flights of each plane</td>
+<td>A flight between two central cities can improve a trade-off.</td>
 </tr>
 </tbody>
 </table>
-<div class="line-block">non-symmetric, with a crossed pair, <span class="math inline">\(2 \le p &lt; t\)</span> | without (AΔ), or with a flight of duration 0 between two different locations | not covered by these results: zeno prints a bracket, which closes on some instances | — |</div>
-<p>With crossed cities, a short flight between two of them can save time that no plan through the hubs saves. In <a href="./review/proofs.html#res-5-7" title="Proofs, Example 5.7">Example&nbsp;5.7</a> <span class="badge ok">Lean</span> (<span class="math inline">\(d = (1, 3)\)</span>, <span class="math inline">\(\bar d = (3, 1)\)</span>, <span class="math inline">\(c = (6, 1)\)</span>, <span class="math inline">\(t = 3\)</span>, <span class="math inline">\(p = 2\)</span>, a central flight of 2), a plan of cost 15 and makespan 8 uses the central flight, and Lean proves that no configuration of the kind the rows for (A1-NS) and (T) use reaches makespan 8 (<a href="./review/proofs.html#res-5-9" title="Proofs, Theorem 5.9">Theorem&nbsp;5.9</a> <span class="badge ok">Lean</span>). Thread configurations include such plans (<a href="./review/proofs.html#res-7-1" title="Proofs, Definition 7.1">Definition&nbsp;7.1</a> <span class="badge ok">Lean</span>): <span class="math inline">\(r = t - p\)</span> return routes from <span class="math inline">\(C_G\)</span> to <span class="math inline">\(C_I\)</span> through distinct cities, whose flights are dealt to the planes in ordered blocks. A thread is the path of one empty seat from <span class="math inline">\(C_G\)</span> back to <span class="math inline">\(C_I\)</span>: it rides flights that are flown empty, and where a plane then takes a passenger on board it continues on the flight that brought that passenger. It is not a thread of execution (<code>zeno --threads</code> counts those). Under (AΔ), with every flight between two different locations lasting at least 1, the front is that of the thread configurations (<a href="./review/proofs.html#res-7-3" title="Proofs, Corollary 7.3">Corollary&nbsp;7.3</a> <span class="badge ok">Lean</span>); the instance of Example 5.7 satisfies these hypotheses, and (15, 8) is a point of its front. The corollary characterises the front; it is not an algorithm. zeno searches thread configurations within a work limit and adds the plans it finds to its achieved points. It does not rely on the corollary: a point is certified by a bound, never by the search.</p>
-<p>zeno finds the plan of Example 5.7: for <span class="math inline">\(t = p + 1\)</span> it also builds plans that fly between central cities, and checks each by simulation. It then proves the front exact under (T): the work bound (<a href="./review/proofs.html#res-3-7" title="Proofs, Proposition 3.7">Proposition&nbsp;3.7</a> <span class="badge ok">Lean</span>) shows that no plan is faster than 8, and the price bound (<a href="./review/proofs.html#res-3-8" title="Proofs, Proposition 3.8">Proposition&nbsp;3.8</a> <span class="badge ok">Lean</span>) that no plan faster than 10 costs less than 15. The certificate lists the central flight, and the checkers accept it for every central table that gives that flight the same duration and satisfies (T) (<a href="./review/proofs.html#res-9-12" title="Proofs, Theorem 9.12">Theorem&nbsp;9.12</a> <span class="badge ok">Lean</span>).</p>
-<p>On crossed instances the same bounds certify the fastest point and close gaps, and the bracket can close into an exact front. A characterisation is not an algorithm: zeno does not use the corollary on thread configurations to certify anything.</p>
-<p>Where the front is exact, zeno can write a certificate for it, and the checkers proved sound in Lean accept it (<a href="./review/proofs.html#res-9-2" title="Proofs, Theorem 9.2">Theorem&nbsp;9.2</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-7" title="Proofs, Theorem 9.7">Theorem&nbsp;9.7</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-8" title="Proofs, Theorem 9.8">Theorem&nbsp;9.8</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-10" title="Proofs, Theorem 9.10">Theorem&nbsp;9.10</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-11" title="Proofs, Theorem 9.11">Theorem&nbsp;9.11</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-12" title="Proofs, Theorem 9.12">Theorem&nbsp;9.12</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-13" title="Proofs, Theorem 9.13">Theorem&nbsp;9.13</a> <span class="badge ok">Lean</span>, <a href="./review/proofs.html#res-9-15" title="Proofs, Theorem 9.15">Theorem&nbsp;9.15</a> <span class="badge ok">Lean</span>).</p>
+<p>The proofs give the exact front for symmetric instances (<a href="./review/proofs.html#res-4-5" title="Proofs, Theorem 4.5">Theorem&nbsp;4.5</a> <span class="supp-tag">Supplement A.5</span>), for aligned instances (<a href="./review/proofs.html#res-5-10" title="Proofs, Corollary 5.10">Corollary&nbsp;5.10</a> <span class="supp-tag">Supplement A.8</span>) and for all three cases using return routes (<a href="./review/proofs.html#res-7-6" title="Proofs, Theorem 7.6">Theorem&nbsp;7.6</a> <span class="supp-tag">Supplement A.11</span>).</p>
+</section>
+<section id="symmetric" class="level2">
+<h2 class="anchored" data-anchor-id="symmetric">Symmetric instances: transfer forests</h2>
+<p>A trip visits one central city between two hub visits. In a symmetric instance, a trip through city <span class="math inline">\(i\)</span> takes <span class="math inline">\(2d_i\)</span> whichever hubs surround it. With <span class="math inline">\(t\)</span> passengers and <span class="math inline">\(p\)</span> planes, a plan makes <span class="math inline">\(s = 2t-p\)</span> trips. An <strong>assignment</strong> gives each plane its trips.</p>
+<p>A <strong>transfer</strong> pairs a trip of one plane with a trip of another at the same city. One plane drops a passenger there and the other collects them. Each plane keeps an odd number of unpaired trips, its crossings between the hubs, so that it ends at <span class="math inline">\(C_G\)</span>. An assignment is <strong>admissible</strong> if its transfers can form a forest on the planes (<a href="./review/proofs.html#res-2-1" title="Proofs, Definition 2.1">Definition&nbsp;2.1</a> <span class="supp-tag">Supplement A.1</span>, <a href="./review/proofs.html#res-2-5" title="Proofs, Lemma 2.5">Lemma&nbsp;2.5</a> <span class="supp-tag">Supplement A.2</span>).</p>
+<p>Every admissible assignment gives a plan. Its cost is the sum of the landing fees and its makespan is the largest plane load (<a href="./review/proofs.html#res-4-1" title="Proofs, Theorem 4.1">Theorem&nbsp;4.1</a> <span class="supp-tag">Supplement A.3</span>). Every plan is dominated by such a plan (<a href="./review/proofs.html#res-4-4" title="Proofs, Theorem 4.4">Theorem&nbsp;4.4</a> <span class="supp-tag">Supplement A.4</span>). The front is therefore the Pareto set of the admissible assignments (<a href="./review/proofs.html#res-4-5" title="Proofs, Theorem 4.5">Theorem&nbsp;4.5</a> <span class="supp-tag">Supplement A.5</span>).</p>
+<p>Try it on the instance of the <a href="./problem.html">problem page</a>: three passengers, two planes, and three cities at distances 2, 3 and 5 from both hubs, with landing fees 9, 6 and 1. With two planes, the forest has at most one edge, so there is one transfer or none.</p>
+<div id="zs-forest" class="zs-forest" data-src="problem/plans.json">
+
+</div>
+<noscript>
+<p>
+The figure needs JavaScript.
+</p>
+</noscript>
+</section>
+<section id="aligned" class="level2">
+<h2 class="anchored" data-anchor-id="aligned">Aligned instances: scheduled configurations</h2>
+<p>When <span class="math inline">\(d_i \ne \bar d_i\)</span>, a trip lasts <span class="math inline">\(d_i + \bar d_i\)</span> or <span class="math inline">\(2d_i\)</span> or <span class="math inline">\(2\bar d_i\)</span>, depending on the hubs around it, and a plane may reach a pick-up before its passenger. A <strong>scheduled configuration</strong> fixes the order of the visits on each plane and the pick-up that matches each drop-off. Each one gives a plan (<a href="./review/proofs.html#res-5-5" title="Proofs, Lemma 5.5">Lemma&nbsp;5.5</a> <span class="supp-tag">Supplement A.6</span>). Without crossed pairs, every plan is dominated by one of them (<a href="./review/proofs.html#res-5-9" title="Proofs, Theorem 5.9">Theorem&nbsp;5.9</a> <span class="supp-tag">Supplement A.7</span>), so they give the front (<a href="./review/proofs.html#res-5-10" title="Proofs, Corollary 5.10">Corollary&nbsp;5.10</a> <span class="supp-tag">Supplement A.8</span>).</p>
+</section>
+<section id="crossed" class="level2">
+<h2 class="anchored" data-anchor-id="crossed">Crossed instances: return routes</h2>
+<p>Two planes carry three passengers. The flights to cities 1 and 2 take respectively 1 and 3 time units from <span class="math inline">\(C_I\)</span>, and 3 and 1 from <span class="math inline">\(C_G\)</span>. The flight between the cities takes 2. A landing costs 6 in city 1 and 1 in city 2. The diagram labels the three passengers P1, P2 and P3.</p>
+<p>The exact front consists of <strong>(15, 8)</strong> and <strong>(4, 10)</strong>, in (cost, makespan) order. The cheaper plan uses only city 2. To finish by time 8, a plane must fly between the two cities (<a href="./review/proofs.html#res-5-7" title="Proofs, Example 5.7">Example&nbsp;5.7</a>, <a href="./review/proofs.html#res-5-9" title="Proofs, Theorem 5.9">Theorem&nbsp;5.9</a>).</p>
+<div id="return-example" class="alg-ink">
+<svg class="af" viewbox="0 0 600 228" role="img" aria-label="Solid arrows group three empty flights from CG to city 2 to city 1 to CI. Plane 1 flies the first at time 6 and the last at time 1. Plane 2 flies the middle leg at time 3. The timelines show the same flights in execution order."><defs><marker id="return-route-arrow" viewbox="0 0 10 10" refx="9" refy="5" markerwidth="7" markerheight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="af-head"></path></marker></defs><text x="10" y="17" text-anchor="start" class="af-strong">Empty flights in route order</text><rect x="17" y="34" width="44" height="33" rx="4" class="af-box"></rect><text x="39" y="55" text-anchor="middle" class="af-strong">CG</text><path d="M61,51 h128" class="af-edge" marker-end="url(#return-route-arrow)"></path><text x="125" y="43" text-anchor="middle" class="af-small">Plane 1 at 6</text><rect x="191" y="34" width="44" height="33" rx="4" class="af-box"></rect><text x="213" y="55" text-anchor="middle" class="af-strong">2</text><path d="M235,51 h128" class="af-edge" marker-end="url(#return-route-arrow)"></path><text x="299" y="43" text-anchor="middle" class="af-small">Plane 2 at 3</text><rect x="365" y="34" width="44" height="33" rx="4" class="af-box"></rect><text x="387" y="55" text-anchor="middle" class="af-strong">1</text><path d="M409,51 h128" class="af-edge" marker-end="url(#return-route-arrow)"></path><text x="473" y="43" text-anchor="middle" class="af-small">Plane 1 at 1</text><rect x="539" y="34" width="44" height="33" rx="4" class="af-box"></rect><text x="561" y="55" text-anchor="middle" class="af-strong">CI</text><text x="10" y="96" text-anchor="start" class="af-strong">The same flights in time order</text><text x="10" y="134" text-anchor="start" class="af-strong">Plane 1</text><rect x="81" y="111" width="60" height="38" rx="4" class="af-box"></rect><text x="111" y="126" text-anchor="middle" class="af-small">CI→1</text><text x="111" y="142" text-anchor="middle" class="af-small af-muted">P1</text><rect x="143" y="111" width="60" height="38" rx="4" class="af-bar af-c2"></rect><text x="173" y="126" text-anchor="middle" class="af-small">1→CI</text><text x="173" y="142" text-anchor="middle" class="af-small af-strong">Empty</text><rect x="205" y="111" width="246" height="38" rx="4" class="af-box"></rect><text x="328" y="126" text-anchor="middle" class="af-small">CI → 2 → CG</text><text x="328" y="142" text-anchor="middle" class="af-small af-muted">P2</text><rect x="453" y="111" width="60" height="38" rx="4" class="af-bar af-c2"></rect><text x="483" y="126" text-anchor="middle" class="af-small">CG→2</text><text x="483" y="142" text-anchor="middle" class="af-small af-strong">Empty</text><rect x="515" y="111" width="60" height="38" rx="4" class="af-box"></rect><text x="545" y="126" text-anchor="middle" class="af-small">2→CG</text><text x="545" y="142" text-anchor="middle" class="af-small af-muted">P3</text><text x="10" y="178" text-anchor="start" class="af-strong">Plane 2</text><rect x="81" y="155" width="184" height="38" rx="4" class="af-box"></rect><text x="173" y="170" text-anchor="middle" class="af-small">CI → 2</text><text x="173" y="186" text-anchor="middle" class="af-small af-muted">P3</text><rect x="267" y="155" width="122" height="38" rx="4" class="af-bar af-c2"></rect><text x="328" y="170" text-anchor="middle" class="af-small">2 → 1</text><text x="328" y="186" text-anchor="middle" class="af-small af-strong">Empty</text><rect x="391" y="155" width="184" height="38" rx="4" class="af-box"></rect><text x="483" y="170" text-anchor="middle" class="af-small">1 → CG</text><text x="483" y="186" text-anchor="middle" class="af-small af-muted">P1</text><text x="80" y="214" text-anchor="middle" class="af-muted">0</text><text x="142" y="214" text-anchor="middle" class="af-muted">1</text><text x="204" y="214" text-anchor="middle" class="af-muted">2</text><text x="266" y="214" text-anchor="middle" class="af-muted">3</text><text x="328" y="214" text-anchor="middle" class="af-muted">4</text><text x="390" y="214" text-anchor="middle" class="af-muted">5</text><text x="452" y="214" text-anchor="middle" class="af-muted">6</text><text x="514" y="214" text-anchor="middle" class="af-muted">7</text><text x="576" y="214" text-anchor="middle" class="af-muted">8</text><text x="10" y="214" text-anchor="start" class="af-muted">Time</text></svg>
+</div>
+<p>Passenger 1 waits in city 1 from time 1 to 5. Passenger 3 waits in city 2 from time 3 to 7. Read the three empty flights by their endpoints and they form a <strong>return route</strong>, <span class="math inline">\(C_G \to 2 \to 1 \to C_I\)</span>. They depart at times 6, 3 and 1, respectively. A return route groups flights that different planes can make at different times.</p>
+<p>With <span class="math inline">\(t\)</span> passengers and <span class="math inline">\(p\)</span> planes, we need <span class="math inline">\(t-p\)</span> return routes. Each visits distinct central cities. Assign their flights to planes, order them on each plane and add the connections between them. These choices give a finite family containing a plan for every Pareto point (<a href="./review/proofs.html#res-7-1" title="Proofs, Definition 7.1">Definition&nbsp;7.1</a>, <a href="./review/proofs.html#res-7-2" title="Proofs, Theorem 7.2">Theorem&nbsp;7.2</a> <span class="supp-tag">Supplement A.9</span>). The makespan of each choice follows from its timetable (<a href="./review/proofs.html#res-7-5" title="Proofs, Theorem 7.5">Theorem&nbsp;7.5</a> <span class="supp-tag">Supplement A.10</span>), and the family is finite (<a href="./review/proofs.html#res-7-6" title="Proofs, Theorem 7.6">Theorem&nbsp;7.6</a> <span class="supp-tag">Supplement A.11</span>).</p>
+</section>
+<section id="no-transfer" class="level2">
+<h2 class="anchored" data-anchor-id="no-transfer">Plans without transfers</h2>
+<p>A plan has <strong>no transfer</strong> if every passenger travels with a single plane. Each plane then makes a positive odd number of trips, and the front of these plans is that of the odd assignments (<a href="./review/proofs.html#res-6-4" title="Proofs, Theorem 6.4">Theorem&nbsp;6.4</a> <span class="supp-tag">Supplement A.12</span>). With one plane, every plan has no transfer. On the same instance, compare the two fronts.</p>
+<div id="zs-notransfer" class="zs-notransfer" data-src="problem/plans.json">
+
+</div>
+<noscript>
+<p>
+The figure needs JavaScript.
+</p>
+</noscript>
+</section>
+<section id="computing" class="level2">
+<h2 class="anchored" data-anchor-id="computing">Computing the front</h2>
+<p>The <a href="./solver/algorithm.html">algorithm</a> computes the symmetric front from the admissible assignments without listing them (<a href="./review/proofs.html#res-8-7" title="Proofs, Theorem 8.7">Theorem&nbsp;8.7</a> <span class="supp-tag">Supplement B.1</span>), in pseudo-polynomial time (<a href="./review/proofs.html#res-8-12" title="Proofs, Theorem 8.12">Theorem&nbsp;8.12</a> <span class="supp-tag">Supplement B.2</span>). For the other classes, it searches configurations within a work limit and certifies the result.</p>
+</section>
+<section id="checking" class="level2">
+<h2 class="anchored" data-anchor-id="checking">How to check the front</h2>
+<p>The solver can stop searching before it has tried every configuration. The plans establish feasibility and the bounds rule out missing trade-offs. In the <a href="./solver/certificates.html#central">worked certificate</a>, the work bound rules out a finish before time 8 (<a href="./review/proofs.html#res-3-7" title="Proofs, Proposition 3.7">Proposition&nbsp;3.7</a> <span class="supp-tag">Supplement C.1</span>). The price bound shows that finishing before time 10 costs at least 15 (<a href="./review/proofs.html#res-3-8" title="Proofs, Proposition 3.8">Proposition&nbsp;3.8</a> <span class="supp-tag">Supplement C.3</span>). Any plan makes at least four central landings, so none costs less than 4. These three facts account for all possible finishing times (<a href="./review/proofs.html#res-9-1" title="Proofs, Theorem 9.1">Theorem&nbsp;9.1</a> <span class="supp-tag">Supplement C</span>).</p>
+<p>If a bound leaves a gap, the solver reports it. The <a href="./solver/algorithm.html#certificates">algorithm</a> explains the checks. The <a href="./solver/lean.html#trust">Lean tools</a> describe what the soundness proof covers.</p>
+</section>
+<section id="assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="assumptions">What the Lean proofs assume</h2>
+<p>The paper assumes the triangle inequality throughout. The <a href="./review/proofs.html#res-1-1">formal model</a> also states weaker conditions on the flights between central cities. Let <span class="math inline">\(d_c(i,j)\)</span> denote the flight time from city <span class="math inline">\(i\)</span> to city <span class="math inline">\(j\)</span>. Each condition holds for every ordered pair of central cities.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Condition</th>
+<th>Meaning</th>
+<th>Where it suffices</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>(AΔ)</td>
+<td>The triangle inequality, as in the paper.</td>
+<td>Every result of the supplement.</td>
+</tr>
+<tr class="even">
+<td>(T)</td>
+<td><span class="math inline">\(d_c(i,j)\ge\lvert d_i-d_j\rvert\)</span> and <span class="math inline">\(d_c(i,j)\ge\lvert\bar d_i-\bar d_j\rvert\)</span>: a direct flight from either hub is no slower than a detour through another city.</td>
+<td>The <a href="./review/proofs.html#res-5-10">aligned front</a>.</td>
+</tr>
+<tr class="odd">
+<td>(H)</td>
+<td><span class="math inline">\(d_c(i,j)\ge \lvert d_i-d_j\rvert\)</span>, the same at <span class="math inline">\(C_I\)</span> only.</td>
+<td>The <a href="./review/proofs.html#res-4-5">symmetric front</a>, and the <a href="./review/proofs.html#res-6-5">front with one plane</a>, even for crossed cities.</td>
+</tr>
+<tr class="even">
+<td>(A1)</td>
+<td><span class="math inline">\(d_c(i,j)\ge d_i+d_j\)</span>. This implies (H).</td>
+<td>Lean only.</td>
+</tr>
+<tr class="odd">
+<td>(A1-NS)</td>
+<td><span class="math inline">\(d_c(i,j)\ge\min(d_i+d_j,\bar d_i+\bar d_j)\)</span>: a central flight is no faster than the shorter detour through a hub.</td>
+<td>Lean only. <a href="./review/proofs.html#res-5-6">Scheduled configurations</a> then suffice even for crossed cities.</td>
+</tr>
+</tbody>
+</table>
+<p>(AΔ) implies (T), which implies (H). The supplement does not use (A1) or (A1-NS). They are generalisations proved in Lean. In the remaining cases, these results give no general reduction. Bounds can still certify an individual front.</p>
 </section>
 <section id="further" class="level2">
 <h2 class="anchored" data-anchor-id="further">Going further</h2>
@@ -461,6 +538,7 @@ window.Quarto = {
 <li><a href="./solver/algorithm.html">Algorithm</a>: how <code>zeno</code> computes a front and its bounds.</li>
 <li><a href="./review/proofs.html">Proofs</a>: every result with its proof and its Lean declarations.</li>
 </ul>
+<script src="js/theory.js"></script>
 
 
 </section>
@@ -906,4 +984,5 @@ window.Quarto = {
 
 
 <script src="site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="js/navigation.js"></script>
 </body></html>

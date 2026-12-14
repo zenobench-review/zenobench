@@ -1,76 +1,90 @@
 ---
 title: "Generate instances"
-subtitle: "Use `zeno` to build instances from formulas or random maps, or to read your own from a file"
 ---
 
-`zeno generate` prints an instance. Every command of `zeno` except `check` takes the same instance
-options, so this is the easiest way to see what an option does:
+You can [use formulas](#generator), [draw a map](#maps) or [read a file](#data-files).
+`zeno generate` prints the data. Replace `zeno generate` with `zeno` to compute a front
+or with [`zeno pddl`](../solver/cli.qmd#pddl) to write the planning problem.
+
+From the repository root, put the [built solver](../solver/install.qmd#build) on your path for this session.
+
+::: {.content-visible when-profile="anon"}
+```sh
+export PATH="$PWD/solver/build/release:$PATH"
+```
+:::
+::: {.content-visible unless-profile="anon"}
+```sh
+export PATH="$PWD/build/release:$PATH"
+```
+:::
+
+## Use formulas {#generator}
 
 ```sh
 zeno generate -n 4 -C 2 -D 2 -r 10
 ```
+
 ```text
 20 17 14 10
 10 14 17 20
 ```
 
-The first line is the flight times, the second the costs. `-O FILE` writes the instance to a file,
-and [`zeno pddl`](../solver/cli.qmd#pddl) writes it as a PDDL problem.
+Each column describes one central city. The first line gives its flight time to either hub,
+the second its landing cost. City 1 costs 10 to use and takes 20 time units to reach.
+City 4 costs 20 and takes only 10 time units.
 
-An instance has a start hub $C_I$, a goal hub $C_G$ and $n$ central cities. City $i$ has a flight
-time $d_i$ to $C_I$, a flight time $\bar d_i$ to $C_G$ and a landing cost $c_i$. There are $p$
-planes and $t \ge p$ passengers. All values are non-negative integers. The
-[problem page](../problem.qmd) describes plans and objectives.
-
-## Generator options {#generator}
-
-Without `-d` or `--metric`, `zeno` builds the instance from formulas.
-
-| Option | Default | Meaning |
+| Option | Default | What it sets |
 |---|---|---|
-| `-n N` | 3 | central cities |
-| `-t N` | 3 | passengers |
-| `-p N` | 2 | planes, $1 \le p \le t$ |
-| `-C K` | 3 | how costs grow (codes below) |
-| `-D K` | 3 | how flight times grow |
-| `-E K`, `-W K` | none | flight times to $C_I$ and to $C_G$ separately. Both are needed, and `-D` is then ignored |
-| `-r R` | 1 | multiply every value by $R$, then truncate to an integer |
-| `-j`, `-k` | 1, 0 | scale and shift of the cost formula's argument |
-| `-l`, `-m` | 1, 0 | scale and shift of the flight-time formula's argument |
-| `-x`, `-y` | 1, 0 | scale and shift of every formula's result |
+| `-n N` | 3 | Number of central cities $n$ |
+| `-t N` | 3 | Number of passengers $t$ |
+| `-p N` | 2 | Number of planes $p$, with $1 \le p \le t$ |
+| `-C K` | 3 | Formula for landing costs $c_i$ |
+| `-D K` | 3 | Formula for flight times to both hubs |
+| `-E K` and `-W K` | none | Separate formulas for times $d_i$ to the start hub and $\bar d_i$ to the goal hub. Together they replace `-D`. |
+| `-r R` | 1 | Multiply the results by $R$ before dropping the fractional part |
 
-| Code | $f(k)$ |
+::: {.callout-note collapse="true" appearance="simple"}
+## Formula codes, scaling and shifts
+
+The example uses square roots for costs and times. The generator visits the city indices in
+increasing order for costs and decreasing order for times.
+
+| Code | Formula $f(a)$ |
 |---|---|
-| 1 | $\ln k$ |
-| 2 | $\sqrt k$ |
-| 3 | $k$ |
-| 4 | $2^k$ |
-| 5 | $5\lfloor k/2 \rfloor + 0.1\,(k \bmod 2)$ (a staircase) |
+| 1 | $\ln a$ |
+| 2 | $\sqrt a$ |
+| 3 | $a$ |
+| 4 | $2^a$ |
+| 5 | $5\lfloor a/2 \rfloor + 0.1\,(a \bmod 2)$ |
 
-City $i$ gets the cost $c_i = x\,f_C(\lfloor j\,i + k \rfloor) + y$ and the flight time
-$d_i = x\,f_D(\lfloor l\,(n+1-i) + m \rfloor) + y$. Costs grow with $i$ and flight times shrink, so
-faster cities cost more. Then every value is multiplied by $r$ and truncated. Use `-r 100` with
-slow formulas such as $\ln$, or many cities get the same value.
+| Options | Defaults | What they change |
+|---|---|---|
+| `-j`, `-k` | 1, 0 | Scale and shift the input to the cost formula |
+| `-l`, `-m` | 1, 0 | Scale and shift the input to the flight time formula |
+| `-x`, `-y` | 1, 0 | Scale and shift the output of both formulas |
 
-| Options | Instance |
-|---|---|
-| `-n 4` | $d = (4, 3, 2, 1)$, $c = (1, 2, 3, 4)$ |
-| `-n 4 -C 2 -D 2 -r 10` | $d = (20, 17, 14, 10)$, $c = (10, 14, 17, 20)$ |
-| `-n 10 -D 1 -r 100` | $d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)$, $c = (100, 200, \dots, 1000)$ |
-| `-n 4 -E 3 -W 2 -r 10` | $d = (40, 30, 20, 10)$, $\bar d = (20, 17, 14, 10)$, $c = (10, 20, 30, 40)$ |
+For city $i=1,\ldots,n$, the values before applying `-r` are
+$$
+\begin{aligned}
+c_i' &= x f_C(\lfloor ji+k \rfloor)+y,\\
+d_i' &= x f_D(\lfloor l(n+1-i)+m \rfloor)+y.
+\end{aligned}
+$$
+With `-E` and `-W`, use $f_E$ and $f_W$ in the second expression for the two hubs.
+Choose nonnegative arguments and results, with positive arguments for logarithms.
+A larger scale such as `-r 100` helps distinguish nearby values after truncation.
+:::
 
-An instance built from formulas has no table of flights between cities, so those flights take the default
-time given [below](#data-files) and never help a plan.
+## Draw a map {#maps}
 
-## Maps {#maps}
-
-`--metric plane` puts the hub and the cities at random points of a 100 × 100 square. Every flight
-time is the rounded distance, and every flight between cities is in the table. `--metric sphere`
-does the same on the Earth, in kilometres.
+This command places five cities and a shared hub location in a $100\times100$ square.
+It prints the front for four passengers and two planes.
 
 ```sh
 zeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20
 ```
+
 ```text
 66 192
 74 150
@@ -80,73 +94,89 @@ zeno --metric plane -n 5 -t 4 -p 2 --seed 4 --random-costs 1,20
 90 66
 ```
 
-| Option | Default | Meaning |
+For each available flight, `zeno` multiplies the distance by `-r` and rounds to the nearest integer.
+Rounding can make a detour faster than a direct flight. To preserve the triangle inequality,
+the generator then sets each duration to the shortest travel time between its endpoints.
+Use the recorded durations when computing a plan's makespan.
+
+| Option | Default | What it sets |
 |---|---|---|
-| `--seed S` | 1 | seed of the points and the costs |
-| `--hubs same` or `apart` | `same` | one point for both hubs (symmetric), or two points |
-| `--coords FILE` | none | your own points, one `x,y` (or `lat,lon`) per line, hubs first |
-| `--random-costs LO,HI` | none | random integer costs. Without it, costs come from `-C` |
+| `--metric` | none | `plane` for Euclidean distances or `sphere` for great-circle distances in kilometres |
+| `--hubs` | `same` | `same` places the hubs together, `apart` gives them separate coordinates |
+| `--seed S` | 1 | Seed for the random points and costs |
+| `--coords FILE` | none | One point per line, `x,y` or `latitude,longitude` in degrees. List the start hub first, the goal hub next for `apart`, then the $n$ cities. |
+| `--random-costs LO,HI` | none | Random integer costs from `LO` through `HI`. Otherwise `-C` determines costs. On maps `-r` scales only distances. |
 
-The instances of [ZenoBench](../suite/v1/index.qmd) are maps drawn this way.
+[ZenoBench](../suite/v1/selection.qmd) uses five specific rules to place the cities.
+To reproduce a released instance, use its data file, which also gives the costs.
 
-## Read your own instance {#data-files}
+## Read a file {#data-files}
 
-`-d FILE` reads the instance from a file. `-n`, `-t` and `-p` are still given on the command line,
-and `-n` must match the file.
-
-**Two lines, symmetric.** Flight times, then costs.
-
-```text
-6 10
-40 20
-```
+Save the four-city example and solve it with three passengers and two planes.
 
 ```sh
-zeno -n 2 -t 5 -p 2 -d example.dat
+zeno generate -n 4 -C 2 -D 2 -r 10 -O example.dat
+zeno -n 4 -t 3 -p 2 -d example.dat
 ```
 
-**Three lines.** Flight times to $C_I$, flight times to $C_G$, then costs. With equal first two
-lines the instance is symmetric.
+Supply `-n`, `-t` and `-p` again. The file has one column per central city and stores
+neither passenger nor plane counts. The values already include the factor of 10.
+Using `-r 10` again would multiply them a second time.
+
+**Two lines** suffice for a symmetric instance, as [above](#generator).
+For **three lines**, give the times to the start hub, the times to the goal hub, then the costs.
 
 ```text
-3 19
-3 11
-5 1
-```
-
-**Flights between cities.** Planes may also fly directly from one city to another. To give those
-flight times, add a line `central` after either layout, then $n$ lines of $n$ flight times
-$d_{ij}$. The table must be symmetric with a zero diagonal. Without it, each such flight lasts
-$\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100$, longer than going through a hub, so it never
-helps a plan.
-
-```text
-15 17 29
-1 2 3
+1 3
+3 1
+6 1
 central
-0 3 17
-3 0 19
-17 19 0
+0 2
+2 0
 ```
 
-Values are whole numbers separated by spaces, one city per column. Blank lines are skipped.
-Decimals are truncated (`3.7` reads as 3), and negative values are rejected. `-r` applies to files
-too. The order of the cities does not change the front. `zeno generate` writes this format, so its
-output reads back as the same instance.
+Here city 1 is one time unit from the start hub and three from the goal hub. Landing there costs 6.
+The optional `central` block gives the time $d_{ij}$ between cities $i$ and $j$.
+It must have $n$ rows, a zero diagonal and $d_{ij}=d_{ji}$.
+In this example the flight takes two units in either direction, yet the instance is
+**non-symmetric** because the times to the two hubs differ.
 
-## Which instances get an exact front {#assumptions}
+Use space-separated nonnegative integers. Blank lines are skipped and decimals truncated.
+Without a `central` block, each flight between distinct cities takes
+$\max(d_i,\bar d_i)+\max(d_j,\bar d_j)+100$, longer than going through a hub.
 
-`zeno` proves the front exact only when flights between cities cannot be used as shortcuts in
-certain ways. It checks the instance and says on standard error which condition holds.
+::: {.content-visible when-profile="anon"}
+### Reproduce a benchmark instance
 
-| Name | Condition | Holds for |
-|---|---|---|
-| (S) | $d_i = \bar d_i$ for every city | generator without `-E`/`-W`, two-line files, maps with `--hubs same` |
-| (A1) | symmetric, and $d_{ij} \ge d_i + d_j$ | the default flights between cities |
-| (A1-NS) | $d_{ij} \ge \min(d_i + d_j,\ \bar d_i + \bar d_j)$ | the default flights between cities |
-| (AΔ) | the triangle inequality on every flight | maps |
-| (H) | $d_{ij} \ge \lvert d_i - d_j \rvert$ | implied by (A1) and by (AΔ) |
-| (T) | (H), and $d_{ij} \ge \lvert \bar d_i - \bar d_j \rvert$ | implied by (AΔ) |
+The [instance list](https://anon.invalid/repo/blob/main/benchmark/index.tsv) gives $n$, $t$, $p$
+and the data file for each map. For the [five-city between-hubs example](../suite/v1/index.qmd#i=asymmetric-between-hubs.S.d3.c1k-0023), run
 
-Symmetric instances under (A1) or (AΔ) always get an exact front. The other cases, and the messages
-`zeno` prints, are on [Command line](../solver/cli.qmd#front).
+```sh
+group=asymmetric-between-hubs.S.d3.c1k
+zeno -n 5 -t 4 -p 2 -d "benchmark/instances/$group/$group-0023.dat"
+```
+
+The solver finds eight Pareto points, including $(1434,10453)$.
+:::
+
+## Which assumptions apply? {#assumptions}
+
+The benchmark maps satisfy the triangle inequality (AΔ). This implies the two hub
+inequalities (T). For a symmetric instance this suffices to compute the exact front.
+For a non-symmetric instance, [check the solver's verdict](../solver/cli.qmd#front).
+A certificate can establish completeness even when the best plan uses a flight between central cities.
+
+The following conditions apply to every pair of distinct central cities $i,j$.
+
+| Condition | Meaning |
+|---|---|
+| [AΔ](../proofs.qmd#node-definition-1-4) | No available direct flight takes longer than a two-flight route with the same endpoints. |
+| [S](../proofs.qmd#node-definition-1-4) | Each city has $d_i=\bar d_i$. |
+| [H](../proofs.qmd#node-definition-1-4) | $d_{ij}\ge\lvert d_i-d_j\rvert$. |
+| [T](../proofs.qmd#node-definition-1-8) | H holds and $d_{ij}\ge\lvert\bar d_i-\bar d_j\rvert$. |
+| [T+AL](../proofs.qmd#node-definition-1-8) | T holds and the cities are aligned. If $d_i<d_j$, then $\bar d_i\le\bar d_j$. |
+| [A1](../proofs.qmd#node-definition-1-4) | $d_{ij}\ge d_i+d_j$. |
+| [A1-NS](../proofs.qmd#node-definition-1-4) | $d_{ij}\ge\min(d_i+d_j,\bar d_i+\bar d_j)$. |
+
+The default durations without a `central` block satisfy A1 and A1-NS.
+The [certificate reference](../solver/certificates.qmd#certificate-kinds) lists the conditions each bound needs.

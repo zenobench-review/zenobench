@@ -7,7 +7,7 @@ every number, table and figure of the paper.
 | Folder | Contents |
 |---|---|
 | `solver/` | `zeno` (C++): generates instances, computes exact fronts and certificates, writes PDDL |
-| `lean/` | Lean 4 formalization and the verified checker `zeno-check`; `lean/proofs/proofs.pdf` |
+| `lean/` | Lean 4 formalization and the verified checker `zeno-check`; the proofs in prose in `lean/proofs/` |
 | `benchmark/` | the benchmark: instances, PDDL, fronts, plans, certificates, descriptors, `MANIFEST.sha256` |
 | `tools/` | `check_benchmark.py`, `score_front.py`, `describe_front.py`, `pool.py`, `greedy.cpp` |
 | `construction/` | the candidate pool and the selection rule that produced the benchmark |

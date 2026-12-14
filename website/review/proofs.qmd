@@ -1,14 +1,23 @@
 ---
 title: "Proofs"
-subtitle: "Every result the paper uses, with its proof and its Lean declarations"
 toc: true
 toc-depth: 3
 zs-renumber: false
+css: [../styles/algorithm.css, ../styles/proofs.css]
 ---
 
-This page is the document [`lean/proofs/proofs.pdf`](https://source.invalid/repo/blob/review/lean/proofs/proofs.pdf),
-with the same numbers. Each result links to the Lean declarations that prove it. Lean checks every
-statement with no axiom beyond `propext`, `Classical.choice` and `Quot.sound`. Proofs are folded
-under their statements.
+Every result of the supplement is proved here, with the Lean declarations that check it. The
+page numbers its results by section of the formalisation. A result the supplement states also
+carries its number there, such as [Supplement A.5]{.supp-tag}. The table below goes from the
+supplement to this page.
+
+{{< include _concordance.md >}}
+
+Open **Proof** for the mathematical argument or **Lean source** for the corresponding
+declarations. The [Lean tools](../solver/lean.qmd#trust) explain what the formalisation covers.
 
 {{< include _proofs.md >}}
+
+```{=html}
+<script src="../js/proof-links.js"></script>
+```

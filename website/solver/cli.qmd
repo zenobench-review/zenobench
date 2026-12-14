@@ -1,7 +1,20 @@
 ---
 title: "Command line"
-subtitle: "The four commands of zeno and their options"
 ---
+
+Run the examples from the repository root after [building the solver](install.qmd#build).
+This adds `zeno` to your path for the current shell.
+
+::: {.content-visible when-profile="anon"}
+```sh
+export PATH="$PWD/solver/build/release:$PATH"
+```
+:::
+::: {.content-visible unless-profile="anon"}
+```sh
+export PATH="$PWD/build/release:$PATH"
+```
+:::
 
 ```text
 zeno [front] [instance options] [solver options]
@@ -10,82 +23,102 @@ zeno pddl [instance options] [-O FILE] [--no-front]
 zeno generate [instance options] [-O FILE]
 ```
 
-Without a command, `zeno` runs `front`. The instance options (`-n`, `-t`, `-p`, `-d`, `--metric`…)
-are on the [Generate instances](../instances/model.qmd) page. `zeno --help` prints every option.
+[Generate instances](../instances/model.qmd) describes the instance options.
+Run `zeno --help` for the full list.
 
-| Exit code | Meaning |
-|--:|---|
-| 0 | success |
-| 1 | error, with a message on standard error that starts with `zeno:` |
-| 2 | `zeno check` rejected the certificate |
+## Compute a front {#front}
 
-## `front`: compute the front {#front}
+With no command, `zeno` runs `front`. This example uses the default formulas for two central cities.
 
 ```sh
 zeno -n 2 -t 3 -p 2
 ```
+
 ```text
 4 8
 6 6
 8 4
 ```
 
-Standard output has one `cost makespan` line per point of the front, from the cheapest plan to the
-fastest. Standard error says how far the result is proved.
+**Standard output** lists the pairs attained by the plans found. **Standard error** reports
+the bounds and any unresolved cases. An exit code of 0 means the command succeeded.
+To use the points as an exact reference, check the guarantee below.
 
-**Symmetric instances** (each city as far from both hubs) get an exact front when the flights
-between cities satisfy (A1) or (AΔ). Generated instances and maps always do. With a table that
-satisfies neither, `zeno` warns that the front may not be exact.
+| Output | Columns | Sorted by |
+|---|---|---|
+| Standard output | cost, makespan | Increasing cost |
+| Certificate | cost, makespan | Increasing makespan |
+| PDDL comments | makespan, cost | Increasing makespan |
 
-**Asymmetric instances** are harder. `zeno` finds plans, then tries to prove that no plan beats
-them. It prints a summary line:
+**Symmetric instances.** The front is exact under [A1 or the triangle inequality AΔ](../instances/model.qmd#assumptions).
+The default table satisfies A1, so the solver prints no diagnostic for the example above.
+If neither condition holds, the front is still exact when the `relaxed` bound closes every gap.
+Otherwise `zeno` warns that the front may be incomplete.
+
+**Non-symmetric instances.** The solver checks whether any plan could finish earlier
+or improve on a trade-off between two consecutive points. If a bound leaves either question open,
+the solver reports a *bracket* with the plans it found and the remaining uncertainty.
+
+### What a bracket means {#bracket}
+
+::: {.content-visible when-profile="anon"}
+Run the [crossed example](https://anon.invalid/repo/blob/main/paper/inputs/crossed/instance.dat)
+with and without the search for plans that use flights between central cities.
 
 ```sh
-zeno -n 4 -t 3 -p 2 -E 3 -W 2 -r 10
+data=paper/inputs/crossed/instance.dat
+zeno -n 2 -t 3 -p 2 -d "$data"
+zeno -n 2 -t 3 -p 2 -d "$data" --switches run-configs=off
 ```
+:::
+::: {.content-visible unless-profile="anon"}
+Run the crossed example with and without the search for plans that use flights between central cities.
+
+```sh
+data=tests/aligned/example-5-10.dat
+zeno -n 2 -t 3 -p 2 -d "$data"
+zeno -n 2 -t 3 -p 2 -d "$data" --switches run-configs=off
+```
+:::
+
+The first run prints both points.
+
 ```text
-non-symmetric instance: 12 achieved points; fastest makespan certified; 11 of 11 gaps certified; the front is exact, assuming A1-NS
+4 10
+15 8
 ```
 
-The summary ends with one of three verdicts.
+The summary ends with `the front is exact, assuming T`.
+The [certificate](certificates.qmd#a-small-certificate) shows why both points are necessary.
 
-| Verdict | Meaning |
+The second run prints only `4 10`. The summary ends with `0 of 0 gaps certified; the front is a bracket`.
+With a single point there is no gap to check between consecutive points. The fastest time remains
+between 8 and 10. The bound rules out finishing before time 8, but the only plan found finishes at 10.
+
+A third verdict, `the bounds close the front for these central flights, but no certificate can state it`,
+means that the proof uses flight times the certificate format cannot express.
+The solver does not report such a front as certified.
+
+The [assumption codes](../instances/model.qmd#assumptions) describe the flight times required
+by the bounds. The executable uses its own theorem numbers. Follow the [algorithm](algorithm.qmd#nonsymmetric)
+links for the corresponding proofs on this site.
+
+### Solver options {#solver-options}
+
+| Option | Effect |
 |---|---|
-| `the front is exact, assuming X` | Every point is proved. `X` is the condition on flights between cities the proof used (below). |
-| `the front is a bracket` | Every point is a real plan, but a better plan may exist in some gaps. Each such gap gets an `open gap` or `unproved gap` line. |
-| `the bounds close the front for these central flights, but no certificate can state it, so it is not reported as exact` | The proof holds for this instance's own flights between cities, but a certificate cannot carry it. |
-
-| `X` | Condition ([Generate instances](../instances/model.qmd#assumptions)) |
-|---|---|
-| `A1-NS` | no flight between cities is faster than through a hub |
-| `T+AL` | (T), and the two hubs rank the cities in the same order |
-| `T` | (T) alone |
-| `H` | one plane, and (H) |
-
-The lines after the summary name the bound that proved each gap. The
-[algorithm](algorithm.qmd#nonsymmetric) page explains the bounds.
-
-[]{#run-configurations}[]{#thread-configurations}**Plans that fly between cities.** When flights
-between cities are short, a best plan may fly directly from one city to another. `zeno` builds
-such plans too: all of them when $t = p + 1$, and, when $t \ge p + 2$, a search inside the gaps not
-yet proved. Each plan is checked by simulation. These plans add points, not proofs.
-
-### Solver options
-
-| Option | Meaning |
-|---|---|
-| `--plans` | After the front, print one plan per point (format below). |
-| `--certificate FILE` | Write a certificate of the front ([format](certificates.qmd)). It fails, saying why, when the front cannot be certified. |
-| `--no-handover` | Print the front of the plans in which no passenger changes plane. |
-| `--threads N` | Worker threads. 0, the default, uses every core. |
+| `--plans` | Print one plan per point after the pairs. |
+| `--certificate FILE` | Save a [certificate](certificates.qmd) or report why the front cannot be certified. |
+| `--no-handover` | Require each passenger to stay with one plane. The resulting front is exact under H or A1-NS. This option excludes `--certificate` and `--stats-json`. |
+| `--threads N` | Use $N$ worker threads. The default 0 uses all available cores. |
 | `--stats` | Print solver statistics on standard error. |
-| `--stats-json FILE` | Write the statistics as JSON[ ([schema]({{< meta zs-repo >}}doc/stats-json.md))]{.content-visible unless-profile="anon"}. |
-| `--refine-seconds S` | Asymmetric instances: stop working on unproved gaps after `S` seconds (default 30). |
-| []{#splits}`--splits FILE` | Asymmetric instances: read trees of case splits that prove gaps the other bounds cannot. `zeno` checks each tree but does not search for them ([algorithm](algorithm.qmd#nonsymmetric)). |
-| `--levels MODE` | `sweep`, `search` or `auto` (default). `search` is faster when durations are scaled by a large `-r`. |
-| `--switches LIST` | Turn optimisations off to measure them, as `name=off,...`. The front does not change[ ([results](../results.qmd#ablation))]{.content-visible unless-profile="anon"}. |
+| `--stats-json FILE` | Write the statistics and front to a JSON file. |
+| `--refine-seconds S` | Allow $S$ seconds for refining unresolved bounds on non-symmetric instances. The default is 30. |
+| []{#splits}`--splits FILE` | Read and check [case splits](certificates.qmd#split) for non-symmetric instances. The solver does not generate these trees. |
+| `--levels MODE` | Examine levels in order (`sweep`), search for changes (`search`) or let the solver choose (`auto`, the default). |
+| `--switches LIST` | Set individual methods with comma-separated `name=on` or `name=off` entries. Disabling a search can remove reported points. Disabling a bound can prevent certification. |
 
-With `--plans`, each plan is a header and one line per plane:
+For example, adding `--plans` to the two-city example gives this plan for $(6,6)$.
 
 ```text
 # cost 6, makespan 6
@@ -93,44 +126,47 @@ plane 1: CI->c2[0,1]p1 c2->CI[1,2] CI->c1[2,4]p2 c1->CG[4,6]p2
 plane 2: CI->c1[0,2]p3 c1->CG[2,4]p3 CG->c2[4,5] c2->CG[5,6]p1
 ```
 
-A leg is `from->to[departure,arrival]`, then `pK` if it carries passenger $K$. Here plane 1 leaves
-passenger 1 in city 2, and plane 2 takes them to $C_G$ on its last leg.
+The brackets give departure and arrival times. The suffix `p1` identifies passenger 1.
+Plane 1 leaves this passenger at city 2 at time 1. Plane 2 collects the passenger at time 5.
+A flight without a passenger suffix is empty.
 
-## `check`: verify a certificate {#check}
+## Check a certificate {#check}
 
 ```sh
 zeno -n 2 -t 3 -p 2 --certificate front.cert
 zeno check front.cert
 ```
+
 ```text
 certificate accepted, assuming S
 ```
 
-`zeno check` prints the conditions the proof relies on. `S` means a symmetric instance, which the
-certificate itself shows. The others (`A1|AD`, `A1-NS`, `T+AL`, `T`, `H`) are conditions on the
-flights between cities. A certificate does not contain those flights, so make sure your instance
-satisfies them. If the certificate also lists some flights between cities, a line starting with
-`central:` says so.
+The checker verifies symmetry (`S`) from the two sets of hub durations.
+A certificate may list central flights used by a plan or a bound. Compare their durations
+with your instance and check that the full table satisfies the [stated assumptions](certificates.qmd#instance).
+The [Lean checker](lean.qmd#zeno-check) checks the same evidence independently of the C++ solver.
 
-On failure it prints one `error:` line per failed check, then `certificate rejected`, and exits
-with code 2.
+| Exit code | Meaning |
+|---|---|
+| 0 | Command succeeded |
+| 1 | Input or execution error, reported on standard error with the prefix `zeno:` |
+| 2 | `zeno check` rejected the certificate and printed the failed checks |
 
-`zeno check` shares code with the solver. For a check that does not trust that code, use the Lean
-checker [`zeno-check`](lean.qmd#zeno-check).
-
-## `pddl`: write a PDDL problem {#pddl}
+## Write a PDDL problem {#pddl}
 
 ```sh
-zeno pddl -n 10 -t 8 -p 3            # writes zeno10n8t3pMulti.pddl
+zeno pddl -n 10 -t 8 -p 3
 zeno pddl -n 10 -t 8 -p 3 -O p.pddl --no-front
 ```
 
-The problem is for the domain `pddl/multi-zeno-travel.pddl`, described in
-[Evaluate a planner](../instances/evaluate.qmd#run). `-O` sets the file name.
+The first command writes `zeno10n8t3pMulti.pddl`. The second names the file `p.pddl` and
+omits the reference points from the comments. Use the
+[MultiZenoTravel domain]({{< meta zs-repo >}}pddl/multi-zeno-travel.pddl) with either file.
 
-For a symmetric instance, the comments at the end of the file give the front, one
-`makespan cost` line per point (makespan first). `--no-front` leaves it out. Asymmetric problems
-have no front. The file grows with $n^2$: for $n = 1000$ it takes 78 MB.
+For non-symmetric instances the PDDL file omits the reference front.
+Run `zeno front` with the same instance options and redirect standard output to a separate
+`.front` file. Check the verdict before [scoring plans](../instances/evaluate.qmd#score)
+with that file and `--problem`.
 
 ::: {.callout-note collapse="true" appearance="simple"}
 ## A complete example
@@ -138,42 +174,48 @@ have no front. The file grows with $n^2$: for $n = 1000$ it takes 78 MB.
 {{< include ../instances/_pddl-problem.md >}}
 :::
 
-## `generate`: write a data file {#generate}
+## Write a data file {#generate}
 
 ```sh
 zeno generate -n 4 -C 2 -D 2 -r 10
 ```
+
 ```text
 20 17 14 10
 10 14 17 20
 ```
 
-Prints the instance the options describe, in the [data file](../instances/model.qmd#data-files)
-format. `-O FILE` writes it to a file. Reading it back with `-d` gives the same instance.
+Use `-O FILE` to save the [data](../instances/model.qmd#data-files).
+When reading it with `-d FILE`, give `-n`, `-t` and `-p` again.
 
-## Limits {#limits}
+## Search limits {#limits}
 
-On asymmetric instances some searches stop at fixed limits, so `zeno` always finishes. A gap left
-open by a limit is reported as open. The points printed are still real plans, and every bound
-printed still holds. The command line sets only `--refine-seconds`. The others are fields
-of `zeno::SolveOptions` (`include/zeno/solve.hpp`).
+`--refine-seconds` limits the time spent refining bounds. The whole run can take longer.
+Other stages have separate limits in [`SolveOptions`]({{< meta zs-repo >}}include/zeno/solve.hpp).
+Work counts search operations. A single plan can require many such operations.
 
-| Field | Default | What it limits |
-|---|--:|---|
-| `refineSeconds` | 30 | seconds spent on unproved gaps |
-| `roleStates` | 2,000,000 | states of the exact program, per level |
-| `roleWork` | 50,000,000 | steps of the exact program, per level |
-| `searchWork` | 20,000,000 | steps of the exhaustive search, per gap |
-| `runWork` | 2,000,000 | plans through cities tried when $t = p + 1$ |
-| `threadWork` | 3,000,000 | plans through cities tried when $t \ge p + 2$ |
-| `threadSetWork` | 100,000 | the same, per set of return routes |
-| `priceProgramWork` | 2,000,000,000 | steps of the price programs, per instance (about 1 s) |
+[]{#run-configurations}[]{#thread-configurations}For $t=p+1$, the solver can enumerate return routes
+and test timetables until the work limit is reached. For $t\ge p+2$, it searches sets of return routes
+where a bound remains open. Each new plan is checked by simulation. Exhausting a work allowance
+does not prove that no better plan exists.
 
-Durations, costs and times are non-negative 64-bit integers. Certificates are refused above
-$2^{36}$ for any value, $10^5$ for $n$, $t$ or $p$, and $10^7$ legs, so no sum can overflow.
-[[Size guidance](../instances/sizing.qmd) gives running times.]{.content-visible unless-profile="anon"}
+| Field | Default | Limit |
+|---|---:|---|
+| `refineSeconds` | 30 | Seconds for refinement |
+| `roleStates` | 2,000,000 | States per level in the exact role calculation |
+| `roleWork` | 50,000,000 | Operations per level in that calculation |
+| `searchWork` | 20,000,000 | Search operations per gap |
+| `runWork` | 2,000,000 | Route extensions and timetable evaluations for $t=p+1$ |
+| `threadWork` | 3,000,000 | Route extensions, route sets and timetable evaluations for $t\ge p+2$ |
+| `threadSetWork` | 100,000 | Operations on one set of return routes |
+| `priceProgramWork` | 2,000,000,000 | Work allowance for the price programs |
+
+The solver uses 64-bit integers for nonnegative durations, costs and times.
+The [certificate reader](certificates.qmd#syntax) sets tighter limits.
 
 ::: {.content-visible unless-profile="anon"}
+[Size guidance](../instances/sizing.qmd) gives running times.
+
 ## Full help
 
 ::: {.callout-note collapse="true" appearance="simple"}

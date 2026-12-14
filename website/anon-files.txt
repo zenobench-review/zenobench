@@ -22,6 +22,7 @@ site/filters/
 site/shortcodes/
 site/images/
 site/instances/evaluate.qmd
+site/instances/score_suite.py
 site/instances/evaluate.bib
 site/instances/model.qmd
 site/instances/_pddl-domain.md

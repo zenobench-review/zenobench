@@ -1,0 +1,15 @@
+.proof-copy {
+  float: right;
+  padding: 0.15rem 0.45rem;
+  font-size: 0.8rem;
+  border: 1px solid var(--zs-rule);
+  background: var(--zs-surface);
+  color: var(--zs-ink-2);
+  border-radius: 4px;
+}
+.proof-copy:hover, .proof-copy:focus-visible { border-color: var(--zs-ink); }
+details.node-lean { margin-block: 0.5rem; }
+details.node-lean summary { color: var(--zs-ink-2); cursor: pointer; }
+details.node-lean code { overflow-wrap: anywhere; white-space: normal; }
+details.node-more .alg-ink { margin-block: 1em; }
+main section[id^="res-"] { clear: both; }

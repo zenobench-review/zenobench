@@ -67,6 +67,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="../">
 <link href="../solver/cli.html" rel="next">
 <link href="../solver/install.html" rel="prev">
+<link href="../images/zeno-icon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -338,7 +339,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
-<span class="menu-text">Reproduce</span></a>
+<span class="menu-text">Reproduce on GitHub</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -392,7 +393,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../solver/certificates.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Certificate format</span></a>
+ <span class="menu-text">Certificates and checking</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -411,10 +412,13 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#generator" id="toc-generator" class="nav-link active" data-scroll-target="#generator">Generator options</a></li>
-  <li><a href="#maps" id="toc-maps" class="nav-link" data-scroll-target="#maps">Maps</a></li>
-  <li><a href="#data-files" id="toc-data-files" class="nav-link" data-scroll-target="#data-files">Read your own instance</a></li>
-  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">Which instances get an exact front</a></li>
+  <li><a href="#generator" id="toc-generator" class="nav-link active" data-scroll-target="#generator">Use formulas</a></li>
+  <li><a href="#maps" id="toc-maps" class="nav-link" data-scroll-target="#maps">Draw a map</a></li>
+  <li><a href="#data-files" id="toc-data-files" class="nav-link" data-scroll-target="#data-files">Read a file</a>
+  <ul class="collapse">
+  <li><a href="#reproduce-a-benchmark-instance" id="toc-reproduce-a-benchmark-instance" class="nav-link" data-scroll-target="#reproduce-a-benchmark-instance">Reproduce a benchmark instance</a></li>
+  </ul></li>
+  <li><a href="#assumptions" id="toc-assumptions" class="nav-link" data-scroll-target="#assumptions">Which assumptions apply?</a></li>
   </ul>
 </nav>
     </div>
@@ -425,7 +429,6 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Generate instances</h1>
-<p class="subtitle lead">Use <code>zeno</code> to build instances from formulas or random maps, or to read your own from a file</p>
 </div>
 
 
@@ -442,15 +445,15 @@ window.Quarto = {
 </header>
 
 
-<p><code>zeno generate</code> prints an instance. Every command of <code>zeno</code> except <code>check</code> takes the same instance options, so this is the easiest way to see what an option does:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>You can <a href="#generator">use formulas</a>, <a href="#maps">draw a map</a> or <a href="#data-files">read a file</a>. <code>zeno generate</code> prints the data. Replace <code>zeno generate</code> with <code>zeno</code> to compute a front or with <a href="../solver/cli.html#pddl"><code>zeno pddl</code></a> to write the planning problem.</p>
+<p>From the repository root, put the <a href="../solver/install.html#build">built solver</a> on your path for this session.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">PATH</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">/solver/build/release:</span><span class="va">$PATH</span><span class="st">"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<section id="generator" class="level2">
+<h2 class="anchored" data-anchor-id="generator">Use formulas</h2>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>20 17 14 10
 10 14 17 20</code></pre>
-<p>The first line is the flight times, the second the costs. <code>-O FILE</code> writes the instance to a file, and <a href="../solver/cli.html#pddl"><code>zeno pddl</code></a> writes it as a PDDL problem.</p>
-<p>An instance has a start hub <span class="math inline">\(C_I\)</span>, a goal hub <span class="math inline">\(C_G\)</span> and <span class="math inline">\(n\)</span> central cities. City <span class="math inline">\(i\)</span> has a flight time <span class="math inline">\(d_i\)</span> to <span class="math inline">\(C_I\)</span>, a flight time <span class="math inline">\(\bar d_i\)</span> to <span class="math inline">\(C_G\)</span> and a landing cost <span class="math inline">\(c_i\)</span>. There are <span class="math inline">\(p\)</span> planes and <span class="math inline">\(t \ge p\)</span> passengers. All values are non-negative integers. The <a href="../problem.html">problem page</a> describes plans and objectives.</p>
-<section id="generator" class="level2">
-<h2 class="anchored" data-anchor-id="generator">Generator options</h2>
-<p>Without <code>-d</code> or <code>--metric</code>, <code>zeno</code> builds the instance from formulas.</p>
+<p>Each column describes one central city. The first line gives its flight time to either hub, the second its landing cost. City 1 costs 10 to use and takes 20 time units to reach. City 4 costs 20 and takes only 10 time units.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -461,135 +464,142 @@ window.Quarto = {
 <tr class="header">
 <th>Option</th>
 <th>Default</th>
-<th>Meaning</th>
+<th>What it sets</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><code>-n N</code></td>
 <td>3</td>
-<td>central cities</td>
+<td>Number of central cities <span class="math inline">\(n\)</span></td>
 </tr>
 <tr class="even">
 <td><code>-t N</code></td>
 <td>3</td>
-<td>passengers</td>
+<td>Number of passengers <span class="math inline">\(t\)</span></td>
 </tr>
 <tr class="odd">
 <td><code>-p N</code></td>
 <td>2</td>
-<td>planes, <span class="math inline">\(1 \le p \le t\)</span></td>
+<td>Number of planes <span class="math inline">\(p\)</span>, with <span class="math inline">\(1 \le p \le t\)</span></td>
 </tr>
 <tr class="even">
 <td><code>-C K</code></td>
 <td>3</td>
-<td>how costs grow (codes below)</td>
+<td>Formula for landing costs <span class="math inline">\(c_i\)</span></td>
 </tr>
 <tr class="odd">
 <td><code>-D K</code></td>
 <td>3</td>
-<td>how flight times grow</td>
+<td>Formula for flight times to both hubs</td>
 </tr>
 <tr class="even">
-<td><code>-E K</code>, <code>-W K</code></td>
+<td><code>-E K</code> and <code>-W K</code></td>
 <td>none</td>
-<td>flight times to <span class="math inline">\(C_I\)</span> and to <span class="math inline">\(C_G\)</span> separately. Both are needed, and <code>-D</code> is then ignored</td>
+<td>Separate formulas for times <span class="math inline">\(d_i\)</span> to the start hub and <span class="math inline">\(\bar d_i\)</span> to the goal hub. Together they replace <code>-D</code>.</td>
 </tr>
 <tr class="odd">
 <td><code>-r R</code></td>
 <td>1</td>
-<td>multiply every value by <span class="math inline">\(R\)</span>, then truncate to an integer</td>
-</tr>
-<tr class="even">
-<td><code>-j</code>, <code>-k</code></td>
-<td>1, 0</td>
-<td>scale and shift of the cost formula’s argument</td>
-</tr>
-<tr class="odd">
-<td><code>-l</code>, <code>-m</code></td>
-<td>1, 0</td>
-<td>scale and shift of the flight-time formula’s argument</td>
-</tr>
-<tr class="even">
-<td><code>-x</code>, <code>-y</code></td>
-<td>1, 0</td>
-<td>scale and shift of every formula’s result</td>
+<td>Multiply the results by <span class="math inline">\(R\)</span> before dropping the fractional part</td>
 </tr>
 </tbody>
 </table>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Formula codes, scaling and shifts
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The example uses square roots for costs and times. The generator visits the city indices in increasing order for costs and decreasing order for times.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
 <th>Code</th>
-<th><span class="math inline">\(f(k)\)</span></th>
+<th>Formula <span class="math inline">\(f(a)\)</span></th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>1</td>
-<td><span class="math inline">\(\ln k\)</span></td>
+<td><span class="math inline">\(\ln a\)</span></td>
 </tr>
 <tr class="even">
 <td>2</td>
-<td><span class="math inline">\(\sqrt k\)</span></td>
+<td><span class="math inline">\(\sqrt a\)</span></td>
 </tr>
 <tr class="odd">
 <td>3</td>
-<td><span class="math inline">\(k\)</span></td>
+<td><span class="math inline">\(a\)</span></td>
 </tr>
 <tr class="even">
 <td>4</td>
-<td><span class="math inline">\(2^k\)</span></td>
+<td><span class="math inline">\(2^a\)</span></td>
 </tr>
 <tr class="odd">
 <td>5</td>
-<td><span class="math inline">\(5\lfloor k/2 \rfloor + 0.1\,(k \bmod 2)\)</span> (a staircase)</td>
+<td><span class="math inline">\(5\lfloor a/2 \rfloor + 0.1\,(a \bmod 2)\)</span></td>
 </tr>
 </tbody>
 </table>
-<p>City <span class="math inline">\(i\)</span> gets the cost <span class="math inline">\(c_i = x\,f_C(\lfloor j\,i + k \rfloor) + y\)</span> and the flight time <span class="math inline">\(d_i = x\,f_D(\lfloor l\,(n+1-i) + m \rfloor) + y\)</span>. Costs grow with <span class="math inline">\(i\)</span> and flight times shrink, so faster cities cost more. Then every value is multiplied by <span class="math inline">\(r\)</span> and truncated. Use <code>-r 100</code> with slow formulas such as <span class="math inline">\(\ln\)</span>, or many cities get the same value.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Options</th>
-<th>Instance</th>
+<th>Defaults</th>
+<th>What they change</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>-n 4</code></td>
-<td><span class="math inline">\(d = (4, 3, 2, 1)\)</span>, <span class="math inline">\(c = (1, 2, 3, 4)\)</span></td>
+<td><code>-j</code>, <code>-k</code></td>
+<td>1, 0</td>
+<td>Scale and shift the input to the cost formula</td>
 </tr>
 <tr class="even">
-<td><code>-n 4 -C 2 -D 2 -r 10</code></td>
-<td><span class="math inline">\(d = (20, 17, 14, 10)\)</span>, <span class="math inline">\(c = (10, 14, 17, 20)\)</span></td>
+<td><code>-l</code>, <code>-m</code></td>
+<td>1, 0</td>
+<td>Scale and shift the input to the flight time formula</td>
 </tr>
 <tr class="odd">
-<td><code>-n 10 -D 1 -r 100</code></td>
-<td><span class="math inline">\(d = (230, 219, 207, 194, 179, 160, 138, 109, 69, 0)\)</span>, <span class="math inline">\(c = (100, 200, \dots, 1000)\)</span></td>
-</tr>
-<tr class="even">
-<td><code>-n 4 -E 3 -W 2 -r 10</code></td>
-<td><span class="math inline">\(d = (40, 30, 20, 10)\)</span>, <span class="math inline">\(\bar d = (20, 17, 14, 10)\)</span>, <span class="math inline">\(c = (10, 20, 30, 40)\)</span></td>
+<td><code>-x</code>, <code>-y</code></td>
+<td>1, 0</td>
+<td>Scale and shift the output of both formulas</td>
 </tr>
 </tbody>
 </table>
-<p>An instance built from formulas has no table of flights between cities, so those flights take the default time given <a href="#data-files">below</a> and never help a plan.</p>
+<p>For city <span class="math inline">\(i=1,\ldots,n\)</span>, the values before applying <code>-r</code> are <span class="math display">\[
+\begin{aligned}
+c_i' &amp;= x f_C(\lfloor ji+k \rfloor)+y,\\
+d_i' &amp;= x f_D(\lfloor l(n+1-i)+m \rfloor)+y.
+\end{aligned}
+\]</span> With <code>-E</code> and <code>-W</code>, use <span class="math inline">\(f_E\)</span> and <span class="math inline">\(f_W\)</span> in the second expression for the two hubs. Choose nonnegative arguments and results, with positive arguments for logarithms. A larger scale such as <code>-r 100</code> helps distinguish nearby values after truncation.</p>
+</div>
+</div>
+</div>
 </section>
 <section id="maps" class="level2">
-<h2 class="anchored" data-anchor-id="maps">Maps</h2>
-<p><code>--metric plane</code> puts the hub and the cities at random points of a 100 × 100 square. Every flight time is the rounded distance, and every flight between cities is in the table. <code>--metric sphere</code> does the same on the Earth, in kilometres.</p>
-<div class="sourceCode" id="cb3"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">--metric</span> plane <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">--seed</span> 4 <span class="at">--random-costs</span> 1,20</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<h2 class="anchored" data-anchor-id="maps">Draw a map</h2>
+<p>This command places five cities and a shared hub location in a <span class="math inline">\(100\times100\)</span> square. It prints the front for four passengers and two planes.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">--metric</span> plane <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">--seed</span> 4 <span class="at">--random-costs</span> 1,20</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <pre class="text"><code>66 192
 74 150
 78 130
 82 108
 86 88
 90 66</code></pre>
+<p>For each available flight, <code>zeno</code> multiplies the distance by <code>-r</code> and rounds to the nearest integer. Rounding can make a detour faster than a direct flight. To preserve the triangle inequality, the generator then sets each duration to the shortest travel time between its endpoints. Use the recorded durations when computing a plan’s makespan.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -600,104 +610,105 @@ window.Quarto = {
 <tr class="header">
 <th>Option</th>
 <th>Default</th>
+<th>What it sets</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>--metric</code></td>
+<td>none</td>
+<td><code>plane</code> for Euclidean distances or <code>sphere</code> for great-circle distances in kilometres</td>
+</tr>
+<tr class="even">
+<td><code>--hubs</code></td>
+<td><code>same</code></td>
+<td><code>same</code> places the hubs together, <code>apart</code> gives them separate coordinates</td>
+</tr>
+<tr class="odd">
+<td><code>--seed S</code></td>
+<td>1</td>
+<td>Seed for the random points and costs</td>
+</tr>
+<tr class="even">
+<td><code>--coords FILE</code></td>
+<td>none</td>
+<td>One point per line, <code>x,y</code> or <code>latitude,longitude</code> in degrees. List the start hub first, the goal hub next for <code>apart</code>, then the <span class="math inline">\(n\)</span> cities.</td>
+</tr>
+<tr class="odd">
+<td><code>--random-costs LO,HI</code></td>
+<td>none</td>
+<td>Random integer costs from <code>LO</code> through <code>HI</code>. Otherwise <code>-C</code> determines costs. On maps <code>-r</code> scales only distances.</td>
+</tr>
+</tbody>
+</table>
+<p><a href="../suite/v1/selection.html">ZenoBench</a> uses five specific rules to place the cities. To reproduce a released instance, use its data file, which also gives the costs.</p>
+</section>
+<section id="data-files" class="level2">
+<h2 class="anchored" data-anchor-id="data-files">Read a file</h2>
+<p>Save the four-city example and solve it with three passengers and two planes.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> generate <span class="at">-n</span> 4 <span class="at">-C</span> 2 <span class="at">-D</span> 2 <span class="at">-r</span> 10 <span class="at">-O</span> example.dat</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 4 <span class="at">-t</span> 3 <span class="at">-p</span> 2 <span class="at">-d</span> example.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Supply <code>-n</code>, <code>-t</code> and <code>-p</code> again. The file has one column per central city and stores neither passenger nor plane counts. The values already include the factor of 10. Using <code>-r 10</code> again would multiply them a second time.</p>
+<p><strong>Two lines</strong> suffice for a symmetric instance, as <a href="#generator">above</a>. For <strong>three lines</strong>, give the times to the start hub, the times to the goal hub, then the costs.</p>
+<pre class="text"><code>1 3
+3 1
+6 1
+central
+0 2
+2 0</code></pre>
+<p>Here city 1 is one time unit from the start hub and three from the goal hub. Landing there costs 6. The optional <code>central</code> block gives the time <span class="math inline">\(d_{ij}\)</span> between cities <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>. It must have <span class="math inline">\(n\)</span> rows, a zero diagonal and <span class="math inline">\(d_{ij}=d_{ji}\)</span>. In this example the flight takes two units in either direction, yet the instance is <strong>non-symmetric</strong> because the times to the two hubs differ.</p>
+<p>Use space-separated nonnegative integers. Blank lines are skipped and decimals truncated. Without a <code>central</code> block, each flight between distinct cities takes <span class="math inline">\(\max(d_i,\bar d_i)+\max(d_j,\bar d_j)+100\)</span>, longer than going through a hub.</p>
+<section id="reproduce-a-benchmark-instance" class="level3">
+<h3 class="anchored" data-anchor-id="reproduce-a-benchmark-instance">Reproduce a benchmark instance</h3>
+<p>The <a href="https://github.com/zenobench-review/zenobench/blob/main/benchmark/index.tsv">instance list</a> gives <span class="math inline">\(n\)</span>, <span class="math inline">\(t\)</span>, <span class="math inline">\(p\)</span> and the data file for each map. For the <a href="../suite/v1/index.html#i=asymmetric-between-hubs.S.d3.c1k-0023">five-city between-hubs example</a>, run</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">group</span><span class="op">=</span>asymmetric-between-hubs.S.d3.c1k</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 5 <span class="at">-t</span> 4 <span class="at">-p</span> 2 <span class="at">-d</span> <span class="st">"benchmark/instances/</span><span class="va">$group</span><span class="st">/</span><span class="va">$group</span><span class="st">-0023.dat"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The solver finds eight Pareto points, including <span class="math inline">\((1434,10453)\)</span>.</p>
+</section>
+</section>
+<section id="assumptions" class="level2">
+<h2 class="anchored" data-anchor-id="assumptions">Which assumptions apply?</h2>
+<p>The benchmark maps satisfy the triangle inequality (AΔ). This implies the two hub inequalities (T). For a symmetric instance this suffices to compute the exact front. For a non-symmetric instance, <a href="../solver/cli.html#front">check the solver’s verdict</a>. A certificate can establish completeness even when the best plan uses a flight between central cities.</p>
+<p>The following conditions apply to every pair of distinct central cities <span class="math inline">\(i,j\)</span>.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Condition</th>
 <th>Meaning</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>--seed S</code></td>
-<td>1</td>
-<td>seed of the points and the costs</td>
+<td><a href="../review/proofs.html#res-1-4">AΔ</a></td>
+<td>No available direct flight takes longer than a two-flight route with the same endpoints.</td>
 </tr>
 <tr class="even">
-<td><code>--hubs same</code> or <code>apart</code></td>
-<td><code>same</code></td>
-<td>one point for both hubs (symmetric), or two points</td>
+<td><a href="../review/proofs.html#res-1-4">S</a></td>
+<td>Each city has <span class="math inline">\(d_i=\bar d_i\)</span>.</td>
 </tr>
 <tr class="odd">
-<td><code>--coords FILE</code></td>
-<td>none</td>
-<td>your own points, one <code>x,y</code> (or <code>lat,lon</code>) per line, hubs first</td>
+<td><a href="../review/proofs.html#res-1-4">H</a></td>
+<td><span class="math inline">\(d_{ij}\ge\lvert d_i-d_j\rvert\)</span>.</td>
 </tr>
 <tr class="even">
-<td><code>--random-costs LO,HI</code></td>
-<td>none</td>
-<td>random integer costs. Without it, costs come from <code>-C</code></td>
+<td><a href="../review/proofs.html#res-1-8">T</a></td>
+<td>H holds and <span class="math inline">\(d_{ij}\ge\lvert\bar d_i-\bar d_j\rvert\)</span>.</td>
+</tr>
+<tr class="odd">
+<td><a href="../review/proofs.html#res-1-8">T+AL</a></td>
+<td>T holds and the cities are aligned. If <span class="math inline">\(d_i&lt;d_j\)</span>, then <span class="math inline">\(\bar d_i\le\bar d_j\)</span>.</td>
+</tr>
+<tr class="even">
+<td><a href="../review/proofs.html#res-1-4">A1</a></td>
+<td><span class="math inline">\(d_{ij}\ge d_i+d_j\)</span>.</td>
+</tr>
+<tr class="odd">
+<td><a href="../review/proofs.html#res-1-4">A1-NS</a></td>
+<td><span class="math inline">\(d_{ij}\ge\min(d_i+d_j,\bar d_i+\bar d_j)\)</span>.</td>
 </tr>
 </tbody>
 </table>
-<p>The instances of <a href="../suite/v1/index.html">ZenoBench</a> are maps drawn this way.</p>
-</section>
-<section id="data-files" class="level2">
-<h2 class="anchored" data-anchor-id="data-files">Read your own instance</h2>
-<p><code>-d FILE</code> reads the instance from a file. <code>-n</code>, <code>-t</code> and <code>-p</code> are still given on the command line, and <code>-n</code> must match the file.</p>
-<p><strong>Two lines, symmetric.</strong> Flight times, then costs.</p>
-<pre class="text"><code>6 10
-40 20</code></pre>
-<div class="sourceCode" id="cb6"><pre class="sourceCode sh code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">zeno</span> <span class="at">-n</span> 2 <span class="at">-t</span> 5 <span class="at">-p</span> 2 <span class="at">-d</span> example.dat</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><strong>Three lines.</strong> Flight times to <span class="math inline">\(C_I\)</span>, flight times to <span class="math inline">\(C_G\)</span>, then costs. With equal first two lines the instance is symmetric.</p>
-<pre class="text"><code>3 19
-3 11
-5 1</code></pre>
-<p><strong>Flights between cities.</strong> Planes may also fly directly from one city to another. To give those flight times, add a line <code>central</code> after either layout, then <span class="math inline">\(n\)</span> lines of <span class="math inline">\(n\)</span> flight times <span class="math inline">\(d_{ij}\)</span>. The table must be symmetric with a zero diagonal. Without it, each such flight lasts <span class="math inline">\(\max(d_i, \bar d_i) + \max(d_j, \bar d_j) + 100\)</span>, longer than going through a hub, so it never helps a plan.</p>
-<pre class="text"><code>15 17 29
-1 2 3
-central
-0 3 17
-3 0 19
-17 19 0</code></pre>
-<p>Values are whole numbers separated by spaces, one city per column. Blank lines are skipped. Decimals are truncated (<code>3.7</code> reads as 3), and negative values are rejected. <code>-r</code> applies to files too. The order of the cities does not change the front. <code>zeno generate</code> writes this format, so its output reads back as the same instance.</p>
-</section>
-<section id="assumptions" class="level2">
-<h2 class="anchored" data-anchor-id="assumptions">Which instances get an exact front</h2>
-<p><code>zeno</code> proves the front exact only when flights between cities cannot be used as shortcuts in certain ways. It checks the instance and says on standard error which condition holds.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Name</th>
-<th>Condition</th>
-<th>Holds for</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>(S)</td>
-<td><span class="math inline">\(d_i = \bar d_i\)</span> for every city</td>
-<td>generator without <code>-E</code>/<code>-W</code>, two-line files, maps with <code>--hubs same</code></td>
-</tr>
-<tr class="even">
-<td>(A1)</td>
-<td>symmetric, and <span class="math inline">\(d_{ij} \ge d_i + d_j\)</span></td>
-<td>the default flights between cities</td>
-</tr>
-<tr class="odd">
-<td>(A1-NS)</td>
-<td><span class="math inline">\(d_{ij} \ge \min(d_i + d_j,\ \bar d_i + \bar d_j)\)</span></td>
-<td>the default flights between cities</td>
-</tr>
-<tr class="even">
-<td>(AΔ)</td>
-<td>the triangle inequality on every flight</td>
-<td>maps</td>
-</tr>
-<tr class="odd">
-<td>(H)</td>
-<td><span class="math inline">\(d_{ij} \ge \lvert d_i - d_j \rvert\)</span></td>
-<td>implied by (A1) and by (AΔ)</td>
-</tr>
-<tr class="even">
-<td>(T)</td>
-<td>(H), and <span class="math inline">\(d_{ij} \ge \lvert \bar d_i - \bar d_j \rvert\)</span></td>
-<td>implied by (AΔ)</td>
-</tr>
-</tbody>
-</table>
-<p>Symmetric instances under (A1) or (AΔ) always get an exact front. The other cases, and the messages <code>zeno</code> prints, are on <a href="../solver/cli.html#front">Command line</a>.</p>
+<p>The default durations without a <code>central</code> block satisfy A1 and A1-NS. The <a href="../solver/certificates.html#certificate-kinds">certificate reference</a> lists the conditions each bound needs.</p>
 
 
 </section>
@@ -1146,4 +1157,5 @@ central
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../js/navigation.js"></script>
 </body></html>

@@ -18,12 +18,14 @@ project:
     - review/proofs.qmd
 
 zs-nodes: _nodes-anon.json
+zs-supp: true
 zs-repo: "https://source.invalid/repo/blob/master/"
 zs-home: "https://anon.invalid/repo"
 zs-blueprint: review/proofs.html
 
 website:
   site-url: https://anon.invalid/site/
+  favicon: images/zeno-icon.svg
   page-footer:
     left: "ZenoBench: anonymous copy for review."
     right: "Text and data [CC BY 4.0](https://source.invalid/repo/blob/master/LICENSES/CC-BY-4.0.txt), code [Apache 2.0](https://source.invalid/repo/blob/master/LICENSE); exceptions in [NOTICE](https://source.invalid/repo/blob/master/NOTICE)."
@@ -35,7 +37,7 @@ website:
         href: solver/install.qmd
       - text: "Theory"
         href: theory.qmd
-      - text: "Reproduce"
+      - text: "Reproduce on GitHub"
         href: https://source.invalid/repo/blob/master/README.md#reproduce
     right:
       - icon: github

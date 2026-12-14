@@ -1,4 +1,4 @@
-\section{Thread configurations: the front for \texorpdfstring{$t = p + r$}{t = p + r} under (A\texorpdfstring{$\Delta$}{Delta})}
+\section{Configurations of crossed instances: the front for \texorpdfstring{$t = p + r$}{t = p + r} under (A\texorpdfstring{$\Delta$}{Delta})}
 \label{sec:threads}
 
 This section describes the front of all plans under (A$\Delta$), crossed pairs of cities included, by a
@@ -6,9 +6,9 @@ finite family of plan skeletons indexed by $r = t - p$. Throughout, $\mathrm{dur
 the flight $a \to b$ (Definition~\ref{note:Definition1.1}), $w_z = d_z + \dbar_z$ is the crossing weight
 (Definition~\ref{note:Definition5.14}), and $\mathcal A$, $\mathcal F$ are as in Definitions~\ref{note:Definition1.2} and~\ref{note:Definition1.6}.
 
-\begin{definition}[thread configurations]
+\begin{definition}[configurations]
 \label{note:Definition5.23}
-Let $p, r \ge 0$. A \emph{thread configuration} for $p$ planes and $r$ \emph{return routes} consists of
+Let $p, r \ge 0$. A \emph{configuration} for $p$ planes and $r$ \emph{return routes} consists of
 \begin{itemize}
   \item for every route $k < r$, a list of central cities $y^k_1, \dots, y^k_{m_k-1}$; the route is
     $\CG = y^k_0 \to y^k_1 \to \dots \to y^k_{m_k-1} \to y^k_{m_k} = \CI$, and its \emph{flights} are
@@ -36,7 +36,7 @@ a plane with an empty block at $w_{z_1}$. The \emph{latest arrival} of a timetab
 ($\infty$ if it has none), attained when finite. The \emph{landings} of the configuration are the cities
 $y^k_i$, $1 \le i < m_k$, of its routes, the city $b$ of every way from $a \ne b$ to a central city $b$,
 and the city $z$ of every way from $\CI$ to $\CG$; its \emph{cost} is the sum of their landing costs.
-$\mathcal T$ is the set of the points (cost, latest arrival) of the valid thread configurations with a
+$\mathcal T$ is the set of the points (cost, latest arrival) of the valid configurations with a
 timetable.
 \end{definition}
 \lean{ZenoFront.ThreadConfig, ZenoFront.ThreadConfig.Valid, ZenoFront.Network.hop,
@@ -49,16 +49,16 @@ A flight of a route never leaves $\CI$ and never arrives in $\CG$. Hence a way g
 $b \ne \CI$, and among such pairs with $a \ne b$ the only one without a flight is $(\CI, \CG)$. Latest
 arrivals are natural numbers, so the makespan is attained when finite.
 
-\begin{theorem}[thread configurations and plans]
+\begin{theorem}[configurations and plans]
 \label{note:Theorem5.24}
 Let $p, r \ge 0$ and $t = p + r$.
 \begin{enumerate}[label=(\alph*)]
-  \item For all durations and every central table, a valid thread configuration with a timetable is flown
+  \item For all durations and every central table, a valid configuration with a timetable is flown
     by a feasible plan with $p$ planes and $t$ passengers whose central landings are the landings of the
     configuration, so that its cost is that of the configuration, and whose makespan is the latest
     arrival of the timetable. So $\mathcal T \subseteq \mathcal A$.
   \item Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. Every
-    feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid thread configuration
+    feasible plan with $p$ planes and $t$ passengers, of makespan $M$, has a valid configuration
     with a timetable of latest arrival at most $M$ whose landings form a sub-multiset of the central
     landings of the plan. So every point of $\mathcal A$ is weakly dominated by a point of $\mathcal T$.
 \end{enumerate}
@@ -293,9 +293,8 @@ $P$.
 Assume (A$\Delta$), and that every flight between two different locations lasts at least 1. For $p$
 planes and $t = p + r$ passengers, $\mathcal F = \mathrm{Min}\,\mathcal T$; a list of points is the Pareto
 front of $\mathcal A$ iff it is the Pareto front of $\mathcal T$; and $\mathcal F$ is also the set of the
-minimal points (cost, makespan) of the valid thread configurations with a finite makespan. For every $C$
-and $M$, some feasible plan has cost at most $C$ and makespan at most $M$ iff some valid thread
-configuration has cost at most $C$ and a timetable of latest arrival at most $M$.
+minimal points (cost, makespan) of the valid configurations with a finite makespan. For every $C$
+and $M$, some feasible plan has cost at most $C$ and makespan at most $M$ iff some valid configuration has cost at most $C$ and a timetable of latest arrival at most $M$.
 \end{corollary}
 \lean{ZenoFront.minimal\_achievable\_iff\_threadPoints, ZenoFront.isParetoFront\_achievable\_iff\_threadPoints,
 ZenoFront.minimal\_achievable\_iff\_threadMakespanPoints, ZenoFront.achievable\_le\_iff\_threadPoints}
@@ -314,7 +313,7 @@ its point with the makespan; Lemma~\ref{note:Lemma1.7}(a) gives $\mathrm{Min}\,\
 
 \begin{definition}[the precedence graph]
 \label{note:Definition5.26}
-Let a thread configuration and durations be given. Its \emph{precedence graph} has a source $\bot$, a sink
+Let a configuration and durations be given. Its \emph{precedence graph} has a source $\bot$, a sink
 $\top$ and the flights as vertices, and the arcs
 \begin{itemize}
   \item $e^k_{i+1} \to e^k_i$ of weight $-\ell^k_i$, for every route $k$ and $1 \le i < m_k$;
@@ -336,7 +335,7 @@ ZenoFront.ThreadConfig.arcs, ZenoFront.ThreadConfig.makespanLP}
 
 \begin{theorem}[the makespan is a longest walk]
 \label{note:Theorem5.27}
-Let $A$ be the list of the arcs of the precedence graph of a thread configuration, for given durations,
+Let $A$ be the list of the arcs of the precedence graph of a configuration, for given durations,
 and $D = D_{|A|}$ its table from $\bot$.
 \begin{enumerate}[label=(\alph*)]
   \item Departures $\mathrm{dep}$ are a timetable with every plane in $\CG$ by $M$ iff $x(\bot) = 0$, $x(f) =
@@ -376,7 +375,7 @@ weight of every walk from $\bot$ to $\top$, so $D(\top) \le M$. Hence the makesp
 the largest weight of a walk from $\bot$ to $\top$; for $p = 0$ no arc enters $\top$ and the latest arrival is $0$.
 \end{proof}
 
-\begin{theorem}[the thread configurations form a finite family]
+\begin{theorem}[the configurations form a finite family]
 \label{note:Theorem5.28}
 For $n$ cities, $p$ planes and $r$ routes let $\mathcal L$ be the list of the configurations obtained from:
 a list of $r$ nonempty lists of distinct cities; an order of all their flights; a cut of this order into

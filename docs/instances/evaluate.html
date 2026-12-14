@@ -87,6 +87,7 @@ div.csl-indent {
 <meta name="quarto:offset" content="../">
 <link href="../suite/v1/results.html" rel="next">
 <link href="../suite/v1/selection.html" rel="prev">
+<link href="../images/zeno-icon.svg" rel="icon" type="image/svg+xml">
 <script src="../site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../site_libs/quarto-html/popper.min.js"></script>
@@ -358,7 +359,7 @@ window.Quarto = {
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce"> 
-<span class="menu-text">Reproduce</span></a>
+<span class="menu-text">Reproduce on GitHub</span></a>
   </li>  
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
@@ -440,8 +441,11 @@ window.Quarto = {
   <li><a href="#get" id="toc-get" class="nav-link active" data-scroll-target="#get">1. Get the benchmark</a></li>
   <li><a href="#run" id="toc-run" class="nav-link" data-scroll-target="#run">2. Run the planner</a></li>
   <li><a href="#check" id="toc-check" class="nav-link" data-scroll-target="#check">3. Validate the plans</a></li>
-  <li><a href="#score" id="toc-score" class="nav-link" data-scroll-target="#score">4. Score</a></li>
-  <li><a href="#indicators" id="toc-indicators" class="nav-link" data-scroll-target="#indicators">The indicators</a></li>
+  <li><a href="#score" id="toc-score" class="nav-link" data-scroll-target="#score">4. Score the accepted plans</a>
+  <ul class="collapse">
+  <li><a href="#indicators" id="toc-indicators" class="nav-link" data-scroll-target="#indicators">Reading the scores</a></li>
+  <li><a href="#batch" id="toc-batch" class="nav-link" data-scroll-target="#batch">Score all 222 instances</a></li>
+  </ul></li>
   <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
   </ul>
 </nav>
@@ -453,7 +457,6 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Evaluate a planner</h1>
-<p class="subtitle lead">Get the benchmark, run a planner, check and score its plans, and submit the results.</p>
 </div>
 
 
@@ -470,196 +473,136 @@ window.Quarto = {
 </header>
 
 
-<!-- The sample scores below are score_front.py on symmetric-clusters.S.d1.c10-0200 of ZenoBench v1
-     with three hand-written runs: a = "70 216, 90 180, 120 144"; b = "75 216, 90 180, 110 170,
-     130 144"; c = "60 216". Rerun it when the script's output changes. The archive's sha256 is
-     printed by bench/tools/release_suite.py and pinned in .github/workflows/results.yml. -->
-<p>A planner gets one instance as a PDDL problem and returns plans. Each valid plan is a point (cost, makespan). The points of a run are compared with the instance’s exact Pareto front <span class="math inline">\(F\)</span>: a perfect run finds every point of <span class="math inline">\(F\)</span>. <code>ID</code> below stands for an instance id, as in the <a href="../suite/v1/index.html">explorer</a>.</p>
+<p>To reproduce the <a href="../suite/v1/results.html">published scores</a>, run <code>make build</code> and then <code>make planners</code> from the <a href="https://github.com/zenobench-review/zenobench/blob/main/README.md#reproduce">repository root</a>. This rescores the archived plans after conversion. It does not rerun the planners or repeat the conversion from their original output.</p>
+<p>To evaluate a new planner, follow the four steps below. We use <a href="../suite/v1/index.html#i=symmetric-clusters.S.d1.c10-0200">the five-point example</a> from <a href="../problem.html#greedy">The problem</a>.</p>
 <section id="get" class="level2">
 <h2 class="anchored" data-anchor-id="get">1. Get the benchmark</h2>
-<p>The benchmark is in this repository. Paths are from its top.</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>What</th>
-<th>Where</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>the domain (PDDL 2.1, durative actions, numeric fluents)</td>
-<td><code>solver/pddl/multi-zeno-travel.pddl</code></td>
-</tr>
-<tr class="even">
-<td>the problem of each instance</td>
-<td><code>suite/v1/pddl/ID.pddl</code></td>
-</tr>
-<tr class="odd">
-<td>its exact front, then one plan per front point</td>
-<td><code>suite/v1/plans/ID.txt</code></td>
-</tr>
-<tr class="even">
-<td>the scorer (Python 3, standard library only)</td>
-<td><code>solver/bench/tools/score_front.py</code></td>
-</tr>
-</tbody>
-</table>
-<p>Check the files, and cut each front out of its plans file (the first block, one <code>cost makespan</code> line per point):</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> suite/v1 <span class="kw">&amp;&amp;</span> <span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> MANIFEST.sha256 <span class="at">--quiet</span><span class="kw">)</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> fronts</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> suite/v1/plans/<span class="pp">*</span>.txt<span class="kw">;</span> <span class="cf">do</span> <span class="fu">sed</span> <span class="st">'/^$/q'</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> <span class="op">&gt;</span> fronts/<span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .txt<span class="va">)</span>.front<span class="kw">;</span> <span class="cf">done</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Run the commands from the repository root in the same shell. Verify the files first. If all checks pass, extract the five reference points. Each line gives the cost followed by the makespan.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">(</span><span class="bu">cd</span> benchmark <span class="kw">&amp;&amp;</span> <span class="ex">shasum</span> <span class="at">-a</span> 256 <span class="at">-c</span> MANIFEST.sha256 <span class="at">--quiet</span><span class="kw">)</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="va">id</span><span class="op">=</span>symmetric-clusters.S.d1.c10-0200</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="va">domain</span><span class="op">=</span>solver/pddl/multi-zeno-travel.pddl</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="va">problem</span><span class="op">=</span><span class="st">"benchmark/pddl/</span><span class="va">$id</span><span class="st">.pddl"</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> fronts</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sed</span> <span class="st">'/^$/q'</span> <span class="st">"benchmark/plans/</span><span class="va">$id</span><span class="st">.txt"</span> <span class="op">&gt;</span> <span class="st">"fronts/</span><span class="va">$id</span><span class="st">.front"</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> <span class="st">"fronts/</span><span class="va">$id</span><span class="st">.front"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The file <code>benchmark/plans/$id.txt</code> also contains one plan per point. Give the planner only the domain and the PDDL problem. The reference front is for scoring.</p>
 </section>
 <section id="run" class="level2">
 <h2 class="anchored" data-anchor-id="run">2. Run the planner</h2>
-<p>The domain is PDDL 2.1 with durative actions and numeric fluents. A plane flies, a passenger boards and debarks, and every landing in a central city adds its cost to <code>total-cost</code>.</p>
+<p>The <a href="https://github.com/zenobench-review/zenobench/blob/main/solver/pddl/multi-zeno-travel.pddl">domain file</a> uses PDDL 2.1 with durative actions and numeric fluents. The predicate <code>route</code> lists the allowed flights. A plane cannot fly directly between the hubs or from a city to itself. The goal requires every plane and passenger to reach the destination.</p>
+<p>The problem file gives both objectives in its final <code>:metric</code> clause.</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode lisp code-with-copy"><code class="sourceCode commonlisp"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>(:metric (<span class="kw">and</span> (minimize (total-time)) (minimize (total-cost))))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>If your planner accepts only one objective, edit a copy of the problem. Keep the final parenthesis that closes the problem itself.</p>
+<ul>
+<li><strong>Cost limit.</strong> For example, insert <code>(&lt;= (total-cost) 90)</code> inside the goal’s <code>(and ...)</code> and replace the metric with <code>(:metric minimize (total-time))</code>. Try several limits. Setting the limit to a Pareto point’s cost makes its makespan optimal under that limit, even for a point no weighted sum can recover.</li>
+<li><strong>Weighted sum.</strong> Replace the metric with, for example, <code>(:metric minimize (+ (* 2 (total-time)) (total-cost)))</code>. Vary the weight. An optimal plan for a positive weighted sum always gives a supported point. Intermediate plans found during the search can include unsupported points.</li>
+</ul>
+<p>Run your planner with the domain and each chosen problem. Save one IPC plan per file. Use <code>candidate.plan</code> for the first one. Record the total search time allowed per instance.</p>
+</section>
+<section id="check" class="level2">
+<h2 class="anchored" data-anchor-id="check">3. Validate the plans</h2>
+<p>We used <a href="https://github.com/KCL-Planning/VAL/tree/3c7a1f330bdab0ba28a4762bb45c3f06c27fb6d4">VAL</a> at revision <code>3c7a1f33</code> with tolerance <code>0.001</code>. Check each plan against the original PDDL problem after converting it back to the benchmark actions if necessary.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Validate</span> <span class="at">-t</span> 0.001 <span class="st">"</span><span class="va">$domain</span><span class="st">"</span> <span class="st">"</span><span class="va">$problem</span><span class="st">"</span> candidate.plan</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Only if VAL reports <strong>Plan valid</strong>, copy the file into a clean directory for this run.</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"accepted/</span><span class="va">$id</span><span class="st">"</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> <span class="at">-i</span> candidate.plan <span class="st">"accepted/</span><span class="va">$id</span><span class="st">/plan-001.plan"</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>Use a different name for each accepted plan. The scorer reads <strong>every non-hidden file</strong> in that directory. Keep logs, rejected plans and unchecked files elsewhere. Ignore VAL’s “Final value” for a problem with two objectives.</p>
+</section>
+<section id="score" class="level2">
+<h2 class="anchored" data-anchor-id="score">4. Score the accepted plans</h2>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/score_front.py <span class="st">"fronts/</span><span class="va">$id</span><span class="st">.front"</span> <span class="st">"accepted/</span><span class="va">$id</span><span class="st">"</span> <span class="dt">\</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--problem</span> <span class="st">"</span><span class="va">$problem</span><span class="st">"</span> <span class="at">--floor-makespan</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The certified fronts allow a departure as soon as the passenger is ready. For PDDL validation we separated dependent actions by at least 0.001 time units. After validation, we round the makespan down. For example, a plan of cost 12 ending at 4.02 scores <span class="math inline">\((12,4)\)</span>.</p>
 <div class="callout callout-style-simple callout-note callout-titled">
 <div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
 </div>
 <div class="callout-title-container flex-fill">
-The domain file
+Why rounding works
 </div>
 <div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
 </div>
 <div id="callout-1" class="callout-1-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="sourceCode" id="cb2"><pre class="sourceCode lisp code-with-copy"><code class="sourceCode commonlisp"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">; MultiZenoTravel domain (PDDL 2.1, level 3: durative actions and numeric fluents).</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co">;</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="co">; Cities: city0 is the initial city C_I, city1..cityN are the central cities,</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co">; city(N+1) is the goal city C_G. Every person starts in C_I and must reach C_G;</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="co">; every plane starts in C_I and must end in C_G.</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a><span class="co">; - fly takes (timeTerre ?from ?to) time units and adds (citythreat ?to) to the</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co">;   total cost when the plane lands. citythreat is 0 for C_I and C_G.</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">; - (route ?from ?to) holds for the pairs of cities joined by a flight, the pairs</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">;   for which the problem defines timeTerre: C_I and C_G with every central city,</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="co">;   and every pair of distinct central cities. fly requires it, because a planner</span></span>
-<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="co">;   that reads an undefined timeTerre as 0 could otherwise fly a pair without a</span></span>
-<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">;   flight, such as C_I to C_G, in no time. A numeric condition on timeTerre</span></span>
-<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="co">;   would not do: a flight may last 0.</span></span>
-<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="co">; - A plane carries at most one person: (libre ?a) holds while it is empty.</span></span>
-<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">; - board and debark are instantaneous. Under PDDL 2.1 epsilon-separation a plan</span></span>
-<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="co">;   with k actions on its critical path ends at M + O(k * epsilon), where M is the</span></span>
-<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="co">;   sum of the flight durations on that path. zeno reports M, i.e. the</span></span>
-<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">;   makespan in the limit epsilon -&gt; 0.</span></span>
-<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">;</span></span>
-<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a><span class="co">; See README.md, section "PDDL".</span></span>
-<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>(define (domain multi-zeno-travel)</span>
-<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a>  (:requirements :typing :durative-actions :fluents)</span>
-<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>  (:types city locatable <span class="op">-</span> object</span>
-<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a>          aircraft person <span class="op">-</span> locatable)</span>
-<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>  (:predicates</span>
-<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    (at ?x <span class="op">-</span> locatable ?c <span class="op">-</span> city)</span>
-<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    (in ?p <span class="op">-</span> person ?a <span class="op">-</span> aircraft)</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>    (libre ?a <span class="op">-</span> aircraft)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>    (route ?from ?to <span class="op">-</span> city))</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>  (:functions</span>
-<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    (timeTerre ?from ?to <span class="op">-</span> city)</span>
-<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    (citythreat ?c <span class="op">-</span> city)</span>
-<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    (total-cost))</span>
-<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>  (:action board</span>
-<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a>    :parameters (?p <span class="op">-</span> person ?a <span class="op">-</span> aircraft ?c <span class="op">-</span> city)</span>
-<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>    :precondition (<span class="kw">and</span> (at ?p ?c) (at ?a ?c) (libre ?a))</span>
-<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a>    :effect (<span class="kw">and</span> (<span class="kw">not</span> (at ?p ?c)) (in ?p ?a) (<span class="kw">not</span> (libre ?a))))</span>
-<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>  (:action debark</span>
-<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>    :parameters (?p <span class="op">-</span> person ?a <span class="op">-</span> aircraft ?c <span class="op">-</span> city)</span>
-<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>    :precondition (<span class="kw">and</span> (in ?p ?a) (at ?a ?c))</span>
-<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    :effect (<span class="kw">and</span> (<span class="kw">not</span> (in ?p ?a)) (libre ?a) (at ?p ?c)))</span>
-<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>  (:durative-action fly</span>
-<span id="cb2-50"><a href="#cb2-50" aria-hidden="true" tabindex="-1"></a>    :parameters (?a <span class="op">-</span> aircraft ?from ?to <span class="op">-</span> city)</span>
-<span id="cb2-51"><a href="#cb2-51" aria-hidden="true" tabindex="-1"></a>    :duration (<span class="op">=</span> ?duration (timeTerre ?from ?to))</span>
-<span id="cb2-52"><a href="#cb2-52" aria-hidden="true" tabindex="-1"></a>    :condition (<span class="kw">and</span> (at start (at ?a ?from))</span>
-<span id="cb2-53"><a href="#cb2-53" aria-hidden="true" tabindex="-1"></a>                    (at start (route ?from ?to)))</span>
-<span id="cb2-54"><a href="#cb2-54" aria-hidden="true" tabindex="-1"></a>    :effect (<span class="kw">and</span> (at start (<span class="kw">not</span> (at ?a ?from)))</span>
-<span id="cb2-55"><a href="#cb2-55" aria-hidden="true" tabindex="-1"></a>                 (at end (at ?a ?to))</span>
-<span id="cb2-56"><a href="#cb2-56" aria-hidden="true" tabindex="-1"></a>                 (at end (increase (total-cost) (citythreat ?to))))))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>With an integer flight duration <span class="math inline">\(d\)</span>, a departure at time <span class="math inline">\(a\)</span> gives <span class="math inline">\(\lfloor a+d\rfloor=\lfloor a\rfloor+d\)</span>. Rounding all departures down therefore preserves flight durations and the order of every plane and passenger connection in the zero-separation model. Any whole time units spent waiting still count.</p>
 </div>
 </div>
 </div>
-<p>Three things to know about the problems:</p>
-<ul>
-<li><code>route</code> says which flights exist. There is none between the two hubs, nor from a city to itself. <code>route</code> stays a fact because a flight may last 0 and several planners do not support numeric conditions.</li>
-<li>The goal puts every plane in the goal hub as well as every passenger.</li>
-<li>The makespan ignores the ε separation PDDL 2.1 puts between dependent actions. A plan with <span class="math inline">\(k\)</span> actions on its critical path ends at <span class="math inline">\(M + O(k\varepsilon)\)</span>, where <span class="math inline">\(M\)</span> is the sum of its flight times, and <span class="math inline">\(M\)</span> is what the front counts. The scorer <a href="#score">rounds it back</a>.</li>
-</ul>
-<p>The problem asks for both objectives: <code>(:metric (and (minimize (total-time)) (minimize (total-cost))))</code>. A single-objective planner needs one call per point it looks for, in one of two ways.</p>
-<ul>
-<li><strong>A bound.</strong> Add <code>(&lt;= (total-cost) B)</code> to the goal and minimise <code>(total-time)</code>, one call per bound <span class="math inline">\(B\)</span>. This can reach every front point if the planner supports numeric goals.</li>
-<li><strong>A weighted sum.</strong> Use <code>(:metric minimize (+ (* w (total-time)) (total-cost)))</code>, one call per weight <span class="math inline">\(w\)</span>. This reaches only the front points on the convex hull.</li>
-</ul>
-<p>Write one plan per file, in the IPC format, and put all the plans of one instance in one folder, <code>runs/ID/</code>. State the budget per instance when you report results. The <a href="../suite/v1/results.html">planner results</a> used up to 20 searches of 60 s.</p>
-<pre class="text"><code>0.000: (board person1 plane1 city0)
-0.001: (fly plane1 city0 city1) [27.000]
-27.002: (debark person1 plane1 city1)</code></pre>
-<p><code>city0</code> is the start hub, <code>city1</code> to <code>cityN</code> the central cities, <code>city(N+1)</code> the goal hub.</p>
+<section id="indicators" class="level3">
+<h3 class="anchored" data-anchor-id="indicators">Reading the scores</h3>
+<p>A planner recovers a complete front when its valid plans reach every Pareto point. Add <code>--json</code> for machine-readable scores. The JSON field <code>found</code> counts the distinct Pareto points recovered. Divide <code>found</code> by <code>front</code>, the size of the certified front, to get the fraction recovered on one instance. <strong>HV</strong> is the hypervolume of the returned points divided by that of the certified front.</p>
+<p>To compare with the <a href="../suite/v1/results.html">planner results</a>, average the fractions and HV ratios over all instances, giving each instance the same weight. A run without a valid plan contributes zero to each mean. Report the number of such runs and the number of complete fronts. Repeat these calculations within each size band.</p>
+<p>If no certified point is at least as good as a reported pair in both objectives, the scorer flags that pair as <code>impossible</code>. Check the plan, the instance and the timing before using the scores. A count of zero impossible points cannot establish feasibility.</p>
 </section>
-<section id="check" class="level2">
-<h2 class="anchored" data-anchor-id="check">3. Validate the plans</h2>
-<p>The scorer reads each plan’s cost and makespan but does not check the plan. Validate every plan first with <a href="https://github.com/KCL-Planning/VAL">VAL</a>, with <code>-t</code> set to the separation the planner leaves between dependent actions, and keep only the plans it accepts:</p>
-<div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">Validate</span> <span class="at">-t</span> 0.001 solver/pddl/multi-zeno-travel.pddl suite/v1/pddl/ID.pddl runs/ID/<span class="pp">*</span>.plan</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>Ignore the “Final value” VAL prints: with two objectives it is neither the cost nor the makespan.</p>
-</section>
-<section id="score" class="level2">
-<h2 class="anchored" data-anchor-id="score">4. Score</h2>
-<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> solver/bench/tools/score_front.py fronts/ID.front runs/ID <span class="at">--problem</span> suite/v1/pddl/ID.pddl <span class="at">--floor-makespan</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p><code>--problem</code> gives the landing costs and durations the plans are read with. <code>--floor-makespan</code> rounds each makespan down: PDDL planners separate dependent actions by a small <span class="math inline">\(\varepsilon\)</span> and report <span class="math inline">\(M + k\varepsilon\)</span> for a plan of makespan <span class="math inline">\(M\)</span>, which the rounding undoes while <span class="math inline">\(k\varepsilon &lt; 1\)</span>.</p>
-<p>A run can also be a file of <code>cost makespan</code> lines. Three such runs on an instance whose front is (70, 216), (80, 198), (90, 180), (100, 162), (120, 144):</p>
-<pre class="text"><code>run         points  found     hv     eps    igd+  impossible
-runs/a.txt       3    3/5  0.8519  0.2500  0.0900           0
-runs/b.txt       4    1/5  0.7833  0.2000  0.1458           0
-runs/c.txt       1    0/5  0.0000     inf     inf           1</code></pre>
+<section id="batch" class="level3">
+<h3 class="anchored" data-anchor-id="batch">Score all 222 instances</h3>
+<p><a href="score_suite.py" download="score_suite.py">Download the batch scorer</a> and save it in the repository root. Provide one outcome for each ID from <code>benchmark/index.tsv</code>.</p>
 <ul>
-<li><code>a</code> has three front points.</li>
-<li><code>b</code> has one front point and three dominated ones. It is closer than <code>a</code> at its worst point (<code>eps</code>), but covers less (<code>hv</code>, <code>igd+</code>).</li>
-<li><code>c</code> claims (60, 216), cheaper than any plan can be: an invalid plan or a mismeasured makespan. It is counted as <code>impossible</code>, left out of the indicators, and the exit status is 1.</li>
+<li>If VAL accepted any plans, place their <code>.plan</code> files in <code>accepted/ID/</code>.</li>
+<li>If the run finished with no valid plan, create the empty file <code>accepted/ID.NO_VALID_PLAN</code> instead. Use this marker only for a confirmed outcome.</li>
 </ul>
-<p>Over the whole suite, <code>--json</code> prints one line per instance:</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> f <span class="kw">in</span> fronts/<span class="pp">*</span>.front<span class="kw">;</span> <span class="cf">do</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="va">id</span><span class="op">=</span><span class="va">$(</span><span class="fu">basename</span> <span class="st">"</span><span class="va">$f</span><span class="st">"</span> .front<span class="va">)</span></span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="ex">python3</span> solver/bench/tools/score_front.py <span class="st">"</span><span class="va">$f</span><span class="st">"</span> runs/<span class="st">"</span><span class="va">$id</span><span class="st">"</span> <span class="dt">\</span></span>
-<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">--problem</span> suite/v1/pddl/<span class="st">"</span><span class="va">$id</span><span class="st">"</span>.pddl <span class="at">--floor-makespan</span> <span class="at">--json</span></span>
-<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> scores.jsonl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
-<p>To compare with the <a href="../suite/v1/results.html">planner results</a>, report per size band the instances whose whole front was found, the mean share of front points found (<code>found</code>), the mean <code>hv</code>, and the instances without a valid plan.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> score_suite.py <span class="op">&gt;</span> scores.jsonl</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The script uses <code>tools/score_front.py</code> and reads each certified front from <code>benchmark/plans/</code>. It reports the scores by size band and writes one JSON record per instance. It stops on missing or conflicting outcomes, duplicate IDs, malformed input or impossible points. It assumes you have already checked feasibility with VAL.</p>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Three example runs
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The scorer can also read files of <code>cost makespan</code> pairs. These examples use the same five-point front as the walkthrough.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'70 216\n90 180\n120 144\n'</span> <span class="op">&gt;</span> a.txt</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'75 216\n90 180\n110 170\n130 144\n'</span> <span class="op">&gt;</span> b.txt</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="bu">printf</span> <span class="st">'60 216\n'</span> <span class="op">&gt;</span> c.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> tools/score_front.py <span class="st">"fronts/</span><span class="va">$id</span><span class="st">.front"</span> a.txt b.txt c.txt</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<pre class="text"><code>run    points  found     hv     eps    igd+  impossible
+a.txt       3    3/5  0.8519  0.2500  0.0900           0
+b.txt       4    1/5  0.7833  0.2000  0.1458           0
+c.txt       1    0/5  0.0000     inf     inf           1</code></pre>
+<p>Run <code>a.txt</code> reaches three exact points. Run <code>b.txt</code> reaches one and returns three dominated points. Run <code>c.txt</code> claims a cost of 60, below the minimum of 70. The scorer excludes this impossible point and exits with status 1.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-3-contents" aria-controls="callout-3" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Hypervolume and the reference point
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-3" class="callout-3-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>For a certified front with <span class="math inline">\(k&gt;1\)</span> points, we scale each objective using its minimum and maximum on that front. The front spans <span class="math inline">\([0,1]\)</span> on each axis. Returned plans may fall outside that range. Both hypervolumes use the reference point <span class="math inline">\((r,r)\)</span> with <span class="math inline">\(r=1+1/(k-1)\)</span> <span class="citation" data-cites="ishibuchi2018reference">(<a href="#ref-ishibuchi2018reference" role="doc-biblioref">Ishibuchi et al. 2018</a>)</span>.</p>
+<p>For the 24 one-point fronts we use <span class="math inline">\((1,1)\)</span> and scale each objective <span class="math inline">\(x\)</span> as <span class="math inline">\((x-x_*)/\max(x_*,1)\)</span>, where <span class="math inline">\(x_*\)</span> is its optimal value.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-style-simple callout-note callout-titled">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Other indicators
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The additive epsilon indicator (<code>eps</code>) measures how far the returned points must improve uniformly in both objectives to weakly dominate every reference point. IGD<sup>+</sup> <span class="citation" data-cites="ishibuchi2015igd">(<a href="#ref-ishibuchi2015igd" role="doc-biblioref">Ishibuchi et al. 2015</a>)</span> averages the distance from each reference point to the nearest returned point, counting only objectives in which the returned point is worse. Both indicators use the same scaling as HV. For both, zero is best.</p>
+</div>
+</div>
+</div>
 </section>
-<section id="indicators" class="level2">
-<h2 class="anchored" data-anchor-id="indicators">The indicators</h2>
-<p><span class="math inline">\(F\)</span> is the exact front and <span class="math inline">\(A\)</span> the points of a run.</p>
-<dl>
-<dt>found</dt>
-<dd>
-<span class="math inline">\(|A \cap F|\)</span>, out of <span class="math inline">\(|F|\)</span>.
-</dd>
-<dt>impossible</dt>
-<dd>
-points of <span class="math inline">\(A\)</span> that no point of <span class="math inline">\(F\)</span> weakly dominates. No valid plan reaches them.
-</dd>
-</dl>
-<p>The scorer also prints three indicators. Each maps cost and makespan to <span class="math inline">\([0, 1]\)</span> by the smallest and largest values on <span class="math inline">\(F\)</span> (for a front of one point, relative to that point), and each is perfect exactly when <span class="math inline">\(A\)</span> contains <span class="math inline">\(F\)</span>. The planner results use only <code>hv</code>.</p>
-<dl>
-<dt>hv</dt>
-<dd>
-the hypervolume of <span class="math inline">\(A\)</span> over that of <span class="math inline">\(F\)</span>, with the reference point <span class="math inline">\((\rho, \rho)\)</span>, <span class="math inline">\(\rho = 1 + 1/(|F| - 1)\)</span> <span class="citation" data-cites="ishibuchi2018reference">(<a href="#ref-ishibuchi2018reference" role="doc-biblioref">Ishibuchi et al. 2018</a>)</span>. 1 is best. <code>--ref</code> changes <span class="math inline">\(\rho\)</span>, and hypervolumes compare only at the same <span class="math inline">\(\rho\)</span>.
-</dd>
-<dt>eps</dt>
-<dd>
-the additive <span class="math inline">\(\varepsilon\)</span> indicator: how far the points of <span class="math inline">\(A\)</span> must move for every point of <span class="math inline">\(F\)</span> to be weakly dominated. 0 is best.
-</dd>
-<dt>igd+</dt>
-<dd>
-IGD<sup>+</sup> <span class="citation" data-cites="ishibuchi2015igd">(<a href="#ref-ishibuchi2015igd" role="doc-biblioref">Ishibuchi et al. 2015</a>)</span>: the mean, over the points of <span class="math inline">\(F\)</span>, of the distance to the nearest point of <span class="math inline">\(A\)</span>, counting only where <span class="math inline">\(A\)</span> is worse. 0 is best.
-</dd>
-</dl>
 </section>
 <section id="references" class="level2 unnumbered">
 <h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
@@ -1119,4 +1062,5 @@ Ishibuchi, Hisao, Hiroyuki Masuda, Yuki Tanigaki, and Yusuke Nojima. 2015. <span
 
 
 <script src="../site_libs/quarto-html/zenscroll-min.js"></script>
+<script src="../js/navigation.js"></script>
 </body></html>

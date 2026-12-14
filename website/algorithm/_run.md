@@ -1,5 +1,4 @@
-```sh
-$ zeno -n 3 -t 3 -p 2 -d site/problem/example.dat --plans --stats
+```text
 4 20
 14 16
 20 14
@@ -32,6 +31,4 @@ plane 1: CI->c1[0,2]p1 c1->CI[2,4] CI->c1[4,6]p2 c1->CG[6,8]p2
 plane 2: CI->c1[0,2]p3 c1->CG[2,4]p3 CG->c1[4,6] c1->CG[6,8]p1
 levels 4..10 (x1, 7 levels), cities 3, max tree 2
 settled: bracket 7, pairs 0, chains 0, monotone 0, exact 0
-work: 3 states, 140 relaxations
-seconds: table 8.375e-06, bracket 0.000548916, chains 0, exact 0, plans 9.2667e-05
 ```
